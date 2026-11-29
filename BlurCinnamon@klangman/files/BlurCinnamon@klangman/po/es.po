@@ -855,7 +855,7 @@ msgstr "Saturación"
 #. 6.0->settings-schema.json->windows-inclusion-list->columns->title
 #. 6.0->settings-schema.json->desklets-list->columns->title
 msgid "Grain"
-msgstr ""
+msgstr "Grano"
 
 #. 6.0->settings-schema.json->panel-unique-settings->columns->title
 msgid "Custom CSS"
@@ -913,34 +913,36 @@ msgstr ""
 "tinte es superior a 0 o la saturación es inferior a 100."
 
 #. 6.0->settings-schema.json->dim-panel-hover->description
-#, fuzzy
 msgid "Dim the background of hovered panel applets"
-msgstr "Qué tipo de efecto de fondo se debe aplicar"
+msgstr ""
+"Atenuación del fondo de los applets de los paneles al pasar el cursor por "
+"encima"
 
 #. 6.0->settings-schema.json->dim-panel-hover->tooltip
 msgid ""
 "Replace the theme's solid highlight shown when the mouse hovers over a panel "
 "applet with a darkened (or tinted) view of the blurred panel background."
 msgstr ""
+"Sustituye el resaltado de color liso del tema que aparece al pasar el ratón "
+"por encima de un applet del panel por una vista oscurecida (o matizada) del "
+"fondo difuminado del panel."
 
 #. 6.0->settings-schema.json->dim-panel-hover-opacity->description
-#, fuzzy
 msgid "Hover dimming strength (%)"
-msgstr "Intensidad del tinte (%)"
+msgstr "Intensidad de atenuación al pasar el cursor (%)"
 
 #. 6.0->settings-schema.json->dim-panel-hover-color->description
 msgid "Hover dimming color"
-msgstr ""
+msgstr "Color de atenuación al pasar el cursor por encima"
 
 #. 6.0->settings-schema.json->dim-panel-hover-color->tooltip
-#, fuzzy
 msgid ""
 "The color blended over the panel background behind a hovered applet, "
 "weighted by the strength above. Use black to darken, or white to lighten."
 msgstr ""
-"Define el color que se fusiona con el fondo, según la intensidad del tinte "
-"indicada más arriba. Utiliza el negro para oscurecer el fondo o cualquier "
-"otro color para conseguir un efecto de fusión de colores"
+"El color se difumina sobre el fondo del panel detrás de un applet al pasar "
+"el cursor por encima, con la intensidad indicada arriba. Usa el negro para "
+"oscurecerlo o el blanco para aclararlo."
 
 #. 6.0->settings-schema.json->opacity->description
 #. 6.0->settings-schema.json->overview-opacity->description
@@ -1195,9 +1197,8 @@ msgstr ""
 #. 6.0->settings-schema.json->tooltips-grain->description
 #. 6.0->settings-schema.json->desklets-grain->description
 #. 6.0->settings-schema.json->osd-grain->description
-#, fuzzy
 msgid "Blur grain"
-msgstr "Desenfoque de Cinnamon"
+msgstr "Desenfoque y grano"
 
 #. 6.0->settings-schema.json->grain->tooltip
 #. 6.0->settings-schema.json->overview-grain->tooltip
@@ -1215,6 +1216,10 @@ msgid ""
 "would otherwise show. Raise it if bands still show, for example through a "
 "translucent window, or set it to 0 to turn it off."
 msgstr ""
+"Añade un grano fino al desenfoque que oculta las bandas que, de otro modo, "
+"se verían en sus degradados suaves. Aumenta este valor si las bandas siguen "
+"siendo visibles, por ejemplo, a través de una ventana translúcida, o "
+"ajústalo a 0 para desactivarlo."
 
 #. 6.0->settings-schema.json->effect-specific-type->options
 #. 6.0->settings-schema.json->overview-blurType->options
