@@ -157,31 +157,9 @@ class SpotlightExtension {
         return decimalPart ? `${integerPart}${decimalSep}${decimalPart}` : integerPart;
     }
 
-    _confirmAndExecute(title, message, command) {
+    _executeSystemAction(command) {
         this._toggleSpotlight();
-        
-        const promptScript = `
-            echo -e "\\e[1;36m  [ ${title.toUpperCase()} ] \\e[0m"
-            echo -e "\\e[1;36m\\e[0m                                                          \\e[0m"
-            echo -e "\\e[1;36m\\e[0m  \\e[1;33m⚠  ${message}\\e[0m"
-            echo -e "\\e[1;36m\\e[0m                                                          \\e[0m"
-            echo
-            echo -e "  \\e[1;32mENTER / Y\\e[0m  →  confirm"
-            echo -e "  \\e[1;31mESC   / N\\e[0m  →  cancel"
-            echo
-            echo -ne "  \\e[1;36m❯\\e[0m "
-
-            read -r -s -n 1 ans
-
-            if [[ "$ans" == "y" || "$ans" == "Y" || -z "$ans" ]]; then
-                ${command}
-            fi
-            `;
-        try {
-            let terminalCmds = this.terminal_app.split(' ').map(c => c.trim()).filter(c => c.length > 0);
-            let argv = terminalCmds.concat(['bash', '-c', promptScript]);
-            Util.spawn(argv);
-        } catch(e) {}
+        Util.spawn(command.trim().split(/\s+/));
     }
 
     _getThemeColors() {
@@ -1127,16 +1105,16 @@ class SpotlightExtension {
             let sessionCommands = [];
             if (this.enable_shutdown) {
                 sessionCommands.push(
-                    { name: "Shutdown", icon: "system-shutdown-symbolic", cmd: "systemctl poweroff", desc: "Power off the computer", title: "Shutdown", msg: "Are you sure you want to shut down the computer?" },
-                    { name: "Restart", icon: "view-refresh-symbolic", cmd: "systemctl reboot", desc: "Reboot the computer", title: "Restart", msg: "Are you sure you want to restart the computer?" },
-                    { name: "Suspend", icon: "media-playback-pause-symbolic", cmd: "systemctl suspend", desc: "Suspend the computer", title: "Suspend", msg: "Are you sure you want to suspend the computer?" }
+                    { name: "Shutdown", icon: "system-shutdown-symbolic", cmd: "cinnamon-session-quit --power-off", desc: "Power off the computer" },
+                    { name: "Restart", icon: "view-refresh-symbolic", cmd: "cinnamon-session-quit --reboot", desc: "Reboot the computer" },
+                    { name: "Suspend", icon: "media-playback-pause-symbolic", cmd: "systemctl suspend", desc: "Suspend the computer" }
                 );
             }
             if (this.enable_logout) {
                 sessionCommands.push(
-                    { name: "Logout", icon: "system-log-out-symbolic", cmd: "cinnamon-session-quit --logout", desc: "Log out of the session", title: "Logout", msg: "Are you sure you want to log out?" },
-                    { name: "Lock Screen", icon: "system-lock-screen-symbolic", cmd: "cinnamon-screensaver-command --lock", desc: "Lock the current session", title: "Lock Screen", msg: "Are you sure you want to lock the screen?" },
-                    { name: "Switch User", icon: "system-users-symbolic", cmd: "dm-tool switch-to-greeter", desc: "Switch to another user account", title: "Switch User", msg: "Are you sure you want to switch user?" }
+                    { name: "Logout", icon: "system-log-out-symbolic", cmd: "cinnamon-session-quit --logout", desc: "Log out of the session" },
+                    { name: "Lock Screen", icon: "system-lock-screen-symbolic", cmd: "cinnamon-screensaver-command --lock", desc: "Lock the current session" },
+                    { name: "Switch User", icon: "system-users-symbolic", cmd: "dm-tool switch-to-greeter", desc: "Switch to another user account" }
                 );
             }
 
@@ -1149,7 +1127,7 @@ class SpotlightExtension {
                     c.icon,
                     c.name,
                     "System Action • " + c.desc,
-                    () => this._confirmAndExecute(c.title, c.msg, c.cmd),
+                    () => this._executeSystemAction(c.cmd),
                     '#ef4444'
                 );
             });

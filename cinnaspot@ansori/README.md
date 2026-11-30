@@ -17,7 +17,7 @@ A fast, feature-rich, Spotlight-inspired app launcher and productivity tool for 
 - **Opened Windows Sidebar**: View and switch between opened windows across workspaces with live clone thumbnail preview support.
 - **System Info Sidebar**: Real-time monitoring for CPU usage, RAM, Swap, and Disk space with progress bars.
 - **Built-in Calculator**: Perform quick mathematical calculations directly in the search bar (supporting operators, parentheses, and decimals) with instant clipboard copy.
-- **System & Session Actions**: Quick triggers for power actions (Shutdown, Restart, Suspend) and session actions (Logout, Lock Screen, Switch User) with confirmation prompts.
+- **System & Session Actions**: Direct triggers for power actions (Shutdown, Restart, Suspend) and session actions (Logout, Lock Screen, Switch User).
 - **Script Runner**: Run custom shell (`.sh`) and Python (`.py`) scripts directly using a configurable trigger prefix (e.g., `sh myscript`).
 - **Multi-Display Support**: Automatically opens on the monitor where your mouse cursor is currently located.
 - **Clean Tabbed Settings**: Organized settings layout utilizing tabs (General, Windows, System Info, Appearance, Actions, Scripts) for a clean and clutter-free configuration experience.
