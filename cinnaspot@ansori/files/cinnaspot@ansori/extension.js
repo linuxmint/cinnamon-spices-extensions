@@ -558,7 +558,10 @@ class SpotlightExtension {
         topBar.add_child(closeAaButton);
 
         // Scrollable area for apps list/grid
-        this.allAppsScrollView = new St.ScrollView({ style: 'max-height: 670px;' });
+        this.allAppsScrollView = new St.ScrollView({
+            style: 'max-height: 670px;',
+            clip_to_allocation: true
+        });
         this.allAppsScrollView.set_policy(St.PolicyType.NEVER, St.PolicyType.AUTOMATIC);
         
         this.allAppsContentBox = new St.BoxLayout({ vertical: true });
