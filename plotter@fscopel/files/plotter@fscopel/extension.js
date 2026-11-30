@@ -21,12 +21,20 @@
 const { Clutter, Gio, GLib, Meta, St } = imports.gi;
 const Main = imports.ui.main;
 const Settings = imports.ui.settings;
-const Editor = require('./editor');
+// Cinnamon 6.8+ loads an extension's own modules through
+// getCurrentExtension(); earlier versions (6.0-6.6) only offer require().
+function importEditor() {
+    const Extension = imports.ui.extension;
+    if (typeof Extension.getCurrentExtension === 'function')
+        return Extension.getCurrentExtension().imports.editor;
+    return require('./editor');
+}
+const Editor = importEditor();
 
 // Translations: Cinnamon Spices compiles po/*.po into this domain.
 const Gettext = imports.gettext;
 const UUID = 'plotter@fscopel';
-Gettext.bindtextdomain(UUID, GLib.get_home_dir() + '/.local/share/locale');
+Gettext.bindtextdomain(UUID, GLib.build_filenamev([GLib.get_user_data_dir(), 'locale']));
 
 function _(str) {
     return Gettext.dgettext(UUID, str);
@@ -66,11 +74,41 @@ const EXAMPLE_USER_FILE = {
 
 // ---- layouts -------------------------------------------------------------
 
-function readJson(path) {
-    const [ok, bytes] = GLib.file_get_contents(path);
-    if (!ok)
-        throw new Error(fmt(_('Could not read %s.'), path));
-    return JSON.parse(new TextDecoder().decode(bytes));
+// Reads and parses a JSON file without blocking the main loop.
+// Resolves to { data, error }: data is null when the file doesn't exist,
+// error is a readable message when it can't be read or parsed.
+function readJsonAsync(path) {
+    const file = Gio.File.new_for_path(path);
+    return new Promise(resolve => {
+        file.load_contents_async(null, (f, res) => {
+            try {
+                const [, bytes] = f.load_contents_finish(res);
+                resolve({ data: JSON.parse(new TextDecoder().decode(bytes)), error: null });
+            } catch (e) {
+                if (e instanceof GLib.Error && e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND))
+                    resolve({ data: null, error: null });
+                else
+                    resolve({ data: null, error: e.message });
+            }
+        });
+    });
+}
+
+// Writes a text file (creating its folder) without blocking the main loop.
+function writeTextAsync(path, text) {
+    GLib.mkdir_with_parents(GLib.path_get_dirname(path), 0o755);
+    const file = Gio.File.new_for_path(path);
+    const bytes = new GLib.Bytes(new TextEncoder().encode(text));
+    return new Promise((resolve, reject) => {
+        file.replace_contents_bytes_async(bytes, null, false, Gio.FileCreateFlags.NONE, null, (f, res) => {
+            try {
+                f.replace_contents_finish(res);
+                resolve();
+            } catch (e) {
+                reject(e);
+            }
+        });
+    });
 }
 
 function isFraction(v) {
@@ -100,19 +138,36 @@ class LayoutStore {
         this._onChanged = onChanged;
         this._monitor = null;
         this._reloadId = 0;
+        this._generation = 0;      // ignores reloads that finish out of order
+        this._stopped = false;
+        this._templates = [];      // validated templates
+        this._userData = null;     // parsed user file, as last read or saved
+        this._userError = null;    // why the user file couldn't be read, if so
         this.layouts = [];
     }
 
-    start() {
-        this._ensureUserFile();
-        this.reload();
-
+    async start() {
+        const userMissing = await this.reload();
+        if (this._stopped)
+            return;
+        if (userMissing) {
+            this._userData = EXAMPLE_USER_FILE;
+            this._rebuild();
+            try {
+                await writeTextAsync(USER_FILE, JSON.stringify(EXAMPLE_USER_FILE, null, 4) + '\n');
+            } catch (e) {
+                global.logError(`Plotter: could not create ${USER_FILE}: ${e.message}`);
+            }
+        }
+        if (this._stopped)
+            return;
         const file = Gio.File.new_for_path(USER_FILE);
         this._monitor = file.monitor_file(Gio.FileMonitorFlags.WATCH_MOVES, null);
         this._monitor.connect('changed', () => this._scheduleReload());
     }
 
     stop() {
+        this._stopped = true;
         if (this._monitor) {
             this._monitor.cancel();
             this._monitor = null;
@@ -127,19 +182,26 @@ class LayoutStore {
         return this.layouts.find(l => l.id === id) || this.layouts[0] || null;
     }
 
-    reload() {
-        const templates = this._load(this._templatesPath, 'templates.json');
-        const user = GLib.file_test(USER_FILE, GLib.FileTest.EXISTS)
-            ? this._load(USER_FILE, '~/.config/plotter/layouts.json')
-            : [];
+    // Re-reads both files. Resolves to true when the user file doesn't exist.
+    async reload() {
+        const generation = ++this._generation;
+        const [templates, user] = await Promise.all([
+            readJsonAsync(this._templatesPath),
+            readJsonAsync(USER_FILE),
+        ]);
+        if (this._stopped || generation !== this._generation)
+            return false;
 
-        // User layouts replace templates with the same id; new ones go last.
-        const byId = new Map(templates.map(l => [l.id, l]));
-        for (const l of user)
-            byId.set(l.id, l);
-        this.layouts = [...byId.values()];
-        this._userIds = new Set(user.map(l => l.id));
-        this._onChanged();
+        if (templates.error)
+            Main.notifyError(_('Plotter: could not read layouts'), `templates.json: ${templates.error}`);
+        if (user.error)
+            Main.notifyError(_('Plotter: could not read layouts'), `${USER_FILE}: ${user.error}`);
+
+        this._templates = this._validate(templates.data, 'templates.json');
+        this._userData = user.error ? null : user.data;
+        this._userError = user.error;
+        this._rebuild();
+        return !user.error && user.data === null;
     }
 
     isUserLayout(id) {
@@ -155,20 +217,17 @@ class LayoutStore {
         return id;
     }
 
-    // Insert or replace (by id) a layout in the user file, then reload.
-    // Throws with a readable message if the file can't be safely updated.
+    // Insert or replace (by id) a layout in the user's layouts. It's usable
+    // right away; the file is written in the background. Throws with a
+    // readable message if the file can't be safely updated.
     saveUserLayout(layout) {
-        let data = { layouts: [] };
-        if (GLib.file_test(USER_FILE, GLib.FileTest.EXISTS)) {
-            try {
-                data = readJson(USER_FILE);
-            } catch (e) {
-                // Never overwrite a file we couldn't parse: it may hold the
-                // user's hand-written layouts with a typo in them.
-                throw new Error(fmt(_("%s has an error, so it wasn't overwritten. Fix it and save again. (%s)"),
-                    '~/.config/plotter/layouts.json', e.message));
-            }
+        if (this._userError) {
+            // Never overwrite a file we couldn't parse: it may hold the
+            // user's hand-written layouts with a typo in them.
+            throw new Error(fmt(_("%s has an error, so it wasn't overwritten. Fix it and save again. (%s)"),
+                USER_FILE, this._userError));
         }
+        const data = JSON.parse(JSON.stringify(this._userData || { layouts: [] }));
         if (!Array.isArray(data.layouts))
             data.layouts = [];
         const entry = { id: layout.id, name: layout.name, zones: layout.zones };
@@ -178,20 +237,26 @@ class LayoutStore {
         else
             data.layouts.push(entry);
 
-        GLib.mkdir_with_parents(USER_DIR, 0o755);
-        GLib.file_set_contents(USER_FILE, formatLayoutsFile(data));
-        this.reload();
+        this._userData = data;
+        this._rebuild();
+        writeTextAsync(USER_FILE, formatLayoutsFile(data)).catch(e =>
+            Main.notifyError(_('Plotter: could not save layouts'), `${USER_FILE}: ${e.message}`));
     }
 
-    _load(path, label) {
-        let data;
-        try {
-            data = readJson(path);
-        } catch (e) {
-            Main.notifyError(_('Plotter: could not read layouts'), `${label}: ${e.message}`);
-            return [];
-        }
-        const list = Array.isArray(data.layouts) ? data.layouts : [];
+    // Combine templates and user layouts: user layouts replace templates
+    // with the same id; new ones go last.
+    _rebuild() {
+        const user = this._validate(this._userData, USER_FILE);
+        const byId = new Map(this._templates.map(l => [l.id, l]));
+        for (const l of user)
+            byId.set(l.id, l);
+        this.layouts = [...byId.values()];
+        this._userIds = new Set(user.map(l => l.id));
+        this._onChanged();
+    }
+
+    _validate(data, label) {
+        const list = data && Array.isArray(data.layouts) ? data.layouts : [];
         const valid = [];
         for (const layout of list) {
             const err = validateLayout(layout);
@@ -204,19 +269,12 @@ class LayoutStore {
         return valid;
     }
 
-    _ensureUserFile() {
-        if (GLib.file_test(USER_FILE, GLib.FileTest.EXISTS))
-            return;
-        GLib.mkdir_with_parents(USER_DIR, 0o755);
-        GLib.file_set_contents(USER_FILE, JSON.stringify(EXAMPLE_USER_FILE, null, 4) + '\n');
-    }
-
     _scheduleReload() {
         if (this._reloadId)
             GLib.source_remove(this._reloadId);
         this._reloadId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, RELOAD_DEBOUNCE_MS, () => {
             this._reloadId = 0;
-            this.reload();
+            this.reload().catch(e => global.logError(`Plotter: reload failed: ${e}`));
             return GLib.SOURCE_REMOVE;
         });
     }
@@ -459,7 +517,7 @@ class Plotter {
         this.settings.bind('editor-hotkey', 'editorHotkey', () => this._bindHotkey());
 
         this._store = new LayoutStore(this._metadata.path, () => this._onLayoutsChanged());
-        this._store.start();
+        this._store.start().catch(e => global.logError(`Plotter: could not load layouts: ${e}`));
         this._bindHotkey();
 
         const display = global.display;

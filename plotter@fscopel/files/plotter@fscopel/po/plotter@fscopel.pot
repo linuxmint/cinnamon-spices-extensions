@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plotter@fscopel\n"
 "Report-Msgid-Bugs-To: https://github.com/fscopel/plotter/issues\n"
-"POT-Creation-Date: 2026-11-30 10:55-0800\n"
+"POT-Creation-Date: 2026-11-30 11:21-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,74 +17,73 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: extension.js:72
-#, javascript-format
-msgid "Could not read %s."
-msgstr ""
-
-#: extension.js:83
+#: extension.js:121
 msgid "A layout needs a non-empty \"id\"."
 msgstr ""
 
-#: extension.js:85
+#: extension.js:123
 #, javascript-format
 msgid "Layout \"%s\" needs at least one zone."
 msgstr ""
 
-#: extension.js:91
+#: extension.js:129
 #, javascript-format
 msgid ""
 "Layout \"%s\", zone %s: x, y, w and h must be fractions between 0 and 1 that "
 "stay inside the screen."
 msgstr ""
 
-#: extension.js:168
+#: extension.js:196 extension.js:198
+msgid "Plotter: could not read layouts"
+msgstr ""
+
+#: extension.js:227
 #, javascript-format
 msgid "%s has an error, so it wasn't overwritten. Fix it and save again. (%s)"
 msgstr ""
 
-#: extension.js:191
-msgid "Plotter: could not read layouts"
+#: extension.js:243
+msgid "Plotter: could not save layouts"
 msgstr ""
 
-#: extension.js:199
+#: extension.js:264
 msgid "Plotter: skipped a layout"
 msgstr ""
 
-#: extension.js:505
+#: extension.js:563
 msgid "Plotter: could not open the layouts file"
 msgstr ""
 
-#: extension.js:531
+#: extension.js:589
 msgid "New layout"
 msgstr ""
 
-#: extension.js:537 extension.js:538
+#: extension.js:595 extension.js:596
 msgid "Save"
 msgstr ""
 
-#: extension.js:537
+#: extension.js:595
 msgid "Save as new"
 msgstr ""
 
-#: extension.js:538
+#: extension.js:596
 msgid "Save as my layout"
 msgstr ""
 
-#: extension.js:545
+#: extension.js:603
 #, javascript-format
 msgid "%s (custom)"
 msgstr ""
 
-#: extension.js:556
+#: extension.js:614
 msgid "Plotter: could not open the layout editor"
 msgstr ""
 
-#: extension.js:629
+#: extension.js:687
 msgid "Plotter"
 msgstr ""
 
-#: extension.js:629
+#: extension.js:687
 msgid ""
 "The monitor setup changed, so the layout editor was closed without saving."
 msgstr ""
