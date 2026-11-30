@@ -22,7 +22,7 @@ const { Clutter, Gio, GLib, Meta, St } = imports.gi;
 const Main = imports.ui.main;
 const Settings = imports.ui.settings;
 // Cinnamon 6.8+ loads an extension's own modules through
-// getCurrentExtension(); earlier versions (6.0-6.6) only offer require().
+// getCurrentExtension(); 6.0-6.6 only have the CommonJS-style loader below.
 function importEditor() {
     const Extension = imports.ui.extension;
     if (typeof Extension.getCurrentExtension === 'function')
