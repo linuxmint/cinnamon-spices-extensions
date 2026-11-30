@@ -1,3 +1,9 @@
+### 1.0.1
+
+* Read CPU, memory, and disk metrics asynchronously to avoid blocking Cinnamon's main loop.
+* Use Cinnamon's layout manager and workspace manager APIs instead of the deprecated `global.screen` shim.
+* Resolve relative script directories from the user's home directory and keep existing `~/...` settings working.
+
 ### 1.0.0
 
 * Initial release of CinnaSpot (Spotlight-inspired launcher for Cinnamon).

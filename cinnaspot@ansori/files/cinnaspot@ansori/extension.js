@@ -49,7 +49,7 @@ class SpotlightExtension {
         this.enable_logout = true;
         this.thousand_separator = "comma";
         this.script_prefix = "sh";
-        this.script_paths = "~/scripts";
+        this.script_paths = GLib.build_filenamev([GLib.get_home_dir(), "scripts"]);
         this.terminal_app = "x-terminal-emulator -e";
 
         this.settings = new Settings.ExtensionSettings(this, metadata.uuid);
@@ -75,6 +75,9 @@ class SpotlightExtension {
 
         this.lastCpu = null;
         this.sysInfoTimeout = null;
+        this.sysInfoCancellable = null;
+        this.sysInfoRequestId = 0;
+        this.sysInfoUpdatePending = false;
     }
 
     enable() {
@@ -816,105 +819,162 @@ class SpotlightExtension {
             Mainloop.source_remove(this.sysInfoTimeout);
             this.sysInfoTimeout = null;
         }
+        this.sysInfoRequestId++;
+        this.sysInfoUpdatePending = false;
+        if (this.sysInfoCancellable) {
+            this.sysInfoCancellable.cancel();
+            this.sysInfoCancellable = null;
+        }
     }
 
     _updateSysInfoMetrics() {
-        if (!this.isOpen || !this.show_system_info) return;
+        if (!this.isOpen || !this.show_system_info || this.sysInfoUpdatePending) return;
 
-        try {
-            let [success, contents] = GLib.file_get_contents("/proc/stat");
-            if (success) {
-                let lines = contents.toString().split('\n');
-                let cpuLine = lines[0].match(/cpu\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)/);
-                if (cpuLine) {
-                    let user = parseInt(cpuLine[1]);
-                    let nice = parseInt(cpuLine[2]);
-                    let system = parseInt(cpuLine[3]);
-                    let idle = parseInt(cpuLine[4]);
-                    let total = user + nice + system + idle;
-                    
-                    if (this.lastCpu) {
-                        let totalDiff = total - this.lastCpu.total;
-                        let idleDiff = idle - this.lastCpu.idle;
-                        let usage = totalDiff > 0 ? (totalDiff - idleDiff) / totalDiff : 0;
-                        this.cpuMetricAPI.setProgress(usage, `${(usage * 100).toFixed(1)}%`);
+        let requestId = this.sysInfoRequestId;
+        let cancellable = new Gio.Cancellable();
+        this.sysInfoCancellable = cancellable;
+        this.sysInfoUpdatePending = true;
+        let remaining = 3;
+        let finishRequest = () => {
+            if (requestId !== this.sysInfoRequestId) return;
+            remaining--;
+            if (remaining === 0) {
+                this.sysInfoUpdatePending = false;
+                this.sysInfoCancellable = null;
+            }
+        };
+        let isCurrentRequest = () => requestId === this.sysInfoRequestId &&
+            this.sysInfoCancellable === cancellable && !cancellable.is_cancelled() &&
+            this.isOpen && this.show_system_info;
+
+        let loadSystemFile = (path, handleContents) => {
+            try {
+                let file = Gio.File.new_for_path(path);
+                file.load_contents_async(cancellable, (source, result) => {
+                    try {
+                        let [contents] = source.load_contents_finish(result);
+                        if (isCurrentRequest()) handleContents(contents.toString());
+                    } catch (e) {
+                        if (isCurrentRequest()) logError(e, `Failed to read ${path}`);
+                    } finally {
+                        finishRequest();
                     }
-                    this.lastCpu = { total, idle };
-                }
-            }
-        } catch (e) {}
-
-        try {
-            let [success, contents] = GLib.file_get_contents("/proc/meminfo");
-            if (success) {
-                let lines = contents.toString().split('\n');
-                let memTotal = 0, memAvailable = 0, swapTotal = 0, swapFree = 0;
-                
-                lines.forEach(line => {
-                    if (line.startsWith("MemTotal:")) memTotal = parseInt(line.match(/\d+/)[0]);
-                    if (line.startsWith("MemAvailable:")) memAvailable = parseInt(line.match(/\d+/)[0]);
-                    if (line.startsWith("SwapTotal:")) swapTotal = parseInt(line.match(/\d+/)[0]);
-                    if (line.startsWith("SwapFree:")) swapFree = parseInt(line.match(/\d+/)[0]);
                 });
-                
-                let ramUsage = memTotal > 0 ? (memTotal - memAvailable) / memTotal : 0;
-                let ramUsedGB = (memTotal - memAvailable) / 1024 / 1024;
-                let ramTotalGB = memTotal / 1024 / 1024;
-                this.ramMetricAPI.setProgress(ramUsage, `${ramUsedGB.toFixed(1)}GB / ${ramTotalGB.toFixed(1)}GB`);
-
-                let swapUsage = swapTotal > 0 ? (swapTotal - swapFree) / swapTotal : 0;
-                if (swapTotal > 0) {
-                    let swapUsedGB = (swapTotal - swapFree) / 1024 / 1024;
-                    let swapTotalGB = swapTotal / 1024 / 1024;
-                    this.swapMetricAPI.setProgress(swapUsage, `${swapUsedGB.toFixed(1)}GB / ${swapTotalGB.toFixed(1)}GB`);
-                } else {
-                    this.swapMetricAPI.setProgress(0, "0.0GB / 0.0GB");
-                }
+            } catch (e) {
+                if (isCurrentRequest()) logError(e, `Failed to read ${path}`);
+                finishRequest();
             }
-        } catch (e) {}
+        };
+
+        loadSystemFile("/proc/stat", contents => {
+            let cpuLine = contents.split('\n')[0].match(/cpu\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)/);
+            if (!cpuLine) return;
+
+            let user = parseInt(cpuLine[1]);
+            let nice = parseInt(cpuLine[2]);
+            let system = parseInt(cpuLine[3]);
+            let idle = parseInt(cpuLine[4]);
+            let total = user + nice + system + idle;
+
+            if (this.lastCpu) {
+                let totalDiff = total - this.lastCpu.total;
+                let idleDiff = idle - this.lastCpu.idle;
+                let usage = totalDiff > 0 ? (totalDiff - idleDiff) / totalDiff : 0;
+                this.cpuMetricAPI.setProgress(usage, `${(usage * 100).toFixed(1)}%`);
+            }
+            this.lastCpu = { total, idle };
+        });
+
+        loadSystemFile("/proc/meminfo", contents => {
+            let memTotal = 0, memAvailable = 0, swapTotal = 0, swapFree = 0;
+            contents.split('\n').forEach(line => {
+                if (line.startsWith("MemTotal:")) memTotal = parseInt(line.match(/\d+/)[0]);
+                if (line.startsWith("MemAvailable:")) memAvailable = parseInt(line.match(/\d+/)[0]);
+                if (line.startsWith("SwapTotal:")) swapTotal = parseInt(line.match(/\d+/)[0]);
+                if (line.startsWith("SwapFree:")) swapFree = parseInt(line.match(/\d+/)[0]);
+            });
+
+            let ramUsage = memTotal > 0 ? (memTotal - memAvailable) / memTotal : 0;
+            let ramUsedGB = (memTotal - memAvailable) / 1024 / 1024;
+            let ramTotalGB = memTotal / 1024 / 1024;
+            this.ramMetricAPI.setProgress(ramUsage, `${ramUsedGB.toFixed(1)}GB / ${ramTotalGB.toFixed(1)}GB`);
+
+            let swapUsage = swapTotal > 0 ? (swapTotal - swapFree) / swapTotal : 0;
+            if (swapTotal > 0) {
+                let swapUsedGB = (swapTotal - swapFree) / 1024 / 1024;
+                let swapTotalGB = swapTotal / 1024 / 1024;
+                this.swapMetricAPI.setProgress(swapUsage, `${swapUsedGB.toFixed(1)}GB / ${swapTotalGB.toFixed(1)}GB`);
+            } else {
+                this.swapMetricAPI.setProgress(0, "0.0GB / 0.0GB");
+            }
+        });
 
         try {
             let targetPath = this.disk_path && this.disk_path.trim() !== "" ? this.disk_path : "/";
             let file = Gio.File.new_for_path(targetPath);
-            let info = file.query_filesystem_info('filesystem::size,filesystem::free', null);
-            
-            let size = info.get_attribute_uint64('filesystem::size');
-            let free = info.get_attribute_uint64('filesystem::free');
-            let used = size - free;
-            let usage = size > 0 ? used / size : 0;
-            
-            let diskUsedGB = used / 1073741824;
-            let diskTotalGB = size / 1073741824;
-            
-            this.diskMetricAPI.setProgress(usage, `${diskUsedGB.toFixed(1)}GB / ${diskTotalGB.toFixed(1)}GB`);
+            file.query_filesystem_info_async(
+                'filesystem::size,filesystem::free',
+                GLib.PRIORITY_DEFAULT,
+                cancellable,
+                (source, result) => {
+                    try {
+                        let info = source.query_filesystem_info_finish(result);
+                        if (!isCurrentRequest()) return;
+
+                        let size = info.get_attribute_uint64('filesystem::size');
+                        let free = info.get_attribute_uint64('filesystem::free');
+                        let used = size - free;
+                        let usage = size > 0 ? used / size : 0;
+                        let diskUsedGB = used / 1073741824;
+                        let diskTotalGB = size / 1073741824;
+                        this.diskMetricAPI.setProgress(usage, `${diskUsedGB.toFixed(1)}GB / ${diskTotalGB.toFixed(1)}GB`);
+                    } catch (e) {
+                        if (isCurrentRequest()) {
+                            logError(e, "Failed to query filesystem information");
+                            this.diskMetricAPI.setProgress(0, "N/A");
+                        }
+                    } finally {
+                        finishRequest();
+                    }
+                }
+            );
         } catch (e) {
-            this.diskMetricAPI.setProgress(0, "N/A");
+            if (isCurrentRequest()) {
+                logError(e, "Failed to query filesystem information");
+                this.diskMetricAPI.setProgress(0, "N/A");
+            }
+            finishRequest();
         }
     }
 
     _getActiveMonitorGeometry() {
         try {
             let [cx, cy] = global.get_pointer();
-            let n = global.screen.get_n_monitors();
+            let layoutManager = Main.layoutManager;
+            let monitors = layoutManager.monitors;
 
-            for (let i = 0; i < n; i++) {
-                let g = global.screen.get_monitor_geometry(i);
+            for (let i = 0; i < monitors.length; i++) {
+                let g = monitors[i];
                 if (cx >= g.x && cx < g.x + g.width && cy >= g.y && cy < g.y + g.height) {
                     return { x: g.x, y: g.y, width: g.width, height: g.height };
                 }
             }
 
-            let primary = null;
-            if (typeof global.screen.get_primary_monitor === 'function') {
-                primary = global.screen.get_primary_monitor();
+            let primary = layoutManager.primaryMonitor;
+            if (primary) {
+                return { x: primary.x, y: primary.y, width: primary.width, height: primary.height };
             }
-            if (primary !== null && primary !== undefined) {
-                let g = global.screen.get_monitor_geometry(primary);
+
+            let primaryIndex = layoutManager.primaryIndex;
+            if (primaryIndex >= 0 && primaryIndex < monitors.length) {
+                let g = monitors[primaryIndex];
                 return { x: g.x, y: g.y, width: g.width, height: g.height };
             }
 
-            let g0 = global.screen.get_monitor_geometry(0);
-            return { x: g0.x, y: g0.y, width: g0.width, height: g0.height };
+            if (monitors.length > 0) {
+                let g = monitors[0];
+                return { x: g.x, y: g.y, width: g.width, height: g.height };
+            }
         } catch (e) {}
         return { x: 0, y: 0, width: global.stage.width, height: global.stage.height };
     }
@@ -1149,15 +1209,15 @@ class SpotlightExtension {
 
         try {
             let windows = [];
-            let screen = global.workspace_manager || global.screen;
+            let workspaceManager = global.workspace_manager;
             let activeWorkspaceIndex = -1;
 
-            if (screen) {
-                activeWorkspaceIndex = screen.get_active_workspace_index();
-                let n_workspaces = screen.get_n_workspaces();
+            if (workspaceManager) {
+                activeWorkspaceIndex = workspaceManager.get_active_workspace_index();
+                let n_workspaces = workspaceManager.get_n_workspaces();
                 for (let i = 0; i < n_workspaces; i++) {
                     if (!query && i !== activeWorkspaceIndex) continue;
-                    let ws = screen.get_workspace_by_index(i);
+                    let ws = workspaceManager.get_workspace_by_index(i);
                     windows.push(...ws.list_windows());
                 }
             }
@@ -1425,7 +1485,15 @@ class SpotlightExtension {
         let homeDir = GLib.get_home_dir();
         
         for (let p of pathArray) {
-            let resolvedPath = p.replace("~", homeDir);
+            let resolvedPath;
+            if (p === "~" || p.startsWith("~" + GLib.DIR_SEPARATOR_S)) {
+                let relativePath = p.substring(1).replace(/^\/+/, "");
+                resolvedPath = relativePath ? GLib.build_filenamev([homeDir, relativePath]) : homeDir;
+            } else if (GLib.path_is_absolute(p)) {
+                resolvedPath = p;
+            } else {
+                resolvedPath = GLib.build_filenamev([homeDir, p]);
+            }
             let dirFile = Gio.File.new_for_path(resolvedPath);
             
             try {

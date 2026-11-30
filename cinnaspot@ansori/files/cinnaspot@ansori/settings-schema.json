@@ -222,7 +222,7 @@
    },
    "script_paths": {
       "type": "entry",
-      "default": "~/scripts",
+      "default": "scripts",
       "description": "Directories to search for scripts"
    },
    "terminal_app": {
