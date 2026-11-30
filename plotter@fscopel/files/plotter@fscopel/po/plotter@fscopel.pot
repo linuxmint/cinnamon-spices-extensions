@@ -1,0 +1,288 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the plotter@fscopel package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: plotter@fscopel\n"
+"Report-Msgid-Bugs-To: https://github.com/fscopel/plotter/issues\n"
+"POT-Creation-Date: 2026-11-30 10:55-0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: extension.js:72
+#, javascript-format
+msgid "Could not read %s."
+msgstr ""
+
+#: extension.js:83
+msgid "A layout needs a non-empty \"id\"."
+msgstr ""
+
+#: extension.js:85
+#, javascript-format
+msgid "Layout \"%s\" needs at least one zone."
+msgstr ""
+
+#: extension.js:91
+#, javascript-format
+msgid ""
+"Layout \"%s\", zone %s: x, y, w and h must be fractions between 0 and 1 that "
+"stay inside the screen."
+msgstr ""
+
+#: extension.js:168
+#, javascript-format
+msgid "%s has an error, so it wasn't overwritten. Fix it and save again. (%s)"
+msgstr ""
+
+#: extension.js:191
+msgid "Plotter: could not read layouts"
+msgstr ""
+
+#: extension.js:199
+msgid "Plotter: skipped a layout"
+msgstr ""
+
+#: extension.js:505
+msgid "Plotter: could not open the layouts file"
+msgstr ""
+
+#: extension.js:531
+msgid "New layout"
+msgstr ""
+
+#: extension.js:537 extension.js:538
+msgid "Save"
+msgstr ""
+
+#: extension.js:537
+msgid "Save as new"
+msgstr ""
+
+#: extension.js:538
+msgid "Save as my layout"
+msgstr ""
+
+#: extension.js:545
+#, javascript-format
+msgid "%s (custom)"
+msgstr ""
+
+#: extension.js:556
+msgid "Plotter: could not open the layout editor"
+msgstr ""
+
+#: extension.js:629
+msgid "Plotter"
+msgstr ""
+
+#: extension.js:629
+msgid ""
+"The monitor setup changed, so the layout editor was closed without saving."
+msgstr ""
+
+#: editor.js:39
+msgid "Click: split side by side"
+msgstr ""
+
+#: editor.js:40
+msgid "Shift+click: split top/bottom"
+msgstr ""
+
+#: editor.js:41
+msgid "Drag a line: resize"
+msgstr ""
+
+#: editor.js:42
+msgid "Ctrl+click: select"
+msgstr ""
+
+#: editor.js:43
+msgid "M: merge"
+msgstr ""
+
+#: editor.js:44
+msgid "Del: delete"
+msgstr ""
+
+#: editor.js:45
+msgid "Ctrl+Z: undo"
+msgstr ""
+
+#: editor.js:46
+msgid "H: hide toolbar"
+msgstr ""
+
+#: editor.js:47
+msgid "Esc: close"
+msgstr ""
+
+#: editor.js:93
+msgid "Could not grab the keyboard and mouse for the editor."
+msgstr ""
+
+#: editor.js:158
+msgid "Layout name"
+msgstr ""
+
+#: editor.js:180
+msgid "Start over"
+msgstr ""
+
+#: editor.js:181
+msgid "Revert"
+msgstr ""
+
+#: editor.js:182
+msgid "Cancel"
+msgstr ""
+
+#: editor.js:449 editor.js:455
+msgid "Too close to the edge of the zone to split there."
+msgstr ""
+
+#: editor.js:469
+msgid "Ctrl+click two or more zones, then press M to merge them."
+msgstr ""
+
+#: editor.js:479
+msgid "Those zones don't form a rectangle together, so they can't be merged."
+msgstr ""
+
+#: editor.js:492
+msgid "Ctrl+click zones to select them, then press Delete."
+msgstr ""
+
+#: editor.js:494
+msgid "A layout needs at least one zone."
+msgstr ""
+
+#: editor.js:498
+msgid "Deleted. Windows can't snap to the empty space; Ctrl+Z to undo."
+msgstr ""
+
+#: editor.js:505
+msgid "Nothing to undo."
+msgstr ""
+
+#: editor.js:516
+msgid "Started over with one zone. Click to split it; Ctrl+Z to undo."
+msgstr ""
+
+#: editor.js:532
+msgid "Give the layout a name first."
+msgstr ""
+
+#: editor.js:635
+msgid "Press M to merge the selected zones, or Delete to remove them."
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"Snap windows into zones: hold Shift while dragging a window to drop it into "
+"a zone of your layout. Includes a visual layout editor."
+msgstr ""
+
+#. settings-schema.json->layout-section->description
+#. settings-schema.json->layout->description
+msgid "Layout"
+msgstr ""
+
+#. settings-schema.json->layout->tooltip
+msgid ""
+"Used on the primary monitor, and on other monitors until you give them their "
+"own: press the switch hotkey or open the editor with the mouse on that "
+"monitor."
+msgstr ""
+
+#. settings-schema.json->cycle-hotkey->description
+msgid "Switch to the next layout"
+msgstr ""
+
+#. settings-schema.json->editor-hotkey->description
+msgid "Open the layout editor"
+msgstr ""
+
+#. settings-schema.json->edit-current->description
+msgid "Edit current layout"
+msgstr ""
+
+#. settings-schema.json->edit-current->tooltip
+msgid ""
+"Opens the visual editor on the monitor under your mouse. Editing a built-in "
+"template saves a copy to your layouts."
+msgstr ""
+
+#. settings-schema.json->create-new->description
+msgid "Create a new layout"
+msgstr ""
+
+#. settings-schema.json->create-new->tooltip
+msgid "Opens the visual editor with a single zone to split up."
+msgstr ""
+
+#. settings-schema.json->open-layouts-folder->description
+msgid "Open my layouts file"
+msgstr ""
+
+#. settings-schema.json->open-layouts-folder->tooltip
+msgid ""
+"Your own layouts live in ~/.config/plotter/layouts.json. Plotter reloads it "
+"as soon as you save."
+msgstr ""
+
+#. settings-schema.json->behaviour-section->description
+msgid "Behaviour"
+msgstr ""
+
+#. settings-schema.json->edge-span->description
+msgid "Span zones when this close to the line between them"
+msgstr ""
+
+#. settings-schema.json->edge-span->tooltip
+msgid ""
+"While Shift-dragging, bringing the mouse this close to the line between "
+"zones highlights all of them, and dropping stretches the window across them. "
+"0 turns it off. Shift+Ctrl spanning always works."
+msgstr ""
+
+#. settings-schema.json->edge-span->units
+#. settings-schema.json->gap->units
+msgid "pixels"
+msgstr ""
+
+#. settings-schema.json->restore-size->description
+msgid "Restore a window's original size when dragging it out of a zone"
+msgstr ""
+
+#. settings-schema.json->restore-size->tooltip
+msgid "Only for windows Plotter snapped and that you haven't resized since."
+msgstr ""
+
+#. settings-schema.json->appearance-section->description
+msgid "Appearance"
+msgstr ""
+
+#. settings-schema.json->zone-color->description
+msgid "Zone colour"
+msgstr ""
+
+#. settings-schema.json->highlight-color->description
+msgid "Highlighted zone colour"
+msgstr ""
+
+#. settings-schema.json->gap->description
+msgid "Gap around and between zones"
+msgstr ""
+
+#. settings-schema.json->show-numbers->description
+msgid "Show zone numbers while dragging"
+msgstr ""
