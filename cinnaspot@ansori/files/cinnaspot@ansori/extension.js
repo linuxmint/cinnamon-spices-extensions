@@ -195,6 +195,7 @@ class SpotlightExtension {
                 textPrimary: '#0f172a',
                 textSecondary: '#64748b',
                 sidebarBg: `rgba(248, 250, 252, ${op})`,
+                sysInfoBg: `rgba(248, 250, 252, ${Math.max(op, 0.94)})`,
                 sidebarItemBg: `rgba(255, 255, 255, ${Math.min(1, op + 0.1)})`,
                 highlight: '#2563eb', 
                 selectedText: '#ffffff',
@@ -212,6 +213,7 @@ class SpotlightExtension {
                 textPrimary: '#f8fafc',
                 textSecondary: '#94a3b8',
                 sidebarBg: `rgba(19, 23, 32, ${op})`,
+                sysInfoBg: `rgba(19, 23, 32, ${op})`,
                 sidebarItemBg: `rgba(26, 32, 44, ${Math.min(1, op + 0.1)})`,
                 highlight: '#2563eb',
                 selectedText: '#ffffff',
@@ -245,22 +247,32 @@ class SpotlightExtension {
         if (this.allAppsContainerBox) {
             this.allAppsContainerBox.set_style(`width: 1080px; height: 720px; background-color: ${colors.mainBg}; border-radius: 16px; padding: 24px; border: 1px solid ${colors.border}; box-shadow: 0px 20px 50px ${colors.shadow};`);
         }
+        if (this.allAppsTitleLabel) {
+            this.allAppsTitleLabel.set_style(`color: ${colors.textPrimary}; font-size: 20px; font-weight: bold; padding-top: 6px;`);
+        }
         if (this.allAppsSearchBox) {
             this.allAppsSearchBox.set_style(`background-color: ${colors.searchBg}; border-radius: 10px; padding: 10px 14px; border: 1px solid ${colors.border};`);
         }
-        if (this.allAppsSearchEntry) {
-            this.allAppsSearchEntry.set_style(`font-size: 16px; background-color: transparent; color: ${colors.textPrimary}; border: none; padding: 0px;`);
+        if (this.allAppsSearchIcon) {
+            this.allAppsSearchIcon.set_style(`color: ${colors.textSecondary}; margin-right: 8px; margin-top: 2px;`);
         }
+        if (this.allAppsSearchEntry) {
+            this.allAppsSearchEntry.set_style(`font-size: 16px; background-color: transparent; color: ${colors.textPrimary}; border: none; padding: 0px; selection-background-color: ${colors.entrySelectionBg}; selected-color: ${colors.entrySelectionColor};`);
+        }
+        this._updateAllAppsToolbarState();
 
         this.sidebarBox.set_style(`width: 360px; background-color: ${colors.sidebarBg}; border-radius: 0px 16px 16px 0px; padding: 16px; border-right: 1px solid ${colors.border}; box-shadow: 10px 0px 30px ${colors.shadow};`);
         this.sidebarTitle.set_style(`color: ${colors.textSecondary}; font-size: 14px; font-weight: bold; margin-bottom: 12px; padding-left: 4px;`);
 
         if (this.sysInfoBox) {
-            this.sysInfoBox.set_style(`width: 312px; background-color: ${colors.sidebarBg}; border-radius: 16px 0px 0px 16px; padding: 24px; border-left: 1px solid ${colors.border}; box-shadow: -10px 0px 30px ${colors.shadow};`);
+            this.sysInfoBox.set_style(`width: 312px; background-color: ${colors.sysInfoBg}; border-radius: 16px 0px 0px 16px; padding: 24px; border-left: 1px solid ${colors.border}; box-shadow: -10px 0px 30px ${colors.shadow};`);
         }
         if (this.sysInfoTitle) {
-            this.sysInfoTitle.set_style(`color: ${colors.textSecondary}; font-size: 14px; font-weight: bold; margin-bottom: 24px; padding-left: 4px;`);
+            this.sysInfoTitle.set_style(`color: ${colors.textPrimary}; font-size: 14px; font-weight: bold; margin-bottom: 24px; padding-left: 4px;`);
         }
+        [this.cpuMetricAPI, this.ramMetricAPI, this.swapMetricAPI, this.diskMetricAPI].forEach(metric => {
+            if (metric) metric.titleLabel.set_style(`color: ${colors.textSecondary}; font-size: 13px; font-weight: bold;`);
+        });
         
         if (this.cpuTrack) this.cpuTrack.set_style(`background-color: ${colors.trackBg}; border-radius: 4px; height: 6px; width: 312px;`);
         if (this.ramTrack) this.ramTrack.set_style(`background-color: ${colors.trackBg}; border-radius: 4px; height: 6px; width: 312px;`);
@@ -277,7 +289,7 @@ class SpotlightExtension {
         
         let headerBox = new St.BoxLayout({ vertical: false, style: 'margin-bottom: 8px;' });
         let icon = new St.Icon({ icon_name: iconName, icon_size: 14, style: `color: ${accentColor}; margin-right: 8px; margin-top: 2px;` });
-        let titleLabel = new St.Label({ text: title, style: 'color: #94a3b8; font-size: 13px; font-weight: bold;' });
+        let titleLabel = new St.Label({ text: title, style: 'color: #64748b; font-size: 13px; font-weight: bold;' });
         
         let spacer = new St.Widget({ x_expand: true });
         
@@ -297,7 +309,7 @@ class SpotlightExtension {
         container.add_child(track);
 
         return {
-            container, track, bar, valueLabel,
+            container, track, bar, titleLabel, valueLabel,
             setProgress: (usage, text) => {
                 let percent = Math.max(0, Math.min(1, usage));
                 bar.set_width(percent * 312);
@@ -478,15 +490,15 @@ class SpotlightExtension {
         
         // Header Row: Title & Search + View/Sort Controls + Close Button
         let topBar = new St.BoxLayout({ vertical: false, style: 'margin-bottom: 14px;' });
-        let titleLabel = new St.Label({ text: "All Applications", style: 'font-size: 20px; font-weight: bold; padding-top: 6px;' });
+        this.allAppsTitleLabel = new St.Label({ text: "All Applications", style: 'font-size: 20px; font-weight: bold; padding-top: 6px;' });
         
         let spacer = new St.Widget({ x_expand: true });
         
         // Search entry for All Apps
         this.allAppsSearchBox = new St.BoxLayout({ vertical: false });
-        let aaSearchIcon = new St.Icon({ icon_name: 'system-search-symbolic', icon_size: 14, style: 'margin-right: 8px; margin-top: 2px;' });
+        this.allAppsSearchIcon = new St.Icon({ icon_name: 'system-search-symbolic', icon_size: 14, style: 'margin-right: 8px; margin-top: 2px;' });
         this.allAppsSearchEntry = new St.Entry({ hint_text: "Filter apps...", track_hover: true, can_focus: true, x_expand: true });
-        this.allAppsSearchBox.add_child(aaSearchIcon);
+        this.allAppsSearchBox.add_child(this.allAppsSearchIcon);
         this.allAppsSearchBox.add_child(this.allAppsSearchEntry);
 
         this.allAppsSearchEntry.clutter_text.connect('key-press-event', this._onKeyPress.bind(this));
@@ -498,8 +510,8 @@ class SpotlightExtension {
 
         // View Mode Toggle (Grid / List)
         this.gridButton = new St.Button({ reactive: true, can_focus: true, track_hover: true, style: 'padding: 6px 10px; border-radius: 6px 0px 0px 6px; background-color: #2563eb;' });
-        let gridIcon = new St.Icon({ icon_name: 'view-grid-symbolic', icon_size: 14 });
-        this.gridButton.set_child(gridIcon);
+        this.gridIcon = new St.Icon({ icon_name: 'view-grid-symbolic', icon_size: 14 });
+        this.gridButton.set_child(this.gridIcon);
         this.gridButton.connect('clicked', () => {
             this.allAppsViewMode = 'grid';
             this._updateAllAppsToolbarState();
@@ -507,8 +519,8 @@ class SpotlightExtension {
         });
 
         this.listButton = new St.Button({ reactive: true, can_focus: true, track_hover: true, style: 'padding: 6px 10px; border-radius: 0px 6px 6px 0px; background-color: #1e293b;' });
-        let listIcon = new St.Icon({ icon_name: 'view-list-symbolic', icon_size: 14 });
-        this.listButton.set_child(listIcon);
+        this.listIcon = new St.Icon({ icon_name: 'view-list-symbolic', icon_size: 14 });
+        this.listButton.set_child(this.listIcon);
         this.listButton.connect('clicked', () => {
             this.allAppsViewMode = 'list';
             this._updateAllAppsToolbarState();
@@ -521,8 +533,8 @@ class SpotlightExtension {
 
         // Sort Mode Toggle (Name / Category)
         this.sortNameButton = new St.Button({ reactive: true, can_focus: true, track_hover: true, style: 'padding: 6px 10px; border-radius: 6px 0px 0px 6px; background-color: #2563eb;' });
-        let sortNameLabel = new St.Label({ text: "Name (A-Z)", style: 'font-size: 12px; font-weight: bold;' });
-        this.sortNameButton.set_child(sortNameLabel);
+        this.sortNameLabel = new St.Label({ text: "Name (A-Z)", style: 'font-size: 12px; font-weight: bold;' });
+        this.sortNameButton.set_child(this.sortNameLabel);
         this.sortNameButton.connect('clicked', () => {
             this.allAppsSortMode = 'name';
             this._updateAllAppsToolbarState();
@@ -530,8 +542,8 @@ class SpotlightExtension {
         });
 
         this.sortCatButton = new St.Button({ reactive: true, can_focus: true, track_hover: true, style: 'padding: 6px 10px; border-radius: 0px 6px 6px 0px; background-color: #1e293b;' });
-        let sortCatLabel = new St.Label({ text: "Category", style: 'font-size: 12px; font-weight: bold;' });
-        this.sortCatButton.set_child(sortCatLabel);
+        this.sortCatLabel = new St.Label({ text: "Category", style: 'font-size: 12px; font-weight: bold;' });
+        this.sortCatButton.set_child(this.sortCatLabel);
         this.sortCatButton.connect('clicked', () => {
             this.allAppsSortMode = 'category';
             this._updateAllAppsToolbarState();
@@ -550,7 +562,7 @@ class SpotlightExtension {
             this._closeAllAppsView();
         });
 
-        topBar.add_child(titleLabel);
+        topBar.add_child(this.allAppsTitleLabel);
         topBar.add_child(spacer);
         topBar.add_child(this.allAppsSearchBox);
         topBar.add_child(viewToggleBox);
@@ -579,20 +591,36 @@ class SpotlightExtension {
     }
 
     _updateAllAppsToolbarState() {
+        if (!this.gridButton || !this.listButton || !this.sortNameButton || !this.sortCatButton) return;
+
+        let colors = this._getThemeColors();
+        let inactiveBg = colors.searchBg;
+        let inactiveText = colors.textPrimary;
+        let activeBg = colors.highlight;
+        let activeText = colors.selectedText;
+
         if (this.allAppsViewMode === 'grid') {
-            this.gridButton.set_style('padding: 6px 10px; border-radius: 6px 0px 0px 6px; background-color: #2563eb;');
-            this.listButton.set_style('padding: 6px 10px; border-radius: 0px 6px 6px 0px; background-color: #1e293b;');
+            this.gridButton.set_style(`padding: 6px 10px; border-radius: 6px 0px 0px 6px; background-color: ${activeBg}; border: 1px solid ${colors.border}; color: ${activeText};`);
+            this.listButton.set_style(`padding: 6px 10px; border-radius: 0px 6px 6px 0px; background-color: ${inactiveBg}; border: 1px solid ${colors.border}; color: ${inactiveText};`);
+            this.gridIcon.set_style(`color: ${activeText};`);
+            this.listIcon.set_style(`color: ${inactiveText};`);
         } else {
-            this.gridButton.set_style('padding: 6px 10px; border-radius: 6px 0px 0px 6px; background-color: #1e293b;');
-            this.listButton.set_style('padding: 6px 10px; border-radius: 0px 6px 6px 0px; background-color: #2563eb;');
+            this.gridButton.set_style(`padding: 6px 10px; border-radius: 6px 0px 0px 6px; background-color: ${inactiveBg}; border: 1px solid ${colors.border}; color: ${inactiveText};`);
+            this.listButton.set_style(`padding: 6px 10px; border-radius: 0px 6px 6px 0px; background-color: ${activeBg}; border: 1px solid ${colors.border}; color: ${activeText};`);
+            this.gridIcon.set_style(`color: ${inactiveText};`);
+            this.listIcon.set_style(`color: ${activeText};`);
         }
 
         if (this.allAppsSortMode === 'name') {
-            this.sortNameButton.set_style('padding: 6px 10px; border-radius: 6px 0px 0px 6px; background-color: #2563eb;');
-            this.sortCatButton.set_style('padding: 6px 10px; border-radius: 0px 6px 6px 0px; background-color: #1e293b;');
+            this.sortNameButton.set_style(`padding: 6px 10px; border-radius: 6px 0px 0px 6px; background-color: ${activeBg}; border: 1px solid ${colors.border}; color: ${activeText};`);
+            this.sortCatButton.set_style(`padding: 6px 10px; border-radius: 0px 6px 6px 0px; background-color: ${inactiveBg}; border: 1px solid ${colors.border}; color: ${inactiveText};`);
+            this.sortNameLabel.set_style(`font-size: 12px; font-weight: bold; color: ${activeText};`);
+            this.sortCatLabel.set_style(`font-size: 12px; font-weight: bold; color: ${inactiveText};`);
         } else {
-            this.sortNameButton.set_style('padding: 6px 10px; border-radius: 6px 0px 0px 6px; background-color: #1e293b;');
-            this.sortCatButton.set_style('padding: 6px 10px; border-radius: 0px 6px 6px 0px; background-color: #2563eb;');
+            this.sortNameButton.set_style(`padding: 6px 10px; border-radius: 6px 0px 0px 6px; background-color: ${inactiveBg}; border: 1px solid ${colors.border}; color: ${inactiveText};`);
+            this.sortCatButton.set_style(`padding: 6px 10px; border-radius: 0px 6px 6px 0px; background-color: ${activeBg}; border: 1px solid ${colors.border}; color: ${activeText};`);
+            this.sortNameLabel.set_style(`font-size: 12px; font-weight: bold; color: ${inactiveText};`);
+            this.sortCatLabel.set_style(`font-size: 12px; font-weight: bold; color: ${activeText};`);
         }
     }
 
