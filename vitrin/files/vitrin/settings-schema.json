@@ -1,0 +1,375 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": ["page-panel", "page-menu", "page-behavior"],
+        "page-panel": {
+            "type": "page",
+            "title": "Panel",
+            "sections": ["section-shape", "section-background", "section-quartz", "section-highlight", "section-defaults"]
+        },
+        "page-menu": {
+            "type": "page",
+            "title": "Pop-up menus",
+            "sections": ["section-menu-follow", "section-menu-look", "section-menu-quartz", "section-menu-highlight"]
+        },
+        "page-behavior": {
+            "type": "page",
+            "title": "Behavior",
+            "sections": ["section-behavior"]
+        },
+        "section-shape": {
+            "type": "section",
+            "title": "Shape",
+            "keys": ["gap", "side-margin", "inner-padding", "radius"]
+        },
+        "section-background": {
+            "type": "section",
+            "title": "Background",
+            "keys": ["background"]
+        },
+        "section-quartz": {
+            "type": "section",
+            "title": "Molten Quartz",
+            "dependency": "background=glass",
+            "keys": ["lens-width", "adapt-glyphs", "blur", "refraction", "fringe", "highlight", "frost", "vibrancy", "shadow", "glyph-shadow"]
+        },
+        "section-highlight": {
+            "type": "section",
+            "title": "Highlight",
+            "keys": ["highlight-radius", "highlight-color", "round-menu"]
+        },
+        "section-defaults": {
+            "type": "section",
+            "title": "Defaults",
+            "keys": ["restore-defaults"]
+        },
+        "section-behavior": {
+            "type": "section",
+            "title": "Behavior",
+            "keys": ["edge-buttons", "instant-hide"]
+        },
+        "section-menu-follow": {
+            "type": "section",
+            "title": "Style",
+            "keys": ["menu-follow"]
+        },
+        "section-menu-look": {
+            "type": "section",
+            "title": "Background",
+            "dependency": "!menu-follow",
+            "keys": ["menu-background", "menu-radius"]
+        },
+        "section-menu-quartz": {
+            "type": "section",
+            "title": "Molten Quartz",
+            "dependency": "!menu-follow",
+            "keys": ["menu-lens-width", "menu-adapt-glyphs", "menu-blur", "menu-refraction", "menu-fringe", "menu-highlight", "menu-frost", "menu-vibrancy", "menu-shadow", "menu-glyph-shadow"]
+        },
+        "section-menu-highlight": {
+            "type": "section",
+            "title": "Highlight",
+            "dependency": "!menu-follow",
+            "keys": ["menu-highlight-color"]
+        }
+    },
+    "gap": {
+        "type": "spinbutton",
+        "default": 10,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Gap to the screen edge",
+        "tooltip": "Space between the panel and the edge of the screen it is attached to"
+    },
+    "side-margin": {
+        "type": "spinbutton",
+        "default": 10,
+        "min": 0,
+        "max": 2000,
+        "step": 1,
+        "units": "px",
+        "description": "Side margins",
+        "tooltip": "Space between the ends of the panel and the sides of the screen"
+    },
+    "inner-padding": {
+        "type": "spinbutton",
+        "default": 3,
+        "min": 0,
+        "max": 16,
+        "step": 1,
+        "units": "px",
+        "description": "Inner padding",
+        "tooltip": "Space between the edge of the panel and its buttons. Adds to the panel's thickness; icons keep their size"
+    },
+    "radius": {
+        "type": "spinbutton",
+        "default": 25,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Corner radius"
+    },
+    "background": {
+        "type": "combobox",
+        "default": "glass",
+        "options": {
+            "Molten Quartz": "glass",
+            "Theme color": "theme"
+        },
+        "description": "Panel background"
+    },
+    "blur": {
+        "type": "scale",
+        "default": 0.5,
+        "min": 0.0,
+        "max": 16.0,
+        "step": 0.5,
+        "description": "Blur",
+        "tooltip": "How much the content behind the glass is blurred"
+    },
+    "refraction": {
+        "type": "scale",
+        "default": 1.5,
+        "min": 0.0,
+        "max": 3.0,
+        "step": 0.05,
+        "description": "Edge refraction",
+        "tooltip": "How strongly the edges bend the content behind them"
+    },
+    "lens-width": {
+        "type": "spinbutton",
+        "default": 40,
+        "min": 1,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Lens width",
+        "tooltip": "Width of the refracting band along the edges"
+    },
+    "fringe": {
+        "type": "scale",
+        "default": 0.3,
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.01,
+        "description": "Color fringing",
+        "tooltip": "How far apart the red and blue channels are bent along the edges, relative to the edge refraction"
+    },
+    "highlight": {
+        "type": "scale",
+        "default": 0.4,
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.01,
+        "description": "Rim highlight"
+    },
+    "frost": {
+        "type": "scale",
+        "default": -0.5,
+        "min": -0.8,
+        "max": 0.8,
+        "step": 0.01,
+        "description": "Frost",
+        "tooltip": "Positive values whiten the glass, negative values darken it"
+    },
+    "vibrancy": {
+        "type": "scale",
+        "default": 1.15,
+        "min": 0.0,
+        "max": 2.0,
+        "step": 0.05,
+        "description": "Vibrancy",
+        "tooltip": "Color saturation of the content behind the glass"
+    },
+    "adapt-glyphs": {
+        "type": "switch",
+        "default": false,
+        "description": "Adapt icons and text to the background",
+        "tooltip": "Turns text and symbolic icons dark over bright content, separately for the left, center and right of the panel"
+    },
+    "glyph-shadow": {
+        "type": "scale",
+        "default": 0.4,
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.01,
+        "description": "Icon and text shadows",
+        "tooltip": "Soft shadows that separate text and symbolic icons from the content behind the glass"
+    },
+    "shadow": {
+        "type": "scale",
+        "default": 0.2,
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.01,
+        "description": "Shadow strength"
+    },
+    "highlight-radius": {
+        "type": "spinbutton",
+        "default": 10,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Corner radius",
+        "tooltip": "Corner radius of the highlight behind hovered, active and attention-seeking buttons"
+    },
+    "highlight-color": {
+        "type": "colorchooser",
+        "default": "rgba(255,255,255,0.16)",
+        "description": "Color",
+        "dependency": "background=glass",
+        "tooltip": "Color of the highlight. With the theme color background, the theme's own highlight colors are used"
+    },
+    "round-menu": {
+        "type": "switch",
+        "default": true,
+        "description": "Round highlight for the menu button"
+    },
+    "menu-follow": {
+        "type": "switch",
+        "default": true,
+        "description": "Follow the panel's style",
+        "tooltip": "Use the panel's background, glass and highlight settings for pop-up menus. Turn off to style them separately, starting from the panel's current values"
+    },
+    "menu-background": {
+        "type": "combobox",
+        "default": "glass",
+        "options": {
+            "Molten Quartz": "glass",
+            "Theme color": "theme"
+        },
+        "description": "Pop-up menu background"
+    },
+    "menu-radius": {
+        "type": "spinbutton",
+        "default": 25,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Corner radius"
+    },
+    "menu-blur": {
+        "type": "scale",
+        "default": 0.5,
+        "min": 0.0,
+        "max": 16.0,
+        "step": 0.5,
+        "description": "Blur",
+        "tooltip": "How much the content behind pop-up menus is blurred",
+        "dependency": "menu-background=glass"
+    },
+    "menu-refraction": {
+        "type": "scale",
+        "default": 1.5,
+        "min": 0.0,
+        "max": 3.0,
+        "step": 0.05,
+        "description": "Edge refraction",
+        "tooltip": "How strongly the edges bend the content behind them",
+        "dependency": "menu-background=glass"
+    },
+    "menu-lens-width": {
+        "type": "spinbutton",
+        "default": 40,
+        "min": 1,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Lens width",
+        "tooltip": "Width of the refracting band along the edges",
+        "dependency": "menu-background=glass"
+    },
+    "menu-fringe": {
+        "type": "scale",
+        "default": 0.3,
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.01,
+        "description": "Color fringing",
+        "tooltip": "How far apart the red and blue channels are bent along the edges, relative to the edge refraction",
+        "dependency": "menu-background=glass"
+    },
+    "menu-highlight": {
+        "type": "scale",
+        "default": 0.4,
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.01,
+        "description": "Rim highlight",
+        "dependency": "menu-background=glass"
+    },
+    "menu-frost": {
+        "type": "scale",
+        "default": -0.5,
+        "min": -0.8,
+        "max": 0.8,
+        "step": 0.01,
+        "description": "Frost",
+        "tooltip": "Positive values whiten the glass, negative values darken it",
+        "dependency": "menu-background=glass"
+    },
+    "menu-vibrancy": {
+        "type": "scale",
+        "default": 1.15,
+        "min": 0.0,
+        "max": 2.0,
+        "step": 0.05,
+        "description": "Vibrancy",
+        "tooltip": "Color saturation of the content behind pop-up menus",
+        "dependency": "menu-background=glass"
+    },
+    "menu-shadow": {
+        "type": "scale",
+        "default": 0.2,
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.01,
+        "description": "Shadow strength",
+        "dependency": "menu-background=glass"
+    },
+    "menu-adapt-glyphs": {
+        "type": "switch",
+        "default": false,
+        "description": "Adapt icons and text to the background",
+        "tooltip": "Turns text and symbolic icons dark when a pop-up menu opens over bright content",
+        "dependency": "menu-background=glass"
+    },
+    "menu-glyph-shadow": {
+        "type": "scale",
+        "default": 0.4,
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.01,
+        "description": "Icon and text shadows",
+        "tooltip": "Soft shadows that separate text and symbolic icons from the content behind pop-up menus",
+        "dependency": "menu-background=glass"
+    },
+    "menu-highlight-color": {
+        "type": "colorchooser",
+        "default": "rgba(255,255,255,0.16)",
+        "description": "Color",
+        "tooltip": "Color of the highlight behind hovered and selected items. With the theme color background, the theme's own highlight colors are used",
+        "dependency": "menu-background=glass"
+    },
+    "restore-defaults": {
+        "type": "button",
+        "description": "Restore defaults",
+        "callback": "restoreDefaults"
+    },
+    "edge-buttons": {
+        "type": "switch",
+        "default": true,
+        "description": "Extend edge buttons to the screen edges",
+        "tooltip": "Clicks in the empty space around the panel go to the nearest button, so the screen corners keep working"
+    },
+    "instant-hide": {
+        "type": "switch",
+        "default": true,
+        "description": "Hide instantly when a window touches the panel",
+        "tooltip": "With an auto-hiding panel, hide as soon as a window covers it. The hide delay still applies when the pointer leaves the panel"
+    }
+}
