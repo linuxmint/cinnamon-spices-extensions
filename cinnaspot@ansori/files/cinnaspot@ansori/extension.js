@@ -9,6 +9,7 @@ const Cinnamon = imports.gi.Cinnamon;
 const Mainloop = imports.mainloop; 
 const Gio = imports.gi.Gio; 
 const GLib = imports.gi.GLib;
+const ByteArray = imports.byteArray;
 
 class SpotlightExtension { 
     constructor(metadata) { 
@@ -861,8 +862,9 @@ class SpotlightExtension {
                 let file = Gio.File.new_for_path(path);
                 file.load_contents_async(cancellable, (source, result) => {
                     try {
-                        let [contents] = source.load_contents_finish(result);
-                        if (isCurrentRequest()) handleContents(contents.toString());
+                        let [ok, contents] = source.load_contents_finish(result);
+                        if (!ok) throw new Error(`Failed to read ${path}`);
+                        if (isCurrentRequest()) handleContents(ByteArray.toString(contents));
                     } catch (e) {
                         if (isCurrentRequest()) logError(e, `Failed to read ${path}`);
                     } finally {
