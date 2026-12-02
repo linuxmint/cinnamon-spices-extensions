@@ -40,6 +40,10 @@ uniform bool uIsFullscreen;
 uniform float uProgress;
 uniform float uDuration;
 
+// 1.0 while the effect runs as a raise effect (see RaiseEffect.js), 0.0 otherwise. The
+// texture is then the windows that covered the raised window, transparent elsewhere.
+uniform float uRaise;
+
 #if defined(KWIN)  // --------------------------------------------------------------------
 
 #if defined(PLASMA6)
@@ -135,12 +139,24 @@ uniform sampler2D uTexture;
 uniform vec2 uSize;
 uniform float uPadding;
 
+// Where the window sits inside uTexture, in texture coordinates: x, y, width, height.
+// (0, 0, 1, 1) for normal effects. Effects that get extra canvas from an unscaled canvas
+// actor (instead of scaling the window) see the window at its native size somewhere inside
+// a larger texture; this maps the shader's usual 0..1 window coordinates onto it.
+uniform vec4 uInputRect;
+
+// Where this effect's texture sits inside the canvas the shader expects, as fractions of that
+// canvas: x, y, width, height. (0, 0, 1, 1) normally. With an unscaled canvas, only the
+// on-screen part of the canvas is built; this maps iTexCoord back to the full canvas so the
+// shaders' own maths is unchanged.
+uniform vec4 uCanvasRect;
+
 // On GNOME, we set iTexCoord to be an alias for the cogl variables.
-#define iTexCoord vec2(cogl_tex_coord_in[0])
+#define iTexCoord (uCanvasRect.xy + vec2(cogl_tex_coord_in[0]) * uCanvasRect.zw)
 
 // Shell.GLSLEffect uses straight alpha. So we have to convert from premultiplied.
 vec4 getInputColor(vec2 coords) {
-  vec4 color = texture2D(uTexture, coords);
+  vec4 color = texture2D(uTexture, uInputRect.xy + coords * uInputRect.zw);
 
   if (color.a > 0.0) {
     color.rgb /= color.a;
@@ -150,6 +166,22 @@ vec4 getInputColor(vec2 coords) {
 }
 
 void setOutputColor(vec4 outColor) { cogl_color_out = outColor; }
+
+// Layered effects (see LayeredEffect.js): the effect hides the window and draws on actors
+// of its own, the "layers", which all have the same size and position. Set by
+// LayeredEffect.js; unused (and optimized away) in other effects.
+uniform float uLayer;      // 0 = surface (what's behind the window), 1 = the window
+uniform vec2  uLayerSize;  // the layer actor's size in pixels
+uniform vec4  uTexRect;    // this layer's offscreen texture, in layer pixels: x, y, width, height
+
+// The current fragment's position in the layer, in pixels.
+vec2 getLayerPx() { return uTexRect.xy + iTexCoord.st * uTexRect.zw; }
+
+// This layer's colour at pixel position p (layer coordinates), clamped to the layer.
+vec4 getLayerColor(vec2 p) {
+  p = clamp(p, vec2(0.5), uLayerSize - 0.5);
+  return getInputColor((p - uTexRect.xy) / uTexRect.zw);
+}
 
 #endif  // -------------------------------------------------------------------------------
 

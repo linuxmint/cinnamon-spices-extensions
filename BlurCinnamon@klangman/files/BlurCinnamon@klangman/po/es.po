@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: BlurCinnamon@klangman 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
 "extensions/issues\n"
-"POT-Creation-Date: 2026-08-14 09:13-0400\n"
+"POT-Creation-Date: 2026-11-28 12:56-0500\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,31 +15,67 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
-#. 6.0/extension.js:2862 6.0/extension.js:2865 6.0/extension.js:2972
-msgid "Default window settings"
-msgstr "Configuración predeterminada de la ventana"
-
-#. 6.0/extension.js:3139
-msgid "Error"
-msgstr "Error"
-
-#. 6.0/extension.js:3140
+#. 6.0/extension.js:6401
 msgid ""
-"Unable to determine the application or the WM_CLASS of the previously "
-"focused window, therefore Blur Cinnamon effects can not be applied to that "
-"window"
+"Click a window to add its application to the Blur Cinnamon window list.  Esc "
+"or right-click to cancel."
 msgstr ""
-"No se puede determinar la aplicación o la clase WM_CLASS de la ventana que "
-"tenía el foco anteriormente, por lo que no se pueden aplicar los efectos de "
-"Desenfoque Cinnamon a esa ventana"
+"Haz clic en una ventana para añadir su aplicación a la lista de ventanas de "
+"Blur Cinnamon. Pulsa Esc o haz clic con el botón derecho para cancelar."
 
-#. 6.0/extension.js:4022
+#. 6.0/extension.js:6412
+msgid "Couldn't start the window picker. Close any open menus and try again."
+msgstr ""
+"No se ha podido iniciar el selector de ventanas. Cierra todos los menús "
+"abiertos e inténtalo de nuevo."
+
+#. 6.0/extension.js:6486
+msgid "(unknown application)"
+msgstr "(aplicación desconocida)"
+
+#. 6.0/extension.js:6521
+msgid ""
+"Note: The blur is only visible behind transparent windows. If this "
+"application doesn't support transparency, set its \"Opacity\" in the window "
+"list to less than 100."
+msgstr ""
+"Nota: El efecto de desenfoque solo es visible detrás de ventanas "
+"transparentes. Si esta aplicación no admite la transparencia, configura su "
+"\"Opacidad\" en la lista de ventanas a un valor inferior a 100."
+
+#. 6.0/extension.js:6524
+msgid ""
+"Unable to determine the application or the WM_CLASS of that window, "
+"therefore Blur Cinnamon effects can not be applied to it."
+msgstr ""
+"No se ha podido determinar la aplicación ni el WM_CLASS de esa ventana, por "
+"lo que no se pueden aplicar los efectos de Desenfoque de Cinnamon a la misma."
+
+#. 6.0/extension.js:6532
+#, javascript-format
+msgid "\"%s\" is already in the window list."
+msgstr "\"%s\" ya figura en la lista de ventanas."
+
+#. 6.0/extension.js:6537
+#, javascript-format
+msgid "Enabled \"%s\" in the window list."
+msgstr "Se ha activado \"%s\" en la lista de ventanas."
+
+#. 6.0/extension.js:6541
+#, javascript-format
+msgid ""
+"Added \"%s\" to the window list. Adjust its effect settings in the table."
+msgstr ""
+"Se ha añadido \"%s\"  a la lista de ventanas. Ajusta sus parámetros de "
+"efecto en la tabla."
+
+#. 6.0/extension.js:7741
 msgid "Welcome to Blur Cinnamon"
 msgstr "Bienvenido a Desenfoque de Cinnamon"
 
-#. 6.0/extension.js:4023
+#. 6.0/extension.js:7742
 msgid ""
 "Hope you are enjoying your new Panel, Expo, Overview and Alt-Tab effects.\n"
 "\n"
@@ -47,26 +83,26 @@ msgid ""
 "other desktop elements like menus, notifications and windows, or disable "
 "effects on components that were enabled by default. You can also make "
 "changes to the effect properties like blur intensity, color saturation and "
-"dimming."
+"tint."
 msgstr ""
-"Espero que estés disfrutando de tus nuevos efectos en el Panel, la Expo, la "
-"Vista general y el Alt-Tab.\n"
+"Espero que estés disfrutando de tus nuevos efectos en el Panel, la "
+"Exposición, la Vista general y el Alt-Tab.\n"
 "\n"
 "Abre la configuración de Blur Cinnamon para activar efectos adicionales en "
 "otros elementos del escritorio, como menús, notificaciones y ventanas, o "
-"para desactivar efectos en componentes que estaban activados por defecto. "
+"para desactivar los efectos en componentes que venían activados por defecto. "
 "También puedes modificar las propiedades de los efectos, como la intensidad "
-"del desenfoque, la saturación del color y el atenuado."
+"del desenfoque, la saturación del color y el tinte."
 
-#. 6.0/extension.js:4027
+#. 6.0/extension.js:7746
 msgid "Open Blur Cinnamon Settings"
 msgstr "Abrir configuración de Desenfoque de Cinnamon"
 
-#. 6.0/extension.js:4117
+#. 6.0/extension.js:7852
 msgid "Testing Blur Cinnamon Notification Effects"
 msgstr "Probando los efectos de notificación de Desenfoque de Cinnamon"
 
-#. 6.0/extension.js:4118
+#. 6.0/extension.js:7853
 msgid ""
 "This is how notifications will appear when using the current Blur Cinnamon "
 "Notification Popup effects.\n"
@@ -82,18 +118,29 @@ msgstr ""
 "notificación, estos se aplicarán automáticamente a este mensaje de "
 "notificación."
 
+#. 6.0/CustomWidgets.py:138
+msgid "When off, the default colour is used"
+msgstr "Cuando está desactivado, se utiliza el color predeterminado"
+
+#. 6.0/CustomWidgets.py:194
+msgid "Default"
+msgstr "Predeterminado"
+
+#. 6.0/CustomWidgets.py:230
+msgid "Use Default"
+msgstr "Usar la configuración predeterminada"
+
 #. metadata.json->name
 msgid "Blur Cinnamon"
 msgstr "Desenfoque de Cinnamon"
 
 #. metadata.json->description
 msgid ""
-"Allows you to blur, colorize, desaturate and adjust the dimming of several "
-"Cinnamon Desktop components"
+"Allows you to blur, tint and adjust the saturation of several Cinnamon "
+"Desktop components"
 msgstr ""
-"Permite desenfocar, colorear, desaturar y ajustar la atenuación de algunos "
-"componentes del escritorio Cinnamon (es decir, Paneles, Menús emergentes, "
-"Vista general, Exposición, Imagen del escritorio)"
+"Te permite aplicar un efecto de desenfoque, aplicar un tinte y ajustar la "
+"saturación de varios componentes del escritorio Cinnamon"
 
 #. 6.0->settings-schema.json->general-page->title
 msgid "General setup"
@@ -103,6 +150,10 @@ msgstr "Configuración general"
 #. 6.0->settings-schema.json->generic-effect-settings->title
 msgid "Generic effect settings"
 msgstr "Configuración genérica de efectos"
+
+#. 6.0->settings-schema.json->additional-settings-page->title
+msgid "Additional settings"
+msgstr "Configuraciones adicionales"
 
 #. 6.0->settings-schema.json->component-setting-page->title
 msgid "Component specific settings"
@@ -116,9 +167,9 @@ msgstr "Acerca de"
 msgid "Cinnamon desktop components where effects will be applied"
 msgstr "Componentes del escritorio Cinnamon a los que se aplicarán los efectos"
 
-#. 6.0->settings-schema.json->monte-carlo-settings->title
-msgid "Additional Monte Carlo specific settings"
-msgstr "Configuraciones adicionales específicas de Monte Carlo"
+#. 6.0->settings-schema.json->effect-specific-settings->title
+msgid "Additional effect specific settings"
+msgstr "Ajustes específicos adicionales para el efecto"
 
 #. 6.0->settings-schema.json->component-selector-section->title
 msgid "Component Selector"
@@ -286,6 +337,10 @@ msgid "Notifications"
 msgstr "Notificaciones"
 
 #. 6.0->settings-schema.json->component-selector->options
+msgid "OSD"
+msgstr "OSD"
+
+#. 6.0->settings-schema.json->component-selector->options
 #. 6.0->settings-schema.json->enable-overview-effects->description
 msgid "Overview"
 msgstr "Vista general"
@@ -312,43 +367,50 @@ msgid ""
 "<b>Bringing your style into focus</b>\n"
 "Version: ext-version\n"
 "\n"
-"Developed by: Kevin Langman\n"
+"Developed by: Kevin Langman and <a href=\"https://github.com/klangman/"
+"BlurCinnamon/graphs/contributors\">contributors</a>\n"
 "<a href=\"https://github.com/klangman/BlurCinnamon\">Github</a> / <a "
 "href=\"https://github.com/klangman/BlurCinnamon/issues/new\">Report an "
 "issue</a> / <a href=\"https://cinnamon-spices.linuxmint.com/extensions/view/"
 "104\">Website</a>\n"
 "\n"
-"The rounded corners, Gaussian and Monte Carlo effects are\n"
-"based on code by aunetx (Blur-my-shell <a href=\"https://github.com/aunetx/"
-"blur-my-shell\">Github</a> / <a href=\"https://ko-fi.com/aunetx\">Ko-fi</"
-"a>)\n"
+"The rounded corners, Gaussian, Monte Carlo and Liquid Glass effects\n"
+"are based on Blur-my-shell code by aunetx and contributors <a href=\"https://"
+"github.com/aunetx/blur-my-shell\">Github</a> / <a href=\"https://ko-fi.com/"
+"aunetx\">Ko-fi</a>\n"
 "\n"
 "The Dual Kawase effect was written by <a href=\"https://github.com/Lucas-X-"
 "A\">Lucas-X-A</a>\n"
 "\n"
 "The Overview effect is partially based on the BlurOverview extension by "
-"nailfarmer"
+"nailfarmer\n"
+"The Blur Cinnamon icon was designed by <a href=\"https://github.com/"
+"Selinaru\">Selinaru</a>"
 msgstr ""
 "\n"
 "<b>Pon tu estilo en primer plano</b>\n"
 "Versión: ext-version\n"
 "\n"
-"Desarrollado por: Kevin Langman\n"
+"Desarrollado por: Kevin Langman y <a href=\"https://github.com/klangman/"
+"BlurCinnamon/graphs/contributors\">colaboradores</a>\n"
 "<a href=\"https://github.com/klangman/BlurCinnamon\">Github</a> / <a "
 "href=\"https://github.com/klangman/BlurCinnamon/issues/new\">Informar de un "
 "problema</a> / <a href=\"https://cinnamon-spices.linuxmint.com/extensions/"
 "view/104\">Página web</a>\n"
 "\n"
-"Los efectos de esquinas redondeadas, gaussiano y Monte Carlo se\n"
-"basan en el código de aunetx (Blur-my-shell <a href=\"https://github.com/"
-"aunetx/blur-my-shell\">Github</a> / <a href=\"https://ko-fi.com/aunetx\">Ko-"
-"fi</a>)\n"
+"Los efectos de esquinas redondeadas, gaussiano, Monte Carlo y Cristal "
+"líquido\n"
+"se basan en el código de Blur-my-shell de aunetx y colaboradores <a "
+"href=\"https://github.com/aunetx/blur-my-shell\">GitHub</a> / <a "
+"href=\"https://ko-fi.com/aunetx\">Ko-fi</a>\n"
 "\n"
 "El efecto Dual Kawase fue creado por <a href=\"https://github.com/Lucas-X-"
 "A\">Lucas-X-A</a>\n"
 "\n"
 "El efecto Overview se basa parcialmente en la extensión BlurOverview de "
-"nailfarmer"
+"nailfarmer\n"
+"El icono de Desenfoque de Cinnamon fue diseñado por <a href=\"https://"
+"github.com/Selinaru\">Selinaru</a>"
 
 #. 6.0->settings-schema.json->enable-overview-effects->tooltip
 msgid ""
@@ -374,16 +436,16 @@ msgstr "Paneles  (lea la información sobre herramientas)"
 msgid ""
 "Apply effects to the Panels. This option should work well with most dark "
 "desktop themes but light themes could also be made to work with some "
-"creative use of the dimming color settings and an appropriate background "
-"image. It overrides some themes settings to achieve a (semi-)transparent "
-"panel so that the blurred background is visible."
+"creative use of the tint color settings and an appropriate background image. "
+"It overrides some themes settings to achieve a (semi-)transparent panel so "
+"that the blurred background is visible."
 msgstr ""
-"Aplicar efectos a los paneles. Esta opción debería funcionar bien con la "
-"mayoría de los temas oscuros de escritorio, pero los temas claros también "
-"podrían funcionar con algún uso creativo de la configuración de colores de "
-"atenuación y una imagen de fondo adecuada. Anula la configuración de algunos "
-"temas para conseguir un panel (semi)transparente de modo que el fondo "
-"difuminado sea visible."
+"Aplica efectos a los paneles. Esta opción debería funcionar bien con la "
+"mayoría de los temas oscuros del escritorio, aunque también se podría "
+"adaptar a los temas claros mediante un uso creativo de los ajustes de color "
+"de tinte y una imagen de fondo adecuada. Anula algunos ajustes del tema para "
+"conseguir un panel (semi)transparente, de modo que se vea el fondo "
+"difuminado."
 
 #. 6.0->settings-schema.json->enable-popup-effects->description
 msgid "Popup Menus  (Please read tooltip)"
@@ -394,17 +456,17 @@ msgid ""
 "Apply effects to panel popup menus. This option is intended for the Cinnamon "
 "(6.4) and Mint-Y dark desktop themes but might work well with other themes. "
 "Light themes are unlikely to give good results but might be made to work "
-"with some creative use of the dimming color settings and an appropriate "
+"with some creative use of the tint color settings and an appropriate "
 "background image. It overrides some theme settings to achieve a "
 "(semi-)transparent menu so that the blurred background is visible."
 msgstr ""
 "Aplica efectos a los menús emergentes del panel. Esta opción está pensada "
-"para los temas de escritorio oscuros Cinnamon (6.4) y Mint-Y, pero puede "
-"funcionar bien con otros temas. Es poco probable que los temas claros den "
-"buenos resultados, pero se pueden hacer funcionar con un uso creativo de los "
-"ajustes de atenuación del color y una imagen de fondo adecuada. Anula "
+"para los temas de escritorio oscuros de Cinnamon (6.4) y Mint-Y, aunque "
+"podría funcionar bien con otros temas. Es poco probable que los temas claros "
+"ofrezcan buenos resultados, pero podrían adaptarse mediante un uso creativo "
+"de los ajustes de color de tinte y una imagen de fondo adecuada. Anula "
 "algunos ajustes del tema para conseguir un menú (semi)transparente, de modo "
-"que el fondo difuminado sea visible."
+"que se vea el fondo difuminado."
 
 #. 6.0->settings-schema.json->enable-desktop-effects->description
 msgid "Desktop background"
@@ -763,8 +825,8 @@ msgstr "Personalizado"
 #. 6.0->settings-schema.json->panel-unique-settings->columns->title
 #. 6.0->settings-schema.json->windows-inclusion-list->columns->title
 #. 6.0->settings-schema.json->desklets-list->columns->title
-msgid "Dim"
-msgstr "Atenuación"
+msgid "Tint"
+msgstr "Tinte"
 
 #. 6.0->settings-schema.json->panel-unique-settings->columns->title
 #. 6.0->settings-schema.json->windows-inclusion-list->columns->title
@@ -790,6 +852,12 @@ msgid "Saturation"
 msgstr "Saturación"
 
 #. 6.0->settings-schema.json->panel-unique-settings->columns->title
+#. 6.0->settings-schema.json->windows-inclusion-list->columns->title
+#. 6.0->settings-schema.json->desklets-list->columns->title
+msgid "Grain"
+msgstr "Grano"
+
+#. 6.0->settings-schema.json->panel-unique-settings->columns->title
 msgid "Custom CSS"
 msgstr "CSS personalizado"
 
@@ -799,18 +867,16 @@ msgid ""
 "the criteria of any enabled entry in this list, it will have no effects "
 "applied. The settings of the first entry in this list that can apply to a "
 "given panel will take effect. The \"Custom\" check box determines if the "
-"generic effect settings are uses or this tables custom settings. The color "
-"field is in the rgb(#,#,#) syntax and black will be used when a color is not "
-"provided or is in an incorrect syntax"
+"generic effect settings are uses or this tables custom settings. Click a "
+"color in the table to change it"
 msgstr ""
-"Define los efectos aplicados a los diferentes paneles. Si un panel no cumple "
-"los criterios de ninguna entrada habilitada en esta lista, no se le aplicará "
-"ningún efecto. Se aplicarán los ajustes de la primera entrada de esta lista "
-"que se pueda aplicar a un panel determinado. La casilla «Personalizado» "
-"determina si se utilizan los ajustes de efectos genéricos o los ajustes "
-"personalizados de esta tabla. El campo de color tiene la sintaxis rgb(#,#,#) "
-"y se utilizará el negro cuando no se proporcione un color o la sintaxis sea "
-"incorrecta"
+"Define los efectos que se aplican a los distintos paneles. Si un panel no "
+"cumple los criterios de ninguna de las entradas activadas de esta lista, no "
+"se le aplicará ningún efecto. Se aplicarán los ajustes de la primera entrada "
+"de esta lista que sea aplicable a un panel concreto. La casilla de selección "
+"\"Personalizado\" determina si se utilizan los ajustes genéricos de efectos "
+"o los ajustes personalizados de esta tabla. Haz clic en un color de la tabla "
+"para cambiarlo"
 
 #. 6.0->settings-schema.json->no-panel-effects-maximized->description
 msgid "Restore theme settings when a window is maximized"
@@ -836,15 +902,47 @@ msgstr "Iluminar el panel cuando el ratón se sitúa sobre él"
 
 #. 6.0->settings-schema.json->hover-brighten-panels->tooltip
 msgid ""
-"While the mouse is hovering over a panel, set the panels dimming to 0 and "
-"the saturation to 100 so that the panel appears brighter. This setting is "
-"only effective when either dimming is greater than 0 or saturation is less "
-"than 100."
+"While the mouse is hovering over a panel, set the panels tint strength to 0 "
+"and the saturation to 100 so that the panel appears brighter. This setting "
+"is only effective when either the tint strength is greater than 0 or "
+"saturation is less than 100."
 msgstr ""
-"Mientras el ratón se encuentra sobre un panel, establezca el atenuado de los "
-"paneles en 0 y la saturación en 100 para que el panel aparezca más "
-"brillante. Esta configuración solo es efectiva cuando el atenuado es mayor "
-"que 0 o la saturación es menor que 100."
+"Mientras el cursor se sitúe sobre un panel, establece la intensidad del "
+"tinte del panel en 0 y la saturación en 100 para que el panel se vea más "
+"brillante. Esta configuración solo surte efecto cuando la intensidad del "
+"tinte es superior a 0 o la saturación es inferior a 100."
+
+#. 6.0->settings-schema.json->dim-panel-hover->description
+msgid "Dim the background of hovered panel applets"
+msgstr ""
+"Atenuación del fondo de los applets de los paneles al pasar el cursor por "
+"encima"
+
+#. 6.0->settings-schema.json->dim-panel-hover->tooltip
+msgid ""
+"Replace the theme's solid highlight shown when the mouse hovers over a panel "
+"applet with a darkened (or tinted) view of the blurred panel background."
+msgstr ""
+"Sustituye el resaltado de color liso del tema que aparece al pasar el ratón "
+"por encima de un applet del panel por una vista oscurecida (o matizada) del "
+"fondo difuminado del panel."
+
+#. 6.0->settings-schema.json->dim-panel-hover-opacity->description
+msgid "Hover dimming strength (%)"
+msgstr "Intensidad de atenuación al pasar el cursor (%)"
+
+#. 6.0->settings-schema.json->dim-panel-hover-color->description
+msgid "Hover dimming color"
+msgstr "Color de atenuación al pasar el cursor por encima"
+
+#. 6.0->settings-schema.json->dim-panel-hover-color->tooltip
+msgid ""
+"The color blended over the panel background behind a hovered applet, "
+"weighted by the strength above. Use black to darken, or white to lighten."
+msgstr ""
+"El color se difumina sobre el fondo del panel detrás de un applet al pasar "
+"el cursor por encima, con la intensidad indicada arriba. Usa el negro para "
+"oscurecerlo o el blanco para aclararlo."
 
 #. 6.0->settings-schema.json->opacity->description
 #. 6.0->settings-schema.json->overview-opacity->description
@@ -854,8 +952,8 @@ msgstr ""
 #. 6.0->settings-schema.json->notification-opacity->description
 #. 6.0->settings-schema.json->appswitcher-opacity->description
 #. 6.0->settings-schema.json->tooltips-opacity->description
-msgid "Dim/Colorize Background (%)"
-msgstr "Atenuar/Colorear fondo (%)"
+msgid "Tint strength (%)"
+msgstr "Intensidad del tinte (%)"
 
 #. 6.0->settings-schema.json->blendColor->description
 #. 6.0->settings-schema.json->overview-blendColor->description
@@ -868,8 +966,8 @@ msgstr "Atenuar/Colorear fondo (%)"
 #. 6.0->settings-schema.json->tooltips-blendColor->description
 #. 6.0->settings-schema.json->desklets-blendColor->description
 #. 6.0->settings-schema.json->osd-blendColor->description
-msgid "Dimming overlay color"
-msgstr "Atenuación del color de superposición"
+msgid "Tint color"
+msgstr "Color del tinte"
 
 #. 6.0->settings-schema.json->blendColor->tooltip
 #. 6.0->settings-schema.json->overview-blendColor->tooltip
@@ -883,13 +981,13 @@ msgstr "Atenuación del color de superposición"
 #. 6.0->settings-schema.json->desklets-blendColor->tooltip
 #. 6.0->settings-schema.json->osd-blendColor->tooltip
 msgid ""
-"Defines the color that is blended into the background based on the dimming "
-"control above. Use black for a normal dimming effect or some other color for "
-"a color blend effect"
+"Defines the color that is blended into the background, weighted by the tint "
+"strength above. Use black to dim the background or some other color for a "
+"color blend effect"
 msgstr ""
-"Define el color que se mezcla con el fondo en función del control de "
-"atenuación anterior. Utilice negro para un efecto de atenuación normal o "
-"algún otro color para un efecto de mezcla de colores"
+"Define el color que se fusiona con el fondo, según la intensidad del tinte "
+"indicada más arriba. Utiliza el negro para oscurecer el fondo o cualquier "
+"otro color para conseguir un efecto de fusión de colores"
 
 #. 6.0->settings-schema.json->blurType->options
 msgid "None / Transparent to wallpaper"
@@ -951,6 +1049,21 @@ msgstr "Desenfoque estático doble de Kawase"
 msgid "Dual Kawase dynamic blur (if applicable)"
 msgstr "Desenfoque dinámico doble de Kawase (si procede)"
 
+#. 6.0->settings-schema.json->blurType->options
+#. 6.0->settings-schema.json->panels-blurType->options
+#. 6.0->settings-schema.json->popup-blurType->options
+#. 6.0->settings-schema.json->notification-blurType->options
+#. 6.0->settings-schema.json->appswitcher-blurType->options
+#. 6.0->settings-schema.json->tooltips-blurType->options
+#. 6.0->settings-schema.json->desklets-blurType->options
+#. 6.0->settings-schema.json->osd-blurType->options
+msgid "Liquid Glass static blur"
+msgstr "Desenfoque estático Cristal líquido"
+
+#. 6.0->settings-schema.json->blurType->options
+msgid "Liquid Glass dynamic blur (if applicable)"
+msgstr "Desenfoque dinámico de Cristal líquido (si procede)"
+
 #. 6.0->settings-schema.json->blurType->description
 #. 6.0->settings-schema.json->overview-blurType->description
 #. 6.0->settings-schema.json->expo-blurType->description
@@ -983,6 +1096,8 @@ msgid ""
 " <b>• Dual Kawase:</b> High quality smooth blur, optimized for low-end "
 "GPUs.\n"
 " <b>• Monte Carlo:</b> Grainy, frosted-glass style noisy blur.\n"
+" <b>• Liquid Glass:</b> Glossy translucent glass with refracted edges and "
+"rim lighting.\n"
 " <b>• Simple:</b> Basic subtle blur for ancient computers.\n"
 "\n"
 "<b>Static vs Dynamic:</b>\n"
@@ -996,8 +1111,10 @@ msgstr ""
 "gran carga para la GPU.\n"
 " <b>• Dual Kawase:</b> Desenfoque suave de alta calidad, optimizado para GPU "
 "de gama baja.\n"
-" <b>• Monte Carlo:</b> Desenfoque granuloso y con ruido, al estilo del "
-"cristal esmerilado.\n"
+" <b>• Monte Carlo:</b> Desenfoque granuloso y ruidoso, al estilo del cristal "
+"esmerilado.\n"
+" <b>• Cristal líquido:</b> Cristal translúcido y brillante con bordes "
+"refractados e iluminación perimetral.\n"
 " <b>• Simple:</b> Desenfoque básico y sutil para ordenadores antiguos.\n"
 "\n"
 "<b>Estático frente a dinámico:</b>\n"
@@ -1069,6 +1186,60 @@ msgstr ""
 "Ajusta la saturación del color de la imagen de fondo, desde escala de grises "
 "hasta color completo."
 
+#. 6.0->settings-schema.json->grain->description
+#. 6.0->settings-schema.json->overview-grain->description
+#. 6.0->settings-schema.json->expo-grain->description
+#. 6.0->settings-schema.json->panels-grain->description
+#. 6.0->settings-schema.json->popup-grain->description
+#. 6.0->settings-schema.json->desktop-grain->description
+#. 6.0->settings-schema.json->notification-grain->description
+#. 6.0->settings-schema.json->appswitcher-grain->description
+#. 6.0->settings-schema.json->tooltips-grain->description
+#. 6.0->settings-schema.json->desklets-grain->description
+#. 6.0->settings-schema.json->osd-grain->description
+msgid "Blur grain"
+msgstr "Desenfoque y grano"
+
+#. 6.0->settings-schema.json->grain->tooltip
+#. 6.0->settings-schema.json->overview-grain->tooltip
+#. 6.0->settings-schema.json->expo-grain->tooltip
+#. 6.0->settings-schema.json->panels-grain->tooltip
+#. 6.0->settings-schema.json->popup-grain->tooltip
+#. 6.0->settings-schema.json->desktop-grain->tooltip
+#. 6.0->settings-schema.json->notification-grain->tooltip
+#. 6.0->settings-schema.json->appswitcher-grain->tooltip
+#. 6.0->settings-schema.json->tooltips-grain->tooltip
+#. 6.0->settings-schema.json->desklets-grain->tooltip
+#. 6.0->settings-schema.json->osd-grain->tooltip
+msgid ""
+"Adds a fine grain to the blur that hides the bands its smooth gradients "
+"would otherwise show. Raise it if bands still show, for example through a "
+"translucent window, or set it to 0 to turn it off."
+msgstr ""
+"Añade un grano fino al desenfoque que oculta las bandas que, de otro modo, "
+"se verían en sus degradados suaves. Aumenta este valor si las bandas siguen "
+"siendo visibles, por ejemplo, a través de una ventana translúcida, o "
+"ajústalo a 0 para desactivarlo."
+
+#. 6.0->settings-schema.json->effect-specific-type->options
+#. 6.0->settings-schema.json->overview-blurType->options
+#. 6.0->settings-schema.json->expo-blurType->options
+#. 6.0->settings-schema.json->desktop-blurType->options
+msgid "Monte Carlo"
+msgstr "Monte Carlo"
+
+#. 6.0->settings-schema.json->effect-specific-type->options
+msgid "Liquid Glass"
+msgstr "Cristal líquido"
+
+#. 6.0->settings-schema.json->effect-specific-type->description
+msgid "Additional settings for"
+msgstr "Configuraciones adicionales para"
+
+#. 6.0->settings-schema.json->effect-specific-type->tooltip
+msgid "Choose which effect's additional settings to show and edit."
+msgstr "Elige qué ajustes adicionales de cada efecto quieres mostrar y editar."
+
 #. 6.0->settings-schema.json->monte-carlo-iterations->description
 msgid "Iterations"
 msgstr "Iteraciones"
@@ -1103,22 +1274,112 @@ msgid ""
 "more weight."
 msgstr "Si los píxeles más cercanos al píxel original tendrán mayor peso o no."
 
-#. 6.0->settings-schema.json->monte-carlo-label->description
-msgid "💡 The above Monte Carlo settings are used globally for all components"
-msgstr ""
-"💡 Los parámetros de Monte Carlo indicados anteriormente se aplican de forma "
-"global a todos los componentes"
-
-#. 6.0->settings-schema.json->monte-carlo-label->tooltip
+#. 6.0->settings-schema.json->additional-settings-label->description
 msgid ""
-"The above Monte Carlo settings are used globally for all components that are "
-"configured to use the Monte Carlo blur algorithm, these settings can not be "
+"💡 The above additional settings are used globally for all components that "
+"use this effect"
+msgstr ""
+"💡 Los ajustes adicionales anteriores se aplican de forma global a todos los "
+"componentes que utilizan este efecto"
+
+#. 6.0->settings-schema.json->additional-settings-label->tooltip
+msgid ""
+"The above additional settings are used globally for all components that are "
+"configured to use the selected algorithm, these settings can not be "
 "configured separately for each component"
 msgstr ""
-"Los parámetros de Monte Carlo indicados anteriormente se aplican de forma "
-"global a todos los componentes configurados para utilizar el algoritmo de "
-"desenfoque Monte Carlo; estos parámetros no se pueden configurar por "
-"separado para cada componente"
+"Los ajustes adicionales anteriores se aplican de forma global a todos los "
+"componentes configurados para utilizar el algoritmo seleccionado; estos "
+"ajustes no se pueden configurar por separado para cada componente"
+
+#. 6.0->settings-schema.json->liquid-glass-strength->description
+msgid "Refraction scale"
+msgstr "Escala de refracción"
+
+#. 6.0->settings-schema.json->liquid-glass-strength->tooltip
+msgid "How strongly the glass bends the sampled blur texture."
+msgstr ""
+"La intensidad con la que el cristal deforma la textura de desenfoque "
+"muestreada."
+
+#. 6.0->settings-schema.json->liquid-glass-edge-size->description
+msgid "Bezel width"
+msgstr "Ancho del bisel"
+
+#. 6.0->settings-schema.json->liquid-glass-edge-size->tooltip
+msgid "How far the liquid-glass lens reaches inward from the edge."
+msgstr ""
+"La distancia a la que la lente de vidrio líquido se adentra desde el borde."
+
+#. 6.0->settings-schema.json->liquid-glass-rim-width->description
+msgid "Rim spread"
+msgstr "Apertura de los bordes"
+
+#. 6.0->settings-schema.json->liquid-glass-rim-width->tooltip
+msgid "How far the refraction eases inward from the glass edge."
+msgstr ""
+"La distancia a la que la refracción se suaviza hacia el interior desde el "
+"borde del cristal."
+
+#. 6.0->settings-schema.json->liquid-glass-falloff->description
+msgid "Glass thickness"
+msgstr "Espesor del cristal"
+
+#. 6.0->settings-schema.json->liquid-glass-falloff->tooltip
+msgid "Depth used by the Snell-style refraction profile."
+msgstr "Profundidad utilizada por el perfil de refracción tipo Snell."
+
+#. 6.0->settings-schema.json->liquid-glass-gloss->description
+msgid "Fresnel glare"
+msgstr "Deslumbramiento de Fresnel"
+
+#. 6.0->settings-schema.json->liquid-glass-gloss->tooltip
+msgid "Strength of the Schlick fresnel rim glare from the glass edge."
+msgstr ""
+"Intensidad del resplandor del anillo de Fresnel de Schlick procedente del "
+"borde del cristal."
+
+#. 6.0->settings-schema.json->liquid-glass-backdrop-zoom->description
+msgid "Backdrop zoom"
+msgstr "Zoom de fondo"
+
+#. 6.0->settings-schema.json->liquid-glass-backdrop-zoom->tooltip
+msgid "Zoom level of the backdrop visible through the glass."
+msgstr "Nivel de ampliación del fondo que se ve a través del cristal."
+
+#. 6.0->settings-schema.json->liquid-glass-shadow->description
+msgid "Inner shadow"
+msgstr "Sombra interior"
+
+#. 6.0->settings-schema.json->liquid-glass-shadow->tooltip
+msgid "Darkens the lower and inner edge for a deeper glass surface."
+msgstr ""
+"Oscurece el borde inferior e interior para dar mayor profundidad a la "
+"superficie del cristal."
+
+#. 6.0->settings-schema.json->liquid-glass-rgb-fringing->description
+msgid "Chromatic dispersion"
+msgstr "Dispersión cromática"
+
+#. 6.0->settings-schema.json->liquid-glass-rgb-fringing->tooltip
+msgid "Physical per-channel refraction dispersion at the glass edge."
+msgstr "Dispersión física de la refracción por canal en el borde del cristal."
+
+#. 6.0->settings-schema.json->liquid-glass-texture-repeat->options
+msgid "Clamp"
+msgstr "Abrazadera"
+
+#. 6.0->settings-schema.json->liquid-glass-texture-repeat->options
+msgid "Mirror"
+msgstr "Espejo"
+
+#. 6.0->settings-schema.json->liquid-glass-texture-repeat->description
+msgid "Edge behavior"
+msgstr "Comportamiento de los bordes"
+
+#. 6.0->settings-schema.json->liquid-glass-texture-repeat->tooltip
+msgid "How texture coordinates outside the actor are sampled."
+msgstr "Cómo se muestrean las coordenadas de textura fuera del actor."
 
 #. 6.0->settings-schema.json->overview-blurType->options
 #. 6.0->settings-schema.json->expo-blurType->options
@@ -1140,12 +1401,6 @@ msgstr "Sencillo"
 #. 6.0->settings-schema.json->desktop-blurType->options
 msgid "Gaussian"
 msgstr "Gaussiano"
-
-#. 6.0->settings-schema.json->overview-blurType->options
-#. 6.0->settings-schema.json->expo-blurType->options
-#. 6.0->settings-schema.json->desktop-blurType->options
-msgid "Monte Carlo"
-msgstr "Monte Carlo"
 
 #. 6.0->settings-schema.json->overview-blurType->options
 #. 6.0->settings-schema.json->expo-blurType->options
@@ -1197,6 +1452,16 @@ msgstr "Desenfoque dinámico Monte Carlo"
 msgid "Dual Kawase dynamic blur"
 msgstr "Desenfoque dinámico doble de Kawase"
 
+#. 6.0->settings-schema.json->panels-blurType->options
+#. 6.0->settings-schema.json->popup-blurType->options
+#. 6.0->settings-schema.json->notification-blurType->options
+#. 6.0->settings-schema.json->appswitcher-blurType->options
+#. 6.0->settings-schema.json->tooltips-blurType->options
+#. 6.0->settings-schema.json->desklets-blurType->options
+#. 6.0->settings-schema.json->osd-blurType->options
+msgid "Liquid Glass dynamic blur"
+msgstr "Desenfoque dinámico de Cristal líquido"
+
 #. 6.0->settings-schema.json->panels-blurType->description
 #. 6.0->settings-schema.json->popup-blurType->description
 #. 6.0->settings-schema.json->notification-blurType->description
@@ -1225,20 +1490,19 @@ msgstr ""
 "Aplicar efectos a los menús contextuales de la barra de título de la ventana"
 
 #. 6.0->settings-schema.json->popup-accent-opacity->description
-msgid "Additional popup menu accent elements dimming (%)"
-msgstr ""
-"Atenuación adicional de los elementos decorativos del menú emergente (%)"
+msgid "Additional popup menu accent elements tint (%)"
+msgstr "Tinte adicional (%) de los elementos de resaltado del menú emergente"
 
 #. 6.0->settings-schema.json->popup-accent-opacity->tooltip
 msgid ""
-"Defines the additional dimming applied to the popup menu accent elements "
-"(i.e. the main menu favorites box and entry boxes) which allow these "
-"elements to stand out from the other popup menu areas"
+"Defines the additional tint applied to the popup menu accent elements (i.e. "
+"the main menu favorites box and entry boxes) which allow these elements to "
+"stand out from the other popup menu areas"
 msgstr ""
-"Define la atenuación adicional aplicada a los elementos de acento del menú "
+"Define el matiz adicional que se aplica a los elementos destacados del menú "
 "emergente (es decir, el cuadro de favoritos del menú principal y los cuadros "
-"de entrada) que permiten que estos elementos destaquen de las demás áreas "
-"del menú emergente"
+"de entrada), lo que permite que estos elementos destaquen respecto al resto "
+"de áreas del menú emergente"
 
 #. 6.0->settings-schema.json->popup-saturation->description
 msgid "Background image color saturation"
@@ -1275,8 +1539,8 @@ msgstr ""
 #. 6.0->settings-schema.json->desktop-opacity->description
 #. 6.0->settings-schema.json->desklets-opacity->description
 #. 6.0->settings-schema.json->osd-opacity->description
-msgid "Dim/Colorize background Image (%)"
-msgstr "Atenuar/Colorear imagen de fondo (%)"
+msgid "Tint background image strength (%)"
+msgstr "Intensidad del tono de la imagen de fondo (%)"
 
 #. 6.0->settings-schema.json->notification-test-button->description
 msgid "Send a test notification"
@@ -1390,17 +1654,19 @@ msgstr ""
 "puede ser un WM_CLASS o un nombre de archivo de escritorio."
 
 #. 6.0->settings-schema.json->windows-add-button->description
-msgid "Add entry for the application of the most recently focused window"
-msgstr ""
-"Añadir entrada para la aplicación de la ventana enfocada más recientemente"
+msgid "Pick a window to blur…"
+msgstr "Elige una ventana para desenfocarla…"
 
 #. 6.0->settings-schema.json->windows-add-button->tooltip
 msgid ""
-"Focus a window you want to enable window effects on then return here and "
-"press this button."
+"Click this, then click any window to add its application to the window list "
+"above with effects enabled. If the application is already in the list but "
+"disabled, it is enabled instead. Press Esc or right-click to cancel."
 msgstr ""
-"Seleccione la ventana en la que desea habilitar los efectos y, a "
-"continuación, vuelva aquí y pulse este botón."
+"Haz clic aquí y, a continuación, haz clic en cualquier ventana para añadir "
+"su aplicación a la lista de ventanas de arriba con los efectos activados. Si "
+"la aplicación ya está en la lista pero desactivada, se activará. Pulsa Esc o "
+"haz clic con el botón derecho del ratón para cancelar."
 
 #. 6.0->settings-schema.json->windows-compiz-mitigation->description
 msgid "Disable \"Compiz\" effects for windows with Blur Cinnamon effects"
@@ -1440,6 +1706,25 @@ msgstr ""
 "encuentre sobre otras dos o más ventanas. Se recomienda esta opción a menos "
 "que utilices un fondo de pantalla en vídeo como Hidamari"
 
+#. 6.0->settings-schema.json->windows-opaque-maximized->description
+msgid "Make windows opaque when maximized or full-screen"
+msgstr ""
+"Hacer que las ventanas sean opacas cuando estén maximizadas o en pantalla "
+"completa"
+
+#. 6.0->settings-schema.json->windows-opaque-maximized->tooltip
+msgid ""
+"When enabled, windows with Blur Cinnamon effects will be made fully opaque "
+"while they are maximized or full-screen, ignoring the \"Opacity\" setting in "
+"the table above. The configured opacity is restored once the window is no "
+"longer maximized or full-screen."
+msgstr ""
+"Cuando esta opción esté activada, las ventanas con efectos Desenfoque de "
+"Cinnamon se volverán totalmente opacas mientras estén maximizadas o en "
+"pantalla completa, sin tener en cuenta el ajuste de Opacidad de la tabla "
+"anterior. La opacidad configurada se restablecerá en cuanto la ventana deje "
+"de estar maximizada o en pantalla completa."
+
 #. 6.0->settings-schema.json->windows-titlebar-blur->description
 msgid "Blur window title bars (please read tooltip)"
 msgstr ""
@@ -1465,6 +1750,30 @@ msgstr ""
 "barras de título estén configuradas para ser semitransparentes, lo cual DEBE "
 "hacerse mediante CSS. Consulta la página web de Blur Cinnamon para obtener "
 "instrucciones."
+
+#. 6.0->settings-schema.json->windows-rounded-corners-sync->description
+msgid "Match the corner radius set by the \"Rounded Corners\" extension"
+msgstr ""
+"Ajusta el radio de las esquinas establecido por la extensión \"Esquinas "
+"redondeadas\""
+
+#. 6.0->settings-schema.json->windows-rounded-corners-sync->tooltip
+msgid ""
+"When enabled, windows rounded by the \"Rounded Corners\" extension will use "
+"that extension's corner radius for their Blur Cinnamon effects instead of "
+"the corner settings in the table above. Windows, or the top/bottom corners "
+"of a window, that \"Rounded Corners\" is not rounding (e.g. maximized "
+"windows) still use the table settings. This option will have no effect "
+"unless the \"Rounded Corners\" extension is installed and active."
+msgstr ""
+"Cuando está activada, las ventanas redondeadas por la extensión \"Esquinas "
+"redondeadas\" utilizarán el radio de las esquinas de dicha extensión para "
+"sus efectos de Blur Cinnamon, en lugar de los ajustes de esquinas de la "
+"tabla anterior. Las ventanas, o las esquinas superior e inferior de una "
+"ventana, que \"Esquinas redondeadas\" no redondee (por ejemplo, las ventanas "
+"maximizadas) seguirán utilizando los ajustes de la tabla. Esta opción no "
+"tendrá ningún efecto a menos que la extensión \"Esquinas redondeadas\" esté "
+"instalada y activa."
 
 #. 6.0->settings-schema.json->desklets-auto->description
 msgid "Automatically enable effects for newly added Desklets"

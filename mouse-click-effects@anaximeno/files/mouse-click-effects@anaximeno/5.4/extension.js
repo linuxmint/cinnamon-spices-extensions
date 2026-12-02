@@ -18,26 +18,21 @@
 'use strict';
 
 const Main = imports.ui.main;
+const MessageTray = imports.ui.messageTray;
 const Settings = imports.ui.settings;
 const DND = imports.ui.dnd;
 const Gettext = imports.gettext;
 const ByteArray = imports.byteArray;
-const { Atspi, GLib, Gio } = imports.gi;
+const { GLib, Gio, St } = imports.gi;
 const { ClickAnimationFactory, ClickAnimationModes } = require("./clickAnimations.js");
 const { Debouncer, logInfo, logError, IdleMonitor } = require("./helpers.js");
 const { UUID, PAUSE_EFFECTS_KEY, CLICK_DEBOUNCE_MS } = require("./constants.js");
 const { MouseMovementTracker } = require("./mouseMovementTracker.js");
+const { MouseClickListener } = require("./mouseClickListener.js");
 
-Gettext.bindtextdomain(UUID, `${GLib.get_home_dir()}/.local/share/locale`);
+Gettext.bindtextdomain(UUID, `${GLib.get_user_data_dir()}/locale`);
 
-const MOUSE_CLICK_EVENTS = Object.freeze([
-	'mouse:b1p',
-	'mouse:b2p',
-	'mouse:b3p',
-	'mouse:button:1p',
-	'mouse:button:2p',
-	'mouse:button:3p'
-]);
+const CLICK_EFFECTS_UNSUPPORTED_NOTIFIED_KEY = "click-effects-unsupported-notified";
 
 const ClickType = Object.freeze({
 	LEFT: "left_click",
@@ -61,35 +56,24 @@ class MouseClickEffects {
 		this.app_icons_dir = `${metadata.path}/../icons`;
 		this.pause_icon_path = `${this.app_icons_dir}/extra/pause.svg`;
 		this.settings = this._setup_settings(this.metadata.uuid);
-		this.data_dir = this._init_data_dir(this.metadata.uuid);
 		this.colored_icon_store = {};
+		this._pause_icon = null;
 
-		this.clickAnimator = ClickAnimationFactory.createForMode(this.animation_mode);
+		this.click_animator = ClickAnimationFactory.createForMode(this.animation_mode);
 
-		this.listener = null;
-		this._mouse_click_listener_registered = false;
-		this.idleMonitor = null;
+		this.mouse_click_listener = null;
+		this.mouse_movement_tracker = null;
+
+		this.idle_monitor = null;
 		this._idle_listener_id = 0;
 		this._idle_animation_source_id = 0;
 
-		this.mouse_movement_tracker = null;
-
 		this._enable_on_drag_end = false;
+		this._destroyed = false;
 		DND.addDragMonitor(this);
 
 		this.enabled = false;
 		this.set_active(false);
-	}
-
-	_init_data_dir(uuid) {
-		let data_dir = `${GLib.get_user_cache_dir()}/${uuid}`;
-
-		if (GLib.mkdir_with_parents(`${data_dir}/icons`, 0o777) < 0) {
-			logError(`Failed to create cache dir at ${data_dir}`);
-			throw new Error(`Failed to create cache dir at ${data_dir}`);
-		}
-
-		return data_dir;
 	}
 
 	_setup_settings(uuid) {
@@ -104,8 +88,8 @@ class MouseClickEffects {
 			{
 				key: "icon-mode",
 				value: "icon_mode",
-				cb: () => {
-					this.update_colored_icons();
+				cb: async () => {
+					await this.update_colored_icons();
 					this.handle_mouse_movement_tracker_property_updated();
 				},
 			},
@@ -184,8 +168,8 @@ class MouseClickEffects {
 			{
 				key: "mouse-movement-color",
 				value: "mouse_movement_color",
-				cb: () => {
-					this.update_colored_icons();
+				cb: async () => {
+					await this.update_colored_icons();
 					this.handle_mouse_movement_tracker_property_updated();
 				},
 			},
@@ -247,8 +231,14 @@ class MouseClickEffects {
 		}
 	}).bind(this);
 
-	enable() {
-		this.update_colored_icons();
+	async enable() {
+		// icons are loaded asynchronously now, so we need to wait before
+		// activating effects that need them.
+		await this.update_colored_icons();
+
+		if (this._destroyed)
+			return;
+
 		this.set_keybindings();
 		this.set_active(true);
 	}
@@ -274,34 +264,27 @@ class MouseClickEffects {
 	}
 
 	update_animation_mode() {
-		if (!this.clickAnimator || this.clickAnimator.mode != this.animation_mode) {
-			this.clickAnimator = ClickAnimationFactory.createForMode(this.animation_mode);
+		if (!this.click_animator || this.click_animator.mode != this.animation_mode) {
+			this.click_animator = ClickAnimationFactory.createForMode(this.animation_mode);
 		}
 	}
 
-	get_icon_cache_name(mode, click_type, color) {
+	get_icon_cache_key(mode, click_type, color) {
 		let safe_mode = String(mode).replace(/[^a-zA-Z0-9._-]/g, "_");
 		let safe_click_type = String(click_type).replace(/[^a-zA-Z0-9._-]/g, "_");
 		let safe_color = String(color).replace(/[^a-zA-Z0-9._-]/g, "_");
-		return `${safe_mode}_${safe_click_type}_${safe_color}.svg`;
+		return `${safe_mode}_${safe_click_type}_${safe_color}`;
 	}
 
 	get_click_icon(mode, click_type, color) {
-		let name = this.get_icon_cache_name(mode, click_type, color);
-		let path = `${this.data_dir}/icons/${name}`;
-		return this.get_icon_cached(path);
+		return this.colored_icon_store[this.get_icon_cache_key(mode, click_type, color)] || null;
 	}
 
-	get_icon_cached(path) {
-		if (this.colored_icon_store[path])
-			return this.colored_icon_store[path];
+	get_pause_icon() {
+		if (!this._pause_icon)
+			this._pause_icon = Gio.icon_new_for_string(this.pause_icon_path);
 
-		if (GLib.file_test(path, GLib.FileTest.IS_REGULAR)) {
-			this.colored_icon_store[path] = Gio.icon_new_for_string(path);
-			return this.colored_icon_store[path];
-		}
-
-		return null;
+		return this._pause_icon;
 	}
 
 	disable() {
@@ -309,22 +292,46 @@ class MouseClickEffects {
 	}
 
 	destroy() {
+		this._destroyed = true;
 		DND.removeDragMonitor(this);
 		this.set_active(false);
-		this._destroy_mouse_click_listener();
 		this.unset_keybindings();
 		this.settings.finalize();
 		this.colored_icon_store = null;
+		this._pause_icon = null;
 		this.display_click = null;
-		this.clickAnimator = null;
+		this.click_animator = null;
+	}
+
+	_notify_once_if_click_effects_unsupported() {
+		if (this.mouse_click_listener.active ||
+			this.settings.getValue(CLICK_EFFECTS_UNSUPPORTED_NOTIFIED_KEY))
+			return;
+
+		this.settings.setValue(CLICK_EFFECTS_UNSUPPORTED_NOTIFIED_KEY, true);
+		this._notify(_("Click effects aren't available on Wayland in this version of Cinnamon, " +
+			"they require Cinnamon 6.8 or later. The remaining effects will continue to work."));
+	}
+
+	_notify(message) {
+		let source = new MessageTray.Source(this.metadata.name);
+		let icon = new St.Icon({
+			gicon: Gio.icon_new_for_string(`${this.metadata.path}/../icon.png`),
+			icon_size: source.ICON_SIZE,
+		});
+		let notification = new MessageTray.Notification(source, this.metadata.name, message, { icon });
+		Main.messageTray.add(source);
+		source.notify(notification);
 	}
 
 	update_colored_icons() {
-		this.create_icon_data(ClickType.LEFT, this.left_click_color);
-		this.create_icon_data(ClickType.MIDDLE, this.middle_click_color);
-		this.create_icon_data(ClickType.RIGHT, this.right_click_color);
-		this.create_icon_data(ClickType.MOUSE_IDLE, this.mouse_idle_watcher_color);
-		this.create_icon_data(ClickType.MOUSE_MOV, this.mouse_movement_color);
+		return Promise.all([
+			this.create_icon_data(ClickType.LEFT, this.left_click_color),
+			this.create_icon_data(ClickType.MIDDLE, this.middle_click_color),
+			this.create_icon_data(ClickType.RIGHT, this.right_click_color),
+			this.create_icon_data(ClickType.MOUSE_IDLE, this.mouse_idle_watcher_color),
+			this.create_icon_data(ClickType.MOUSE_MOV, this.mouse_movement_color),
+		]);
 	}
 
 	handle_mouse_movement_tracker_property_updated = (new Debouncer()).debounce(() => {
@@ -341,33 +348,15 @@ class MouseClickEffects {
 			this._start_idle_monitor();
 	}, 300);
 
-	_get_mouse_click_listener() {
-		if (!this.listener)
-			this.listener = Atspi.EventListener.new(this.on_mouse_click.bind(this));
-
-		return this.listener;
-	}
-
-	_register_mouse_click_listener() {
-		if (this._mouse_click_listener_registered)
+	_start_mouse_click_listener() {
+		if (!this.left_click_effect_enabled && !this.right_click_effect_enabled && !this.middle_click_effect_enabled)
 			return;
 
-		let listener = this._get_mouse_click_listener();
-		MOUSE_CLICK_EVENTS.forEach(event_name => listener.register(event_name));
-		this._mouse_click_listener_registered = true;
-	}
+		this.mouse_click_listener = new MouseClickListener(this._dispatch_click.bind(this));
+		this.mouse_click_listener.start();
 
-	_deregister_mouse_click_listener() {
-		if (!this.listener || !this._mouse_click_listener_registered)
-			return;
-
-		MOUSE_CLICK_EVENTS.forEach(event_name => this.listener.deregister(event_name));
-		this._mouse_click_listener_registered = false;
-	}
-
-	_destroy_mouse_click_listener() {
-		this._deregister_mouse_click_listener();
-		this.listener = null;
+		// notify at least once in case of click effects not supported yet (expects Cinnamon 6.8+)
+		this._notify_once_if_click_effects_unsupported();
 	}
 
 	_start_mouse_movement_tracker() {
@@ -383,6 +372,14 @@ class MouseClickEffects {
 		this.mouse_movement_tracker.start();
 	}
 
+	_stop_mouse_click_listener() {
+		if (!this.mouse_click_listener)
+			return;
+
+		this.mouse_click_listener.destroy();
+		this.mouse_click_listener = null;
+	}
+
 	_stop_mouse_movement_tracker() {
 		if (!this.mouse_movement_tracker)
 			return;
@@ -392,13 +389,13 @@ class MouseClickEffects {
 	}
 
 	_start_idle_monitor() {
-		if (!this.mouse_idle_watcher_enabled || this.idleMonitor)
+		if (!this.mouse_idle_watcher_enabled || this.idle_monitor)
 			return;
 
-		this.idleMonitor = new IdleMonitor(this._get_idle_delay_ms());
-		this._idle_listener_id = this.idleMonitor.add_idle_listener(this._handle_idle_state_changed.bind(this));
+		this.idle_monitor = new IdleMonitor(this._get_idle_delay_ms());
+		this._idle_listener_id = this.idle_monitor.add_idle_listener(this._handle_idle_state_changed.bind(this));
 
-		if (this.idleMonitor.idle)
+		if (this.idle_monitor.idle)
 			this._start_idle_animation_loop();
 	}
 
@@ -415,16 +412,16 @@ class MouseClickEffects {
 	_stop_idle_monitor() {
 		this._stop_idle_animation_loop();
 
-		if (!this.idleMonitor)
+		if (!this.idle_monitor)
 			return;
 
 		if (this._idle_listener_id) {
-			this.idleMonitor.remove_idle_listener(this._idle_listener_id);
+			this.idle_monitor.remove_idle_listener(this._idle_listener_id);
 			this._idle_listener_id = 0;
 		}
 
-		this.idleMonitor.destroy();
-		this.idleMonitor = null;
+		this.idle_monitor.destroy();
+		this.idle_monitor = null;
 	}
 
 	_handle_idle_state_changed(is_idle) {
@@ -460,12 +457,12 @@ class MouseClickEffects {
 	set_active(enabled) {
 		this.enabled = enabled;
 
-		this._deregister_mouse_click_listener();
+		this._stop_mouse_click_listener();
 		this._stop_mouse_movement_tracker();
 		this._stop_idle_monitor();
 
 		if (enabled) {
-			this._register_mouse_click_listener();
+			this._start_mouse_click_listener();
 			this._start_mouse_movement_tracker();
 			this._start_idle_monitor();
 			logInfo("activated");
@@ -475,27 +472,34 @@ class MouseClickEffects {
 	}
 
 	create_icon_data(click_type, color) {
-		if (this.get_click_icon(this.icon_mode, click_type, color))
-			return true;
+		let key = this.get_icon_cache_key(this.icon_mode, click_type, color);
+		if (this.colored_icon_store[key])
+			return Promise.resolve();
 
-		let source = Gio.File.new_for_path(`${this.app_icons_dir}/${this.icon_mode}.svg`);
-		let [l_success, contents] = source.load_contents(null);
+		let icon_mode = this.icon_mode;
+		let source = Gio.File.new_for_path(`${this.app_icons_dir}/${icon_mode}.svg`);
 
-		contents = ByteArray.toString(contents);
-		contents = contents.replace('fill="#000000"', `fill="${color}"`);
+		// always resolves (never rejects), so a single failed icon doesn't block activation
+		return new Promise(resolve => {
+			source.load_contents_async(null, (src, result) => {
+				let contents;
+				try {
+					[, contents] = src.load_contents_finish(result);
+				} catch (e) {
+					logError(`failed to read icon source for ${icon_mode}: ${e}`);
+					resolve();
+					return;
+				}
 
-		let name = this.get_icon_cache_name(this.icon_mode, click_type, color);
-		let path = `${this.data_dir}/icons/${name}`;
-		let dest = Gio.File.new_for_path(path);
+				// the extension may have been disabled while the icon was loading
+				if (this.colored_icon_store) {
+					contents = ByteArray.toString(contents).replace('fill="#000000"', `fill="${color}"`);
+					this.colored_icon_store[key] = Gio.BytesIcon.new(new GLib.Bytes(contents));
+				}
 
-		if (!dest.query_exists(null))
-			dest.create(Gio.FileCreateFlags.NONE, null);
-
-		let [r_success, tag] = dest.replace_contents(contents, null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null);
-
-		if (r_success) logInfo(`created colored icon cache for ${name}`);
-
-		return r_success;
+				resolve();
+			});
+		});
 	}
 
 	display_click = (new Debouncer()).debounce((...args) => {
@@ -517,10 +521,10 @@ class MouseClickEffects {
 		this.update_animation_mode();
 
 		let icon = null;
-		let animator = this.clickAnimator;
+		let animator = this.click_animator;
 
 		if (click_type === ClickType.PAUSE_ON) {
-			icon = this.get_icon_cached(this.pause_icon_path);
+			icon = this.get_pause_icon();
 			animator = ClickAnimationFactory.createForMode(ClickAnimationModes.BLINK);
 		} else if (click_type === ClickType.PAUSE_OFF) {
 			icon = this.get_click_icon(this.icon_mode, ClickType.LEFT, this.left_click_color);
@@ -554,20 +558,17 @@ class MouseClickEffects {
 		}
 	}
 
-	on_mouse_click(event) {
-		switch (event.type) {
-			case 'mouse:b1p':
-			case 'mouse:button:1p':
+	_dispatch_click(button) {
+		switch (button) {
+			case 1:
 				if (this.left_click_effect_enabled)
 					this.display_click(ClickType.LEFT, this.left_click_color);
 				break;
-			case 'mouse:b2p':
-			case 'mouse:button:2p':
+			case 2:
 				if (this.middle_click_effect_enabled)
 					this.display_click(ClickType.MIDDLE, this.middle_click_color);
 				break;
-			case 'mouse:b3p':
-			case 'mouse:button:3p':
+			case 3:
 				if (this.right_click_effect_enabled)
 					this.display_click(ClickType.RIGHT, this.right_click_color);
 				break;
@@ -588,6 +589,5 @@ function disable() {
 }
 
 function init(metadata) {
-	if (!Atspi.is_initialized()) Atspi.init();
 	if (!extension) extension = new MouseClickEffects(metadata);
 }

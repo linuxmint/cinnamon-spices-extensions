@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.2.1
+
+* Fix Layered effects when desktop scaling is enabled.
+* Move the Matrix effect so that it's in alphabetical order.
+* Delay starting effects until a window's first frame has been drawn, helps with slow starting applications.
+
+## 1.2.0
+
+* New effects: **Materialize** (by eboye), **Shredder** and **Venetian Blinds** (by Ido Greenfeld), all ported from the Gnome version.
+* Added a new **Raise** effect event type using some of the existing effects (up to 8 of them) that activates when a window that was covered (fully or partly) by other windows is raised (e.g. given the focus).
+* New **Custom effect settings** which allow users to specify unique effect settings for different event types. e.g. you can have a red Fire effect for window opening and a blue Fire effect for window closing. The "Gear" icon is used for this, which now appears beside all effect types for general events, power events, in the application specific list and the random effect list.
+* Improvements to **Aperture Panels**: New **Star Field**, **Nebula** and **Transparent** backdrop options, an Easter Egg (can you spot it?), a more realistic flip animation and I added a command line script you can use to create sound effects using sound files from your copy of Portal 2.
+* Improvement to **Morph** effect: Added a new **Pixelate** style option.
+* Improvement to **Wormhole** effect: The bounce looks more natural.
+* Fix for Layered effects where higher z-order windows were not moving in lock-step during an in-progress animation.
+* Fix some compatibility issues with the upcoming Cinnamon 6.8 release.
+* The button used to add entries to the Application Specific list is now a window picker: click it, then click any window to add its application to the list.
+
+## 1.1.0
+
+* Added a Cinnamon 6.7.6 branch. This version includes the 5 missing Gnome effect (Broken Glass, Matrix, Paint Brush, Snap of Disintegration and TRex Attack). Cinnamon 6.7.6-unstable has the missing API needed to enable these effects, and this 6.7.6 support will automatically be used in Cinnamon 6.8 when it's released later this year.
+* Added three new effects (Aperture Panels, Morph, Wormhole). These effects make use of a new CinnamonBurnMyWindows "Layers" feature that allows effects to manipulate the desktop below the target windows location giving the new effects an additional dimension that was not possible before now.
+* Added a new feature to replace the window scaling process which was used to allow some effects (i.e Doom) to expand outside the bounds of the window it applies to. With this new "Canvas" feature over sized effects can operate without the bugs associated with window scaling. This fixes the Doom effect and removed the need for it's "hack" setting. It also allows many of the 5 (previously missing) Gnome effects to work correctly as well as the 2 of the 3 new effects that use the new "Layers" feature.
+* Some other minor fixes and some changes to improve maintainability.
+
 ## 1.0.4
 
 * Improved the Fire and Mushroom effect settings to be more clean, the custom settings now only show when "custom" is selected in the drop-down list.

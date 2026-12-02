@@ -4,8 +4,21 @@
 const GObject = imports.gi.GObject;
 
 const St = imports.gi.St;
+// Cinnamon 6.8+ deprecates require() in favour of the xlet's own importer (which only exposes
+// top-level var/function names). Older Cinnamon has no getCurrentExtension(), so fall back to
+// require() there - and when loaded outside of Cinnamon (no global), as before.
+const Me = (typeof global !== 'undefined' && imports.ui.extension.getCurrentExtension) ?
+              imports.ui.extension.getCurrentExtension() : null;
+function importLocal(name) {
+   return Me ? Me.imports[name] : require("./" + name);
+}
+
+const Utils    = importLocal("utils");
 const Clutter = imports.gi.Clutter;
 const GLib = imports.gi.GLib;
+
+const EffectBaseModule = importLocal("effect_base");
+const EffectBase = EffectBaseModule.EffectBase;
 
 const UUID = "BlurCinnamon@klangman";
 
@@ -13,11 +26,11 @@ const SHADER_FILENAME = 'monte_carlo_blur.glsl';
 const DEFAULT_PARAMS = {
     radius: 2., iterations: 5, brightness: .6,
     width: 0, height: 0, use_base_pixel: true,
-    prefer_closer_pixels: true
+    prefer_closer_pixels: true, grain: 0
 };
 
 
-const MonteCarloBlurEffect =
+var MonteCarloBlurEffect =
     new GObject.registerClass({
         GTypeName: `MonteCarloBlurEffect_${Math.floor(Math.random() * 100000) + 1}`,
         Properties: {
@@ -75,8 +88,16 @@ const MonteCarloBlurEffect =
                 GObject.ParamFlags.READWRITE,
                 true,
             ),
+            'grain': GObject.ParamSpec.double(
+                `grain`,
+                `Grain`,
+                `Blur grain`,
+                GObject.ParamFlags.READWRITE,
+                0.0, 100.0,
+                0.0,
+            ),
         }
-    }, class MonteCarloBlurEffect extends Clutter.ShaderEffect {
+    }, class MonteCarloBlurEffect extends EffectBase {
         constructor(params) {
             super(params);
 
@@ -115,13 +136,17 @@ const MonteCarloBlurEffect =
             else
                this.prefer_closer_pixels = true;
 
-            // set shader source
-            this._source = this.get_shader_source(SHADER_FILENAME);
-            if (this._source)
-                this.set_shader_source(this._source);
+            if (params && params.grain != undefined )
+               this.grain = params.grain;
+            else
+               this.grain = 0;
 
             const theme_context = St.ThemeContext.get_for_stage(global.stage);
             this.set_uniform_value('radius', parseFloat(this._radius * theme_context.scale_factor - 1e-6));
+        }
+
+        get_effect_source() {
+            return this.get_shader_source(SHADER_FILENAME);
         }
 
         get_shader_source(shader_filename) {
@@ -132,6 +157,23 @@ const MonteCarloBlurEffect =
 
         static get default_params() {
             return DEFAULT_PARAMS;
+        }
+
+        // For dithering: the only pass (see effect_base.js)
+        get passes_after() {
+            return 0;
+        }
+
+        get grain() {
+            return this._grain;
+        }
+
+        set grain(value) {
+            if (this._grain !== value) {
+                this._grain = value;
+
+                EffectBaseModule.updateDither(this);
+            }
         }
 
         get radius() {
@@ -160,6 +202,16 @@ const MonteCarloBlurEffect =
                 this.set_uniform_value('iterations', this._iterations);
                 this.set_enabled(this.radius > 0. && this.iterations > 0);
             }
+        }
+
+        // The furthest distance (in pixels, in any direction) from a pixel that monte_carlo_blur.glsl samples:
+        // the shader offsets each sample by rv.x * dir * (16 * radius), with |rv.x| <= 1 and dir a unit vector.
+        // (this._radius is already the UI radius / 10 here.)
+        get sample_reach() {
+            if (this._radius <= 0 || this._iterations <= 0)
+                return 0;
+            const scale_factor = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+            return 16 * this._radius * scale_factor;
         }
 
         get brightness() {
@@ -222,6 +274,13 @@ const MonteCarloBlurEffect =
             }
         }
 
+        vfunc_pre_paint(paintContext) {
+            if (!super.vfunc_pre_paint(paintContext))
+                return false;
+            Utils.extendOffscreenViewport(paintContext, this.get_actor());
+            return true;
+        }
+
         vfunc_set_actor(actor) {
             if (this._actor_connection_size_id) {
                 let old_actor = this.get_actor();
@@ -250,5 +309,10 @@ const MonteCarloBlurEffect =
             }
 
             super.vfunc_set_actor(actor);
+
+            if (actor) {
+               const scale_factor = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+               this.set_uniform_value('radius', parseFloat(this._radius * scale_factor - 1e-6));
+            }
         }
     });
