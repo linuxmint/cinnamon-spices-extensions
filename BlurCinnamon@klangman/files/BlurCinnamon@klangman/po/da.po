@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
 "extensions/issues\n"
 "POT-Creation-Date: 2026-11-28 12:56-0500\n"
-"PO-Revision-Date: 2026-11-25 16:04+0100\n"
+"PO-Revision-Date: 2026-12-02 08:24+0100\n"
 "Last-Translator: Alan Mortensen <over.tackiness223@passinbox.com>\n"
 "Language-Team: \n"
 "Language: da\n"
@@ -362,8 +362,8 @@ msgid ""
 "BlurCinnamon/graphs/contributors\">contributors</a>\n"
 "<a href=\"https://github.com/klangman/BlurCinnamon\">Github</a> / <a "
 "href=\"https://github.com/klangman/BlurCinnamon/issues/new\">Report an "
-"issue</a> / <a href=\"https://cinnamon-spices.linuxmint.com/extensions/view/"
-"104\">Website</a>\n"
+"issue</a> / <a href=\"https://cinnamon-spices.linuxmint.com/extensions/"
+"view/104\">Website</a>\n"
 "\n"
 "The rounded corners, Gaussian, Monte Carlo and Liquid Glass effects\n"
 "are based on Blur-my-shell code by aunetx and contributors <a href=\"https://"
@@ -838,7 +838,7 @@ msgstr "Mætning"
 #. 6.0->settings-schema.json->windows-inclusion-list->columns->title
 #. 6.0->settings-schema.json->desklets-list->columns->title
 msgid "Grain"
-msgstr ""
+msgstr "Korn"
 
 #. 6.0->settings-schema.json->panel-unique-settings->columns->title
 msgid "Custom CSS"
@@ -895,34 +895,34 @@ msgstr ""
 "hvis enten farvestyrken er større end 0, eller mætningen er mindre end 100."
 
 #. 6.0->settings-schema.json->dim-panel-hover->description
-#, fuzzy
 msgid "Dim the background of hovered panel applets"
-msgstr "Hvilken type baggrundseffekt der skal anvendes"
+msgstr "Dæmp baggrunden, når markøren er over panelprogrammet"
 
 #. 6.0->settings-schema.json->dim-panel-hover->tooltip
 msgid ""
 "Replace the theme's solid highlight shown when the mouse hovers over a panel "
 "applet with a darkened (or tinted) view of the blurred panel background."
 msgstr ""
+"Erstat temaets ensfarvede fremhævning, når musen holdes over et "
+"panelprogram, med en mørkere (eller tonet) version af panelets slørede "
+"baggrund."
 
 #. 6.0->settings-schema.json->dim-panel-hover-opacity->description
-#, fuzzy
 msgid "Hover dimming strength (%)"
-msgstr "Farvestyrke (%)"
+msgstr "Dæmpning (%)"
 
 #. 6.0->settings-schema.json->dim-panel-hover-color->description
 msgid "Hover dimming color"
-msgstr ""
+msgstr "Dæmpningsfarve"
 
 #. 6.0->settings-schema.json->dim-panel-hover-color->tooltip
-#, fuzzy
 msgid ""
 "The color blended over the panel background behind a hovered applet, "
 "weighted by the strength above. Use black to darken, or white to lighten."
 msgstr ""
-"Definerer den farve, der blandes ind i baggrunden baseret på farvestyrken "
-"ovenfor. Brug sort for at dæmpe baggrunden eller en anden farve for en "
-"farveblandingseffekt"
+"Farven der blandes ind i panelets baggrund bag et panelprogram, som markøren "
+"er over. Farven vægtes med dæmpningen ovenfor. Brug sort for at gøre mørkere "
+"eller hvid for at gøre lysere."
 
 #. 6.0->settings-schema.json->opacity->description
 #. 6.0->settings-schema.json->overview-opacity->description
@@ -1171,9 +1171,8 @@ msgstr "Justerer baggrundsbilledets farvemætning fra gråskala til fuld farve."
 #. 6.0->settings-schema.json->tooltips-grain->description
 #. 6.0->settings-schema.json->desklets-grain->description
 #. 6.0->settings-schema.json->osd-grain->description
-#, fuzzy
 msgid "Blur grain"
-msgstr "Sløret Cinnamon"
+msgstr "Kornethed"
 
 #. 6.0->settings-schema.json->grain->tooltip
 #. 6.0->settings-schema.json->overview-grain->tooltip
@@ -1191,6 +1190,10 @@ msgid ""
 "would otherwise show. Raise it if bands still show, for example through a "
 "translucent window, or set it to 0 to turn it off."
 msgstr ""
+"Tilføjer en fin kornethed til sløringen, der skjuler de bånd, som de glatte "
+"farveovergange ellers ville afsløre. Øg værdien, hvis båndene stadig kan "
+"ses, f.eks. gennem et gennemskinneligt vindue, eller sæt den til 0 for at "
+"deaktivere funktionen."
 
 #. 6.0->settings-schema.json->effect-specific-type->options
 #. 6.0->settings-schema.json->overview-blurType->options
