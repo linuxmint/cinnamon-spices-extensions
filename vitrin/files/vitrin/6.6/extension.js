@@ -4,8 +4,10 @@ const Settings = imports.ui.settings;
 const PanelModule = imports.ui.panel;
 const PopupMenu = imports.ui.popupMenu;
 const AppletManager = imports.ui.appletManager;
-const Lib = require('./lib.js');
-const Shaders = require('./shaders.js');
+const Me = imports.ui.extension.getCurrentExtension?.();
+const load = name => Me ? Me.imports[name] : require(`./${name}.js`);
+const Lib = load('lib');
+const Shaders = load('shaders');
 
 const FORWARDED = [Clutter.EventType.BUTTON_PRESS, Clutter.EventType.SCROLL];
 const POSITION_CLASS = ['panel-top', 'panel-bottom', 'panel-left', 'panel-right'];
@@ -99,7 +101,8 @@ function enable() {
     on(global.settings, 'changed::panels-enabled', refresh);
     on(Main.layoutManager, 'monitors-changed', refresh);
     on(Main.themeManager, 'theme-set', loadHighlights);
-    for (const group of [global.window_group, global.bottom_window_group]) {
+    const groups = new Set([global.window_group, global.bottom_window_group, ...backgroundActors().map(actor => actor?.get_parent())]);
+    for (const group of [...groups].filter(Boolean)) {
         on(group, 'actor-added', repopulate);
         on(group, 'actor-removed', () => repopulate());
     }
@@ -266,13 +269,17 @@ function refresh() {
             s.bg.style_class = POSITION_CLASS[panel.panelPosition];
             s.bg.style = `border-radius: ${style.radius}px; box-shadow: 0 1px 6px rgba(0,0,0,${style.shadow});`;
         }
-        panel.actor.set_style(`padding: ${p.top}px ${p.right}px ${p.bottom}px ${p.left}px; background-color: transparent; ` +
-                              'background-image: none; background-gradient-direction: none; border-image: none; ' +
-                              'box-shadow: none; border: none;');
+        const padding = modern(panel) ? '' : `padding: ${p.top}px ${p.right}px ${p.bottom}px ${p.left}px; `;
+        panel.actor.set_style(`${padding}background-color: transparent; background-image: none; ` +
+                              'background-gradient-direction: none; border-image: none; box-shadow: none; border: none;');
+        if (modern(panel))
+            insetBoxes(panel);
         panel._moveResizePanel();
         if (s.scene && !panel.actor.get_transition('x') && !panel.actor.get_transition('y'))
             syncScene(panel, s);
         s.bg.queue_relayout();
+        if (modern(panel))
+            allocate(panel, s);
         if (!adapting(s))
             regions(panel).forEach(box => setLight(panel, box, false, false));
     }
@@ -282,6 +289,33 @@ function refresh() {
     });
     restartTicks();
     soon();
+}
+
+function modern(panel) {
+    return panel instanceof St.Widget;
+}
+
+function insets(panel) {
+    const p = Lib.barPadding(panel.is_vertical, config.gap, config.sideMargin, config.innerPadding);
+    return Object.fromEntries(Object.entries(p).map(([side, value]) => [side, value * global.ui_scale]));
+}
+
+function insetBoxes(panel) {
+    const p = Lib.barPadding(panel.is_vertical, config.gap, config.sideMargin, config.innerPadding);
+    const rtl = !panel.is_vertical && panel.get_direction() === St.TextDirection.RTL;
+    const [first, , last] = rtl ? [...regions(panel)].reverse() : regions(panel);
+    const along = panel.is_vertical ? ['top', 'bottom'] : ['left', 'right'];
+    for (const box of regions(panel)) {
+        const m = { ...p, [along[0]]: box === first ? p[along[0]] : 0, [along[1]]: box === last ? p[along[1]] : 0 };
+        box.set_style(`margin: ${m.top}px ${m.right}px ${m.bottom}px ${m.left}px;`);
+    }
+}
+
+function placeChild(actor, box, flags) {
+    if (flags === undefined)
+        actor.allocate(box);
+    else
+        actor.allocate(box, flags);
 }
 
 function adapting(s) {
@@ -391,9 +425,9 @@ function shownOffset(panel) {
     const m = panel.monitor, a = panel.actor;
     const target = [
         [a.x, m.y],
-        [a.x, m.y + m.height - a.height],
+        [a.x, m.y + m.height - a.get_height()],
         [m.x, a.y],
-        [m.x + m.width - a.width, a.y],
+        [m.x + m.width - a.get_width(), a.y],
     ][panel.panelPosition];
     return [target[0] - a.x, target[1] - a.y];
 }
@@ -423,9 +457,9 @@ function measure(panel, s, [dx, dy] = [0, 0], fade = true) {
     const [ax, ay] = panel.actor.get_transformed_position();
     const x = ax + dx, y = ay + dy;
     const scale = global.ui_scale;
-    const bands = Lib.sampleBands(panel.is_vertical, { x, y, width: panel.actor.width, height: panel.actor.height },
+    const bands = Lib.sampleBands(panel.is_vertical, { x, y, width: panel.actor.get_width(), height: panel.actor.get_height() },
         config.gap, config.innerPadding, scale);
-    const here = { x: ax, y: ay, width: panel.actor.width, height: panel.actor.height };
+    const here = { x: ax, y: ay, width: panel.actor.get_width(), height: panel.actor.get_height() };
     const jobs = regions(panel).filter(box => box.width > 0 && box.height > 0).map(box => {
         const [bx, by] = box.get_transformed_position();
         const region = { x: bx + dx, y: by + dy, width: box.width, height: box.height };
@@ -493,6 +527,8 @@ function attach(panel) {
         createGlass(s);
         const follow = () => {
             s.scene.set_position(-panel.actor.x, -panel.actor.y);
+            if (!panel.actor.get_transition('x') && !panel.actor.get_transition('y'))
+                syncScene(panel, s);
             if (adapting(s))
                 soon();
         };
@@ -511,17 +547,23 @@ function attach(panel) {
         panel.actor.add_style_class_name(highlights.scope);
     if (glass)
         panel.actor.add_style_class_name('vitrin-glass');
-    s.ids.push(panel.actor.connect('allocate', (actor, box, flags) => allocate(panel, s, flags)));
+    if (modern(panel)) {
+        s.boxStyles = regions(panel).map(box => box.get_style());
+        s.ids.push(panel.connect('notify::allocation', () => allocate(panel, s)));
+    } else {
+        s.ids.push(panel.actor.connect('allocate', (actor, box, flags) => allocate(panel, s, flags)));
+    }
     if (config.edgeButtons)
-        s.ids.push(panel.actor.connect('captured-event', (actor, event) => forward(actor, event)));
+        s.ids.push(panel.actor.connect('captured-event', (actor, event) => forward(panel, event)));
 
     const base = () => PanelModule.Panel.prototype._getScaledPanelHeight.call(panel);
     panel._getScaledPanelHeight = () => base() + Lib.extraThickness(config.gap, config.innerPadding, global.ui_scale);
+    const size = modern(panel) ? 'heightForZones' : 'height';
     panel._setPanelHeight = () => {
         const height = base();
-        if (height === panel.height)
+        if (height === panel[size])
             return;
-        panel.height = height;
+        panel[size] = height;
         panel._onPanelZoneSizesChanged();
         panel.emit('size-changed', height);
     };
@@ -573,6 +615,8 @@ function detach(s, panel) {
     if (highlights)
         panel.actor.remove_style_class_name(highlights.scope);
     panel.actor.set_style(s.orig);
+    if (s.boxStyles)
+        regions(panel).forEach((box, i) => box.set_style(s.boxStyles[i]));
     delete panel._getScaledPanelHeight;
     delete panel._setPanelHeight;
     delete panel._queueShowHidePanel;
@@ -586,15 +630,15 @@ function allocate(panel, s, flags) {
     const box = Lib.barBox(panel.is_vertical, width, height, config.gap, config.sideMargin, scale);
     if (s.effects) {
         setGlass(s, width, height, { x: box.x1, y: box.y1 }, panelStyle());
-        s.bg.allocate(new Clutter.ActorBox({ x1: 0, y1: 0, x2: width, y2: height }), flags);
+        placeChild(s.bg, new Clutter.ActorBox({ x1: 0, y1: 0, x2: width, y2: height }), flags);
     } else {
-        s.bg.allocate(new Clutter.ActorBox(box), flags);
+        placeChild(s.bg, new Clutter.ActorBox(box), flags);
     }
 }
 
 function panelOf(menu) {
-    const actor = menu.getPanel();
-    return [...panels.keys()].find(panel => panel.actor === actor && !panel._destroyed && !panels.get(panel).detached);
+    const found = menu.getPanel();
+    return [...panels.keys()].find(panel => (panel === found || panel.actor === found) && !panel._destroyed && !panels.get(panel).detached);
 }
 
 function isHome(menu) {
@@ -687,7 +731,7 @@ function slideIn(ms) {
     const panel = panelOf(ms.menu);
     const monitor = Main.layoutManager.findMonitorForActor(ms.menu.sourceActor);
     const rect = { x: actor.x, y: actor.y, width: actor.width, height: actor.height };
-    const edge = Lib.slideEdge(panel.panelPosition, monitor, { width: panel.actor.width, height: panel.actor.height },
+    const edge = Lib.slideEdge(panel.panelPosition, monitor, { width: panel.actor.get_width(), height: panel.actor.get_height() },
         config.gap * global.ui_scale);
     actor.remove_transition(axis.replace('_', '-'));
     ms.slideUpdate = () => {
@@ -754,15 +798,18 @@ function allocateMenu(ms, box, flags) {
         const [left, top, right, bottom] = [St.Side.LEFT, St.Side.TOP, St.Side.RIGHT, St.Side.BOTTOM].map(inset);
         const width = box.get_width() + left + right, height = box.get_height() + top + bottom;
         setGlass(ms, width, height, { x: 0, y: 0 }, { ...menuStyle(), shadow: 0 });
-        ms.bg.allocate(new Clutter.ActorBox({ x1: -left, y1: -top, x2: box.get_width() + right, y2: box.get_height() + bottom }), flags);
+        placeChild(ms.bg, new Clutter.ActorBox({ x1: -left, y1: -top, x2: box.get_width() + right, y2: box.get_height() + bottom }), flags);
     }
     if (ms.previews)
         roundPreviews(ms);
 }
 
 function previews(ms) {
-    return ms.previews ? ms.menu.box.get_children().flatMap(item => item.get_children())
-        .filter(child => child.has_style_class_name?.('thumbnail')) : [];
+    const found = [];
+    const walk = actor => actor.has_style_class_name?.('thumbnail') ? found.push(actor) : actor.get_children().forEach(walk);
+    if (ms.previews)
+        walk(ms.menu.box);
+    return found;
 }
 
 function roundPreviews(ms) {
@@ -817,10 +864,15 @@ function openedMenu(ms) {
     });
 }
 
+function backgroundActors() {
+    return global.get_background_actors?.() ?? [global.background_actor];
+}
+
 function backdropActors() {
-    return (global.window_group?.get_children() ?? []).flatMap(actor =>
-        actor === global.bottom_window_group ? actor.get_children() : [actor])
-        .filter(actor => actor === global.background_actor || actor instanceof Meta.WindowActor);
+    const backgrounds = backgroundActors();
+    const backdrop = actor => backgrounds.includes(actor) || actor instanceof Meta.WindowActor;
+    return (global.window_group?.get_children() ?? []).flatMap(actor => backdrop(actor) ? [actor] : actor.get_children())
+        .filter(backdrop);
 }
 
 function populate(scene) {
@@ -845,19 +897,13 @@ function populate(scene) {
     });
 }
 
-function forward(actor, event) {
+function forward(panel, event) {
+    const actor = panel.actor;
     const type = event.type();
     if (event.get_source() !== actor || !FORWARDED.includes(type))
         return Clutter.EVENT_PROPAGATE;
-    const node = actor.get_theme_node();
     const [x, y] = actor.get_transformed_position();
-    const padding = {
-        top: node.get_padding(St.Side.TOP),
-        right: node.get_padding(St.Side.RIGHT),
-        bottom: node.get_padding(St.Side.BOTTOM),
-        left: node.get_padding(St.Side.LEFT),
-    };
-    const [cx, cy] = Lib.clampToContent(...event.get_coords(), { x, y, width: actor.width, height: actor.height }, padding);
+    const [cx, cy] = Lib.clampToContent(...event.get_coords(), { x, y, width: actor.get_width(), height: actor.get_height() }, insets(panel));
     const target = global.stage.get_actor_at_pos(Clutter.PickMode.REACTIVE, cx, cy);
     if (!target || target === actor || !actor.contains(target))
         return Clutter.EVENT_PROPAGATE;

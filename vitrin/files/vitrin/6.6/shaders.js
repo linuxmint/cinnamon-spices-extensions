@@ -1,5 +1,4 @@
-module.exports = {
-    glass: `
+var glass = `
 uniform sampler2D tex;
 uniform float width;
 uniform float height;
@@ -97,8 +96,8 @@ void effect_main() {
     float alpha = cover + (1.0 - cover) * shade;
     cogl_color_out = vec4(col * cover / max(alpha, 1e-4), alpha * cogl_color_in.a);
 }
-`,
-    blur: `
+`;
+var blur = `
 uniform sampler2D tex;
 uniform float tex_width;
 uniform float tex_height;
@@ -120,8 +119,8 @@ void effect_main() {
     }
     cogl_color_out = vec4(sum / total, 1.0);
 }
-`,
-    round: `
+`;
+var round = `
 uniform sampler2D tex;
 uniform float width;
 uniform float height;
@@ -142,5 +141,4 @@ void effect_main() {
     float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
     cogl_color_out = texture2D(tex, cogl_tex_coord_in[0].xy) * cogl_color_in * clamp(0.5 - d, 0.0, 1.0);
 }
-`,
-};
+`;

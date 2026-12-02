@@ -219,9 +219,9 @@ function slideClip(position, rect, edge, offset) {
     }
 }
 
-const STYLE_KEYS = ['background', 'radius', 'blur', 'refraction', 'lens-width', 'fringe', 'highlight', 'frost', 'vibrancy',
+var STYLE_KEYS = ['background', 'radius', 'blur', 'refraction', 'lens-width', 'fringe', 'highlight', 'frost', 'vibrancy',
     'shadow', 'adapt-glyphs', 'glyph-shadow', 'highlight-radius', 'highlight-color'];
-const MENU_STYLE_KEYS = STYLE_KEYS.filter(key => key !== 'highlight-radius');
+var MENU_STYLE_KEYS = STYLE_KEYS.filter(key => key !== 'highlight-radius');
 
 function camel(key) {
     return key.replace(/-./g, m => m[1].toUpperCase());
@@ -247,9 +247,3 @@ function glassUniforms(width, height, inset, style, scale) {
         shadow: style.shadow,
     };
 }
-
-module.exports = {
-    barPadding, extraThickness, barBox, clampToContent, dodge, glassUniforms,
-    highlightCss, luminance, isLight, sampleBands, samplePoints, isGlyphIcon, outside,
-    STYLE_KEYS, MENU_STYLE_KEYS, camel, styleFor, menuPadding, menuCss, clampRect, slideEdge, slideStart, slideClip,
-};

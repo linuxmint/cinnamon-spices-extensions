@@ -5,6 +5,7 @@
     "version": "1.0.0",
     "url": "https://github.com/martoney/vitrin",
     "cinnamon-version": [
-        "6.6"
+        "6.6",
+        "6.8"
     ]
 }
