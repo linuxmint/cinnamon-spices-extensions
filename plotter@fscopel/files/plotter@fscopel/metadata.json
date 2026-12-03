@@ -2,7 +2,7 @@
     "uuid": "plotter@fscopel",
     "name": "Plotter",
     "description": "Snap windows into zones: hold Shift while dragging a window to drop it into a zone of your layout. Includes a visual layout editor.",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "cinnamon-version": [
         "6.0",
         "6.2",

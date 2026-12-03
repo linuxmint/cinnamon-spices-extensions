@@ -85,7 +85,18 @@
         "max": 64,
         "step": 1,
         "units": "pixels",
-        "description": "Gap around and between zones"
+        "description": "Horizontal gap",
+        "tooltip": "Space at the left and right screen edges and between zones that sit side by side."
+    },
+    "vertical-gap": {
+        "type": "spinbutton",
+        "default": 8,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "pixels",
+        "description": "Vertical gap",
+        "tooltip": "Space above and below snapped windows: at the top and bottom screen edges and between stacked zones. Set it to 0 to use the full height."
     },
     "show-numbers": {
         "type": "switch",

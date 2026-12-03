@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plotter@fscopel\n"
 "Report-Msgid-Bugs-To: https://github.com/fscopel/plotter/issues\n"
-"POT-Creation-Date: 2026-11-30 11:22-0800\n"
+"POT-Creation-Date: 2026-12-03 09:12-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -50,40 +50,40 @@ msgstr ""
 msgid "Plotter: skipped a layout"
 msgstr ""
 
-#: extension.js:563
+#: extension.js:564
 msgid "Plotter: could not open the layouts file"
 msgstr ""
 
-#: extension.js:589
+#: extension.js:590
 msgid "New layout"
 msgstr ""
 
-#: extension.js:595 extension.js:596
+#: extension.js:596 extension.js:597
 msgid "Save"
 msgstr ""
 
-#: extension.js:595
+#: extension.js:596
 msgid "Save as new"
 msgstr ""
 
-#: extension.js:596
+#: extension.js:597
 msgid "Save as my layout"
 msgstr ""
 
-#: extension.js:603
+#: extension.js:604
 #, javascript-format
 msgid "%s (custom)"
 msgstr ""
 
-#: extension.js:614
+#: extension.js:615
 msgid "Plotter: could not open the layout editor"
 msgstr ""
 
-#: extension.js:687
+#: extension.js:688
 msgid "Plotter"
 msgstr ""
 
-#: extension.js:687
+#: extension.js:688
 msgid ""
 "The monitor setup changed, so the layout editor was closed without saving."
 msgstr ""
@@ -255,6 +255,7 @@ msgstr ""
 
 #. settings-schema.json->edge-span->units
 #. settings-schema.json->gap->units
+#. settings-schema.json->vertical-gap->units
 msgid "pixels"
 msgstr ""
 
@@ -279,7 +280,23 @@ msgid "Highlighted zone colour"
 msgstr ""
 
 #. settings-schema.json->gap->description
-msgid "Gap around and between zones"
+msgid "Horizontal gap"
+msgstr ""
+
+#. settings-schema.json->gap->tooltip
+msgid ""
+"Space at the left and right screen edges and between zones that sit side by "
+"side."
+msgstr ""
+
+#. settings-schema.json->vertical-gap->description
+msgid "Vertical gap"
+msgstr ""
+
+#. settings-schema.json->vertical-gap->tooltip
+msgid ""
+"Space above and below snapped windows: at the top and bottom screen edges "
+"and between stacked zones. Set it to 0 to use the full height."
 msgstr ""
 
 #. settings-schema.json->show-numbers->description

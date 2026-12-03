@@ -291,13 +291,13 @@ function formatLayoutsFile(data) {
 
 // Zone rectangles in pixels for one monitor. Insetting the work area by half
 // a gap, then each zone by half a gap, gives an even gap at the screen edges
-// and between zones.
-function computeZones(layout, monitorIndex, gap) {
+// and between zones. gapX is used left/right, gapY above/below.
+function computeZones(layout, monitorIndex, gapX, gapY = gapX) {
     const ws = global.workspace_manager.get_active_workspace();
     const wa = ws.get_work_area_for_monitor(monitorIndex);
-    const half = gap / 2;
-    const ax = wa.x + half, ay = wa.y + half;
-    const aw = wa.width - gap, ah = wa.height - gap;
+    const halfX = gapX / 2, halfY = gapY / 2;
+    const ax = wa.x + halfX, ay = wa.y + halfY;
+    const aw = wa.width - gapX, ah = wa.height - gapY;
 
     return layout.zones.map(z => {
         const x0 = Math.round(ax + z.x * aw);
@@ -305,10 +305,10 @@ function computeZones(layout, monitorIndex, gap) {
         const x1 = Math.round(ax + (z.x + z.w) * aw);
         const y1 = Math.round(ay + (z.y + z.h) * ah);
         return {
-            x: Math.round(x0 + half),
-            y: Math.round(y0 + half),
-            width: Math.max(1, x1 - x0 - gap),
-            height: Math.max(1, y1 - y0 - gap),
+            x: Math.round(x0 + halfX),
+            y: Math.round(y0 + halfY),
+            width: Math.max(1, x1 - x0 - gapX),
+            height: Math.max(1, y1 - y0 - gapY),
         };
     });
 }
@@ -510,6 +510,7 @@ class Plotter {
         this.settings.bind('zone-color', 'zoneColor');
         this.settings.bind('highlight-color', 'highlightColor');
         this.settings.bind('gap', 'gap');
+        this.settings.bind('vertical-gap', 'verticalGap');
         this.settings.bind('edge-span', 'edgeSpan');
         this.settings.bind('restore-size', 'restoreSize');
         this.settings.bind('show-numbers', 'showNumbers');
@@ -742,7 +743,7 @@ class Plotter {
         const title = Main.layoutManager.monitors.length > 1
             ? `${layout.name}\n${this._monitorKey(monitorIndex)}`
             : layout.name;
-        this._preview = new ZoneOverlay(computeZones(layout, monitorIndex, this.gap),
+        this._preview = new ZoneOverlay(computeZones(layout, monitorIndex, this.gap, this.verticalGap),
             monitorIndex, this._overlayOptions({ title }));
         this._previewId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, PREVIEW_MS, () => {
             this._previewId = 0;
@@ -954,7 +955,7 @@ class Plotter {
 
         if (!this._overlay || this._overlay.monitorIndex !== monitorIndex) {
             this._destroyOverlay();
-            this._overlay = new ZoneOverlay(computeZones(layout, monitorIndex, this.gap),
+            this._overlay = new ZoneOverlay(computeZones(layout, monitorIndex, this.gap, this.verticalGap),
                 monitorIndex, this._overlayOptions());
             // Keep the invisible grab actor on top so it still gets events.
             if (this._grabActor)
