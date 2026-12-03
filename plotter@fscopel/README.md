@@ -27,7 +27,7 @@ The primary monitor uses the layout picked in the settings. Give another monitor
 layout by switching layouts or opening the editor with the mouse on that monitor.
 
 ## Settings
-Layout, hotkeys, zone and highlight colours, gap size, zone numbers, how close to a zone
+Layout, hotkeys, zone and highlight colours, horizontal and vertical gaps, zone numbers, how close to a zone
 line spanning starts, and whether to restore window sizes.
 
 ## Note
