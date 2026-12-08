@@ -1,17 +1,78 @@
 # Enhanced Cinnamon Panel
 
-A customizable raised window list that places running applications above the native bottom panel. Five styles (Classic, Raised, Floating, Minimal and Manila Folder) and 37 preferences control appearance, spacing and alignment. Manila Folder tabs stack by recent use without rearranging button positions.
+Enhanced Cinnamon Panel provides a customizable raised
+taskbar above the native bottom panel, separating running
+applications from pinned launchers and other panel applets.
+
+## Features
+
+- Five appearance styles: Classic, Raised, Floating,
+  Minimal and Manila Folder.
+- 37 configurable preferences.
+- Customizable colors, sizing, spacing and alignment.
+- Automatic or always-visible taskbar.
+- Manila Folder tabs stack by recent use without
+  rearranging button positions.
+- Reversible native window-list integration.
+- Automatic runtime suspension during Panel Edit Mode.
 
 ## Compatibility
 
-Targets Cinnamon 6.6. The original v0.2.5 was tested on Linux Mint 22.3, Cinnamon 6.6.9, X11, one monitor and one always-visible bottom panel. A native Window List or Grouped Window List must be configured. Wayland, multiple monitors and auto-hide panels are not supported. Private Cinnamon interfaces are used. Version 0.2.6 fully suspends its runtime during native Panel Edit Mode and resumes afterward. Live drag-and-drop verification is pending.
+Tested on Linux Mint 22.3 with Cinnamon 6.6.9 under X11,
+using one monitor and one always-visible bottom panel.
+
+A native Window List or Grouped Window List applet must
+be configured.
+
+Wayland, multiple monitors and auto-hide panels are not
+currently supported.
+
+The extension uses some private Cinnamon interfaces.
 
 ## Usage
 
-Enable the extension in Cinnamon System Settings > Extensions. Open its configuration there or through Enhanced Panel Settings in the bottom panel context menu. The default style is Manila Folder, with Hide when empty visibility. The native window list is temporarily hidden while the enhanced row is visible. Disable the extension before editing native pinned applications. If native components do not return after disabling, save work and log out and back in.
+Enable Enhanced Cinnamon Panel through Cinnamon System
+Settings > Extensions.
 
-Existing installations using the same UUID should not be installed alongside this variant. Back up preferences before changing distribution channels; older schemas may lose values under Cinnamon native migration. This variant does not directly edit settings files.
+Open its configuration through Extensions or the
+Enhanced Panel Settings entry in the bottom panel
+context menu.
 
-## Development and license
+The default appearance is Manila Folder, with Hide when
+empty visibility.
 
-Human-directed, extensively AI-assisted development. No telemetry or runtime AI dependency. GPL-2.0-or-later for material the project has rights to license. See the accompanying provenance record for attribution and licensing qualifications. This is a review candidate, not an approved Spice.
+The native window list is temporarily hidden while the
+enhanced taskbar is visible.
+
+During native Panel Edit Mode, the extension temporarily
+suspends its runtime and restores native panel behavior.
+Normal operation resumes after Panel Edit Mode ends.
+
+If native components do not return after disabling the
+extension, save your work and log out and back in.
+
+## Existing installations
+
+Do not install multiple distributions of this extension
+using the same UUID.
+
+Back up existing preferences before changing distribution
+channels. Older settings schemas may lose values during
+Cinnamon's native migration process.
+
+This extension uses Cinnamon's native settings interface
+and does not directly modify Cinnamon's JSON settings files.
+
+## Development and licensing
+
+Enhanced Cinnamon Panel was independently developed
+through human-directed, extensively AI-assisted
+development sessions using ChatGPT.
+
+No telemetry, advertising or runtime AI dependency.
+
+- Maintainer: nowhereman8682
+- License: GPL-2.0-or-later
+
+See the accompanying LICENSE and PROVENANCE.md files for
+licensing and attribution information.
