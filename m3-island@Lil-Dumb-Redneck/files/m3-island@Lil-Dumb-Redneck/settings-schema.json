@@ -1,0 +1,372 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": [
+            "look-page",
+            "place-page",
+            "closed-page",
+            "pages-page",
+            "weather-page",
+            "shot-page"
+        ],
+        "look-page": {
+            "type": "page",
+            "title": "Look",
+            "sections": [
+                "look-sec"
+            ]
+        },
+        "look-sec": {
+            "type": "section",
+            "title": "Appearance",
+            "keys": [
+                "shape",
+                "pill-len",
+                "open-size",
+                "island-color",
+                "bg-color",
+                "accent-mode",
+                "accent-color",
+                "scale"
+            ]
+        },
+        "place-page": {
+            "type": "page",
+            "title": "Placement",
+            "sections": [
+                "place-sec"
+            ]
+        },
+        "place-sec": {
+            "type": "section",
+            "title": "Where it sits",
+            "keys": [
+                "position",
+                "top-gap",
+                "dodge",
+                "fullscreen"
+            ]
+        },
+        "closed-page": {
+            "type": "page",
+            "title": "Closed",
+            "sections": [
+                "closed-sec"
+            ]
+        },
+        "closed-sec": {
+            "type": "section",
+            "title": "When it's closed",
+            "keys": [
+                "slot-left",
+                "slot-right",
+                "show-lang",
+                "show-count",
+                "badge-accent",
+                "time-format",
+                "open-delay",
+                "show-chip"
+            ]
+        },
+        "pages-page": {
+            "type": "page",
+            "title": "Pages",
+            "sections": [
+                "pages-sec"
+            ]
+        },
+        "pages-sec": {
+            "type": "section",
+            "title": "Pages to flip through (scroll the open island)",
+            "keys": [
+                "page-music",
+                "page-weather",
+                "page-sensors",
+                "page-clock",
+                "page-timer",
+                "page-calendar",
+                "page-system",
+                "page-clip",
+                "page-notif"
+            ]
+        },
+        "weather-page": {
+            "type": "page",
+            "title": "Weather",
+            "sections": [
+                "weather-sec"
+            ]
+        },
+        "weather-sec": {
+            "type": "section",
+            "title": "Weather (uses the M3 Mint Dock's when it's running)",
+            "keys": [
+                "weather-location",
+                "weather-unit"
+            ]
+        },
+        "shot-page": {
+            "type": "page",
+            "title": "Screenshots",
+            "sections": [
+                "shot-sec"
+            ]
+        },
+        "shot-sec": {
+            "type": "section",
+            "title": "Screenshots (from the System page)",
+            "keys": [
+                "shot-dir",
+                "shot-clip",
+                "shot-cursor"
+            ]
+        }
+    },
+    "shape": {
+        "type": "combobox",
+        "default": "pill",
+        "description": "Shape",
+        "options": {
+            "Floating pill": "pill",
+            "Notch (attached to the top edge)": "notch"
+        }
+    },
+    "island-color": {
+        "type": "combobox",
+        "default": "black",
+        "description": "Island colour",
+        "options": {
+            "Black": "black",
+            "White": "white",
+            "Same as the M3 Mint Dock": "dock",
+            "Custom": "custom"
+        }
+    },
+    "bg-color": {
+        "type": "colorchooser",
+        "default": "rgb(0,0,0)",
+        "description": "Custom island colour"
+    },
+    "accent-mode": {
+        "type": "combobox",
+        "default": "theme",
+        "description": "Accent colour (page dots, bars, highlights)",
+        "options": {
+            "Follow the theme (M3 Mint Dock, or your Mint colour)": "theme",
+            "Custom": "custom"
+        }
+    },
+    "accent-color": {
+        "type": "colorchooser",
+        "default": "rgb(138,180,248)",
+        "description": "Custom accent colour"
+    },
+    "scale": {
+        "type": "scale",
+        "default": 1.0,
+        "min": 0.8,
+        "max": 1.6,
+        "step": 0.05,
+        "description": "Size"
+    },
+    "position": {
+        "type": "scale",
+        "default": 50,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "description": "Position, left to right (50 = centred)"
+    },
+    "top-gap": {
+        "type": "spinbutton",
+        "default": 8,
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "units": "px",
+        "description": "Gap above the floating pill (not used by the notch)"
+    },
+    "dodge": {
+        "type": "switch",
+        "default": false,
+        "description": "Slide away when a window touches it (maximized windows too)"
+    },
+    "fullscreen": {
+        "type": "switch",
+        "default": false,
+        "description": "Show over full-screen and maximized apps"
+    },
+    "slot-left": {
+        "type": "combobox",
+        "default": "lang",
+        "description": "Left of the clock",
+        "options": {
+            "Keyboard language": "lang",
+            "Notifications (bell and count)": "bell",
+            "Mail (envelope and unread count)": "mail",
+            "On-screen keyboard": "osk",
+            "Screenshot: select an area": "shot-area",
+            "Screenshot: all screens": "shot-all",
+            "Screenshot: screen 1": "shot-1",
+            "Screenshot: screen 2": "shot-2",
+            "Screenshot: screen 3": "shot-3",
+            "Nothing": "none"
+        }
+    },
+    "slot-right": {
+        "type": "combobox",
+        "default": "bell",
+        "description": "Right of the clock",
+        "tooltip": "Screens are numbered left to right, like the screenshot buttons on the System page.",
+        "options": {
+            "Keyboard language": "lang",
+            "Notifications (bell and count)": "bell",
+            "Mail (envelope and unread count)": "mail",
+            "On-screen keyboard": "osk",
+            "Screenshot: select an area": "shot-area",
+            "Screenshot: all screens": "shot-all",
+            "Screenshot: screen 1": "shot-1",
+            "Screenshot: screen 2": "shot-2",
+            "Screenshot: screen 3": "shot-3",
+            "Nothing": "none"
+        }
+    },
+    "show-lang": {
+        "type": "switch",
+        "default": true,
+        "description": "Show the keyboard language when it's picked above (click it to switch layouts)"
+    },
+    "show-count": {
+        "type": "switch",
+        "default": true,
+        "description": "Show the count bubbles (notifications and mail)"
+    },
+    "time-format": {
+        "type": "combobox",
+        "default": "12",
+        "description": "Clock",
+        "options": {
+            "12-hour": "12",
+            "24-hour": "24",
+            "Same as the system": "system"
+        }
+    },
+    "open-delay": {
+        "type": "spinbutton",
+        "default": 120,
+        "min": 0,
+        "max": 1000,
+        "step": 10,
+        "units": "ms",
+        "description": "Hover delay before it opens"
+    },
+    "show-chip": {
+        "type": "switch",
+        "default": true,
+        "description": "Show a running timer or a set alarm beside the closed island"
+    },
+    "page-music": {
+        "type": "switch",
+        "default": true,
+        "description": "Music"
+    },
+    "page-weather": {
+        "type": "switch",
+        "default": true,
+        "description": "Weather"
+    },
+    "page-sensors": {
+        "type": "switch",
+        "default": true,
+        "description": "Microphone, camera and VPN"
+    },
+    "page-clock": {
+        "type": "switch",
+        "default": true,
+        "description": "Timer and alarm"
+    },
+    "page-timer": {
+        "type": "switch",
+        "default": true,
+        "description": "Gemini desklet timer (only while one is set)"
+    },
+    "page-calendar": {
+        "type": "switch",
+        "default": true,
+        "description": "Calendar"
+    },
+    "page-system": {
+        "type": "switch",
+        "default": true,
+        "description": "System and temperatures"
+    },
+    "page-clip": {
+        "type": "switch",
+        "default": true,
+        "description": "Clipboard and on-screen keyboard"
+    },
+    "page-notif": {
+        "type": "switch",
+        "default": true,
+        "description": "Notifications"
+    },
+    "weather-location": {
+        "type": "entry",
+        "default": "",
+        "description": "Location (leave empty to find it automatically)"
+    },
+    "weather-unit": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Units",
+        "options": {
+            "Automatic": "auto",
+            "Celsius": "c",
+            "Fahrenheit": "f"
+        }
+    },
+    "timer-state": {
+        "type": "generic",
+        "default": {}
+    },
+    "alarm-state": {
+        "type": "generic",
+        "default": {}
+    },
+    "open-size": {
+        "type": "scale",
+        "default": 410,
+        "min": 360,
+        "max": 640,
+        "step": 10,
+        "description": "Width when open (px)"
+    },
+    "shot-dir": {
+        "type": "entry",
+        "default": "",
+        "description": "Save screenshots to (empty = Pictures/Screenshots)"
+    },
+    "shot-clip": {
+        "type": "switch",
+        "default": true,
+        "description": "Also copy screenshots to the clipboard"
+    },
+    "shot-cursor": {
+        "type": "switch",
+        "default": false,
+        "description": "Include the mouse pointer"
+    },
+    "badge-accent": {
+        "type": "switch",
+        "default": false,
+        "description": "Notification count bubble in the accent colour"
+    },
+    "pill-len": {
+        "type": "scale",
+        "default": 42,
+        "min": 0,
+        "max": 300,
+        "step": 2,
+        "description": "Length of the closed pill / notch (0 = tight around the clock)"
+    }
+}

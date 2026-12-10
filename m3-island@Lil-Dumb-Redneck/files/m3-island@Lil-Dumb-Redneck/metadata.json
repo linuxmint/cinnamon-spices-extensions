@@ -1,0 +1,16 @@
+{
+    "uuid": "m3-island@Lil-Dumb-Redneck",
+    "name": "M3 Island",
+    "description": "A dynamic-island style header for Cinnamon: a small pill or notch with the keyboard language, clock and notification count that opens on hover. Scroll through music, microphone / camera / VPN, a Gemini timer, calendar, system temperatures, clipboard and notifications.",
+    "version": "1.23.3",
+    "cinnamon-version": [
+        "5.4",
+        "5.6",
+        "5.8",
+        "6.0",
+        "6.2",
+        "6.4",
+        "6.6"
+    ],
+    "max-instances": 1
+}
