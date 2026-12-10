@@ -358,6 +358,20 @@ function buildSystemActions() {
             run: () => getSession().ShutdownRemote(),
         },
         {
+            id: "restart",
+            name: _("Restart"),
+            keywords: normalize(_("reboot reset")),
+            iconName: "xsi-reboot-symbolic",
+            run: () => Util.spawn(["/bin/bash", "-c", "cinnamon-session-quit --reboot"]),
+        },
+        {
+            id: "suspend",
+            name: _("Suspend"),
+            keywords: normalize(_("sleep standby stand by")),
+            iconName: "gnome-session-suspend",
+            run: () => Util.spawn(["/bin/bash", "-c", "cinnamon-screensaver-command -l && systemctl suspend"]),
+        },
+        {
             id: "settings",
             name: _("Open Settings"),
             keywords: normalize(_("preferences control panel")),
