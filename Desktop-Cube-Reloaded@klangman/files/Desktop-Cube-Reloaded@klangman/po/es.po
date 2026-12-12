@@ -832,7 +832,6 @@ msgstr ""
 "función opera sobre ventanas en pantalla completa."
 
 #. 6.0->settings-schema.json->about-text->description
-#, fuzzy
 msgid ""
 "\n"
 "<b>Your workspaces, on a cube</b>\n"
@@ -866,6 +865,6 @@ msgstr ""
 "<a href=\"https://github.com/sponsors/Schneegans\">Patrocinadores de GitHub</"
 "a>)\n"
 "\n"
-"El icono es una versión ligeramente modificada del icono de Desktop Cube de "
-"Simon Schneegans, con licencia <a href=\"https://creativecommons.org/"
-"licenses/by/4.0/\">CC BY 4.0</a>"
+"El icono se basa en el icono de Desktop Cube de Simon Schneegans, con "
+"licencia <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</"
+"a>"
