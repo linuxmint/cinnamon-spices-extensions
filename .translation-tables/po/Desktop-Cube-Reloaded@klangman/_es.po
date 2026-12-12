@@ -1,0 +1,26 @@
+# DESKTOP CUBE RELOADED
+# This file is put in the public domain.
+# klangman, 2026
+#
+msgid ""
+msgstr ""
+
+#. 6.0->settings-schema.json->about-text->description
+msgid ""
+"\n"
+"<b>Your workspaces, on a cube</b>\n"
+"Version: ext-version\n"
+"\n"
+"Developed by: Kevin Langman\n"
+"<a href=\"https://github.com/klangman/Desktop-Cube-Reloaded\">Github</a> / "
+"<a href=\"https://github.com/klangman/Desktop-Cube-Reloaded/issues/"
+"new\">Report an issue</a>\n"
+"\n"
+"A port of the GNOME Shell extension <a href=\"https://github.com/Schneegans/"
+"Desktop-Cube\">Desktop Cube</a>\n"
+"by Simon Schneegans (<a href=\"https://ko-fi.com/schneegans\">Ko-fi</a> / <a "
+"href=\"https://github.com/sponsors/Schneegans\">GitHub Sponsors</a>)\n"
+"\n"
+"The icon is based on Simon Schneegans' Desktop Cube icon, licensed under <a "
+"href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>"
+msgstr ""
