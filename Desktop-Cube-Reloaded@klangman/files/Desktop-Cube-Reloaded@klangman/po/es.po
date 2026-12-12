@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Desktop-Cube-Reloaded@klangman 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
 "extensions/issues\n"
-"POT-Creation-Date: 2026-11-22 13:56-0500\n"
+"POT-Creation-Date: 2026-11-22 15:51-0500\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -92,11 +92,11 @@ msgstr "Bienvenido a Desktop Cube Reloaded"
 msgid "Open Desktop Cube Reloaded Settings"
 msgstr "Abrir la configuración de Desktop Cube Reloaded"
 
-#. 6.0/extension.js:2179
+#. 6.0/extension.js:2188
 msgid "Desktop Cube Reloaded: the panorama is ready"
 msgstr "Desktop Cube Reloaded: la imagen panorámica ya está lista"
 
-#. 6.0/extension.js:2180
+#. 6.0/extension.js:2189
 #, javascript-format
 msgid ""
 "\"%s\" has been loaded and will be shown around the cube the next time it "
@@ -104,11 +104,11 @@ msgid ""
 msgstr ""
 "Se ha cargado '%s' y se mostrará alrededor del cubo la próxima vez que gire."
 
-#. 6.0/extension.js:2191
+#. 6.0/extension.js:2200
 msgid "Desktop Cube Reloaded: the panorama could not be loaded"
 msgstr "Desktop Cube Reloaded: no se ha podido cargar la imagen panorámica"
 
-#. 6.0/extension.js:2192 6.0/extension.js:2701
+#. 6.0/extension.js:2201 6.0/extension.js:2710
 #, javascript-format
 msgid ""
 "\"%s\" could not be read as an image. Use a JPEG or PNG file. The cube is "
@@ -117,11 +117,11 @@ msgstr ""
 "No se ha podido leer '%s' como imagen. Utiliza un archivo JPEG o PNG. Por "
 "ahora, el cubo se muestra sobre fondo negro."
 
-#. 6.0/extension.js:2278
+#. 6.0/extension.js:2287
 msgid "Desktop Cube Reloaded: the panorama has an unusual shape"
 msgstr "Desktop Cube Reloaded: la imagen panorámica tiene una forma inusual"
 
-#. 6.0/extension.js:2279
+#. 6.0/extension.js:2288
 #, javascript-format
 msgid ""
 "\"%s\" is %d × %d pixels. A 360° panorama should be twice as wide as it is "
@@ -130,11 +130,11 @@ msgstr ""
 "'%s' mide %d × %d píxeles. Una panorámica de 360° debe tener el doble de "
 "ancho que de alto; de lo contrario, se verá estirada."
 
-#. 6.0/extension.js:2682
+#. 6.0/extension.js:2691
 msgid "Desktop Cube Reloaded: the background image is ready"
 msgstr "Desktop Cube Reloaded: la imagen de fondo ya está lista"
 
-#. 6.0/extension.js:2683
+#. 6.0/extension.js:2692
 #, javascript-format
 msgid ""
 "\"%s\" has been loaded and will be shown behind the cube the next time it "
@@ -143,7 +143,7 @@ msgstr ""
 "Se ha cargado \"%s\" y aparecerá detrás del cubo la próxima vez que este "
 "gire."
 
-#. 6.0/extension.js:2700
+#. 6.0/extension.js:2709
 msgid "Desktop Cube Reloaded: the background image could not be loaded"
 msgstr "Desktop Cube Reloaded: no se ha podido cargar la imagen de fondo"
 
@@ -832,6 +832,7 @@ msgstr ""
 "función opera sobre ventanas en pantalla completa."
 
 #. 6.0->settings-schema.json->about-text->description
+#, fuzzy
 msgid ""
 "\n"
 "<b>Your workspaces, on a cube</b>\n"
@@ -847,9 +848,8 @@ msgid ""
 "by Simon Schneegans (<a href=\"https://ko-fi.com/schneegans\">Ko-fi</a> / <a "
 "href=\"https://github.com/sponsors/Schneegans\">GitHub Sponsors</a>)\n"
 "\n"
-"The icon is a slightly modified version of Simon Schneegans' Desktop Cube "
-"icon, licensed under <a href=\"https://creativecommons.org/licenses/by/"
-"4.0/\">CC BY 4.0</a>"
+"The icon is based on Simon Schneegans' Desktop Cube icon, licensed under <a "
+"href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>"
 msgstr ""
 "\n"
 "<b>Tus espacios de trabajo, en un cubo</b>\n"

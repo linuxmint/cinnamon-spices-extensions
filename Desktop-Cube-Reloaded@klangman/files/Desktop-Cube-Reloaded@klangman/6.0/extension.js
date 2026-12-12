@@ -1761,7 +1761,16 @@ class DesktopCube {
     // from behind, so its wallpaper was painted over its windows for the first frame.
     // Until then, judge by the face's angle alone. A camera far in front (or behind)
     // gives plain stacking order (or its reverse).
-    if (!face.has_allocation()) {
+    //
+    // has_allocation() is also false whenever a relayout is merely queued, which happens
+    // on many frames during a rotation (restacking the window clones queues one, for
+    // instance). The face keeps its previous allocation then, and its size never changes,
+    // so the transforms are still right. Only fall back before the first allocation:
+    // falling back on those frames too swaps the window order back and forth between the
+    // real order and the angle-only one, which makes windows flash at reverse angles.
+    if (face.has_allocation()) {
+      face._wasAllocated = true;
+    } else if (!face._wasAllocated) {
       return Math.abs(face._angle || 0) < 90 ? 1e9 : -1e9;
     }
     const x = face.width / 2;

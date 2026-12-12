@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+* Fixed a different case of the reverse angle higher z-order problem (fixed in 1.0.1) but this time it was happening on Cinnamon 6.8
+
 ## 1.0.1
 
 * Add code to allow for flat background (backdrop) images (zoomed, scaled or stretched)

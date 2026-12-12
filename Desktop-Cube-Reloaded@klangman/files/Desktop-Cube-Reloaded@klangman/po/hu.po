@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Desktop-Cube-Reloaded@klangman 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
 "extensions/issues\n"
-"POT-Creation-Date: 2026-11-22 13:56-0500\n"
+"POT-Creation-Date: 2026-11-22 15:51-0500\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -91,11 +91,11 @@ msgstr "Üdvözlünk az AsztalKocka Újratölve bővítményben"
 msgid "Open Desktop Cube Reloaded Settings"
 msgstr "Az AsztalKocka Újratölve beállításainak megnyitása"
 
-#. 6.0/extension.js:2179
+#. 6.0/extension.js:2188
 msgid "Desktop Cube Reloaded: the panorama is ready"
 msgstr "AsztalKocka Újratölve: a panoráma kész"
 
-#. 6.0/extension.js:2180
+#. 6.0/extension.js:2189
 #, javascript-format
 msgid ""
 "\"%s\" has been loaded and will be shown around the cube the next time it "
@@ -104,11 +104,11 @@ msgstr ""
 "A(z) „%s” betöltődött, és a kocka következő elfordulásakor látható lesz a "
 "kocka körül."
 
-#. 6.0/extension.js:2191
+#. 6.0/extension.js:2200
 msgid "Desktop Cube Reloaded: the panorama could not be loaded"
 msgstr "AsztalKocka Újratölve: a panoráma nem tölthető be"
 
-#. 6.0/extension.js:2192 6.0/extension.js:2701
+#. 6.0/extension.js:2201 6.0/extension.js:2710
 #, javascript-format
 msgid ""
 "\"%s\" could not be read as an image. Use a JPEG or PNG file. The cube is "
@@ -117,11 +117,11 @@ msgstr ""
 "A(z) „%s” nem olvasható be képként. Használjon JPEG vagy PNG fájlt. A kocka "
 "egyelőre fekete háttéren látható."
 
-#. 6.0/extension.js:2278
+#. 6.0/extension.js:2287
 msgid "Desktop Cube Reloaded: the panorama has an unusual shape"
 msgstr "AsztalKocka Újratölve: a panoráma szokatlan alakú"
 
-#. 6.0/extension.js:2279
+#. 6.0/extension.js:2288
 #, javascript-format
 msgid ""
 "\"%s\" is %d × %d pixels. A 360° panorama should be twice as wide as it is "
@@ -130,12 +130,12 @@ msgstr ""
 "A(z) „%s” mérete %d × %d képpont. Egy 360°-os panorámaképnek kétszer olyan "
 "szélesnek kell lennie, mint amilyen magas, különben nyújtottnak tűnik."
 
-#. 6.0/extension.js:2682
+#. 6.0/extension.js:2691
 #, fuzzy
 msgid "Desktop Cube Reloaded: the background image is ready"
 msgstr "AsztalKocka Újratölve: a panoráma kész"
 
-#. 6.0/extension.js:2683
+#. 6.0/extension.js:2692
 #, fuzzy, javascript-format
 msgid ""
 "\"%s\" has been loaded and will be shown behind the cube the next time it "
@@ -144,7 +144,7 @@ msgstr ""
 "A(z) „%s” betöltődött, és a kocka következő elfordulásakor látható lesz a "
 "kocka körül."
 
-#. 6.0/extension.js:2700
+#. 6.0/extension.js:2709
 #, fuzzy
 msgid "Desktop Cube Reloaded: the background image could not be loaded"
 msgstr "AsztalKocka Újratölve: a panoráma nem tölthető be"
@@ -812,6 +812,7 @@ msgstr ""
 "hogy a funkció működjön-e teljes képernyős ablakok esetén is."
 
 #. 6.0->settings-schema.json->about-text->description
+#, fuzzy
 msgid ""
 "\n"
 "<b>Your workspaces, on a cube</b>\n"
@@ -827,9 +828,8 @@ msgid ""
 "by Simon Schneegans (<a href=\"https://ko-fi.com/schneegans\">Ko-fi</a> / <a "
 "href=\"https://github.com/sponsors/Schneegans\">GitHub Sponsors</a>)\n"
 "\n"
-"The icon is a slightly modified version of Simon Schneegans' Desktop Cube "
-"icon, licensed under <a href=\"https://creativecommons.org/licenses/by/"
-"4.0/\">CC BY 4.0</a>"
+"The icon is based on Simon Schneegans' Desktop Cube icon, licensed under <a "
+"href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>"
 msgstr ""
 "\n"
 "<b>Munkaterületek egy kockán</b>\n"
