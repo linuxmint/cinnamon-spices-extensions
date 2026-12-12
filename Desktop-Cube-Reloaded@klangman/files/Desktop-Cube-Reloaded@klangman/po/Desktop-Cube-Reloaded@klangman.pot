@@ -5,10 +5,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Desktop-Cube-Reloaded@klangman 1.0.1\n"
+"Project-Id-Version: Desktop-Cube-Reloaded@klangman 1.0.2\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
 "extensions/issues\n"
-"POT-Creation-Date: 2026-11-22 13:56-0500\n"
+"POT-Creation-Date: 2026-11-22 15:51-0500\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -75,51 +75,51 @@ msgstr ""
 msgid "Open Desktop Cube Reloaded Settings"
 msgstr ""
 
-#. 6.0/extension.js:2179
+#. 6.0/extension.js:2188
 msgid "Desktop Cube Reloaded: the panorama is ready"
 msgstr ""
 
-#. 6.0/extension.js:2180
+#. 6.0/extension.js:2189
 #, javascript-format
 msgid ""
 "\"%s\" has been loaded and will be shown around the cube the next time it "
 "rotates."
 msgstr ""
 
-#. 6.0/extension.js:2191
+#. 6.0/extension.js:2200
 msgid "Desktop Cube Reloaded: the panorama could not be loaded"
 msgstr ""
 
-#. 6.0/extension.js:2192 6.0/extension.js:2701
+#. 6.0/extension.js:2201 6.0/extension.js:2710
 #, javascript-format
 msgid ""
 "\"%s\" could not be read as an image. Use a JPEG or PNG file. The cube is "
 "shown on black for now."
 msgstr ""
 
-#. 6.0/extension.js:2278
+#. 6.0/extension.js:2287
 msgid "Desktop Cube Reloaded: the panorama has an unusual shape"
 msgstr ""
 
-#. 6.0/extension.js:2279
+#. 6.0/extension.js:2288
 #, javascript-format
 msgid ""
 "\"%s\" is %d × %d pixels. A 360° panorama should be twice as wide as it is "
 "high, otherwise it looks stretched."
 msgstr ""
 
-#. 6.0/extension.js:2682
+#. 6.0/extension.js:2691
 msgid "Desktop Cube Reloaded: the background image is ready"
 msgstr ""
 
-#. 6.0/extension.js:2683
+#. 6.0/extension.js:2692
 #, javascript-format
 msgid ""
 "\"%s\" has been loaded and will be shown behind the cube the next time it "
 "rotates."
 msgstr ""
 
-#. 6.0/extension.js:2700
+#. 6.0/extension.js:2709
 msgid "Desktop Cube Reloaded: the background image could not be loaded"
 msgstr ""
 
@@ -669,7 +669,6 @@ msgid ""
 "by Simon Schneegans (<a href=\"https://ko-fi.com/schneegans\">Ko-fi</a> / <a "
 "href=\"https://github.com/sponsors/Schneegans\">GitHub Sponsors</a>)\n"
 "\n"
-"The icon is a slightly modified version of Simon Schneegans' Desktop Cube "
-"icon, licensed under <a href=\"https://creativecommons.org/licenses/by/"
-"4.0/\">CC BY 4.0</a>"
+"The icon is based on Simon Schneegans' Desktop Cube icon, licensed under <a "
+"href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>"
 msgstr ""
