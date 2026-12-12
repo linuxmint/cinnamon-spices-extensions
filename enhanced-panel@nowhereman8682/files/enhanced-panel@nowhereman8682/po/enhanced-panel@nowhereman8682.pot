@@ -1,0 +1,298 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Enhanced Cinnamon Panel 0.2.5\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: settings-schema.json:active-opacity settings-schema.json:hover-opacity settings-schema.json:inactive-opacity settings-schema.json:rail-opacity
+msgid "%"
+msgstr ""
+
+#: extension.js:782
+msgid "Activate"
+msgstr ""
+
+#: settings-schema.json:active-opacity
+msgid "Active button opacity"
+msgstr ""
+
+#: settings-schema.json:folder-rise
+msgid "Active folder additional height"
+msgstr ""
+
+#: settings-schema.json:folder-active
+msgid "Active folder color"
+msgstr ""
+
+#: settings-schema.json:allow-overlap
+msgid "Allow raised buttons to overlap windows"
+msgstr ""
+
+#: settings-schema.json:visibility
+msgid "Always visible"
+msgstr ""
+
+#: settings-schema.json:appearance-section
+msgid "Appearance"
+msgstr ""
+
+#: settings-schema.json:rail-opacity
+msgid "Base rail opacity"
+msgstr ""
+
+#: settings-schema.json:folder-bold
+msgid "Bold active title"
+msgstr ""
+
+#: settings-schema.json:folder-border
+msgid "Border thickness"
+msgstr ""
+
+#: settings-schema.json:hover-highlight
+msgid "Brighten button background on hover"
+msgstr ""
+
+#: settings-schema.json:button-opacity-section
+msgid "Button background appearance"
+msgstr ""
+
+#: settings-schema.json:content-alignment
+msgid "Button content alignment"
+msgstr ""
+
+#: settings-schema.json:radius
+msgid "Button corner radius"
+msgstr ""
+
+#: settings-schema.json:spacing
+msgid "Button spacing"
+msgstr ""
+
+#: extension.js:465
+msgid "Cannot read native pinned applications safely"
+msgstr ""
+
+#: settings-schema.json:content-alignment settings-schema.json:group-alignment
+msgid "Center"
+msgstr ""
+
+#: settings-schema.json:appearance
+msgid "Classic"
+msgstr ""
+
+#: extension.js:791
+msgid "Close"
+msgstr ""
+
+#: metadata.json
+msgid "Customizable raised taskbar for Cinnamon 6.6"
+msgstr ""
+
+#: settings-schema.json:custom-geometry
+msgid "Customize spacing, rounding and elevation (otherwise use style defaults)"
+msgstr ""
+
+#: extension.js:144
+msgid "Disable the old Enhanced Cinnamon Panel extension first"
+msgstr ""
+
+#: settings-schema.json:folder-dynamic
+msgid "Dynamic folder sizing (off = uniform)"
+msgstr ""
+
+#: metadata.json
+msgid "Enhanced Cinnamon Panel"
+msgstr ""
+
+#: extension.js:802
+msgid "Enhanced Panel Settings"
+msgstr ""
+
+#: settings-schema.json:appearance
+msgid "Floating"
+msgstr ""
+
+#: settings-schema.json:folder-text
+msgid "Folder label color"
+msgstr ""
+
+#: settings-schema.json:folder-outline
+msgid "Folder outline color"
+msgstr ""
+
+#: settings-schema.json:folder-shadows
+msgid "Folder shadows"
+msgstr ""
+
+#: settings-schema.json:general
+msgid "General"
+msgstr ""
+
+#: settings-schema.json:visibility
+msgid "Hide when empty"
+msgstr ""
+
+#: settings-schema.json:hover-opacity
+msgid "Hovered button opacity"
+msgstr ""
+
+#: settings-schema.json:icon-size
+msgid "Icon size"
+msgstr ""
+
+#: settings-schema.json:text-section
+msgid "Icons and text"
+msgstr ""
+
+#: settings-schema.json:inactive-opacity
+msgid "Inactive button opacity"
+msgstr ""
+
+#: settings-schema.json:folder-inactive
+msgid "Inactive folder color"
+msgstr ""
+
+#: settings-schema.json:content-alignment settings-schema.json:group-alignment
+msgid "Left"
+msgstr ""
+
+#: settings-schema.json:appearance
+msgid "Manila Folder"
+msgstr ""
+
+#: settings-schema.json:folder-section
+msgid "Manila Folder Theme"
+msgstr ""
+
+#: extension.js:784
+msgid "Maximize"
+msgstr ""
+
+#: settings-schema.json:button-width
+msgid "Maximum button width"
+msgstr ""
+
+#: settings-schema.json:appearance
+msgid "Minimal"
+msgstr ""
+
+#: extension.js:783
+msgid "Minimize"
+msgstr ""
+
+#: settings-schema.json:folder-stacking
+msgid "Most recently used folder in front"
+msgstr ""
+
+#: extension.js:515
+msgid "Native launcher icon size unavailable"
+msgstr ""
+
+#: extension.js:512
+msgid "Native launcher placement unavailable"
+msgstr ""
+
+#: settings-schema.json:appearance
+msgid "Raised"
+msgstr ""
+
+#: settings-schema.json:elevation
+msgid "Raised button elevation"
+msgstr ""
+
+#: settings-schema.json:folder-reduction
+msgid "Rear folder height reduction"
+msgstr ""
+
+#: settings-schema.json:folder-recent
+msgid "Recent folders at standard height"
+msgstr ""
+
+#: extension.js:151
+msgid "Required Cinnamon panel interfaces unavailable"
+msgstr ""
+
+#: extension.js:148
+msgid "Requires one always-visible bottom panel on one monitor"
+msgstr ""
+
+#: settings-schema.json:content-alignment settings-schema.json:group-alignment
+msgid "Right"
+msgstr ""
+
+#: settings-schema.json:folder-shoulder
+msgid "Shoulder width"
+msgstr ""
+
+#: settings-schema.json:button-shadows
+msgid "Show raised button shadows"
+msgstr ""
+
+#: settings-schema.json:show-titles
+msgid "Show window titles"
+msgstr ""
+
+#: settings-schema.json:all-workspaces
+msgid "Show windows from all workspaces"
+msgstr ""
+
+#: settings-schema.json:group-alignment
+msgid "Taskbar button alignment"
+msgstr ""
+
+#: settings-schema.json:appearance
+msgid "Taskbar style"
+msgstr ""
+
+#: settings-schema.json:font-size
+msgid "Text size"
+msgstr ""
+
+#: extension.js:146
+msgid "This release supports X11 sessions only"
+msgstr ""
+
+#: extension.js:784
+msgid "Unmaximize"
+msgstr ""
+
+#: extension.js:713
+msgid "Untitled"
+msgstr ""
+
+#: settings-schema.json:upper-height
+msgid "Upper taskbar height"
+msgstr ""
+
+#: settings-schema.json:visibility
+msgid "Upper taskbar visibility"
+msgstr ""
+
+#: settings-schema.json:folder-gap
+msgid "Vertical shoulder spacing"
+msgstr ""
+
+#: settings-schema.json:folder-vertical
+msgid "Vertical straight section"
+msgstr ""
+
+#: settings-schema.json:overlap-section
+msgid "Window overlap (Raised and Manila styles)"
+msgstr ""
+
+#: settings-schema.json:overlap-depth
+msgid "Window overlap depth"
+msgstr ""
+
+#: settings-schema.json:folder-recent
+msgid "folders"
+msgstr ""
+
+#: settings-schema.json:font-size
+msgid "pt"
+msgstr ""
+
+#: settings-schema.json:button-width settings-schema.json:elevation settings-schema.json:folder-border settings-schema.json:folder-gap settings-schema.json:folder-reduction settings-schema.json:folder-rise settings-schema.json:folder-shoulder settings-schema.json:folder-vertical settings-schema.json:icon-size settings-schema.json:overlap-depth settings-schema.json:radius settings-schema.json:spacing settings-schema.json:upper-height
+msgid "px"
+msgstr ""
