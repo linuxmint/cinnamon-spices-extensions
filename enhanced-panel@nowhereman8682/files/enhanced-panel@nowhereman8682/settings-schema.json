@@ -1,0 +1,315 @@
+{
+  "general": {
+    "type": "section",
+    "description": "General"
+  },
+  "visibility": {
+    "type": "combobox",
+    "description": "Upper taskbar visibility",
+    "default": "automatic",
+    "options": {
+      "Hide when empty": "automatic",
+      "Always visible": "always"
+    }
+  },
+  "all-workspaces": {
+    "type": "switch",
+    "default": false,
+    "description": "Show windows from all workspaces"
+  },
+  "appearance-section": {
+    "type": "section",
+    "description": "Appearance"
+  },
+  "appearance": {
+    "type": "combobox",
+    "description": "Taskbar style",
+    "default": "manila",
+    "options": {
+      "Classic": "classic",
+      "Raised": "raised",
+      "Floating": "floating",
+      "Minimal": "minimal",
+      "Manila Folder": "manila"
+    }
+  },
+  "upper-height": {
+    "type": "spinbutton",
+    "default": 28,
+    "min": 24,
+    "max": 48,
+    "step": 2,
+    "units": "px",
+    "description": "Upper taskbar height"
+  },
+  "custom-geometry": {
+    "type": "switch",
+    "default": false,
+    "description": "Customize spacing, rounding and elevation (otherwise use style defaults)"
+  },
+  "spacing": {
+    "type": "spinbutton",
+    "description": "Button spacing",
+    "default": 5,
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "units": "px",
+    "dependency": "custom-geometry"
+  },
+  "radius": {
+    "type": "spinbutton",
+    "description": "Button corner radius",
+    "default": 5,
+    "min": 0,
+    "max": 12,
+    "step": 1,
+    "units": "px",
+    "dependency": "custom-geometry"
+  },
+  "elevation": {
+    "type": "spinbutton",
+    "description": "Raised button elevation",
+    "default": 6,
+    "min": 0,
+    "max": 12,
+    "step": 1,
+    "units": "px",
+    "dependency": "custom-geometry"
+  },
+  "button-width": {
+    "type": "spinbutton",
+    "description": "Maximum button width",
+    "default": 120,
+    "min": 55,
+    "max": 300,
+    "step": 1,
+    "units": "px"
+  },
+  "group-alignment": {
+    "type": "combobox",
+    "description": "Taskbar button alignment",
+    "default": "left",
+    "options": {
+      "Left": "left",
+      "Center": "center",
+      "Right": "right"
+    }
+  },
+  "rail-opacity": {
+    "type": "spinbutton",
+    "description": "Base rail opacity",
+    "default": 97,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%"
+  },
+  "text-section": {
+    "type": "section",
+    "description": "Icons and text"
+  },
+  "show-titles": {
+    "type": "switch",
+    "default": true,
+    "description": "Show window titles"
+  },
+  "content-alignment": {
+    "type": "combobox",
+    "description": "Button content alignment",
+    "default": "left",
+    "options": {
+      "Left": "left",
+      "Center": "center",
+      "Right": "right"
+    }
+  },
+  "icon-size": {
+    "type": "spinbutton",
+    "description": "Icon size",
+    "default": 13,
+    "min": 12,
+    "max": 28,
+    "step": 1,
+    "units": "px"
+  },
+  "font-size": {
+    "type": "spinbutton",
+    "description": "Text size",
+    "default": 11,
+    "min": 9,
+    "max": 16,
+    "step": 1,
+    "units": "pt"
+  },
+  "overlap-section": {
+    "type": "section",
+    "description": "Window overlap (Raised and Manila styles)"
+  },
+  "allow-overlap": {
+    "type": "switch",
+    "default": true,
+    "description": "Allow raised buttons to overlap windows"
+  },
+  "overlap-depth": {
+    "type": "spinbutton",
+    "default": 9,
+    "min": 0,
+    "max": 16,
+    "step": 1,
+    "units": "px",
+    "description": "Window overlap depth",
+    "dependency": "allow-overlap"
+  },
+  "button-shadows": {
+    "type": "switch",
+    "default": true,
+    "description": "Show raised button shadows"
+  },
+  "button-opacity-section": {
+    "type": "section",
+    "description": "Button background appearance"
+  },
+  "inactive-opacity": {
+    "type": "spinbutton",
+    "description": "Inactive button opacity",
+    "default": 100,
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "units": "%"
+  },
+  "hover-opacity": {
+    "type": "spinbutton",
+    "description": "Hovered button opacity",
+    "default": 100,
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "units": "%"
+  },
+  "active-opacity": {
+    "type": "spinbutton",
+    "description": "Active button opacity",
+    "default": 100,
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "units": "%"
+  },
+  "hover-highlight": {
+    "type": "switch",
+    "description": "Brighten button background on hover",
+    "default": true
+  },
+  "folder-section": {
+    "type": "section",
+    "description": "Manila Folder Theme"
+  },
+  "folder-shoulder": {
+    "type": "spinbutton",
+    "description": "Shoulder width",
+    "default": 14,
+    "min": 6,
+    "max": 26,
+    "step": 1,
+    "units": "px"
+  },
+  "folder-vertical": {
+    "type": "spinbutton",
+    "description": "Vertical straight section",
+    "default": 8,
+    "min": 0,
+    "max": 24,
+    "step": 1,
+    "units": "px"
+  },
+  "folder-gap": {
+    "type": "spinbutton",
+    "description": "Vertical shoulder spacing",
+    "default": 4,
+    "min": 0,
+    "max": 12,
+    "step": 1,
+    "units": "px"
+  },
+  "folder-border": {
+    "type": "spinbutton",
+    "description": "Border thickness",
+    "default": 1,
+    "min": 0,
+    "max": 3,
+    "step": 0.5,
+    "units": "px"
+  },
+  "folder-inactive": {
+    "type": "colorchooser",
+    "description": "Inactive folder color",
+    "default": "rgba(223,202,152,1)"
+  },
+  "folder-active": {
+    "type": "colorchooser",
+    "description": "Active folder color",
+    "default": "rgba(255,240,200,1)"
+  },
+  "folder-text": {
+    "type": "colorchooser",
+    "description": "Folder label color",
+    "default": "rgba(57,46,32,1)"
+  },
+  "folder-outline": {
+    "type": "colorchooser",
+    "description": "Folder outline color",
+    "default": "rgba(166,139,87,1)"
+  },
+  "folder-shadows": {
+    "type": "switch",
+    "description": "Folder shadows",
+    "default": true
+  },
+  "folder-stacking": {
+    "type": "switch",
+    "description": "Most recently used folder in front",
+    "default": true
+  },
+  "folder-dynamic": {
+    "type": "switch",
+    "description": "Dynamic folder sizing (off = uniform)",
+    "default": true
+  },
+  "folder-rise": {
+    "type": "spinbutton",
+    "description": "Active folder additional height",
+    "default": 1,
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "units": "px",
+    "dependency": "folder-dynamic"
+  },
+  "folder-reduction": {
+    "type": "spinbutton",
+    "description": "Rear folder height reduction",
+    "default": 1,
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "units": "px",
+    "dependency": "folder-dynamic"
+  },
+  "folder-recent": {
+    "type": "spinbutton",
+    "description": "Recent folders at standard height",
+    "default": 1,
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "units": "folders",
+    "dependency": "folder-dynamic"
+  },
+  "folder-bold": {
+    "type": "switch",
+    "description": "Bold active title",
+    "default": true
+  }
+}
