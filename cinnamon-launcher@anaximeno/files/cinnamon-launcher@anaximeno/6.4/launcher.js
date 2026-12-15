@@ -14,6 +14,13 @@ const Main = imports.ui.main;
 const Settings = imports.ui.settings;
 const GnomeSession = imports.misc.gnomeSession;
 const Util = imports.misc.util;
+const SuspendProxy = Gio.DBusProxy.makeProxyWrapper(`
+    <node>
+      <interface name="org.cinnamon.SessionManager.EndSessionDialog">
+        <method name="Suspend"/>
+      </interface>
+    </node>`
+);
 
 const {
     UUID,
@@ -329,10 +336,25 @@ class UsageTracker {
 // Matches the Cinnamon menu applet's own system buttons: instant, no confirmation dialog.
 function buildSystemActions() {
     let session = null;
+    let suspendDialog = null;
+
     function getSession() {
-        if (!session)
+        if (!session){
             session = new GnomeSession.SessionManager();
+        }
         return session;
+    }
+
+    // oh god, this is so janky, but alas works. dbus already has lazily and cached the session-manager proxy for suspending states.
+    function suspend() {
+        if (!suspendDialog) {
+            suspendDialog = new SuspendProxy(
+                Gio.DBus.session,
+                "org.gnome.SessionManager",
+                "/org/gnome/SessionManager"
+            );
+        }
+        suspendDialog.SuspendRemote();
     }
 
     return [
@@ -362,14 +384,14 @@ function buildSystemActions() {
             name: _("Restart"),
             keywords: normalize(_("reboot reset")),
             iconName: "xsi-reboot-symbolic",
-            run: () => Util.spawn(["/bin/bash", "-c", "cinnamon-session-quit --reboot"]),
+            run: () => Main.showEndSessionDialog(0),
         },
         {
             id: "suspend",
             name: _("Suspend"),
             keywords: normalize(_("sleep standby stand by")),
             iconName: "gnome-session-suspend",
-            run: () => Util.spawn(["/bin/bash", "-c", "cinnamon-screensaver-command -l && systemctl suspend"]),
+            run: () => suspend(),
         },
         {
             id: "settings",
