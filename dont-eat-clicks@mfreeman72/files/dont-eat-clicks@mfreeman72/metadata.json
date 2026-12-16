@@ -2,7 +2,7 @@
     "uuid": "dont-eat-clicks@mfreeman72",
     "name": "Don't Eat Clicks",
     "description": "Choose how panel applet menus respond to the mouse: Cinnamon's default, single-click switching, switching as the mouse moves between applets, or menus that open and close on hover alone.",
-    "version": "1.2.3",
+    "version": "1.2.4",
     "cinnamon-version": ["6.6", "6.8"],
     "author": "mfreeman72",
     "url": "https://github.com/mfreeman72/Don-t-Eat-Clicks"

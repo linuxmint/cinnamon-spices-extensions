@@ -224,7 +224,11 @@ function _isCurrentMenuSource(current, actor) {
     if (!source || !actor || !_alive(source))
         return false;
 
-    return source === actor || source.contains(actor);
+    try {
+        return source === actor || source.contains(actor);
+    } catch (e) {
+        return false;
+    }
 }
 
 // Whether the pointer is on a menu that is open, a submenu included: the menu
@@ -311,6 +315,18 @@ function _actorHasPoint(actor, x, y) {
     }
 }
 
+// Whether the applet keeps this actor highlighted itself (a tray icon whose
+// menu is open, for one). Its highlight is the applet's to clear, not ours.
+// Only call this for a live actor: reading a property of a disposed one makes
+// GJS log a critical warning.
+function _keepsOwnHighlight(actor) {
+    try {
+        return actor.track_hover === false || !!actor._menuHighlight;
+    } catch (e) {
+        return true;
+    }
+}
+
 // A menu holds the panel's input grab, so the applet under the pointer never
 // sees the pointer leave - and St keeps the pointer recorded on it. When the
 // grab ends, an applet calling sync_hover() (the tray applet does whenever one
@@ -332,10 +348,7 @@ function _clearStaleHover() {
             continue;
         }
 
-        // An item an applet keeps lit itself (a tray icon whose menu is open)
-        // has its hover tracking paused: that highlight is the applet's to
-        // clear, not ours.
-        if (actor.track_hover === false || actor._menuHighlight)
+        if (_keepsOwnHighlight(actor))
             continue;
 
         if (_isHovered(actor) && !_actorHasPoint(actor, x, y))
@@ -365,10 +378,14 @@ function _updateHover(actor, applet) {
     const [x, y] = global.get_pointer();
 
     for (const previous of hoveredActors) {
-        if (chain.indexOf(previous) !== -1)
+        // An applet can destroy and rebuild the actors of its panel item
+        // (the Global Menu applet does when its menus change). Drop the old
+        // actors without touching them: any access to a disposed actor makes
+        // GJS log a critical warning.
+        if (!_alive(previous) || chain.indexOf(previous) !== -1)
             continue;
 
-        if (previous.track_hover === false || previous._menuHighlight)
+        if (_keepsOwnHighlight(previous))
             continue;
 
         if (_actorHasPoint(previous, x, y))
@@ -431,11 +448,10 @@ function _closeMenuTree(menu) {
 // Cinnamon does when a menu closes.
 function _syncHover(applet, actor) {
     for (let current = actor; current; current = current.get_parent()) {
-        if (current.track_hover && typeof current.sync_hover === "function") {
-            try {
+        try {
+            if (current.track_hover && typeof current.sync_hover === "function")
                 current.sync_hover();
-            } catch (e) { /* the actor may be going away */ }
-        }
+        } catch (e) { /* the actor may be going away */ }
 
         if (current === applet.actor)
             break;
