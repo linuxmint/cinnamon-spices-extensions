@@ -4,7 +4,7 @@ An extension for the Cinnamon desktop that changes panel menu behavior.
 
 ## Settings
 
-- **Cinnamon Default** – Cinnamon as usual. A click outside the open menu only closes it, so a second click is needed to open another applet's menu.
+- **Cinnamon Default** – Cinnamon as usual.
 - **Single-Click Switch** – A click on another applet closes the open menu and opens the new one.
 - **Don't Eat Clicks** – Moving the mouse onto another applet switches menus without a click.
 - **Hover** – No clicking. The menu of the applet under the pointer opens by itself, and closes when the pointer leaves the menu and the icon it belongs to.
