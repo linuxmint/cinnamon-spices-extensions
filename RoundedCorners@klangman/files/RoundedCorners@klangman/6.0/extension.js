@@ -102,14 +102,31 @@ function getRoundedCornersNotifier() {
    return notifier;
 }
 
-// Find the window's surface actor (the window's image). Don't assume it is the first
-// child: other extensions (e.g. Blur Cinnamon) may insert their own actors before it.
-function getSurfaceActor(compositor) {
+// All of a window's surface actors. On X11 there is one. On Wayland a window can also have
+// subsurfaces (e.g. Firefox draws its page content into one), and Muffin puts each one's actor
+// directly in the window actor, as a sibling of the main surface's actor rather than its child.
+// Don't assume they come first: other extensions (e.g. Blur Cinnamon) may insert their own
+// actors before them.
+function getSurfaceActors(compositor) {
    if (!compositor)
-      return null;
-   return compositor.get_children().find(child =>
+      return [];
+   return compositor.get_children().filter(child =>
       (Meta.SurfaceActor && child instanceof Meta.SurfaceActor) ||
-      child.constructor.name.includes("SurfaceActor")) || null;
+      child.constructor.name.includes("SurfaceActor"));
+}
+
+// Find the window's main surface actor (the one covering the buffer rect): the largest one.
+// Subsurfaces lie inside it, and unused ones are 0x0. On a tie the first (lowest) one wins.
+function getSurfaceActor(compositor) {
+   let main = null, mainArea = -1;
+   for (let surface of getSurfaceActors(compositor)) {
+      let area = surface.width * surface.height;
+      if (area > mainArea) {
+         main = surface;
+         mainArea = area;
+      }
+   }
+   return main;
 }
 
 // Some apps draw part of their own shadow/border inside the frame rect they report.
@@ -240,6 +257,45 @@ async function lookupThemeAccentColor(themeName, cancellable) {
 // The shadow-color-mode setting's values, as shadow.glsl's shadow_color_mode
 const SHADOW_COLOR_MODES = { black: 0, color: 1, gradient: 2, rainbow: 3 };
 
+// The fire effect's strength (0..1) at t (0..1 through its duration): it flares up quickly,
+// burns at full strength for a while, then dies down
+const FIRE_DIE_DOWN_START = 0.38;   // the die-down takes the last 62% of the duration
+const FIRE_FLARE_UP = 0.08;         // the flare-up takes the first 8%
+function fireAmount(t) {
+   if (t < FIRE_FLARE_UP)
+      return t / FIRE_FLARE_UP;
+   if (t < FIRE_DIE_DOWN_START)
+      return 1;
+   return fireDieDown((t - FIRE_DIE_DOWN_START) / (1 - FIRE_DIE_DOWN_START));
+}
+
+// How much of the fire is left at x (0..1 through the die-down)
+function fireDieDown(x) {
+   x = Math.min(1, Math.max(0, x));
+   return 1 - x * x * (3 - 2 * x);
+}
+
+// A window focused for the first time before it was rounded (e.g. still waiting for its first
+// frame) still gets its fire when it is rounded, if that happens within this long
+const FIRE_PENDING_MS = 15000;
+// Stop waiting for a burning window to appear on screen after this long
+const FIRE_WAIT_MS = 10000;
+
+// A Clutter.Timeline that emits "new-frame" on every frame until stopped. Newer Clutter drives
+// timelines from an actor's frame clock; older Clutter has no "actor" property and uses the master clock.
+function newFrameTimeline(onFrame) {
+   let props = { duration: 1000, repeat_count: -1 };
+   let timeline;
+   try {
+      timeline = new Clutter.Timeline(Object.assign({ actor: global.stage }, props));
+   } catch (e) {
+      timeline = new Clutter.Timeline(props);
+   }
+   timeline.connect("new-frame", onFrame);
+   timeline.start();
+   return timeline;
+}
+
 // Muffin's per-window shadow mode (MetaShadowMode: AUTO=0, FORCED_OFF=1, FORCED_ON=2)
 const SHADOW_MODE_FORCED_OFF = Meta.ShadowMode ? Meta.ShadowMode.FORCED_OFF : 1;
 
@@ -247,6 +303,131 @@ const SHADOW_MODE_FORCED_OFF = Meta.ShadowMode ? Meta.ShadowMode.FORCED_OFF : 1;
 // Everything else (docks, the desktop, menus, tooltips, notifications, splash screens...) is left alone.
 const ROUNDED_TYPES = [Meta.WindowType.NORMAL, Meta.WindowType.DIALOG,
                        Meta.WindowType.MODAL_DIALOG, Meta.WindowType.UTILITY];
+
+// ---------------------------------------------------------------------------------------------
+// Theme corner override (the "Theme Corners" settings page)
+//
+// Most GTK themes round the top corners of windows themselves, and the corner effect can only take pixels away, so a
+// radius smaller than the theme's leaves a gap. With the option enabled (and its "I understand" box ticked) a generated
+// stylesheet that squares off GTK window corners is pulled in by an @import line at the top of the user's gtk.css, for
+// GTK3 and GTK4. The generated files sit in the gtk-3.0/gtk-4.0 folders themselves so that Flatpak applications that
+// are allowed to read those folders can also read the imported file. GTK only reads gtk.css when a process starts, so
+// open applications (and Cinnamon, for the server side decorations Muffin draws) only change when restarted.
+
+const THEME_CSS_MARKER = "/* Added by Rounded Corners */";
+const THEME_CSS_FILE = "rounded-corners.css";
+
+const THEME_CSS = {
+   "gtk-3.0": `/* Only the corner radius is changed. The theme's borders and shadows are kept: the corner effect clips the
+ * client side shadow away on rounded windows anyway, and the 1px outline the theme draws with the decoration's
+ * box-shadow is what the "Match" border mode carries around the rounded corners. */
+
+/* Square off the title bars of GTK3 applications */
+headerbar, .titlebar {
+   border-radius: 0px;
+   border-top-left-radius: 0px;
+   border-top-right-radius: 0px;
+}
+
+/* Window decorations only. Popups (combobox/menu dropdowns) and tooltips keep the theme's rounding */
+window.csd:not(.popup):not(tooltip),
+window.csd:not(.popup):not(tooltip) > decoration,
+window.solid-csd > decoration,
+window.ssd > decoration,
+window.ssd > decoration:backdrop {
+   border-radius: 0px;
+   border-top-left-radius: 0px;
+   border-top-right-radius: 0px;
+}
+`,
+   "gtk-4.0": `/* Square off the windows of GTK4 (and libadwaita) applications */
+window {
+   --window-radius: 0px;
+   border-radius: 0px;
+}
+`
+};
+
+// True when path, once symlinks are resolved, is inside a theme's folder (~/.themes, ~/.local/share/themes,
+// /usr/share/themes, ...). Some theme installers link ~/.config/gtk-4.0/gtk.css to the theme's own stylesheet, and
+// writing through that link would change the theme itself.
+function isThemeFile(file, depth = 0) {
+   if (depth > 10)
+      return false;
+   try {
+      let info = file.query_info("standard::is-symlink,standard::symlink-target", Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS, null);
+      if (!info.get_is_symlink())
+         return false;
+      let target = Gio.File.new_for_path(GLib.canonicalize_filename(info.get_symlink_target(), file.get_parent().get_path()));
+      // The target may itself be a link
+      return /\/\.?themes\//.test(target.get_path()) || isThemeFile(target, depth + 1);
+   } catch (e) {
+      return false;
+   }
+}
+
+function isSymlink(file) {
+   try {
+      return file.query_info("standard::is-symlink", Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS, null).get_is_symlink();
+   } catch (e) {
+      return false;
+   }
+}
+
+// Add or remove the @import of the generated stylesheet in one gtk.css (gtkDir is "gtk-3.0" or "gtk-4.0")
+function syncThemeCssFile(gtkDir, add) {
+   let configDir = GLib.build_filenamev([GLib.get_user_config_dir(), gtkDir]);
+   let gtkCssFile = Gio.File.new_for_path(GLib.build_filenamev([configDir, "gtk.css"]));
+   let cssFile = Gio.File.new_for_path(GLib.build_filenamev([configDir, THEME_CSS_FILE]));
+
+   if (gtkCssFile.query_exists(null) && isThemeFile(gtkCssFile)) {
+      if (add)
+         global.logWarning(`${UUID}: ${gtkCssFile.get_path()} is a link into a theme's files, leaving it unchanged`);
+      add = false;
+   }
+
+   let existed = gtkCssFile.query_exists(null);
+   let contents = "";
+   if (existed) {
+      let [ok, bytes] = gtkCssFile.load_contents(null);
+      contents = new TextDecoder().decode(bytes);
+   }
+   let kept = contents.split("\n").filter( (line) => !line.includes(THEME_CSS_MARKER) );
+   let newContents;
+   if (add) {
+      GLib.mkdir_with_parents(configDir, 0o755);
+      GLib.file_set_contents(cssFile.get_path(), `/* Generated by Rounded Corners (${UUID}). Do not edit, it is removed when the "Theme Corners" option is turned off. */\n\n` + THEME_CSS[gtkDir]);
+      // At the top: CSS ignores an @import that comes after other rules. Rules the user adds below still win.
+      let importLine = `@import url("${cssFile.get_uri()}"); ${THEME_CSS_MARKER}`;
+      newContents = (contents === "") ? importLine + "\n" : [importLine, ...kept].join("\n");
+   } else {
+      newContents = kept.join("\n");
+   }
+   if (newContents !== contents) {
+      if (!add && newContents.trim() === "" && !isSymlink(gtkCssFile)) {
+         // Only our import was in there, so the file was most likely created by us
+         gtkCssFile.delete(null);
+      } else {
+         GLib.mkdir_with_parents(configDir, 0o755);
+         // replace_contents() follows a symlinked gtk.css (i.e. dotfile managers) rather than replacing the link
+         gtkCssFile.replace_contents(new TextEncoder().encode(newContents), null, false, Gio.FileCreateFlags.NONE, null);
+      }
+   }
+   if (!add && cssFile.query_exists(null))
+      cssFile.delete(null);
+}
+
+// Make the user's gtk.css files import (or not import) the generated stylesheets.
+// enabled: the option is on and the "I understand" box is ticked.
+function syncThemeCss(enabled) {
+   for (let gtkDir of Object.keys(THEME_CSS)) {
+      try {
+         syncThemeCssFile(gtkDir, enabled);
+      } catch (e) {
+         global.logError(`${UUID}: Unable to update ${gtkDir}/gtk.css: ${e}`);
+      }
+   }
+}
 
 class RoundedCorners {
    constructor(metadata) {
@@ -264,6 +445,7 @@ class RoundedCorners {
       this.settings.bind("corners-top",              "cornersTop",       refresh);
       this.settings.bind("corners-bottom",           "cornersBottom",    refresh);
       this.settings.bind("disable-maximized",        "disableMaximized", refresh);
+      this.settings.bind("disable-tiled",            "disableTiled",     refresh);
       this.settings.bind("windows-inclusion-list",   "inclusionList",    refresh);
       this.settings.bind("windows-exclusion-list",   "exclusionList",    refresh);
       this.settings.bind("border-mode",              "borderMode",       refresh);
@@ -286,6 +468,18 @@ class RoundedCorners {
       this.settings.bind("shadow-glow",              "shadowGlow",       refresh);
       this.settings.bind("shadow-color-all-windows", "shadowColorAllWindows", refresh);
       this.settings.bind("shadow-rainbow-turn-time", "shadowRainbowTurnTime", () => this._updateRainbowAnimation());
+      // Read when a fire starts (or on each of its frames), so no refresh is needed
+      this.settings.bind("shadow-fire-mode",         "shadowFireMode");
+      this.settings.bind("shadow-fire-duration",     "shadowFireDuration");
+      this.settings.bind("shadow-fire-height",       "shadowFireHeight");
+      // Burning windows: compositor -> {start (s, null until on screen), created (s)}
+      this._fires = new Map();
+      this._fireTimeline = null;
+      // Theme Corners page: the override only applies while its "I understand" box is ticked
+      let themeCss = () => syncThemeCss(this._themeOverrideActive());
+      this.settings.bind("theme-override-understood", "themeOverrideUnderstood", themeCss);
+      this.settings.bind("theme-override-enabled",    "themeOverrideEnabled",    themeCss);
+      themeCss();
 
       this._waitingWindows = new Set();
       this._signalManager = new SignalManager.SignalManager(null);
@@ -303,10 +497,20 @@ class RoundedCorners {
       this._updateThemeAccentColor();
       //this._signalManager.connect(global.display, "grab-op-begin", this._onWindowGrabbed, this);
 
+      // Follow UI scale (and monitor layout) changes. The radius and the shadow's size and offset
+      // are scaled, and the edge gaps kept in each window's data were measured at the old scale.
+      this._scaleRefreshIds = [];
+      this._signalManager.connect(St.ThemeContext.get_for_stage(global.stage), "notify::scale-factor", this._onScaleChanged, this);
+      this._signalManager.connect(Main.layoutManager, "monitors-changed", this._onScaleChanged, this);
+
       // WindowTracker so we can map windows to application
       this._windowTracker = Cinnamon.WindowTracker.get_default();
 
       this.windowWithFocus = global.display.get_focus_window();
+      this._fireLastFocus = this.windowWithFocus;
+      // The fire only greets newly opened windows: count the ones already open as focused before
+      for (let window of global.display.list_windows(0))
+         window._roundedCornersFocusedOnce = true;
 
       // Notifier for other extensions (e.g. Blur Cinnamon), see getRoundedCornersNotifier()
       this._notifier = getRoundedCornersNotifier();
@@ -321,6 +525,11 @@ class RoundedCorners {
          this.settings.setValue("new-install", 0);
          this._showWelcomeNotification();
       }
+   }
+
+   // The "Theme Corners" override is on and the user has ticked the "I understand" box
+   _themeOverrideActive() {
+      return !!(this.themeOverrideUnderstood && this.themeOverrideEnabled);
    }
 
    // Welcome the user and explain that nothing is rounded until the settings allow it
@@ -359,6 +568,29 @@ class RoundedCorners {
       this._updateRainbowAnimation();
    }
 
+   // The UI scale or the monitors changed. Windows are reconfigured for the new scale over the
+   // next moments, and apps redraw at their own pace: while they do, a window's surface and buffer
+   // rect can disagree, so _setClip() keeps the edge gaps it measured at the old scale, and nothing
+   // fires once they agree again (until the window is next resized). Re-round every window once
+   // soon (new radius and shadow size) and again once things have settled (fresh edge gaps).
+   _onScaleChanged() {
+      this._cancelScaleRefresh();
+      for (let delay of [250, 1500]) {
+         let id = GLib.timeout_add(GLib.PRIORITY_DEFAULT, delay, () => {
+            this._scaleRefreshIds = this._scaleRefreshIds.filter(other => other !== id);
+            this._refreshAllWindows();
+            return GLib.SOURCE_REMOVE;
+         });
+         this._scaleRefreshIds.push(id);
+      }
+   }
+
+   _cancelScaleRefresh() {
+      for (let id of this._scaleRefreshIds || [])
+         GLib.source_remove(id);
+      this._scaleRefreshIds = [];
+   }
+
    // The GTK theme changed: re-read its accent colour.
    // The short delay lets a theme switcher that changes several settings in a row finish first.
    _onGtkThemeChanged() {
@@ -391,6 +623,7 @@ class RoundedCorners {
 
    _onFocusChanged() {
       let window = global.display.get_focus_window();
+      this._fireFocusLost(window);
       if (window && window !== this.windowWithFocus) {
          if (this.windowWithFocus) {
             let compositor = this.windowWithFocus.get_compositor_private();
@@ -402,7 +635,158 @@ class RoundedCorners {
             this._setClip(window);
          this.windowWithFocus = window;
       }
+      // windowWithFocus ignores moments with nothing focused (e.g. a click on the desktop);
+      // the fire counts coming back from one as gaining focus
+      if (window && window !== this._fireLastFocus) {
+         let first = !window._roundedCornersFocusedOnce;
+         window._roundedCornersFocusedOnce = true;
+         // A window still burning (or dying down, which re-ignites) needs no new fire
+         if (!this._reigniteFire(window) &&
+             (this.shadowFireMode === "every" || (first && this.shadowFireMode === "new")))
+            this._fireOnFocus(window);
+      }
+      this._fireLastFocus = window;
       this._updateRainbowAnimation();
+   }
+
+   // Fire effect
+   //
+   // When a window gets focus (every time, or only the first time for a newly opened window, as
+   // the shadow-fire-mode setting says), flames burn around it for a few seconds over (or
+   // instead of) its shadow, then die down to the normal shadow. The shadow actor is enlarged to make
+   // room for the flames while the window burns. One timeline drives every burning window.
+
+   _fireEnabled() {
+      return !!(this.shadowEnabled && (this.shadowFireMode === "new" || this.shadowFireMode === "every"));
+   }
+
+   _fireOnFocus(metaWindow) {
+      if (!this._fireEnabled())
+         return;
+      let compositor = metaWindow.get_compositor_private();
+      if (compositor && compositor._roundedCornerData)
+         this._startFire(metaWindow);
+      else   // not rounded yet (e.g. waiting for its first frame): _roundWindow() starts it
+         metaWindow._roundedCornersFirePending = GLib.get_monotonic_time() / 1000;
+   }
+
+   _startFire(metaWindow) {
+      let compositor = metaWindow.get_compositor_private();
+      if (!this._fireEnabled() || !compositor || !compositor._roundedCornerData || this._fires.has(compositor))
+         return;
+      this._fires.set(compositor, { start: null, created: GLib.get_monotonic_time() / 1000000 });
+      this._setClip(metaWindow);   // make room for the flames
+      if (!this._fireTimeline)
+         this._fireTimeline = newFrameTimeline(() => this._onFireFrame());
+   }
+
+   // The flames' height in physical pixels (the setting is in logical pixels)
+   _fireHeight() {
+      let scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+      return Math.max(0, this.shadowFireHeight || 0) * scale;
+   }
+
+   _onFireFrame() {
+      let now = GLib.get_monotonic_time() / 1000000;
+      let duration = Math.max(0.5, this.shadowFireDuration || 2.5);
+      for (let [compositor, fire] of this._fires) {
+         let data = compositor._roundedCornerData;
+         if (!data || !data.shadowEffect || !this._fireEnabled()) {
+            // Unrounded or closed, or the fire was turned off
+            this._fires.delete(compositor);
+            if (data && data.shadowEffect) {
+               data.shadowEffect.setFire(null);
+               this._setClip(data.metaWindow);
+            }
+            continue;
+         }
+         // The fire starts once the window is actually on screen
+         if (fire.start === null && !fire.dying) {
+            if (!(compositor.visible && compositor.mapped)) {
+               if (now - fire.created > FIRE_WAIT_MS / 1000) {
+                  this._fires.delete(compositor);
+                  this._setClip(data.metaWindow);
+               }
+               continue;
+            }
+            fire.start = now;
+            fire.flameStart = now;   // the flames' motion; unlike start, never moved by a re-ignite
+         }
+         let amount, done;
+         if (fire.dying) {
+            // Lost focus while burning: a normal-length die-down from the strength it had then
+            let x = (now - fire.dying.start) / (duration * (1 - FIRE_DIE_DOWN_START));
+            done = x >= 1 || !(fire.dying.amount > 0);
+            amount = fire.dying.amount * fireDieDown(x);
+         } else {
+            let t = (now - fire.start) / duration;
+            done = t >= 1;
+            amount = fireAmount(t);
+         }
+         if (done) {
+            this._fires.delete(compositor);
+            data.shadowEffect.setFire(null);
+            this._setClip(data.metaWindow);   // back to the shadow's own size
+            continue;
+         }
+         fire.amount = amount;
+         data.shadowEffect.setFire({ amount: amount, time: now - fire.flameStart,
+                                     height: this._fireHeight(),
+                                     scale: St.ThemeContext.get_for_stage(global.stage).scale_factor });
+      }
+      if (this._fires.size === 0)
+         this._stopFireAnimation();
+   }
+
+   // A window that gets focus while its flames are dying down (after losing focus, or near the
+   // end of its fire) flares up again from their current strength and burns a full fire from
+   // there. Returns true if the window has a fire (dying or not), so no new one is needed.
+   _reigniteFire(metaWindow) {
+      let compositor = metaWindow.get_compositor_private();
+      let fire = compositor ? this._fires.get(compositor) : null;
+      if (!fire)
+         return false;
+      if (fire.start === null)
+         return true;   // not on screen yet; it starts as soon as it is
+      let now = GLib.get_monotonic_time() / 1000000;
+      let duration = Math.max(0.5, this.shadowFireDuration || 2.5);
+      let dyingDown = fire.dying || (now - fire.start) / duration >= FIRE_DIE_DOWN_START;
+      if (dyingDown) {
+         // Start partway into the flare-up, at the strength the flames have now
+         let amount = Math.min(1, Math.max(0, fire.amount ?? 0));
+         fire.start = now - amount * FIRE_FLARE_UP * duration;
+         fire.dying = null;
+      }
+      return true;
+   }
+
+   // A burning window that isn't the focused one any more goes straight into its die-down, from
+   // however strong its flames are now. focusWindow: the newly focused window (or null).
+   _fireFocusLost(focusWindow) {
+      if (!this._fires || this._fires.size === 0)
+         return;
+      let now = GLib.get_monotonic_time() / 1000000;
+      let duration = Math.max(0.5, this.shadowFireDuration || 2.5);
+      for (let [compositor, fire] of this._fires) {
+         let data = compositor._roundedCornerData;
+         if (!data || data.metaWindow === focusWindow || fire.dying)
+            continue;
+         if (fire.start === null) {
+            // Not on screen yet: nothing has burned, so just drop it (on the next frame)
+            fire.dying = { start: now, amount: 0 };
+         } else if ((now - fire.start) / duration < FIRE_DIE_DOWN_START) {
+            fire.dying = { start: now, amount: fire.amount ?? 0 };
+         }
+         // else it is already dying down on its own
+      }
+   }
+
+   _stopFireAnimation() {
+      if (this._fireTimeline) {
+         this._fireTimeline.stop();
+         this._fireTimeline.run_dispose();
+         this._fireTimeline = null;
+      }
    }
 
    // True if this window's shadow gets the chosen colour: always for the focused window,
@@ -437,16 +821,7 @@ class RoundedCorners {
    _updateRainbowAnimation() {
       let wanted = this._getRainbowWindows(false).length > 0;
       if (wanted && !this._rainbowTimeline) {
-         // Newer Clutter drives timelines from an actor's frame clock; older Clutter has no
-         // "actor" property and uses the master clock
-         let props = { duration: 1000, repeat_count: -1 };
-         try {
-            this._rainbowTimeline = new Clutter.Timeline(Object.assign({ actor: global.stage }, props));
-         } catch (e) {
-            this._rainbowTimeline = new Clutter.Timeline(props);
-         }
-         this._rainbowTimeline.connect("new-frame", () => this._onRainbowFrame());
-         this._rainbowTimeline.start();
+         this._rainbowTimeline = newFrameTimeline(() => this._onRainbowFrame());
       } else if (!wanted && this._rainbowTimeline) {
          this._stopRainbowAnimation();
       }
@@ -540,7 +915,7 @@ class RoundedCorners {
       });
    }
 
-   // Watch a window's maximized/fullscreen state so its rounding can be removed and
+   // Watch a window's maximized/tiled/fullscreen state so its rounding can be removed and
    // restored as it changes. This is separate from the per-window rounding data, which
    // is removed while the window isn't rounded.
    _watchWindowState(metaWindow) {
@@ -551,6 +926,7 @@ class RoundedCorners {
          metaWindow.connect("notify::maximized-horizontally", update),
          metaWindow.connect("notify::maximized-vertically", update),
          metaWindow.connect("notify::fullscreen", update),
+         metaWindow.connect("notify::tile-mode", update),
          // Some toolkits set the window type after the window is mapped
          metaWindow.connect("notify::window-type", update),
          metaWindow.connect("unmanaged", () => this._unwatchWindowState(metaWindow)),
@@ -583,8 +959,11 @@ class RoundedCorners {
    disable() {
       this._endPick();
       this._stopRainbowAnimation();
+      this._stopFireAnimation();
+      this._fires.clear();
       // Stop watching for new windows, focus changes and settings changes
       this._signalManager.disconnectAllSignals();
+      this._cancelScaleRefresh();
       for (let waiting of [...this._waitingWindows])
          this._stopWaiting(waiting);
       if (this._themeChangeTimeoutId) {
@@ -596,6 +975,12 @@ class RoundedCorners {
          this._themeCancellable = null;
       }
       this._interfaceSettings = null;
+      // When the user disables (or removes) Rounded Corners, take the theme override stylesheet out of gtk.css. Not when
+      // Cinnamon is restarting or the session is ending (the extension is still in enabled-extensions then): Cinnamon
+      // reads gtk.css when it starts, before enable() could add the import back.
+      let stillEnabled = global.settings.get_strv("enabled-extensions").some( (entry) => entry === UUID || entry.startsWith(UUID + "!") );
+      if (!stillEnabled)
+         syncThemeCss(false);
       // If disable was called to remove the extension entirely rather than a reload
       // we can reset the "new-install" value so that if the user adds the extension
       // again in the future, we can show the welcome notification again!
@@ -690,11 +1075,16 @@ class RoundedCorners {
 
          compositor._roundedCornerData = { metaWindow: metaWindow, signalManager: signalManager, surface: surface, effect: cornerEffect, padding: paddingEffect,
                                            shadowActor: shadowActor, shadowEffect: shadowEffect,
-                                           radius: corner_radius, top: top, bottom: bottom, shaded: false, oldShadowMode: oldShadowMode };
+                                           radius: corner_radius, top: top, bottom: bottom, shaded: false, oldShadowMode: oldShadowMode,
+                                           subsurfaces: new Map() };
          this._setClip(metaWindow);
 
          // Add listeners for this window
          signalManager.connect(compositor, "destroy", () => this._unroundWindow(compositor) );
+         // Wayland subsurfaces come and go (Muffin rebuilds the window's surface actors when
+         // they do); each one that reaches a rounded corner needs a corner effect of its own
+         signalManager.connect(compositor, "actor-added", () => this._setClip(metaWindow) );
+         signalManager.connect(compositor, "actor-removed", () => this._setClip(metaWindow) );
          // notify::size follows the actor's real size, i.e. what the app has actually drawn.
          // size-changed fires earlier, as soon as Muffin asks for a new size; _setClip() then
          // keeps the old geometry until the surface catches up, so it is harmless, and it
@@ -732,6 +1122,14 @@ class RoundedCorners {
             this._setClip(metaWindow);
          });
          signalManager.connect(metaWindow, "focus", () => this._setClip(metaWindow) );
+
+         // Focused before it could be rounded: start its fire now
+         let pending = metaWindow._roundedCornersFirePending;
+         if (pending) {
+            metaWindow._roundedCornersFirePending = undefined;
+            if (GLib.get_monotonic_time() / 1000 - pending < FIRE_PENDING_MS)
+               this._startFire(metaWindow);
+         }
       }
    }
 
@@ -744,6 +1142,8 @@ class RoundedCorners {
       // Muffin can replace a window's surface actor; if so move the effect to the new one
       let surface = getSurfaceActor(compositor);
       if (surface && surface !== data.surface) {
+         // A former subsurface can become the main one: it gets the main effects instead
+         this._removeSubsurfaceEffect(data, surface);
          this._removeEffects(data);
          // If the old surface was destroyed with the effects on it, reattaching them would log
          // criticals (see effect_base.js), so use new ones where the old ones can be freed. The
@@ -847,12 +1247,17 @@ class RoundedCorners {
                   rect.width - inset.left - inset.right, rect.height - inset.top - inset.bottom];
       data.effect.clip = clip;
       // The custom border colour depends on focus
-      data.effect.setBorder(this._getBorderSettings(metaWindow));
+      let border = this._getBorderSettings(metaWindow);
+      data.effect.setBorder(border);
+      this._syncSubsurfaces(metaWindow, data, clip, bottom, border);
 
       // Shadow: the same size for focused and unfocused windows (so its texture isn't
       // re-allocated on every focus change), only its strength differs.
       let shadow = this._getShadowSettings(metaWindow);
       let margin = shadow.size > 0 ? Math.ceil(shadow.size + shadow.offsetY) + 2 : 0;
+      // A burning window's shadow actor also has to hold the flames
+      if (this._fires && this._fires.has(compositor))
+         margin = Math.max(margin, Math.ceil(this._fireHeight()) + 2);
       data.effect.updateTextureGeometry();
       // Make Clutter redraw the shadow area along with the window
       data.padding.setBox(clip[0] - margin, clip[1] - margin, clip[0] + clip[2] + margin, clip[1] + clip[3] + margin);
@@ -922,6 +1327,8 @@ class RoundedCorners {
             data.holdTimeoutId = 0;
          }
          this._removeEffects(data);
+         for (let sub of Array.from(data.subsurfaces.keys()))
+            this._removeSubsurfaceEffect(data, sub);
          // Back to the pools for the next window. The shadow effect is detached before its actor is
          // destroyed, so that it can be reused.
          CornerEffect.releaseCornerEffect(data.effect);
@@ -957,10 +1364,14 @@ class RoundedCorners {
    _getSettings(metaWindow) {
       if (!ROUNDED_TYPES.includes(metaWindow.get_window_type()))
          return null;
-      // Never round fullscreen windows, and optionally not maximized ones
+      // Never round fullscreen windows, and optionally not maximized or tiled ones
       if (metaWindow.is_fullscreen())
          return null;
       if (this.disableMaximized && metaWindow.get_maximized() === Meta.MaximizeFlags.BOTH)
+         return null;
+      // Optionally not tiled ones (half or quarter screen), matching how Cinnamon squares
+      // the title bar of a tiled window
+      if (this.disableTiled && metaWindow.tile_mode !== undefined && metaWindow.tile_mode !== Meta.TileMode.NONE)
          return null;
 
       let ids = this._getWindowIds(metaWindow);
@@ -974,10 +1385,6 @@ class RoundedCorners {
          if (entry)
             result = { radius: entry.corner_radius, top: entry.corner_top, bottom: entry.corner_bottom };
       }
-      // A modal dialog attached to its parent has no title bar and sits flush under the
-      // parent's title bar, so rounding its top corners would leave notches
-      if (result && metaWindow.is_attached_dialog && metaWindow.is_attached_dialog())
-         result.top = false;
       // Nothing to round
       if (result && (result.radius <= 0 || (!result.top && !result.bottom)))
          result = null;
@@ -991,6 +1398,91 @@ class RoundedCorners {
          if (actor)
             actor.remove_effect(effect);
       }
+   }
+
+   // Give the window's Wayland subsurfaces that reach a rounded corner a corner effect of their
+   // own, with the main surface's clip moved into their coordinates, and take it off the others.
+   // clip is relative to the main surface; bottom says whether the bottom corners are rounded.
+   _syncSubsurfaces(metaWindow, data, clip, bottom, border) {
+      let compositor = metaWindow.get_compositor_private();
+      let main = data.surface;
+      if (!compositor || !main)
+         return;
+      // Subsurfaces sit on top of the main surface, so the corners show the first one that
+      // reaches them. Only those need the (offscreen) effect; ones inside the window don't.
+      let reach = Math.ceil(data.radius) + BORDER_OUTSET + 1;
+      let corners = [];
+      if (data.top)
+         corners.push([clip[0], clip[1]], [clip[0] + clip[2] - reach, clip[1]]);
+      if (bottom)
+         corners.push([clip[0], clip[1] + clip[3] - reach], [clip[0] + clip[2] - reach, clip[1] + clip[3] - reach]);
+      // The shader can't sample the window's own edge where a subsurface's edge is (the clip runs
+      // past it), so "match" falls back to "automatic" there
+      let subBorder = Object.assign({}, border);
+      if (subBorder.mode === CornerEffect.BorderMode.MATCH)
+         subBorder.mode = CornerEffect.BorderMode.AUTO;
+
+      let keep = new Set();
+      for (let sub of getSurfaceActors(compositor)) {
+         if (sub === main)
+            continue;
+         // Position relative to the main surface
+         let x = Math.round(sub.x - main.x), y = Math.round(sub.y - main.y);
+         let w = Math.round(sub.width), h = Math.round(sub.height);
+         if (w <= 0 || h <= 0 || !sub.visible ||
+             !corners.some(([cx, cy]) => x < cx + reach && cx < x + w && y < cy + reach && cy < y + h))
+            continue;
+         keep.add(sub);
+         let entry = data.subsurfaces.get(sub);
+         if (!entry) {
+            let effect = CornerEffect.acquireCornerEffect( this.metaData.uuid, {radius: data.radius, corners_top: data.top, corners_bottom: bottom}, subBorder );
+            sub.add_effect_with_name( CORNER_EFFECT_NAME, effect );
+            let update = () => this._setClip(metaWindow);
+            entry = { effect: effect,
+                      ids: ["notify::x", "notify::y", "notify::size", "notify::visible"].map(name => sub.connect(name, update)) };
+            // The effect is still attached while "destroy" is emitted, so it can be detached
+            // and pooled here (once the actor is gone it couldn't be reused, see effect_base.js)
+            entry.ids.push(sub.connect("destroy", () => {
+               if (data.subsurfaces.get(sub) === entry) {
+                  data.subsurfaces.delete(sub);
+                  CornerEffect.releaseCornerEffect(entry.effect);
+               }
+            }));
+            data.subsurfaces.set(sub, entry);
+         }
+         let effect = entry.effect;
+         if (effect.corners_bottom !== bottom)
+            effect.corners_bottom = bottom;
+         effect.clip = [clip[0] - x, clip[1] - y, clip[2], clip[3]];
+         effect.setBorder(subBorder);
+         effect.updateTextureGeometry();
+      }
+      for (let sub of Array.from(data.subsurfaces.keys())) {
+         if (!keep.has(sub))
+            this._removeSubsurfaceEffect(data, sub);
+      }
+
+      // Muffin restacks the surface actors when it rebuilds them, which can push the shadow
+      // actor above the window. Keep it below the lowest surface.
+      let shadow = data.shadowActor;
+      if (shadow && shadow.get_parent() === compositor) {
+         let children = compositor.get_children();
+         let surfaces = getSurfaceActors(compositor);
+         let lowest = children.find(child => surfaces.includes(child));
+         if (lowest && children.indexOf(shadow) > children.indexOf(lowest))
+            compositor.set_child_below_sibling(shadow, lowest);
+      }
+   }
+
+   _removeSubsurfaceEffect(data, sub) {
+      let entry = data.subsurfaces ? data.subsurfaces.get(sub) : null;
+      if (!entry)
+         return;
+      data.subsurfaces.delete(sub);
+      for (let id of entry.ids)
+         sub.disconnect(id);
+      // Detaches it from the subsurface and pools it (or drops it, see effect_base.js)
+      CornerEffect.releaseCornerEffect(entry.effect);
    }
 
    // The shadow settings in the form CornerEffect.setShadow() expects
@@ -1084,12 +1576,34 @@ class RoundedCorners {
       return ids;
    }
 
-   // Does a list entry's "Application" field name this window? (case-insensitive, ".desktop" optional)
+   // Does a list entry's "Application" field name this window? Case-insensitive, ".desktop" optional.
+   // The name may use * (any run of characters) and ? (any one character) as wildcards; it has to
+   // match the whole id. Real ids never contain them, and a name used as-is still matches itself.
    _idMatches(application, ids) {
       if (!application)
          return false;
       let name = application.trim().toLowerCase();
-      return name.length > 0 && (ids.includes(name) || ids.includes(name.replace(/\.desktop$/, "")));
+      if (name.length === 0)
+         return false;
+      let bare = name.replace(/\.desktop$/, "");
+      if (!/[*?]/.test(name))
+         return ids.includes(name) || ids.includes(bare);
+      let pattern = this._getWildcardRegex(bare);
+      return ids.some(id => pattern.test(id));
+   }
+
+   // The compiled form of a wildcard name, cached as the lists are checked for every window on every refresh
+   _getWildcardRegex(name) {
+      if (!this._wildcardCache)
+         this._wildcardCache = new Map();
+      let regex = this._wildcardCache.get(name);
+      if (!regex) {
+         let body = name.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\?/g, ".");
+         // ".desktop" stays optional, as for plain names
+         regex = new RegExp(`^${body}(?:\\.desktop)?$`);
+         this._wildcardCache.set(name, regex);
+      }
+      return regex;
    }
 
    // ---- Window picker ----
@@ -1234,7 +1748,11 @@ class RoundedCorners {
       }
       let ids = this._getWindowIds(metaWindow);
       let list = (this.settings.getValue(listKey) || []).map(entry => Object.assign({}, entry));
-      let existing = list.find(entry => this._idMatches(entry.application, ids));
+      // An entry naming this app, or failing that an enabled wildcard entry that already covers it.
+      // A disabled wildcard entry is left alone: enabling it could take in other apps as well.
+      let isWildcard = entry => /[*?]/.test(entry.application || "");
+      let existing = list.find(entry => !isWildcard(entry) && this._idMatches(entry.application, ids)) ||
+                     list.find(entry => isWildcard(entry) && entry.enabled && this._idMatches(entry.application, ids));
       let message;
       if (existing && existing.enabled) {
          Main.notify(this.metaData.name, messages.already.format(existing.application));

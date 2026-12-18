@@ -5,6 +5,7 @@
             "page-general",
             "page-borders",
             "page-shadow",
+            "page-theme",
             "page-about"
         ],
         "page-general": {
@@ -30,6 +31,13 @@
                 "section-shadow"
             ]
         },
+        "page-theme": {
+            "type": "page",
+            "title": "Theme Corners",
+            "sections": [
+                "section-theme"
+            ]
+        },
         "page-about": {
             "type": "page",
             "title": "About",
@@ -46,7 +54,8 @@
                 "corner-radius",
                 "corners-top",
                 "corners-bottom",
-                "disable-maximized"
+                "disable-maximized",
+                "disable-tiled"
             ]
         },
         "section-applications": {
@@ -96,7 +105,19 @@
                 "shadow-gradient-angle",
                 "shadow-glow",
                 "shadow-rainbow-turn-time",
-                "shadow-color-all-windows"
+                "shadow-color-all-windows",
+                "shadow-fire-mode",
+                "shadow-fire-duration",
+                "shadow-fire-height"
+            ]
+        },
+        "section-theme": {
+            "type": "section",
+            "title": "Remove the theme's rounding",
+            "keys": [
+                "note-theme",
+                "theme-override-understood",
+                "theme-override-enabled"
             ]
         },
         "section-about": {
@@ -111,7 +132,7 @@
         "type": "custom",
         "file": "CustomWidgets.py",
         "widget": "Note",
-        "description": "Most themes round the top corners of title bars, and this extension can’t undo that. A radius smaller than the theme’s will leave a gap between the border/shadow and the window corners. See the <a href=\"https://github.com/klangman/CinnamonRoundedCorners\">Rounded Corners website</a> for how to override the theme’s rounding."
+        "description": "Most themes round the top corners of title bars themselves. A radius smaller than the theme’s will leave a gap between the border/shadow and the window corners. The <b>Theme Corners</b> tab can remove the theme’s rounding so that only this extension’s radius is used."
     },
     "note-borders": {
         "type": "custom",
@@ -160,6 +181,12 @@
         "default": true,
         "tooltip": "Removes the rounded corners, border and shadow while a window is maximized, and restores them when it is unmaximized. Fullscreen windows are never rounded."
     },
+    "disable-tiled": {
+        "type": "switch",
+        "description": "Don't round tiled windows",
+        "default": true,
+        "tooltip": "Removes the rounded corners, border and shadow while a window is tiled to half or a quarter of the screen, and restores them when it is untiled."
+    },
     "windows-inclusion-list": {
         "type": "list",
         "height": 200,
@@ -199,7 +226,7 @@
                 "default": false
             }
         ],
-        "tooltip": "Defines a list of application windows where rounded corner effects will be applied and what effects to apply. The \"Application\" field can be a WM_CLASS or a desktop file name.",
+        "tooltip": "Defines a list of application windows where rounded corner effects will be applied and what effects to apply. The \"Application\" field can be a WM_CLASS or a desktop file name. It may use * as a wildcard (and ? for a single character), e.g. steam_app_* for every game run through Proton.",
         "default": []
     },
     "windows-exclusion-list": {
@@ -221,7 +248,7 @@
                 "default": ""
             }
         ],
-        "tooltip": "Defines a list of application windows where rounded corner effects will NOT be applied. The \"Application\" field can be a WM_CLASS or a desktop file name.",
+        "tooltip": "Defines a list of application windows where rounded corner effects will NOT be applied. The \"Application\" field can be a WM_CLASS or a desktop file name. It may use * as a wildcard (and ? for a single character), e.g. steam_app_* for every game run through Proton.",
         "default": []
     },
     "pick-application-window": {
@@ -359,7 +386,7 @@
                 "color-chooser": "optional"
             }
         ],
-        "tooltip": "Gives particular applications their own border, overriding the settings above. The \"Application\" field can be a WM_CLASS or a desktop file name. Contrast is only used by Automatic, and the colours only by Custom. Click a colour in the list to change it. A colour set to Default uses the matching colour above.",
+        "tooltip": "Gives particular applications their own border, overriding the settings above. The \"Application\" field can be a WM_CLASS or a desktop file name. It may use * as a wildcard (and ? for a single character), e.g. steam_app_* for every game run through Proton. Contrast is only used by Automatic, and the colours only by Custom. Click a colour in the list to change it. A colour set to Default uses the matching colour above.",
         "default": []
     },
     "pick-border-window": {
@@ -480,6 +507,58 @@
         "dependency": "shadow-color-mode!=black",
         "default": false,
         "tooltip": "Off: only the focused window gets the coloured shadow, and unfocused windows get a normal black one. On: every window gets it, and every rainbow turns, which keeps the compositor busier."
+    },
+    "shadow-fire-mode": {
+        "type": "combobox",
+        "description": "Fire effect",
+        "dependency": "shadow-enabled",
+        "default": "off",
+        "options": {
+            "Off": "off",
+            "When a new window is first focused": "new",
+            "Whenever a window gets focus": "every"
+        },
+        "tooltip": "Flames burn around the window for a few seconds in place of its shadow, then die down to the shadow set above. With “When a new window is first focused”, windows that were already open when Rounded Corners started don't get it."
+    },
+    "shadow-fire-duration": {
+        "type": "spinbutton",
+        "description": "Fire duration",
+        "dependency": "shadow-fire-mode!=off",
+        "default": 2.5,
+        "min": 1,
+        "max": 10,
+        "step": 0.5,
+        "units": "seconds"
+    },
+    "shadow-fire-height": {
+        "type": "spinbutton",
+        "description": "Flame height",
+        "dependency": "shadow-fire-mode!=off",
+        "default": 25,
+        "min": 10,
+        "max": 150,
+        "step": 5,
+        "units": "pixels",
+        "tooltip": "How far the tallest flames reach above the window. They are shorter at the sides and shortest below it."
+    },
+    "note-theme": {
+        "type": "custom",
+        "file": "CustomWidgets.py",
+        "widget": "Note",
+        "icon-name": "dialog-warning-symbolic",
+        "description": "On its own this extension can’t reduce the rounding that your theme defines. The option below removes the theme’s rounding by adding a stylesheet to your personal GTK settings (<tt>~/.config/gtk-3.0/gtk.css</tt> and <tt>~/.config/gtk-4.0/gtk.css</tt>), making this extension’s radius the only rounding that applies. Please read the following before enabling it:\n\n• It squares off the corners of <b>every</b> GTK window and every title bar Cinnamon draws (such as VLC’s), including windows this extension doesn’t round (excluded, or not in the inclusion list).\n• Applications need to be restarted for the change to take effect. Title bars drawn by Cinnamon also need a Cinnamon restart.\n• Flatpak applications that draw their own title bars usually aren’t affected, because by default they can’t read <tt>~/.config/gtk-3.0</tt> or <tt>~/.config/gtk-4.0</tt>.\n• If your gtk.css is a link into a theme’s own files (some theme installers do this), it is left unchanged.\n• Turning this option off, or removing the extension, takes the stylesheet out again. You will need to restart your applications, and Cinnamon, to fully restore the theme’s rounding."
+    },
+    "theme-override-understood": {
+        "type": "checkbox",
+        "description": "I have read and understood the limitations described above",
+        "default": false
+    },
+    "theme-override-enabled": {
+        "type": "switch",
+        "description": "Remove the theme’s window corner rounding",
+        "dependency": "theme-override-understood",
+        "default": false,
+        "tooltip": "Adds an @import line to the top of ~/.config/gtk-3.0/gtk.css and ~/.config/gtk-4.0/gtk.css that loads a stylesheet squaring off GTK window corners and title bars. Restart applications to see the change."
     },
     "about-text": {
         "type": "custom",

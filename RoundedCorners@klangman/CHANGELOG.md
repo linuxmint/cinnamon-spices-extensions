@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.3
+
+* Added a "Theme Corners" settings page that can remove the theme's own title bar rounding.
+* Added an option to not round tiled windows (on by default). The rounding, border and shadow are removed while a window is tiled to half or a quarter of the screen, and restored when it is untiled.
+* Added a fire effect: flames burn around a window when it gets focus (only new windows, or every time), then die down to the normal shadow. The duration and flame height can be changed.
+* Application names in the inclusion, exclusion and per-application border lists can now use wildcards (`*` for any text, `?` for a single character), e.g. `steam_app_*` for every game run through Proton.
+* Attached modal dialogs now get their top corners rounded like other windows.
+* Fixed the detection of the `get_pipeline()` API, which could lead to thin, dark anti-aliased corner edges on some Cinnamon versions.
+* Fixed the corners of Wayland windows that draw part of their content in subsurfaces (e.g. Firefox).
+* Fixed shadows (and the corner radius) not being redrawn at the right size after changing the display scale or the monitor layout.
+
 ## 1.0.2
 
 * Improved Cinnamon 6.8 support.
