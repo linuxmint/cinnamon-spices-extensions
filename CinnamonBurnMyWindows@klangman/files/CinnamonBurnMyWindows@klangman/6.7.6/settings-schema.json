@@ -57,7 +57,7 @@
       "keys" : ["aperture-panels-panel-size", "aperture-panels-wave-shape", "aperture-panels-flip-axis", "aperture-panels-backdrop", "aperture-panels-border-style", "aperture-panels-border-color", "aperture-panels-animation-time", "aperture-panels-easter-egg", "aperture-panels-open-sound", "aperture-panels-close-sound", "aperture-panels-reset",
                 "apparition-shake-intensity", "apparition-twirl-intensity", "apparition-suction-intensity", "apparition-randomness", "apparition-animation-time", "apparition-open-sound", "apparition-close-sound", "apparition-reset",
                 "aura-glow-random-color", "aura-glow-start-hue", "aura-glow-speed", "aura-glow-saturation", "aura-glow-edge-size", "aura-glow-edge-hardness", "aura-glow-blur", "aura-glow-animation-time", "aura-glow-open-sound", "aura-glow-close-sound", "aura-glow-reset",
-                "broken-glass-scale", "broken-glass-gravity", "broken-glass-blow-force", "broken-glass-use-pointer", "broken-glass-animation-time", "broken-glass-open-sound", "broken-glass-close-sound",
+                "broken-glass-scale", "broken-glass-gravity", "broken-glass-blow-force", "broken-glass-use-pointer", "broken-glass-animation-time", "broken-glass-open-sound", "broken-glass-close-sound", "broken-glass-reset",
                 "doom-horizontal-scale", "doom-vertical-scale", "doom-pixel-size", "doom-animation-time", "doom-open-sound", "doom-close-sound", "doom-reset",
                 "energize-a-scale", "energize-a-color", "energize-a-animation-time", "energize-a-open-sound", "energize-a-close-sound", "energize-a-reset",
                 "energize-b-scale", "energize-b-color", "energize-b-animation-time", "energize-b-open-sound", "energize-b-close-sound", "energize-b-reset",
@@ -70,7 +70,7 @@
                 "magiclamp-effect", "magiclamp-edge", "magiclamp-edge-offset", "magiclamp-x-tiles", "magiclamp-y-tiles", "magiclamp-animation-time", "magiclamp-open-sound", "magiclamp-close-sound", "magiclamp-reset",
                 "materialize-start-scale", "materialize-steps", "materialize-color", "materialize-animation-time", "materialize-open-sound", "materialize-close-sound", "materialize-reset",
                 "morph-style", "morph-strength", "morph-animation-time", "morph-open-sound", "morph-close-sound", "morph-reset",
-                "matrix-scale", "matrix-randomness", "matrix-tip-color", "matrix-trail-color", "matrix-overshoot", "matrix-animation-time", "matrix-open-sound", "matrix-close-sound",
+                "matrix-scale", "matrix-randomness", "matrix-tip-color", "matrix-trail-color", "matrix-overshoot", "matrix-animation-time", "matrix-open-sound", "matrix-close-sound", "matrix-reset",
                 "mushroom-presets", "mushroom-custom-scale-style", "mushroom-custom-spark-count", "mushroom-custom-spark-color", "mushroom-custom-spark-rotation", "mushroom-custom-rays-color", "mushroom-custom-ring-count", "mushroom-custom-ring-rotation", "mushroom-custom-star-count", "mushroom-star-colors", "mushroom-animation-time", "mushroom-open-sound", "mushroom-close-sound", "mushroom-reset",
                 "paint-brush-size", "paint-brush-animation-time", "paint-brush-open-sound", "paint-brush-close-sound", "paint-brush-reset",
                 "pixelate-noise", "pixelate-pixel-size", "pixelate-animation-time", "pixelate-open-sound", "pixelate-close-sound", "pixelate-reset",
@@ -919,6 +919,15 @@
      "description" : "Sound on window disappear events",
      "dependency" : "effect-selector=1 & enable-sound=true",
      "default" : ""
+  },
+
+  "broken-glass-reset" : {
+     "type" : "custom",
+     "file" : "CustomWidgets.py",
+     "widget" : "ResetToDefault",
+     "description" : "Reset to default",
+     "dependency" : "effect-selector=1",
+     "keys" : ["broken-glass-scale", "broken-glass-gravity", "broken-glass-blow-force", "broken-glass-use-pointer", "broken-glass-animation-time"]
   },
 
 
@@ -1838,6 +1847,15 @@
      "description" : "Sound on window disappear events",
      "dependency" : "effect-selector=10 & enable-sound=true",
      "default" : ""
+  },
+
+  "matrix-reset" : {
+     "type" : "custom",
+     "file" : "CustomWidgets.py",
+     "widget" : "ResetToDefault",
+     "description" : "Reset to default",
+     "dependency" : "effect-selector=10",
+     "keys" : ["matrix-scale", "matrix-randomness", "matrix-tip-color", "matrix-trail-color", "matrix-overshoot", "matrix-animation-time"]
   },
 
 

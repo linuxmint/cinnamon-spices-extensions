@@ -1356,7 +1356,12 @@ class BurnMyWindows {
   _startRaiseCover(metaWindow, coverers, above, effect, profile, duration, testMode, exclude) {
     const actor = metaWindow.get_compositor_private();
 
-    const {group: coverGroup, target: cover, ring} = RaiseEffect.createCover(metaWindow, coverers, above, exclude);
+    // Effects that draw beyond the window ask for a canvas around the cover (see createCover()).
+    const raiseScale = typeof effect.constructor.getRaiseActorScale === 'function' ?
+      effect.constructor.getRaiseActorScale(profile) : {x: 1, y: 1};
+    const {group: coverGroup, target: cover, ring, canvas} =
+      RaiseEffect.createCover(metaWindow, coverers, above, exclude, raiseScale);
+    let inputRectId = 0;
     const shader = effect.shaderFactory.getShader();
     cover.add_effect_with_name('burn-my-windows-raise-effect', shader);
     actor._bmwRaiseShader = shader;
@@ -1390,6 +1395,7 @@ class BurnMyWindows {
     const endID = shader.connect('end-animation', () => {
       shader.disconnect(endID);
       shader._timeline.disconnect(ringId);
+      if (inputRectId) shader.disconnect(inputRectId);
       for (const id of windowIds) {
         try { metaWindow.disconnect(id); } catch (e) { /* window already gone */ }
       }
@@ -1404,6 +1410,32 @@ class BurnMyWindows {
     shader.beginAnimation(profile, false, testMode, duration, cover);
     // Tells shaders that care (e.g. Incinerate) to draw only where the cover has content.
     shader.set_uniform_float(shader._uRaise, 1, [1]);
+
+    // (Not if the animation already ended in beginAnimation(): the shader is back in its factory.)
+    if (canvas && this._raiseEffects.has(shader)) {
+      // The cover is a canvas around the frame: tell getInputColor() where the frame is in its
+      // texture, and iTexCoord where the texture is in the virtual canvas, as _setupEffect()
+      // does for the unscaled canvas. Padding is 0, as for a cover without a canvas.
+      shader.set_uniform_float(shader._uPadding, 1, [0]);
+      const f = metaWindow.get_frame_rect();
+      const updateInputRect = () => {
+        let tx = canvas.cx, ty = canvas.cy, tw = canvas.cw, th = canvas.ch;
+        const t = shader.getTextureRect(canvas.cw, canvas.ch, CANVAS_TEX_PADDING);
+        if (t) {
+          tx += t[0];
+          ty += t[1];
+          tw  = t[2];
+          th  = t[3];
+        }
+        shader.set_uniform_float(shader._uInputRect, 4,
+          [(f.x - tx) / tw, (f.y - ty) / th, f.width / tw, f.height / th]);
+        shader.set_uniform_float(shader._uCanvasRect, 4,
+          [(tx - canvas.vx) / canvas.vw, (ty - canvas.vy) / canvas.vh,
+           tw / canvas.vw, th / canvas.vh]);
+      };
+      updateInputRect();
+      inputRectId = shader.connect('update-animation', updateInputRect);
+    }
   }
 
   // An empty, clipped actor covering `rect` (stage coordinates).

@@ -70,6 +70,13 @@ vec4 getSlatColor(float index, float local, float height, float t) {
 
   vec4 color = getInputColor(vec2(x, y));
 
+  // As a raise effect, most of the texture is transparent (only the windows that covered the
+  // raised window are in it). The shading and rim below change the colour of those
+  // transparent pixels too; make sure nothing of them can show, however the output is blended.
+  if (uRaise > 0.5 && color.a <= 0.0) {
+    return vec4(0.0);
+  }
+
   // A turned slat gets darker, especially at its lower edge, and it catches some light
   // along its edges.
   color.rgb *= 1.0 - turn * SHADE - turn * 0.25 * rel;

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2
+
+* New **Raise** effects: **Broken Glass**, **Snap of Disintegration**, **TRex Attack** and **Venetian Blinds** can now be used as Raise effects. The windows covering the raised window shatter, turn to dust, get clawed to shreds or close like the slats of a blind. Broken Glass, Snap and TRex Attack can animate beyond the bounds of the raised window.
+* Fix UI scaling (HiDPI) issues: pixel-based settings and sizes now keep their size when a desktop UI scale is in use. This affects **Aperture Panels** (panel size, borders, the backdrops and the Easter Egg), **Doom**, **Pixel Wheel**, **Pixel Wipe** and **Pixelate**.
+* Added the missing "Reset to default" buttons to the **Broken Glass** and **Matrix** effect settings.
+
 ## 1.2.1
 
 * Fix Layered effects when desktop scaling is enabled.

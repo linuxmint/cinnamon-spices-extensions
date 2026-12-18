@@ -64,10 +64,10 @@ var Effect = class Effect {
       shader._uPixelSize = shader.get_uniform_location('uPixelSize');
 
       // Write all uniform values at the start of each animation.
-      shader.connect('begin-animation', (shader, settings) => {
+      shader.connect('begin-animation', (shader, settings, forOpening, testMode, actor) => {
         // clang-format off
         shader.set_uniform_float(shader._uNoise,     1, [settings.getValue('pixelate-noise')]);
-        shader.set_uniform_float(shader._uPixelSize, 1, [settings.getValue('pixelate-pixel-size')]);
+        shader.set_uniform_float(shader._uPixelSize, 1, [settings.getValue('pixelate-pixel-size') * shader.getUiScale(actor)]);
         // clang-format on
       });
     });

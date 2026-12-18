@@ -99,6 +99,7 @@ var Effect = class Effect {
       shader._uNebula       = shader.get_uniform_location('uNebula');
       shader._uStarSeed     = shader.get_uniform_location('uStarSeed');
       shader._uScreenOrigin = shader.get_uniform_location('uScreenOrigin');
+      shader._uUiScale      = shader.get_uniform_location('uUiScale');
     });
   }
 
@@ -108,8 +109,11 @@ var Effect = class Effect {
   createLayers(actor, shader, ctx) {
     const settings = ctx.settings;
 
-    // Target panel size in pixels; adjusted so the grid fits the window exactly.
-    const panelSize = Math.max(1, settings.getValue('aperture-panels-panel-size'));
+    // Target panel size in pixels; adjusted so the grid fits the window exactly. The setting
+    // is in logical pixels, so it is multiplied by the UI scale (see Shader.getUiScale()).
+    // The shader scales its own pixel sizes (border, cake, stars, nebula) by uUiScale.
+    const uiScale   = shader.getUiScale(actor);
+    const panelSize = Math.max(1, settings.getValue('aperture-panels-panel-size') * uiScale);
 
     // Backdrop: what shows behind the panels as they turn. "Wallpaper": the desktop stays on
     // the wall and only the windows behind are painted on the panels. "Black void": the
@@ -166,6 +170,7 @@ var Effect = class Effect {
         s.set_uniform_float(s._uStarField,    1, [starField ? 1 : 0]);
         s.set_uniform_float(s._uNebula,       1, [nebula ? 1 : 0]);
         s.set_uniform_float(s._uStarSeed,     1, [starSeed]);
+        s.set_uniform_float(s._uUiScale,      1, [uiScale]);
       },
 
       onGeometry: (s, g) => {

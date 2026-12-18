@@ -55,6 +55,7 @@ uniform float uStarField;    // 1 = "Star Field" backdrop: stars in the black vo
 uniform float uNebula;       // 1 = "Nebula" backdrop: a nebula behind the stars (uStarField is set too)
 uniform float uStarSeed;     // random 0..1 per animation: a different sky each time
 uniform vec2  uScreenOrigin; // the layers' top-left on the screen, in pixels (stars are fixed to the screen)
+uniform float uUiScale;      // pixels per logical pixel (HiDPI); the *_PX sizes below are logical
 
 // ---- Tunables (candidates for user settings) ----
 
@@ -143,7 +144,7 @@ float wavePosition(vec2 cell) {
     return (bent + WAVE_AMP) / (1.0 + 2.0 * WAVE_AMP);
   }
   if (gWaveShape == 3) {
-    float bent = diag + WAVE_AMP * (simplex2D(pos / WAVE_NOISE_PX + vec2(17.3, 5.9)) * 2.0 - 1.0);
+    float bent = diag + WAVE_AMP * (simplex2D(pos / (WAVE_NOISE_PX * uUiScale) + vec2(17.3, 5.9)) * 2.0 - 1.0);
     return (bent + WAVE_AMP) / (1.0 + 2.0 * WAVE_AMP);
   }
   if (gWaveShape == 4) {
@@ -365,7 +366,8 @@ void main() {
         vec2  rimScale = gVertical ? vec2(uCell.x * squash, uCell.y)
                                    : vec2(uCell.x, uCell.y * squash);
         vec2  edge     = min(panelUV, 1.0 - panelUV) * rimScale;
-        float line     = 1.0 - smoothstep(BORDER_PX - 0.5, BORDER_PX + 0.5, min(edge.x, edge.y));
+        float bpx      = BORDER_PX * uUiScale;
+        float line     = 1.0 - smoothstep(bpx - 0.5, bpx + 0.5, min(edge.x, edge.y));
         vec4  border   = uBorderColor;
         border.a      *= line * amount;
         panel = alphaOver(panel, border);
@@ -378,7 +380,7 @@ void main() {
       if (uBlackVoid > 0.5) {
         oColor = vec4(0.0, 0.0, 0.0, 1.0);
         if (uStarField > 0.5) {
-          vec2  screenPx = uScreenOrigin + px;
+          vec2  screenPx = (uScreenOrigin + px) / uUiScale;  // logical pixels
           float t        = uProgress * uDuration;
           vec3  stars    = starField(screenPx, t);
           if (uNebula > 0.5) {
@@ -392,12 +394,13 @@ void main() {
       }
 
       // Easter egg: the cake sits on the backdrop, so it only peeks through the gaps.
-      if (uShowCake > 0.5 && all(greaterThanEqual(uFrame.zw, vec2(CAKE_PX * CAKE_MIN_SCALE)))) {
-        vec2 centre = CAKE_PX * 0.5 + uCakePos * (uFrame.zw - CAKE_PX);
-        vec2 c      = (q - centre) / (CAKE_PX * 0.5) * 0.8;  // cake units, see drawCake()
+      float cakePx = CAKE_PX * uUiScale;
+      if (uShowCake > 0.5 && all(greaterThanEqual(uFrame.zw, vec2(cakePx * CAKE_MIN_SCALE)))) {
+        vec2 centre = cakePx * 0.5 + uCakePos * (uFrame.zw - cakePx);
+        vec2 c      = (q - centre) / (cakePx * 0.5) * 0.8;  // cake units, see drawCake()
         c.y    = -c.y;
         if (all(lessThanEqual(abs(c), vec2(0.82)))) {
-          oColor = alphaOver(oColor, drawCake(c, 0.8 / (CAKE_PX * 0.5), uProgress * uDuration));
+          oColor = alphaOver(oColor, drawCake(c, 0.8 / (cakePx * 0.5), uProgress * uDuration));
         }
       }
     }

@@ -258,12 +258,14 @@ var RaiseWatcher = class RaiseWatcher {
 // Builds the cover actor for a raise effect: clipped to the raised window's frame, with
 // clones of the windows that covered it and of the windows still above it, stacked right
 // above the window group (see insertAboveWindows() in LayeredEffect.js).
-// Returns {group, target, ring}. The group covers the raised window and its shadow
-// (outerRect()). Bottom to top:
+// Returns {group, target, ring, canvas}. The group covers the raised window and its shadow
+// (outerRect()), plus the canvas when the effect asks for one (actorScale, see below).
+// Bottom to top:
 //   ring   = four strips around the frame, the shadow area, holding clones of the windows the
 //            raised window passed over. No shader: extension.js fades its opacity, so the
 //            raised window's shadow and border fade in instead of appearing at once.
-//   target = the frame, holding the same clones. The effect's shader goes here.
+//   target = the frame (or the canvas around it), holding the same clones clipped to the
+//            frame. The effect's shader goes here.
 //   top    = clones of the windows still above the raised window, over the whole group, so
 //            neither the effect nor the fade ever touches them.
 // Destroy `group` at the end.
@@ -271,23 +273,51 @@ var RaiseWatcher = class RaiseWatcher {
 // together, each gets a cover, stacked bottom to top; a dialog's ring would otherwise lie
 // over its parent's frame, where the parent's own cover is animating, and show the windows
 // that covered it there unaffected by the effect.
-var createCover = function(metaWindow, coverers, above, exclude = []) {
+var createCover = function(metaWindow, coverers, above, exclude = [], actorScale = {x: 1, y: 1}) {
   const f = metaWindow.get_frame_rect();
   const o = outerRect(metaWindow);
   const layer = (x, y, width, height) => new Clutter.Actor(
     {x, y, width: Math.max(1, width), height: Math.max(1, height),
      clip_to_allocation: true, reactive: false});
 
-  const group  = layer(o.x, o.y, o.width, o.height);
-  const ring   = new Clutter.Actor({x: 0, y: 0, width: o.width, height: o.height, reactive: false});
+  // Effects that draw beyond the window (getRaiseActorScale() other than (1,1), e.g. Snap's
+  // dust) get a canvas around the frame, like the unscaled canvas of open / close effects:
+  // the frame scaled by actorScale and centred on it (the "virtual" canvas, v*), of which
+  // only the on-screen part (c*) is built. The clones stay clipped to the frame inside it,
+  // so the rest of the canvas starts out transparent.
+  let canvas = null;
+  if (actorScale.x !== 1 || actorScale.y !== 1) {
+    const vw = Math.ceil(f.width  * actorScale.x);
+    const vh = Math.ceil(f.height * actorScale.y);
+    const vx = Math.round(f.x + (f.width  - vw) / 2);
+    const vy = Math.round(f.y + (f.height - vh) / 2);
+    const cx = Math.max(vx, 0);
+    const cy = Math.max(vy, 0);
+    const cw = Math.max(1, Math.min(vx + vw, global.stage.width)  - cx);
+    const ch = Math.max(1, Math.min(vy + vh, global.stage.height) - cy);
+    canvas = {vx, vy, vw, vh, cx, cy, cw, ch};
+  }
+
+  // The group holds the shadow area and the canvas (both already clamped to the stage).
+  const gx = canvas ? Math.min(o.x, canvas.cx) : o.x;
+  const gy = canvas ? Math.min(o.y, canvas.cy) : o.y;
+  const gw = (canvas ? Math.max(o.x + o.width,  canvas.cx + canvas.cw) : o.x + o.width)  - gx;
+  const gh = (canvas ? Math.max(o.y + o.height, canvas.cy + canvas.ch) : o.y + o.height) - gy;
+
+  const group  = layer(gx, gy, gw, gh);
+  const ring   = new Clutter.Actor({x: o.x - gx, y: o.y - gy, width: o.width, height: o.height, reactive: false});
   // The ring is faded with its opacity. Painted directly, that opacity is passed on to every
   // clone, so each window is drawn translucent and its own shadow (painted under the whole
   // window) and the windows below it show through: a modal dialog's large shadow then shows
   // as a dark rectangle the size of the dialog. Rendered offscreen first, the clones are
   // drawn opaque and only the finished image is faded.
   ring.set_offscreen_redirect(Clutter.OffscreenRedirect.ALWAYS);
-  const target = layer(f.x - o.x, f.y - o.y, f.width, f.height);
-  const top    = layer(0, 0, o.width, o.height);
+  const target = canvas ? layer(canvas.cx - gx, canvas.cy - gy, canvas.cw, canvas.ch)
+                        : layer(f.x - gx, f.y - gy, f.width, f.height);
+  // The clones of the windows that covered the frame, clipped to it.
+  const frameLayer = canvas ? layer(f.x - canvas.cx, f.y - canvas.cy, f.width, f.height) : target;
+  if (canvas) target.add_child(frameLayer);
+  const top    = layer(0, 0, gw, gh);
   group.add_child(ring);
   group.add_child(target);
   group.add_child(top);
@@ -319,13 +349,14 @@ var createCover = function(metaWindow, coverers, above, exclude = []) {
     ring.add_child(strip);
   }
 
-  addClones(target, coverers, f.x, f.y);
-  addClones(top, above, o.x, o.y);
+  addClones(frameLayer, coverers, f.x, f.y);
+  addClones(top, above, gx, gy);
 
   // Shader.beginAnimation() measures the "window" it animates through actor.meta_window.
-  // The target is exactly the raised window's frame, so padding is 0 and the
-  // fullscreen / maximized flags are the raised window's.
+  // Without a canvas the target is exactly the raised window's frame, so padding is 0 and
+  // the fullscreen / maximized flags are the raised window's. With a canvas, extension.js
+  // sets the padding back to 0 and points uInputRect / uCanvasRect at the frame.
   target.meta_window = metaWindow;
   Layers.insertAboveWindows([group]);
-  return {group, target, ring};
+  return {group, target, ring, canvas};
 };

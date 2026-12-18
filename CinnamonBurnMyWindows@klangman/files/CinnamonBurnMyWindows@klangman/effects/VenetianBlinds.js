@@ -117,6 +117,13 @@ var Effect = class Effect {
   // The getActorScale() is called from extension.js to adjust the actor's size during the
   // animation. This is useful if the effect requires drawing something beyond the usual
   // bounds of the actor.
+
+  // Whether this effect can be used as a raise effect (see RaiseEffect.js). The windows that
+  // covered the raised window turn shut like the slats of a blind (or are pulled up).
+  static supportsRaise() {
+    return true;
+  }
+
   static getActorScale(settings, forOpening, actor) {
     return {x: 1.0, y: 1.0};
   }

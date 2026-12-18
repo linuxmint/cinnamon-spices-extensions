@@ -67,7 +67,7 @@ After adding a new API to Cinnamon 6.7.6 the following effects have been enabled
 - Snap Of Disintegration
 - TRex Attack
 
-The first stable Cinnamon release that will run these 5 effects is 6.8, which will ship with Linux Mint 27 (expected December 2026).
+The first stable Cinnamon release that will run these 5 effects is 6.8, which ships with Linux Mint 27.
 
 ### Effects using layers (Cinnamon 6.2+)
 

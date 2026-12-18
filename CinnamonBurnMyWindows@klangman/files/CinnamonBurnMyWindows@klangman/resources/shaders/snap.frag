@@ -93,5 +93,12 @@ void main() {
   // This may help you to understand how this effect works.
   // oColor = vec4(progress, 0, 0, 0);
 
+  // As a raise effect, most of the texture is transparent (only the windows that covered the
+  // raised window are in it). The fade to uDustColor above changes the colour of those
+  // transparent pixels too; make sure nothing of them can show, however the output is blended.
+  if (uRaise > 0.5 && oColor.a <= 0.0) {
+    oColor = vec4(0.0);
+  }
+
   setOutputColor(oColor);
 }
