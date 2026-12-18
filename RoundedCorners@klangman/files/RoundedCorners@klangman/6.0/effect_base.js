@@ -30,8 +30,13 @@ const GObject  = imports.gi.GObject;
 const Cinnamon = imports.gi.Cinnamon;
 const Clutter  = imports.gi.Clutter;
 
+// GLSLEffect inherits ClutterOffscreenEffect.get_pipeline(), which returns the offscreen effect's own
+// (unused) target pipeline, not the one GLSLEffect paints with. So a get_pipeline() is only usable
+// when GLSLEffect defines its own; the inherited one would accept set_blend() without any effect,
+// leaving GLSLEffect's blend applied to our premultiplied colour (thin, dark anti-aliased edges).
 var USE_GLSL_EFFECT = (Cinnamon.GLSLEffect !== undefined) &&
-                      (typeof Cinnamon.GLSLEffect.prototype.get_pipeline === 'function');
+                      (typeof Cinnamon.GLSLEffect.prototype.get_pipeline === 'function') &&
+                      (Cinnamon.GLSLEffect.prototype.get_pipeline !== Clutter.OffscreenEffect.prototype.get_pipeline);
 
 // Cogl's normal blend for premultiplied colour (what Clutter.ShaderEffect uses)
 const PREMULTIPLIED_BLEND = 'RGBA = ADD (SRC_COLOR, DST_COLOR * (1-SRC_COLOR[A]))';

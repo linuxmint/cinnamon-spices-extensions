@@ -5,7 +5,7 @@ A Cinnamon extension that allows you to round the corners of windows with custom
 ### **Primary use cases:**
 
 * Round window bottoms to match window tops.
-* Increase the radius of your theme's top corner rounding
+* Increase or reduce the radius of your theme's top corner rounding
 * Customize your window border
 * Use different border colors for different applications, and/or the focused window
 * Customize your window shadows
@@ -23,10 +23,14 @@ A Cinnamon extension that allows you to round the corners of windows with custom
 - Supports Gtk3, libhandy, Gtk4, Adwaita and Qt application windows. It should work reasonably well for just about any type of window
 - An option to match border color with the theme's accent color
 - An option to make colored, gradient and animated rainbow shadows
+- An optional fire effect that burns around a window when it gets focus
+- An option to remove the theme's own corner rounding (see "Reducing top corner rounding" below)
+- Options to leave maximized and tiled windows unrounded
+- Wildcards (`*` and `?`) in application names, e.g. `steam_app_*` for every game run through Proton
 
 ## Requirements
 
-This extension requires Cinnamon 6.0 or better (i.e Mint 21.3 or better). Using Cinnamon 6.8 (Mint 27) is highly recommended when it's available in late 2026 due to a VRAM leak (see below).
+This extension requires Cinnamon 6.0 or better (i.e Mint 21.3 or better). Using Cinnamon 6.8 (Mint 27) is highly recommended due to a VRAM leak (see below).
 
 ## Limitations
 
@@ -40,28 +44,32 @@ To achieve a rounded bottom corner a small part of the applications window will 
 
 3. Use some other terminal program that leaves a small space between the window bottom and the last line in the terminal (i.e Ghostty)
 
-**<u>Reducing Top corner rounding:</u>**
+**<u>Reducing top corner rounding:</u>**
 
-The **Rounded Corners** extension can <u>not</u> square off corners that are already rounded by the system Applications Theme.
+Most themes round the top corners of windows themselves, and the corner effect on its own can <u>not</u> square off corners that the system's Applications theme has already rounded. If you choose a radius smaller than the theme's, you will see a gap between the border/shadow and the window's corners.
 
-But you can override the theme's rounding using 2 CSS files.
+The **Theme Corners** tab in the settings can remove the theme's rounding for you, so that the radius you set on the **Corners** tab is the only rounding that applies. After you tick the "I have read and understood the limitations described above" box and turn on "Remove the theme's window corner rounding", the extension adds an `@import` line to the top of `~/.config/gtk-3.0/gtk.css` and `~/.config/gtk-4.0/gtk.css` that loads a generated stylesheet (`rounded-corners.css` in the same folders). Only the corner radius is changed; the theme's borders and shadows are kept. Please be aware that:
 
-The CSS code below will remove the title bar rounding completely so that you can use the **Rounded Corners** extension to define whatever rounding you like, even a rounding radius that is less than the themes default radius. It also removes borders.
+- It squares off the corners of **every** GTK window and every title bar Cinnamon draws (such as VLC's under X11), including windows the extension doesn't round (excluded, or not in the inclusion list).
+- Applications need to be restarted for the change to take effect. Title bars drawn by Cinnamon also need a Cinnamon restart.
+- Flatpak applications that draw their own title bars usually aren't affected, because by default they can't read those folders. To let all Flatpak applications read them, run `flatpak override --user --filesystem=xdg-config/gtk-3.0:ro --filesystem=xdg-config/gtk-4.0:ro` (add an application ID to the end to allow only that application). Flatpak applications whose title bars Cinnamon draws get square corners either way.
+- If your gtk.css is a link into a theme's own files (some theme installers do this), it is left unchanged.
+- Turning the option off, or removing the extension, takes the stylesheet out again. You will need to restart your applications, and Cinnamon, to fully restore the theme's rounding.
+
+If you'd rather make the change yourself, add the CSS below to those files. If you already did this, there is no need to turn on the option as well, and turning the option off won't remove your own CSS.
 
 `~/.config/gtk-3.0/gtk.css`
 
 ```css
-/* 1. Square off the title-bars for Gtk3 applications */
+/* 1. Square off the title bars of GTK3 applications */
 headerbar, .titlebar {
     border-radius: 0px;
     border-top-left-radius: 0px;
     border-top-right-radius: 0px;
-    border: none;
-    box-shadow: none;
 }
 
-/* 2. Window decorations only - skip popups (combobox/menu dropdowns) and tooltips,
-      whose 1px border is drawn by the decoration's box-shadow */
+/* 2. Window decorations only - popups (combobox/menu dropdowns) and tooltips
+      keep the theme's rounding */
 window.csd:not(.popup):not(tooltip),
 window.csd:not(.popup):not(tooltip) > decoration,
 window.solid-csd > decoration,
@@ -70,20 +78,20 @@ window.ssd > decoration:backdrop {
     border-radius: 0px;
     border-top-left-radius: 0px;
     border-top-right-radius: 0px;
-    box-shadow: none;
 }
 ```
 
 `~/.config/gtk-4.0/gtk.css`
 
 ```css
+/* Square off the windows of GTK4 (and libadwaita) applications */
 window {
     --window-radius: 0px;
     border-radius: 0px;
 }
 ```
 
-Some windows use their own custom title-bars. For those applications you will need to use a rounding radius that matches (or exceeds) the windows natural radius to avoid some unpleasant visual issues around the corners.
+Some applications draw their own custom title bars without using GTK's styling (for example many Electron applications), so neither the option nor the CSS above can square them off. For those applications use a radius that matches (or exceeds) the window's own radius to avoid visual issues around the corners.
 
 **<u>Shadows:</u>**
 
@@ -95,7 +103,7 @@ It can be difficult to reconstruct matching borders around the clipped bottom co
 
 <u>**VRAM Leak:**</u>
 
-There is a bug in the Clutter.ShaderEffect class causing a VRAM memory leak. A [fix](https://github.com/linuxmint/muffin/pull/877) was submitted to Muffin to address the issue. The work-around is to use the Cinnamon.GLSLEffect class instead, but it has visual side-effects that I can't fix until a [new API](https://github.com/linuxmint/cinnamon/pull/13939) is available which lands in Cinnamon 6.8. For now I use caching to limit the leak to your maximum number of concurrent open windows. As soon as you update to Cinnamon 6.8 (Mint 27) the extension will automatically switch to GLSLEffect and eliminate the leak!
+There is a bug in the Clutter.ShaderEffect class causing a VRAM memory leak. A [fix](https://github.com/linuxmint/muffin/pull/877) was submitted to Muffin to address the issue. The work-around is to use the Cinnamon.GLSLEffect class instead, but it has visual side-effects that I can only fix with a [new API](https://github.com/linuxmint/cinnamon/pull/13939) available in Cinnamon 6.8. In older versions of Cinnamon I use caching to limit the leak to your maximum number of concurrent open windows. As soon as you update to Cinnamon 6.8 (Mint 27) the extension will automatically switch to GLSLEffect and eliminate the leak!
 
 ## Installation
 

@@ -470,6 +470,12 @@ var ShadowEffect = (typeof global === 'undefined') ? null :
         constructor(uuid) {
             shaderUuid = uuid;
             super();
+            // Every shadow effect shares one GL program, and Cogl only uploads the uniforms a
+            // pipeline has set: one never set here would keep the value another window's effect
+            // last uploaded (e.g. one window's fire would show on every window). So set the
+            // animated uniforms on every effect from the start.
+            this.set_uniform_value('hue_offset', asFloat(0));
+            this.setFire(null);
         }
 
         get_effect_source() {
@@ -519,6 +525,21 @@ var ShadowEffect = (typeof global === 'undefined') ? null :
             this.set_uniform_value('glow', asFloat(shadow.glow || 0));
         }
 
+        // The fire effect, or null for none.
+        // fire: {amount (0..1), time (seconds since it started), height (physical pixels),
+        //        scale (the UI scale factor, which sizes the flame shapes)}. The shadow fades
+        // out as the fire burns, and back in as it dies down.
+        // The shadow actor must be big enough for the flames (see extension.js, _setClip()).
+        setFire(fire) {
+            this.set_uniform_value('fire_amount', asFloat(fire ? fire.amount : 0));
+            this.set_uniform_value('fire_time', asFloat(fire ? fire.time : 0));
+            this.set_uniform_value('fire_height', asFloat(fire ? fire.height : 0));
+            this.set_uniform_value('fire_scale', asFloat(fire ? Math.max(1, fire.scale || 1) : 1));
+            let actor = this.get_actor();
+            if (actor)
+                actor.queue_redraw();
+        }
+
         // Rotates the rainbow (in turns, 0..1). Only the shadow's own actor needs repainting.
         setHueOffset(turns) {
             this.set_uniform_value('hue_offset', asFloat(turns));
@@ -554,7 +575,11 @@ function releaseCornerEffect(effect) {
 
 // A ShadowEffect; call update() before it is painted
 function acquireShadowEffect(uuid) {
-    return EffectBaseModule.takeFromPool(shadowEffectPool) || new ShadowEffect(uuid);
+    let effect = EffectBaseModule.takeFromPool(shadowEffectPool);
+    if (!effect)
+        return new ShadowEffect(uuid);
+    effect.setFire(null);   // a pooled effect may have been released mid-fire
+    return effect;
 }
 
 // Detaches the effect from its actor (if still attached) and pools or drops it. Release it before
