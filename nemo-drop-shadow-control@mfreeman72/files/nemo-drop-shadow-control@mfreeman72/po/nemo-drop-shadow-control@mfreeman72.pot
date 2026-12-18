@@ -1,0 +1,107 @@
+# NEMO DROP SHADOW CONTROL
+# This file is put in the public domain.
+# mfreeman72, 2026
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: nemo-drop-shadow-control@mfreeman72 1.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
+"extensions/issues\n"
+"POT-Creation-Date: 2026-12-16 08:50-0800\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. metadata.json->name
+msgid "Nemo Drop Shadow Control"
+msgstr ""
+
+#. metadata.json->description
+msgid "Adjust the drop shadow and colors of Nemo desktop icon labels."
+msgstr ""
+
+#. settings-schema.json->page-shadow->title
+msgid "Shadow"
+msgstr ""
+
+#. settings-schema.json->page-color->title
+msgid "Color"
+msgstr ""
+
+#. settings-schema.json->section-shadow->title
+msgid "Drop shadow"
+msgstr ""
+
+#. settings-schema.json->section-color->title
+msgid "Label colors"
+msgstr ""
+
+#. settings-schema.json->section-application->title
+msgid "Application"
+msgstr ""
+
+#. settings-schema.json->enabled->description
+msgid "Enable gradient shadow"
+msgstr ""
+
+#. settings-schema.json->enabled->tooltip
+msgid ""
+"Off restores Nemo's own shadow and hover/selection styling; the label text "
+"color still applies."
+msgstr ""
+
+#. settings-schema.json->horizontal-distance->description
+msgid "Shadow horizontal distance"
+msgstr ""
+
+#. settings-schema.json->horizontal-distance->tooltip
+msgid "Negative values move the shadow to the left."
+msgstr ""
+
+#. settings-schema.json->vertical-distance->description
+msgid "Shadow vertical distance"
+msgstr ""
+
+#. settings-schema.json->vertical-distance->tooltip
+msgid "Negative values move the shadow upwards."
+msgstr ""
+
+#. settings-schema.json->radius->description
+msgid "Shadow radius"
+msgstr ""
+
+#. settings-schema.json->radius->tooltip
+msgid "Higher values blur the shadow into a softer gradient."
+msgstr ""
+
+#. settings-schema.json->text-color->description
+msgid "Label text color"
+msgstr ""
+
+#. settings-schema.json->text-color->tooltip
+msgid ""
+"Color of the icon labels themselves. White is the default. Works whether or "
+"not the shadow is enabled."
+msgstr ""
+
+#. settings-schema.json->shadow-color->description
+msgid "Shadow color"
+msgstr ""
+
+#. settings-schema.json->shadow-color->tooltip
+msgid ""
+"Color of the shadow behind the labels. Black is the default; a color with "
+"alpha gives a lighter shadow."
+msgstr ""
+
+#. settings-schema.json->apply-info->description
+msgid ""
+"Changes apply automatically. Nemo reads its stylesheet only when it starts, "
+"so the desktop icons restart (they blink for a moment) shortly after you "
+"stop moving a slider."
+msgstr ""
