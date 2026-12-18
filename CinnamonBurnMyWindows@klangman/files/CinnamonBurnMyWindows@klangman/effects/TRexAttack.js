@@ -148,6 +148,20 @@ var Effect = class Effect {
     return {x: scale, y: scale};
   }
 
+  // Whether this effect can be used as a raise effect (see RaiseEffect.js). The windows that
+  // covered the raised window are clawed to shreds and blown away.
+  static supportsRaise() {
+    return true;
+  }
+
+  // The canvas around the raise cover, so the warp can push the shreds beyond the raised
+  // window instead of cutting them off at its frame. Same as getActorScale(): the shader's
+  // maths (trex.frag) assumes this scale.
+  static getRaiseActorScale(settings) {
+    const scale = 1.0 + 0.5 * settings.getValue('trex-scratch-warp');
+    return {x: scale, y: scale};
+  }
+
   // The getSFX() is called from extension.js to get the sound effect file for this effect
   static getSFX(settings, forOpening) {
      if (forOpening) {

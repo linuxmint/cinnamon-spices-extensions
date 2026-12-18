@@ -98,12 +98,24 @@ var Effect = class Effect {
 
           // However, if this option is set, we use the mouse pointer position.
           if (!forOpening && settings.getValue('broken-glass-use-pointer')) {
-            const [x, y]               = global.get_pointer();
-            const [ok, localX, localY] = actor.transform_stage_point(x, y);
+            const [x, y] = global.get_pointer();
+            const mw     = actor.meta_window;
 
-            if (ok) {
-              epicenterX = localX / actor.width;
-              epicenterY = localY / actor.height;
+            if (mw && actor !== mw.get_compositor_private()) {
+              // A raise cover (see RaiseEffect.js). The shader's window coordinates are the
+              // raised window's frame, while the cover is a bigger canvas around it (which
+              // may not be laid out yet), so measure from the frame. The shards then fly
+              // away from where the raised window was clicked.
+              const f    = mw.get_frame_rect();
+              epicenterX = (x - f.x) / f.width;
+              epicenterY = (y - f.y) / f.height;
+            } else {
+              const [ok, localX, localY] = actor.transform_stage_point(x, y);
+
+              if (ok) {
+                epicenterX = localX / actor.width;
+                epicenterY = localY / actor.height;
+              }
             }
           }
 
@@ -175,6 +187,18 @@ var Effect = class Effect {
   // animation. This is useful if the effect requires drawing something beyond the usual
   // bounds of the actor. This only works for GNOME 3.38+.
   static getActorScale(settings, forOpening, actor) {
+    return {x: 2.0, y: 2.0};
+  }
+
+  // Whether this effect can be used as a raise effect (see RaiseEffect.js). The windows that
+  // covered the raised window shatter and the shards fall away.
+  static supportsRaise() {
+    return true;
+  }
+
+  // The canvas around the raise cover, so the shards can fly beyond the raised window instead
+  // of being cut off at its frame. Must match ACTOR_SCALE in broken-glass.frag.
+  static getRaiseActorScale(settings) {
     return {x: 2.0, y: 2.0};
   }
 

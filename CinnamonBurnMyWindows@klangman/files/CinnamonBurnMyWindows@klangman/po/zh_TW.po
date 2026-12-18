@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: CinnamonBurnMyWindows@klangman 1.0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
 "extensions/issues\n"
-"POT-Creation-Date: 2026-11-22 20:34-0500\n"
+"POT-Creation-Date: 2026-11-22 21:15-0500\n"
 "PO-Revision-Date: 2026-05-31 20:00+0800\n"
 "Last-Translator: Alang Hsu <alang.hsu@gmail.com>\n"
 "Language-Team: Chinese (Traditional) <zh_Lang@li.org>\n"
@@ -42,22 +42,22 @@ msgstr "無法啟用最小化/還原效果"
 msgid "already handles minimize/unminimize animation events."
 msgstr "已處理最小化/還原動畫事件。"
 
-#. 6.2/extension.js:1463 6.7.6/extension.js:1465
+#. 6.2/extension.js:1495 6.7.6/extension.js:1497
 msgid ""
 "Click a window to add its application to the application specific rules.  "
 "Esc or right-click to cancel."
 msgstr ""
 
-#. 6.2/extension.js:1474 6.7.6/extension.js:1476
+#. 6.2/extension.js:1506 6.7.6/extension.js:1508
 msgid "Couldn't start the window picker. Close any open menus and try again."
 msgstr ""
 
-#. 6.2/extension.js:1548 6.7.6/extension.js:1550
+#. 6.2/extension.js:1580 6.7.6/extension.js:1582
 #, fuzzy
 msgid "(unknown application)"
 msgstr "應用程式"
 
-#. 6.2/extension.js:1588 6.7.6/extension.js:1590
+#. 6.2/extension.js:1620 6.7.6/extension.js:1622
 #, fuzzy
 msgid ""
 "Unable to determine the application or the WM_CLASS of that window, "
@@ -66,24 +66,24 @@ msgstr ""
 "無法判定先前焦點視窗的應用程式或 WM_CLASS，因此無法對該視窗套用應用程式特定效"
 "果"
 
-#. 6.2/extension.js:1596 6.7.6/extension.js:1598
+#. 6.2/extension.js:1628 6.7.6/extension.js:1630
 msgid "There is already an entry for"
 msgstr ""
 
-#. 6.2/extension.js:1597 6.7.6/extension.js:1599
+#. 6.2/extension.js:1629 6.7.6/extension.js:1631
 #, fuzzy
 msgid "not enabled"
 msgstr "啟用"
 
-#. 6.2/extension.js:1610 6.7.6/extension.js:1612
+#. 6.2/extension.js:1642 6.7.6/extension.js:1644
 msgid "Added an entry for"
 msgstr ""
 
-#. 6.2/extension.js:1610 6.7.6/extension.js:1612
+#. 6.2/extension.js:1642 6.7.6/extension.js:1644
 msgid "Choose its effects, then enable it."
 msgstr ""
 
-#. effects/AperturePanels.js:199
+#. effects/AperturePanels.js:204
 msgid "Aperture Panels"
 msgstr ""
 
@@ -95,7 +95,7 @@ msgstr "幽靈旋風"
 msgid "Aura Glow"
 msgstr "光暈光輝"
 
-#. effects/BrokenGlass.js:157
+#. effects/BrokenGlass.js:169
 msgid "Broken Glass"
 msgstr "玻璃碎裂"
 
@@ -2384,6 +2384,7 @@ msgstr ""
 #. 6.7.6->settings-schema.json->aperture-panels-reset->description
 #. 6.7.6->settings-schema.json->apparition-reset->description
 #. 6.7.6->settings-schema.json->aura-glow-reset->description
+#. 6.7.6->settings-schema.json->broken-glass-reset->description
 #. 6.7.6->settings-schema.json->doom-reset->description
 #. 6.7.6->settings-schema.json->energize-a-reset->description
 #. 6.7.6->settings-schema.json->energize-b-reset->description
@@ -2394,6 +2395,7 @@ msgstr ""
 #. 6.7.6->settings-schema.json->hexagon-reset->description
 #. 6.7.6->settings-schema.json->incinerate-reset->description
 #. 6.7.6->settings-schema.json->magiclamp-reset->description
+#. 6.7.6->settings-schema.json->matrix-reset->description
 #. 6.7.6->settings-schema.json->materialize-reset->description
 #. 6.7.6->settings-schema.json->morph-reset->description
 #. 6.7.6->settings-schema.json->mushroom-reset->description

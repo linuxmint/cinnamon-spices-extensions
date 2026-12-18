@@ -257,6 +257,20 @@ class Shader extends Cinnamon.GLSLEffect {  // ---------------------------------
       super.vfunc_paint_target(...params);
     }
 
+    // How many stage pixels make up one logical pixel for `actor` (the actor this effect is
+    // attached to if omitted). Effects multiply settings and constants given in pixels by
+    // this so they keep their size with a UI scale (HiDPI). On X11 the stage is in physical
+    // pixels, so this is the UI scale. On Wayland the stage is logical and the actor's
+    // resource scale cancels the UI scale out (see getTextureRect()).
+    getUiScale(actor) {
+      actor = actor || this.get_actor();
+      let resScale = actor && actor.get_resource_scale ? actor.get_resource_scale() : 1;
+      if (Array.isArray(resScale)) resScale = resScale[1];  // GNOME 3.36 / 3.38: [ok, scale]
+      if (!(resScale > 0)) resScale = 1;
+      const uiScale = global.ui_scale > 0 ? global.ui_scale : 1;
+      return Math.max(1, uiScale / resScale);
+    }
+
     // Where this effect's offscreen texture lies relative to the top-left corner of the
     // actor it is attached to, as [x, y, width, height] in that actor's coordinates, or null
     // before the first paint. `width` and `height` are the actor's size; its paint volume

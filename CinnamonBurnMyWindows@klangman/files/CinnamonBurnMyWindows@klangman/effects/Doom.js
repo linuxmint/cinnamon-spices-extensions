@@ -79,7 +79,7 @@ var Effect = class Effect {
           shader.set_uniform_float(shader._uActorScale,      1, [testMode ? 1.0 : actorScale]);
           shader.set_uniform_float(shader._uHorizontalScale, 1, [testMode ? 50.0 :settings.getValue('doom-horizontal-scale')]);
           shader.set_uniform_float(shader._uVerticalScale,   1, [testMode ? 150.0 : settings.getValue('doom-vertical-scale')]);
-          shader.set_uniform_float(shader._uPixelSize,       1, [settings.getValue('doom-pixel-size')]);
+          shader.set_uniform_float(shader._uPixelSize,       1, [settings.getValue('doom-pixel-size') * shader.getUiScale(actor)]);
           // clang-format on
         });
     });

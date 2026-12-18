@@ -64,9 +64,9 @@ var Effect = class Effect {
       shader._uSpokeCount = shader.get_uniform_location('uSpokeCount');
 
       // Write all uniform values at the start of each animation.
-      shader.connect('begin-animation', (shader, settings) => {
+      shader.connect('begin-animation', (shader, settings, forOpening, testMode, actor) => {
         // clang-format off
-        shader.set_uniform_float(shader._uPixelSize,  1, [settings.getValue('pixel-wheel-pixel-size')]);
+        shader.set_uniform_float(shader._uPixelSize,  1, [settings.getValue('pixel-wheel-pixel-size') * shader.getUiScale(actor)]);
         shader.set_uniform_float(shader._uSpokeCount, 1, [settings.getValue('pixel-wheel-spoke-count')]);
         // clang-format on
       });

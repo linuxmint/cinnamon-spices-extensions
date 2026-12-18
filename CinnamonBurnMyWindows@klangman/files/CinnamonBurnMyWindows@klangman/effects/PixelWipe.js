@@ -72,7 +72,7 @@ var Effect = class Effect {
           shader._actor           = actor;
 
           shader.set_uniform_float(shader._uPixelSize, 1,
-                                   [settings.getValue('pixel-wipe-pixel-size')]);
+                                   [settings.getValue('pixel-wipe-pixel-size') * shader.getUiScale(actor)]);
         });
 
       // We set the uStartPos uniform during the update callback as the actor position

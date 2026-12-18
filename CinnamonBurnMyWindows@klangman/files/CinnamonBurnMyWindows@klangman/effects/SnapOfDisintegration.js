@@ -148,6 +148,18 @@ var Effect = class Effect {
     return {x: 1.2, y: 1.2};
   }
 
+  // Whether this effect can be used as a raise effect (see RaiseEffect.js). The windows that
+  // covered the raised window turn to dust and blow away.
+  static supportsRaise() {
+    return true;
+  }
+
+  // The canvas around the raise cover, so the dust can blow beyond the raised window instead
+  // of being cut off at its frame. Must match ACTOR_SCALE in snap.frag.
+  static getRaiseActorScale(settings) {
+    return {x: 1.2, y: 1.2};
+  }
+
   // The getSFX() is called from extension.js to get the sound effect file for this effect
   static getSFX(settings, forOpening) {
      if (forOpening) {
