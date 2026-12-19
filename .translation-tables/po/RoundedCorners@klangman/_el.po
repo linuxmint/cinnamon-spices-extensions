@@ -1,0 +1,358 @@
+# ROUNDED CORNERS
+# This file is put in the public domain.
+# klangman, 2026
+#
+msgid ""
+msgstr ""
+
+#. 6.0/extension.js:60
+#, javascript-format
+msgid "Added \"%s\" to the exclusion list."
+msgstr ""
+
+#. 6.0/CustomWidgets.py:193
+msgid "Default"
+msgstr ""
+
+#. metadata.json->name
+msgid "Rounded Corners"
+msgstr ""
+
+#. 6.0->settings-schema.json->page-general->title
+msgid "Corners"
+msgstr ""
+
+#. 6.0->settings-schema.json->page-borders->title
+msgid "Borders"
+msgstr ""
+
+#. 6.0->settings-schema.json->page-shadow->title
+msgid "Shadows"
+msgstr ""
+
+#. 6.0->settings-schema.json->page-theme->title
+msgid "Theme Corners"
+msgstr ""
+
+#. 6.0->settings-schema.json->page-about->title
+msgid "About"
+msgstr ""
+
+#. 6.0->settings-schema.json->section-windows->title
+msgid "Windows"
+msgstr ""
+
+#. 6.0->settings-schema.json->section-applications->title
+msgid "Applications"
+msgstr ""
+
+#. 6.0->settings-schema.json->section-theme->title
+msgid "Remove the theme's rounding"
+msgstr ""
+
+#. 6.0->settings-schema.json->note-corners->description
+msgid ""
+"Most themes round the top corners of title bars themselves. A radius smaller "
+"than the themes will leave a gap between the border/shadow and the window "
+"corners. The <b>Theme Corners</b> tab can remove the themes rounding so that "
+"only this extensions radius is used."
+msgstr ""
+
+#. 6.0->settings-schema.json->corner-radius->units
+#. 6.0->settings-schema.json->border-width->units
+#. 6.0->settings-schema.json->shadow-size->units
+#. 6.0->settings-schema.json->shadow-offset->units
+#. 6.0->settings-schema.json->shadow-fire-height->units
+msgid "pixels"
+msgstr ""
+
+#. 6.0->settings-schema.json->disable-tiled->description
+msgid "Don't round tiled windows"
+msgstr ""
+
+#. 6.0->settings-schema.json->disable-tiled->tooltip
+msgid ""
+"Removes the rounded corners, border and shadow while a window is tiled to "
+"half or a quarter of the screen, and restores them when it is untiled."
+msgstr ""
+
+#. 6.0->settings-schema.json->windows-inclusion-list->columns->title
+#. 6.0->settings-schema.json->border-app-list->columns->title
+msgid "Enabled"
+msgstr ""
+
+#. 6.0->settings-schema.json->windows-inclusion-list->columns->title
+#. 6.0->settings-schema.json->windows-exclusion-list->columns->title
+#. 6.0->settings-schema.json->border-app-list->columns->title
+msgid "Application"
+msgstr ""
+
+#. 6.0->settings-schema.json->windows-inclusion-list->tooltip
+msgid ""
+"Defines a list of application windows where rounded corner effects will be "
+"applied and what effects to apply. The \"Application\" field can be a "
+"WM_CLASS or a desktop file name. It may use * as a wildcard (and ? for a "
+"single character), e.g. steam_app_* for every game run through Proton."
+msgstr ""
+
+#. 6.0->settings-schema.json->windows-exclusion-list->columns->title
+msgid "Exclude"
+msgstr ""
+
+#. 6.0->settings-schema.json->windows-exclusion-list->tooltip
+msgid ""
+"Defines a list of application windows where rounded corner effects will NOT "
+"be applied. The \"Application\" field can be a WM_CLASS or a desktop file "
+"name. It may use * as a wildcard (and ? for a single character), e.g. "
+"steam_app_* for every game run through Proton."
+msgstr ""
+
+#. 6.0->settings-schema.json->border-mode->description
+#. 6.0->settings-schema.json->border-app-list->columns->title
+msgid "Border"
+msgstr ""
+
+#. 6.0->settings-schema.json->border-mode->options
+#. 6.0->settings-schema.json->border-theme-accent->options
+msgid "None"
+msgstr ""
+
+#. 6.0->settings-schema.json->border-mode->options
+msgid "Custom"
+msgstr ""
+
+#. 6.0->settings-schema.json->border-mode->tooltip
+msgid ""
+"Draws a thin border just inside the rounded edge of rounded windows. Match "
+"continues the window's own border colours around the rounded corners. "
+"Automatic darkens light edges and lightens dark ones. Custom draws the "
+"colours you choose, one for the focused window and one for unfocused windows."
+msgstr ""
+
+#. 6.0->settings-schema.json->border-contrast->units
+#. 6.0->settings-schema.json->border-accent-unfocused-opacity->units
+#. 6.0->settings-schema.json->shadow-opacity->units
+#. 6.0->settings-schema.json->shadow-unfocused-opacity->units
+#. 6.0->settings-schema.json->shadow-glow->units
+msgid "%"
+msgstr ""
+
+#. 6.0->settings-schema.json->border-theme-accent->description
+msgid "Use the theme's accent colour"
+msgstr ""
+
+#. 6.0->settings-schema.json->border-theme-accent->options
+msgid "Focused window"
+msgstr ""
+
+#. 6.0->settings-schema.json->border-theme-accent->options
+msgid "All windows"
+msgstr ""
+
+#. 6.0->settings-schema.json->border-theme-accent->tooltip
+msgid ""
+"Draws the border in the accent colour of the current GTK theme (for example "
+"the aqua of Mint-Y-Aqua) and follows it when the theme changes. Windows that "
+"don't get the accent colour use the border colour below. If the theme "
+"doesn't define an accent colour, the custom colours are used. Applications "
+"in the Application border list keep their own colours."
+msgstr ""
+
+#. 6.0->settings-schema.json->border-accent-unfocused-opacity->description
+msgid "Accent opacity for unfocused windows"
+msgstr ""
+
+#. 6.0->settings-schema.json->border-accent-unfocused-opacity->tooltip
+msgid ""
+"How opaque the accent coloured border is on every window except the one with "
+"keyboard focus. The focused window's border is always drawn at the accent "
+"colour's full opacity."
+msgstr ""
+
+#. 6.0->settings-schema.json->border-color-unfocused->description
+msgid "Border colour (unfocused windows)"
+msgstr ""
+
+#. 6.0->settings-schema.json->border-app-list->columns->title
+msgid "Width"
+msgstr ""
+
+#. 6.0->settings-schema.json->border-app-list->columns->title
+msgid "Colour (unfocused)"
+msgstr ""
+
+#. 6.0->settings-schema.json->border-app-list->tooltip
+msgid ""
+"Gives particular applications their own border, overriding the settings "
+"above. The \"Application\" field can be a WM_CLASS or a desktop file name. "
+"It may use * as a wildcard (and ? for a single character), e.g. steam_app_* "
+"for every game run through Proton. Contrast is only used by Automatic, and "
+"the colours only by Custom. Click a colour in the list to change it. A "
+"colour set to Default uses the matching colour above."
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-unfocused-opacity->description
+msgid "Shadow strength (unfocused windows)"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-color-mode->description
+msgid "Shadow colour"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-color-mode->options
+msgid "Black"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-color-mode->options
+msgid "Single colour"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-color-mode->options
+msgid "Gradient"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-color-mode->options
+msgid "Rainbow"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-color-mode->tooltip
+msgid ""
+"Black is a normal shadow. The other options colour it; with some glow and no "
+"vertical offset they look more like a coloured light around the window."
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-color->description
+msgid "Colour (gradient start)"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-color->tooltip
+msgid ""
+"Used by Single colour, and as the gradient's start colour. Not used by "
+"Rainbow."
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-color-2->description
+msgid "Gradient end colour"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-gradient-angle->description
+msgid "Gradient direction"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-gradient-angle->units
+msgid "degrees"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-gradient-angle->tooltip
+msgid "0 runs from left to right, 90 from top to bottom."
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-glow->description
+msgid "Glow"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-glow->tooltip
+msgid ""
+"How much the colour adds light to what's behind it instead of covering it. 0 "
+"looks like a coloured shadow, 100 like a neon glow."
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-rainbow-turn-time->description
+msgid "Rainbow turn time"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-rainbow-turn-time->units
+#. 6.0->settings-schema.json->shadow-fire-duration->units
+msgid "seconds"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-rainbow-turn-time->tooltip
+msgid ""
+"How long the rainbow takes to go once around the window. 0 keeps it still."
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-color-all-windows->description
+msgid "Colour every window's shadow"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-color-all-windows->tooltip
+msgid ""
+"Off: only the focused window gets the coloured shadow, and unfocused windows "
+"get a normal black one. On: every window gets it, and every rainbow turns, "
+"which keeps the compositor busier."
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-fire-mode->description
+msgid "Fire effect"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-fire-mode->options
+msgid "Off"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-fire-mode->options
+msgid "When a new window is first focused"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-fire-mode->options
+msgid "Whenever a window gets focus"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-fire-mode->tooltip
+msgid ""
+"Flames burn around the window for a few seconds in place of its shadow, then "
+"die down to the shadow set above. With When a new window is first focused, "
+"windows that were already open when Rounded Corners started don't get it."
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-fire-duration->description
+msgid "Fire duration"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-fire-height->description
+msgid "Flame height"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-fire-height->tooltip
+msgid ""
+"How far the tallest flames reach above the window. They are shorter at the "
+"sides and shortest below it."
+msgstr ""
+
+#. 6.0->settings-schema.json->note-theme->description
+msgid ""
+"On its own this extension cant reduce the rounding that your theme defines. "
+"The option below removes the themes rounding by adding a stylesheet to your "
+"personal GTK settings (<tt>~/.config/gtk-3.0/gtk.css</tt> and <tt>~/.config/"
+"gtk-4.0/gtk.css</tt>), making this extensions radius the only rounding that "
+"applies. Please read the following before enabling it:\n"
+"\n"
+" It squares off the corners of <b>every</b> GTK window and every title bar "
+"Cinnamon draws (such as VLCs), including windows this extension doesnt round "
+"(excluded, or not in the inclusion list).\n"
+" Applications need to be restarted for the change to take effect. Title bars "
+"drawn by Cinnamon also need a Cinnamon restart.\n"
+" Flatpak applications that draw their own title bars usually arent affected, "
+"because by default they cant read <tt>~/.config/gtk-3.0</tt> or "
+"<tt>~/.config/gtk-4.0</tt>.\n"
+" If your gtk.css is a link into a themes own files (some theme installers do "
+"this), it is left unchanged.\n"
+" Turning this option off, or removing the extension, takes the stylesheet "
+"out again. You will need to restart your applications, and Cinnamon, to "
+"fully restore the themes rounding."
+msgstr ""
+
+#. 6.0->settings-schema.json->theme-override-understood->description
+msgid "I have read and understood the limitations described above"
+msgstr ""
+
+#. 6.0->settings-schema.json->theme-override-enabled->description
+msgid "Remove the themes window corner rounding"
+msgstr ""
+
+#. 6.0->settings-schema.json->theme-override-enabled->tooltip
+msgid ""
+"Adds an @import line to the top of ~/.config/gtk-3.0/gtk.css and ~/.config/"
+"gtk-4.0/gtk.css that loads a stylesheet squaring off GTK window corners and "
+"title bars. Restart applications to see the change."
+msgstr ""

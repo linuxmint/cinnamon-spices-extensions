@@ -1,0 +1,133 @@
+# ROUNDED CORNERS
+# This file is put in the public domain.
+# klangman, 2026
+#
+msgid ""
+msgstr ""
+
+#. 6.0->settings-schema.json->page-theme->title
+msgid "Theme Corners"
+msgstr ""
+
+#. 6.0->settings-schema.json->section-theme->title
+msgid "Remove the theme's rounding"
+msgstr ""
+
+#. 6.0->settings-schema.json->note-corners->description
+msgid ""
+"Most themes round the top corners of title bars themselves. A radius smaller "
+"than the themes will leave a gap between the border/shadow and the window "
+"corners. The <b>Theme Corners</b> tab can remove the themes rounding so that "
+"only this extensions radius is used."
+msgstr ""
+
+#. 6.0->settings-schema.json->disable-tiled->description
+msgid "Don't round tiled windows"
+msgstr ""
+
+#. 6.0->settings-schema.json->disable-tiled->tooltip
+msgid ""
+"Removes the rounded corners, border and shadow while a window is tiled to "
+"half or a quarter of the screen, and restores them when it is untiled."
+msgstr ""
+
+#. 6.0->settings-schema.json->windows-inclusion-list->tooltip
+msgid ""
+"Defines a list of application windows where rounded corner effects will be "
+"applied and what effects to apply. The \"Application\" field can be a "
+"WM_CLASS or a desktop file name. It may use * as a wildcard (and ? for a "
+"single character), e.g. steam_app_* for every game run through Proton."
+msgstr ""
+
+#. 6.0->settings-schema.json->windows-exclusion-list->tooltip
+msgid ""
+"Defines a list of application windows where rounded corner effects will NOT "
+"be applied. The \"Application\" field can be a WM_CLASS or a desktop file "
+"name. It may use * as a wildcard (and ? for a single character), e.g. "
+"steam_app_* for every game run through Proton."
+msgstr ""
+
+#. 6.0->settings-schema.json->border-app-list->tooltip
+msgid ""
+"Gives particular applications their own border, overriding the settings "
+"above. The \"Application\" field can be a WM_CLASS or a desktop file name. "
+"It may use * as a wildcard (and ? for a single character), e.g. steam_app_* "
+"for every game run through Proton. Contrast is only used by Automatic, and "
+"the colours only by Custom. Click a colour in the list to change it. A "
+"colour set to Default uses the matching colour above."
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-fire-mode->description
+msgid "Fire effect"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-fire-mode->options
+msgid "Off"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-fire-mode->options
+msgid "When a new window is first focused"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-fire-mode->options
+msgid "Whenever a window gets focus"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-fire-mode->tooltip
+msgid ""
+"Flames burn around the window for a few seconds in place of its shadow, then "
+"die down to the shadow set above. With When a new window is first focused, "
+"windows that were already open when Rounded Corners started don't get it."
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-fire-duration->description
+msgid "Fire duration"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-fire-height->description
+msgid "Flame height"
+msgstr ""
+
+#. 6.0->settings-schema.json->shadow-fire-height->tooltip
+msgid ""
+"How far the tallest flames reach above the window. They are shorter at the "
+"sides and shortest below it."
+msgstr ""
+
+#. 6.0->settings-schema.json->note-theme->description
+msgid ""
+"On its own this extension cant reduce the rounding that your theme defines. "
+"The option below removes the themes rounding by adding a stylesheet to your "
+"personal GTK settings (<tt>~/.config/gtk-3.0/gtk.css</tt> and <tt>~/.config/"
+"gtk-4.0/gtk.css</tt>), making this extensions radius the only rounding that "
+"applies. Please read the following before enabling it:\n"
+"\n"
+" It squares off the corners of <b>every</b> GTK window and every title bar "
+"Cinnamon draws (such as VLCs), including windows this extension doesnt round "
+"(excluded, or not in the inclusion list).\n"
+" Applications need to be restarted for the change to take effect. Title bars "
+"drawn by Cinnamon also need a Cinnamon restart.\n"
+" Flatpak applications that draw their own title bars usually arent affected, "
+"because by default they cant read <tt>~/.config/gtk-3.0</tt> or "
+"<tt>~/.config/gtk-4.0</tt>.\n"
+" If your gtk.css is a link into a themes own files (some theme installers do "
+"this), it is left unchanged.\n"
+" Turning this option off, or removing the extension, takes the stylesheet "
+"out again. You will need to restart your applications, and Cinnamon, to "
+"fully restore the themes rounding."
+msgstr ""
+
+#. 6.0->settings-schema.json->theme-override-understood->description
+msgid "I have read and understood the limitations described above"
+msgstr ""
+
+#. 6.0->settings-schema.json->theme-override-enabled->description
+msgid "Remove the themes window corner rounding"
+msgstr ""
+
+#. 6.0->settings-schema.json->theme-override-enabled->tooltip
+msgid ""
+"Adds an @import line to the top of ~/.config/gtk-3.0/gtk.css and ~/.config/"
+"gtk-4.0/gtk.css that loads a stylesheet squaring off GTK window corners and "
+"title bars. Restart applications to see the change."
+msgstr ""
