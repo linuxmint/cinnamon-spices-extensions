@@ -1,0 +1,54 @@
+# DON'T EAT CLICKS
+# This file is put in the public domain.
+# mfreeman72, 2026
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: dont-eat-clicks@mfreeman72 1.2.4\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-applets/"
+"issues\n"
+"POT-Creation-Date: 2026-12-11 11:45-0800\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. metadata.json->name
+#. settings-schema.json->click-mode->options
+msgid "Don't Eat Clicks"
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"Choose how panel applet menus respond to the mouse: Cinnamon's default, "
+"single-click switching, switching as the mouse moves between applets, or "
+"menus that open and close on hover alone."
+msgstr ""
+
+#. settings-schema.json->section1->description
+msgid "Panel click behaviour"
+msgstr ""
+
+#. settings-schema.json->click-mode->description
+msgid "Click mode"
+msgstr ""
+
+#. settings-schema.json->click-mode->tooltip
+msgid "How an open panel applet menu gives way to another applet's menu."
+msgstr ""
+
+#. settings-schema.json->click-mode->options
+msgid "Cinnamon Default"
+msgstr ""
+
+#. settings-schema.json->click-mode->options
+msgid "Single-Click Switch"
+msgstr ""
+
+#. settings-schema.json->click-mode->options
+msgid "Hover"
+msgstr ""
