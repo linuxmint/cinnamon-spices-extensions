@@ -1,0 +1,170 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR phenrique-coder
+# This file is distributed under the same license as the maximize-to-workspace@phenrique-coder package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon/issues\n"
+"POT-Creation-Date: 2026-12-19 14:35-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. metadata.json->name
+msgid "Maximize to Workspace"
+msgstr ""
+
+#. metadata.json->description
+msgid "Automatically move maximized (and optionally fullscreen) windows to a dedicated workspace, returning them and cleaning up empty temporary workspaces on restore or close."
+msgstr ""
+
+#. settings-schema.json->general-page->title
+msgid "General"
+msgstr ""
+
+#. settings-schema.json->exclusions-page->title
+msgid "Ignored Apps"
+msgstr ""
+
+#. settings-schema.json->workspace-section->title
+msgid "Workspace Allocation"
+msgstr ""
+
+#. settings-schema.json->behavior-section->title
+msgid "Window Behavior"
+msgstr ""
+
+#. settings-schema.json->monitor-section->title
+msgid "Multi-Monitor"
+msgstr ""
+
+#. settings-schema.json->blacklist-section->title
+msgid "Application Blacklist (WM_CLASS)"
+msgstr ""
+
+#. settings-schema.json->workspaceStrategy->description
+msgid "Target workspace strategy"
+msgstr ""
+
+#. settings-schema.json->workspaceStrategy->tooltip
+msgid "Choose whether to reuse an existing empty workspace or always create a new workspace at the end."
+msgstr ""
+
+#. settings-schema.json->workspaceStrategy->options
+msgid "Reuse existing empty workspace (create new if none)"
+msgstr ""
+
+#. settings-schema.json->workspaceStrategy->options
+msgid "Always create a new workspace at the end"
+msgstr ""
+
+#. settings-schema.json->dynamicWorkspaces->description
+msgid "Enable native Muffin dynamic workspaces"
+msgstr ""
+
+#. settings-schema.json->dynamicWorkspaces->tooltip
+msgid "Synchronized with org.cinnamon.muffin dynamic-workspaces. When enabled, Muffin manages dynamic empty workspaces automatically; when disabled, this extension creates and removes temporary workspaces on demand."
+msgstr ""
+
+#. settings-schema.json->removeEmptyWorkspace->description
+msgid "Automatically remove empty workspaces"
+msgstr ""
+
+#. settings-schema.json->removeEmptyWorkspace->tooltip
+msgid "Automatically removes any workspace once it becomes empty on window close, unmaximize, or move (always keeps at least 1 workspace)."
+msgstr ""
+
+#. settings-schema.json->handleFullscreen->description
+msgid "Also move fullscreen windows"
+msgstr ""
+
+#. settings-schema.json->handleFullscreen->tooltip
+msgid "Apply the same dedicated-workspace behavior when a window enters fullscreen mode."
+msgstr ""
+
+#. settings-schema.json->returnToOriginalWorkspace->description
+msgid "Return window to original workspace on unmaximize"
+msgstr ""
+
+#. settings-schema.json->returnToOriginalWorkspace->tooltip
+msgid "When unmaximizing a window that was moved by this extension, move it back to its original workspace if it still exists."
+msgstr ""
+
+#. settings-schema.json->countMinimizedWindows->description
+msgid "Count minimized windows when checking if workspace is occupied"
+msgstr ""
+
+#. settings-schema.json->countMinimizedWindows->tooltip
+msgid "When disabled, minimized windows are ignored so a maximized window with only minimized siblings stays in the current workspace."
+msgstr ""
+
+#. settings-schema.json->primaryMonitorOnly->description
+msgid "Primary monitor only"
+msgstr ""
+
+#. settings-schema.json->primaryMonitorOnly->tooltip
+msgid "Only move maximized windows located on the primary monitor. When disabled, checks for other windows on the same monitor (secondary monitors are still ignored if Muffin workspaces-only-on-primary is enabled)."
+msgstr ""
+
+#. settings-schema.json->appBlacklist->description
+msgid "Ignored applications (WM_CLASS)"
+msgstr ""
+
+#. settings-schema.json->appBlacklist->tooltip
+msgid "Windows matching any enabled WM_CLASS (case-insensitive) will not be moved when maximized. You can find an app's WM_CLASS using 'xprop WM_CLASS' or Looking Glass."
+msgstr ""
+
+#. settings-schema.json->appBlacklist->columns->title
+msgid "Enabled"
+msgstr ""
+
+#. settings-schema.json->appBlacklist->columns->title
+msgid "Application (WM_CLASS)"
+msgstr ""
+
+#. settings-schema.json->overview-page->title
+msgid "Overview and Gestures"
+msgstr ""
+
+#. settings-schema.json->overview-gestures-section->title
+msgid "Window Overview and Touchpad Gestures"
+msgstr ""
+
+#. settings-schema.json->switcher-section->title
+msgid "Window Switcher (Alt+Tab)"
+msgstr ""
+
+#. settings-schema.json->enableTwoStageSwipe->description
+msgid "Two-stage 3-finger swipe (Window Overview ↔ All Workspaces)"
+msgstr ""
+
+#. settings-schema.json->enableTwoStageSwipe->tooltip
+msgid "Swipe up with 3 fingers once to open Window Overview (Scale), and swipe up a second time to open All Workspaces (Expo). Swipe down with 3 fingers steps back one stage at a time (Expo → Overview → Desktop)."
+msgstr ""
+
+#. settings-schema.json->showWorkspaceBarInOverview->description
+msgid "Show workspace bar at the top of Window Overview"
+msgstr ""
+
+#. settings-schema.json->showWorkspaceBarInOverview->tooltip
+msgid "Displays a clickable bar of workspaces (plus '+' and 'All Workspaces' buttons) at the top of the screen when Window Overview is open."
+msgstr ""
+
+#. settings-schema.json->altTabAllWorkspaces->description
+msgid "Show windows from all workspaces in Alt+Tab"
+msgstr ""
+
+#. settings-schema.json->altTabAllWorkspaces->tooltip
+msgid "Synchronized with org.cinnamon alttab-switcher-show-all-workspaces. Useful when maximized windows live in separate dedicated workspaces."
+msgstr ""
+
+#. lib/overviewWorkspaceBar.js
+msgid "All Workspaces"
+msgstr ""

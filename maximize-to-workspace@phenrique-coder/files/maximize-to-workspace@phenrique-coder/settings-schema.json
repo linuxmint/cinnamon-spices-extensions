@@ -1,0 +1,165 @@
+{
+  "layout": {
+    "type": "layout",
+    "pages": [
+      "general-page",
+      "overview-page",
+      "exclusions-page"
+    ],
+    "general-page": {
+      "type": "page",
+      "title": "General",
+      "sections": [
+        "workspace-section",
+        "behavior-section",
+        "monitor-section"
+      ]
+    },
+    "overview-page": {
+      "type": "page",
+      "title": "Overview and Gestures",
+      "sections": [
+        "overview-gestures-section",
+        "switcher-section"
+      ]
+    },
+    "exclusions-page": {
+      "type": "page",
+      "title": "Ignored Apps",
+      "sections": [
+        "blacklist-section"
+      ]
+    },
+    "workspace-section": {
+      "type": "section",
+      "title": "Workspace Allocation",
+      "keys": [
+        "workspaceStrategy",
+        "dynamicWorkspaces",
+        "removeEmptyWorkspace"
+      ]
+    },
+    "behavior-section": {
+      "type": "section",
+      "title": "Window Behavior",
+      "keys": [
+        "handleFullscreen",
+        "returnToOriginalWorkspace",
+        "countMinimizedWindows"
+      ]
+    },
+    "monitor-section": {
+      "type": "section",
+      "title": "Multi-Monitor",
+      "keys": [
+        "primaryMonitorOnly"
+      ]
+    },
+    "overview-gestures-section": {
+      "type": "section",
+      "title": "Window Overview and Touchpad Gestures",
+      "keys": [
+        "enableTwoStageSwipe",
+        "showWorkspaceBarInOverview"
+      ]
+    },
+    "switcher-section": {
+      "type": "section",
+      "title": "Window Switcher (Alt+Tab)",
+      "keys": [
+        "altTabAllWorkspaces"
+      ]
+    },
+    "blacklist-section": {
+      "type": "section",
+      "title": "Application Blacklist (WM_CLASS)",
+      "keys": [
+        "appBlacklist"
+      ]
+    }
+  },
+  "workspaceStrategy": {
+    "type": "combobox",
+    "default": "reuse-empty",
+    "description": "Target workspace strategy",
+    "tooltip": "Choose whether to reuse an existing empty workspace or always create a new workspace at the end.",
+    "options": {
+      "Reuse existing empty workspace (create new if none)": "reuse-empty",
+      "Always create a new workspace at the end": "always-new"
+    }
+  },
+  "dynamicWorkspaces": {
+    "type": "switch",
+    "default": false,
+    "description": "Enable native Muffin dynamic workspaces",
+    "tooltip": "Synchronized with org.cinnamon.muffin dynamic-workspaces. When enabled, Muffin manages dynamic empty workspaces automatically; when disabled, this extension creates and removes temporary workspaces on demand."
+  },
+  "removeEmptyWorkspace": {
+    "type": "switch",
+    "default": true,
+    "description": "Automatically remove empty workspaces",
+    "tooltip": "Automatically removes any workspace once it becomes empty on window close, unmaximize, or move (always keeps at least 1 workspace)."
+  },
+  "handleFullscreen": {
+    "type": "switch",
+    "default": false,
+    "description": "Also move fullscreen windows",
+    "tooltip": "Apply the same dedicated-workspace behavior when a window enters fullscreen mode."
+  },
+  "returnToOriginalWorkspace": {
+    "type": "switch",
+    "default": true,
+    "description": "Return window to original workspace on unmaximize",
+    "tooltip": "When unmaximizing a window that was moved by this extension, move it back to its original workspace if it still exists."
+  },
+  "countMinimizedWindows": {
+    "type": "switch",
+    "default": false,
+    "description": "Count minimized windows when checking if workspace is occupied",
+    "tooltip": "When disabled, minimized windows are ignored so a maximized window with only minimized siblings stays in the current workspace."
+  },
+  "primaryMonitorOnly": {
+    "type": "switch",
+    "default": true,
+    "description": "Primary monitor only",
+    "tooltip": "Only move maximized windows located on the primary monitor. When disabled, checks for other windows on the same monitor (secondary monitors are still ignored if Muffin workspaces-only-on-primary is enabled)."
+  },
+  "enableTwoStageSwipe": {
+    "type": "switch",
+    "default": true,
+    "description": "Two-stage 3-finger swipe (Window Overview ↔ All Workspaces)",
+    "tooltip": "Swipe up with 3 fingers once to open Window Overview (Scale), and swipe up a second time to open All Workspaces (Expo). Swipe down with 3 fingers steps back one stage at a time (Expo → Overview → Desktop)."
+  },
+  "showWorkspaceBarInOverview": {
+    "type": "switch",
+    "default": true,
+    "description": "Show workspace bar at the top of Window Overview",
+    "tooltip": "Displays a clickable bar of workspaces (plus '+' and 'All Workspaces' buttons) at the top of the screen when Window Overview is open."
+  },
+  "altTabAllWorkspaces": {
+    "type": "switch",
+    "default": false,
+    "description": "Show windows from all workspaces in Alt+Tab",
+    "tooltip": "Synchronized with org.cinnamon alttab-switcher-show-all-workspaces. Useful when maximized windows live in separate dedicated workspaces."
+  },
+  "appBlacklist": {
+    "type": "list",
+    "description": "Ignored applications (WM_CLASS)",
+    "tooltip": "Windows matching any enabled WM_CLASS (case-insensitive) will not be moved when maximized. You can find an app's WM_CLASS using 'xprop WM_CLASS' or Looking Glass.",
+    "columns": [
+      {
+        "id": "enabled",
+        "title": "Enabled",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "wmClass",
+        "title": "Application (WM_CLASS)",
+        "type": "string",
+        "default": ""
+      }
+    ],
+    "default": []
+  }
+}
