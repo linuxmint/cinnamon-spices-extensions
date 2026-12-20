@@ -2,7 +2,6 @@ const Main = imports.ui.main;
 const Settings = imports.ui.settings;
 const Mainloop = imports.mainloop;
 const Meta = imports.gi.Meta;
-const Cinnamon = imports.gi.Cinnamon;
 const Clutter = imports.gi.Clutter;
 const Tweener = imports.ui.tweener;
 const PopupMenu = imports.ui.popupMenu;
@@ -49,8 +48,7 @@ const DEFAULT_PANEL_SETTINGS = {
     showIndicator: true,
     hideDelay: 2000,
     minWidth: 50,
-    hideOnFullscreen: true,
-    runningAppsDropdown: false
+    hideOnFullscreen: true
 };
 
 // Cinnamon 6.8 logs a warning on every panel height/width getter access,
@@ -69,6 +67,17 @@ function uiScaleFactor() {
     } catch(e) {
         return 1;
     }
+}
+
+// Only touch the panel style when it actually changes. Re-setting the
+// same style fires 'style-changed', which re-applied the style again
+// every 10ms and made dock icons flicker/redraw continuously.
+function setPanelStyle(panel, style) {
+    let state = panelStates[panel.panelId];
+    if (state && state.lastStyle === style) return;
+    if (state) { state.lastStyle = style; state.applyingStyle = true; }
+    try { panel.actor.set_style(style); } catch(e) {}
+    if (state) state.applyingStyle = false;
 }
 
 function setPanelInputRegion(panel, enabled) {
@@ -299,13 +308,6 @@ class PanelSettingsDialog {
             this.settings.enabled
         );
         
-        this.runningAppsDropdownSwitch = this._addSwitch(
-            _('Running apps dropdown (minimized icons)'),
-            this.settings.runningAppsDropdown
-        );
-
-        this._addSeparator();
-
         this.heightOffsetSlider = this._addSlider(
             _('Height offset (negative = up, positive = down)'),
             this.settings.heightOffset,
@@ -814,8 +816,7 @@ class PanelSettingsDialog {
             showIndicator: this.showIndicatorSwitch.checked,
             hideDelay: this.hideDelaySlider._value,
             minWidth: this.minWidthSlider._value,
-            hideOnFullscreen: this.hideOnFullscreenSwitch.checked,
-            runningAppsDropdown: this.runningAppsDropdownSwitch.checked
+            hideOnFullscreen: this.hideOnFullscreenSwitch.checked
         };
     }
     
@@ -990,8 +991,6 @@ function migrateSettings() {
 
 function sanitizePanelSettings(stored) {
     let settings = Object.assign({}, DEFAULT_PANEL_SETTINGS);
-    if (stored && stored.runningAppsDropdown === undefined && stored.groupOpenApps !== undefined)
-        stored = Object.assign({}, stored, { runningAppsDropdown: stored.groupOpenApps });
     if (stored && typeof stored === 'object') {
         for (let key in DEFAULT_PANEL_SETTINGS) {
             if (stored[key] !== undefined) settings[key] = stored[key];
@@ -1007,7 +1006,7 @@ function sanitizePanelSettings(stored) {
         if (!isFinite(value)) value = DEFAULT_PANEL_SETTINGS[key];
         settings[key] = Math.max(numeric[key][0], Math.min(numeric[key][1], value));
     }
-    ['enabled','autoHide','noWindowShift','showOnNoFocus','zoomEnabled','showIndicator','hideOnFullscreen','runningAppsDropdown']
+    ['enabled','autoHide','noWindowShift','showOnNoFocus','zoomEnabled','showIndicator','hideOnFullscreen']
         .forEach(key => { settings[key] = !!settings[key]; });
     if (typeof settings.indicatorColor !== 'string' ||
         !/^rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*(,\s*[\d.]+\s*)?\)$/.test(settings.indicatorColor)) {
@@ -1131,7 +1130,7 @@ function enterEditMode() {
             
             Tweener.removeTweens(panel.actor);
             panel.actor.set_scale(1.0, 1.0);
-            panel.actor.set_style('');
+            panel.actor.set_style(''); if (state) state.lastStyle = null;
             panel.actor.y = state.originalY;
             panel.actor.x = state.originalX;
             panel.actor.opacity = 255;
@@ -1142,7 +1141,6 @@ function enterEditMode() {
             }
             
             cleanupAppletZoom(panel);
-            cleanupRunningAppsDropdown(panel);
         } catch(e) {}
     });
 }
@@ -1174,7 +1172,6 @@ function exitEditMode() {
                 state.lastHeight = 0;
                 checkAndApplyStyle(panel, true);
                 setupAppletZoom(panel);
-                setupRunningAppsDropdown(panel);
                 
                 if (state.wasHidden && getPanelSetting(panel, "autoHide")) {
                     Mainloop.timeout_add(100, function() {
@@ -1242,166 +1239,6 @@ function trackWindow(win) {
     } catch(e) {}
 }
 
-
-// ---- Running apps dropdown: minimized icons, clean panel ----
-function isWindowListActor(child) {
-    try {
-        let applet = child._applet || (child._delegate && child._delegate._applet) || child._delegate;
-        let uuid = (applet && applet.metadata && applet.metadata.uuid) || (applet && applet._uuid) || "";
-        return uuid.includes("window-list") || uuid.includes("windowlist") ||
-               uuid.includes("grouped-window") || uuid.includes("windowList");
-    } catch(e) { return false; }
-}
-
-function getOpenWindows(panel) {
-    try {
-        let monitor = Main.layoutManager.findMonitorForActor(panel.actor);
-        let monitorIndex = monitor ? Main.layoutManager.monitors.indexOf(monitor) : -1;
-        return global.screen.get_active_workspace().list_windows().filter(win => {
-            try {
-                return win.window_type === Meta.WindowType.NORMAL &&
-                       !win.is_skip_taskbar() &&
-                       (monitorIndex < 0 || win.get_monitor() === monitorIndex);
-            } catch(e) { return false; }
-        });
-    } catch(e) { return []; }
-}
-
-function updateDropdownButton(panel) {
-    let state = panelStates[panel.panelId];
-    if (!state || !state.dropdownButton) return;
-    let count = getOpenWindows(panel).length;
-    state.dropdownButton.set_label(count > 0 ? "\u25bc " + count : "\u25bc");
-    state.dropdownButton.visible = count > 0;
-}
-
-function windowAppIcon(win, size) {
-    try {
-        let appSystem = Cinnamon.AppSystem.get_default();
-        let wmClass = win.get_wm_class();
-        let app = wmClass && (appSystem.lookup_wmclass(wmClass) ||
-                              appSystem.lookup_app(wmClass.toLowerCase() + ".desktop"));
-        if (app) return app.create_icon_texture(size);
-    } catch(e) {}
-    return new St.Icon({ icon_name: 'application-x-executable', icon_size: size });
-}
-
-function buildDropdownMenu(panel) {
-    let state = panelStates[panel.panelId];
-    if (!state) return;
-    if (state.dropdownMenu) {
-        try { state.dropdownMenu.destroy(); } catch(e) {}
-        state.dropdownMenu = null;
-    }
-    let side = St.Side.BOTTOM;
-    if (state.location === "bottom") side = St.Side.TOP;
-    else if (state.location === "left") side = St.Side.RIGHT;
-    else if (state.location === "right") side = St.Side.LEFT;
-    let menu = new PopupMenu.PopupMenu(state.dropdownButton, 0.0, side);
-    Main.uiGroup.add_actor(menu.actor);
-    menu.actor.hide();
-
-    let windows = getOpenWindows(panel);
-    if (!windows.length) {
-        menu.addMenuItem(new PopupMenu.PopupMenuItem(_("No running apps"), { reactive: false }));
-    } else {
-        // Minimized icons in a dropdown row, grouped by app order.
-        windows.sort((a, b) => {
-            let ca = "", cb = "";
-            try { ca = a.get_wm_class() || ""; cb = b.get_wm_class() || ""; } catch(e) {}
-            return ca.localeCompare(cb);
-        });
-        let item = new PopupMenu.PopupBaseMenuItem({ reactive: false, can_focus: false });
-        let row = new St.BoxLayout({ style: 'spacing: 6px; padding: 6px;' });
-        windows.forEach(win => {
-            let focused = global.display.focus_window === win;
-            let iconButton = new St.Button({
-                style: 'padding: 6px; border-radius: 10px;' +
-                       (focused ? ' background-color: rgba(255,255,255,0.22);' : '') +
-                       (win.minimized ? ' opacity: 0.45;' : ''),
-                reactive: true,
-                can_focus: true,
-                track_hover: true
-            });
-            iconButton.set_child(windowAppIcon(win, 32));
-            try {
-                let Tooltip = imports.ui.tooltips;
-                new Tooltip.Tooltip(iconButton, win.title || win.get_wm_class() || "");
-            } catch(e) {}
-            iconButton.connect('clicked', function() {
-                try {
-                    if (global.display.focus_window === win) win.minimize();
-                    else win.activate(global.get_current_time());
-                } catch(e) {}
-                menu.close();
-            });
-            row.add_actor(iconButton);
-        });
-        item.addActor(row, { expand: true });
-        menu.addMenuItem(item);
-    }
-    state.dropdownMenu = menu;
-}
-
-function setupRunningAppsDropdown(panel) {
-    let state = panelStates[panel.panelId];
-    if (!state) return;
-    if (!getPanelSetting(panel, "runningAppsDropdown") || isInEditMode) {
-        cleanupRunningAppsDropdown(panel);
-        return;
-    }
-    let boxes = [panel._leftBox, panel._centerBox, panel._rightBox].filter(Boolean);
-    let insertBox = panel._centerBox || boxes[0];
-    let insertIndex = -1;
-    boxes.forEach(box => {
-        box.get_children().forEach((child, index) => {
-            if (child !== state.dropdownButton && isWindowListActor(child)) {
-                if (!state.hiddenWindowListActors.includes(child)) {
-                    state.hiddenWindowListActors.push(child);
-                }
-                if (child.visible) child.hide();
-                insertBox = box;
-                insertIndex = index;
-            }
-        });
-    });
-    if (!state.dropdownButton) {
-        let button = new St.Button({
-            style_class: 'panel-button',
-            label: "\u25bc",
-            reactive: true,
-            can_focus: true,
-            track_hover: true
-        });
-        button.connect('clicked', function() {
-            buildDropdownMenu(panel);
-            if (state.dropdownMenu) state.dropdownMenu.toggle();
-        });
-        state.dropdownButton = button;
-        if (insertBox) {
-            if (insertIndex >= 0) insertBox.insert_child_at_index(button, insertIndex);
-            else insertBox.add_actor(button);
-        }
-    }
-    updateDropdownButton(panel);
-}
-
-function cleanupRunningAppsDropdown(panel) {
-    let state = panelStates[panel.panelId];
-    if (!state) return;
-    if (state.dropdownMenu) {
-        try { state.dropdownMenu.destroy(); } catch(e) {}
-        state.dropdownMenu = null;
-    }
-    if (state.dropdownButton) {
-        try { state.dropdownButton.destroy(); } catch(e) {}
-        state.dropdownButton = null;
-    }
-    (state.hiddenWindowListActors || []).forEach(actor => {
-        try { actor.show(); } catch(e) {}
-    });
-    state.hiddenWindowListActors = [];
-}
 
 function initializePanels() {
     Main.panelManager.panels.forEach(panel => {
@@ -1515,7 +1352,6 @@ function initializePanels() {
                 try {
                     checkAndApplyStyle(panel);
                     setupAppletZoom(panel);
-                    setupRunningAppsDropdown(panel);
                 } catch(e) {}
             });
         }
@@ -1621,9 +1457,10 @@ function initPanel(panel) {
         previousPadding: 20,
         isEnabled: true,
         marginAnimationTimer: null,
-        dropdownButton: null,
-        dropdownMenu: null,
-        hiddenWindowListActors: []
+        lastStyle: null,
+        applyingStyle: false,
+        styleTimeout: null,
+        zoomedActor: null
     };
     
     let state = panelStates[panel.panelId];
@@ -1663,13 +1500,16 @@ function initPanel(panel) {
         if (!panel || !panel.actor) return;
         
         let state = panelStates[panel.panelId];
-        if (!state || !state.isEnabled || state.isAnimating) return;
-        
-        Mainloop.timeout_add(10, function() {
-            if (!panel || !panel.actor) return false;
-            
+        if (!state || !state.isEnabled || state.isAnimating || state.applyingStyle) return;
+        if (state.styleTimeout) return;
+
+        state.styleTimeout = Mainloop.timeout_add(50, function() {
             let state = panelStates[panel.panelId];
+            if (state) state.styleTimeout = null;
+            if (!panel || !panel.actor) return false;
             if (state && state.isEnabled) {
+                // Theme changed underneath us: force one re-apply.
+                state.lastStyle = null;
                 applyStyle(panel);
             }
             return false;
@@ -1811,7 +1651,6 @@ function cleanupAllPanels(fullCleanup) {
             }
             
             cleanupAppletZoom(panel);
-            cleanupRunningAppsDropdown(panel);
 
             try {
                 panel.actor.y = state.originalY;
@@ -1821,7 +1660,7 @@ function cleanupAllPanels(fullCleanup) {
         
         try {
             panel.actor.set_scale(1.0, 1.0);
-            panel.actor.set_style('');
+            panel.actor.set_style(''); if (state) state.lastStyle = null;
             panel.actor.opacity = 255;
             setPanelInputRegion(panel, true);
             panel.actor.show();
@@ -1850,21 +1689,41 @@ function setupAppletZoom(panel) {
     
     try {
         state.zoomEnterId = panel.actor.connect('enter-event', function(actor, event) {
-            let target = event.get_source();
-            if (target && target !== panel.actor && !isLayoutContainer(target)) {
+            let target = directPanelChild(panel, event.get_source());
+            if (target && target !== state.zoomedActor) {
+                if (state.zoomedActor) zoomApplet(panel, state.zoomedActor, false);
+                state.zoomedActor = target;
                 zoomApplet(panel, target, true);
             }
         });
-        
+
         state.zoomLeaveId = panel.actor.connect('leave-event', function(actor, event) {
-            let target = event.get_source();
-            if (target && target !== panel.actor) {
+            let target = directPanelChild(panel, event.get_source());
+            if (target && target === state.zoomedActor) {
+                // Ignore moves between children of the same applet.
+                let [x, y] = global.get_pointer();
+                let under = global.stage.get_actor_at_pos(Clutter.PickMode.REACTIVE, x, y);
+                if (directPanelChild(panel, under) === target) return;
+                state.zoomedActor = null;
                 zoomApplet(panel, target, false);
             }
         });
     } catch(e) {
         cleanupAppletZoom(panel);
     }
+}
+
+function directPanelChild(panel, actor) {
+    if (!actor || actor === panel.actor) return null;
+    let boxes = [panel._leftBox, panel._centerBox, panel._rightBox].filter(Boolean);
+    let current = actor;
+    while (current && current !== panel.actor) {
+        let parent = null;
+        try { parent = current.get_parent(); } catch(e) { return null; }
+        if (boxes.includes(parent)) return isLayoutContainer(current) ? null : current;
+        current = parent;
+    }
+    return null;
 }
 
 function isLayoutContainer(actor) {
@@ -1900,6 +1759,13 @@ function cleanupAppletZoom(panel) {
         } catch(e) {}
         state.zoomLeaveId = null;
     }
+    if (state.zoomedActor) {
+        try {
+            Tweener.removeTweens(state.zoomedActor);
+            state.zoomedActor.set_scale(1.0, 1.0);
+        } catch(e) {}
+        state.zoomedActor = null;
+    }
 }
 
 function zoomApplet(panel, actor, zoomIn) {
@@ -1907,12 +1773,11 @@ function zoomApplet(panel, actor, zoomIn) {
     if (!actor) return;
     
     try {
-        Tweener.removeTweens(actor);
-        
-        actor.set_pivot_point(0.5, 0.5);
-        
         let zoomFactor = getPanelSetting(panel, "zoomFactor") || 1.3;
         let targetScale = zoomIn ? zoomFactor : 1.0;
+        if (Math.abs(actor.scale_x - targetScale) < 0.01) return;
+        Tweener.removeTweens(actor);
+        actor.set_pivot_point(0.5, 0.5);
         
         Tweener.addTween(actor, {
             scale_x: targetScale,
@@ -3075,10 +2940,8 @@ function startSizeMonitoring() {
                 initPanel(panel);
                 checkAndApplyStyle(panel, true);
                 setupAppletZoom(panel);
-                setupRunningAppsDropdown(panel);
                 toggleAutoHide();
             }
-            if (getPanelSetting(panel, "runningAppsDropdown")) setupRunningAppsDropdown(panel);
 
             let state = panelStates[panel.panelId];
             if (!state || !state.isEnabled) return;
@@ -3236,7 +3099,7 @@ function applyStyle(panel, forceApply) {
                     let currentPadding = Math.floor(startPadding + (endPadding - startPadding) * eased);
                     
                     try {
-                        panel.actor.set_style(
+                        setPanelStyle(panel,
                             'border-radius: 12px;' +
                             'padding: 0px ' + (currentPadding / scale) + 'px;' +
                             'margin-left: ' + (currentMargin / scale) + 'px;' +
@@ -3270,7 +3133,7 @@ function applyStyle(panel, forceApply) {
                     return true;
                 });
             } else {
-                panel.actor.set_style(
+                setPanelStyle(panel,
                     'border-radius: 12px;' +
                     'padding: 0px ' + (totalPadding / scale) + 'px;' +
                     'margin-left: ' + (desiredMargin / scale) + 'px;' +
@@ -3331,7 +3194,7 @@ function applyStyle(panel, forceApply) {
                     let currentMargin = startMargin + (endMargin - startMargin) * eased;
                     
                     try {
-                        panel.actor.set_style(
+                        setPanelStyle(panel,
                             'border-radius: 12px;' +
                             'padding: ' + (panelPadding / scale) + 'px 0px;' +
                             'margin-top: ' + (currentMargin / scale) + 'px;' +
@@ -3364,7 +3227,7 @@ function applyStyle(panel, forceApply) {
                     return true;
                 });
             } else {
-                panel.actor.set_style(
+                setPanelStyle(panel,
                     'border-radius: 12px;' +
                     'padding: ' + (panelPadding / scale) + 'px 0px;' +
                     'margin-top: ' + (desiredMargin / scale) + 'px;' +
