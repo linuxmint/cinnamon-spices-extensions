@@ -28,7 +28,7 @@ A **Cinnamon / Muffin** extension (`maximize-to-workspace@phenrique-coder`) insp
 - **Multi-monitor aware:** Primary monitor only by default; when enabled for all monitors, checks per-monitor occupancy and respects Muffin's `workspaces-only-on-primary`.
 - **Minimized windows handling:** Configurable option to ignore (default) or count minimized windows when checking if a workspace is occupied.
 - **Two-stage 3-finger touchpad swipe (optional):** Swipe up once for Window Overview (`Scale`), swipe up a second time for All Workspaces (`Expo`); swipe down steps back one stage at a time (`Expo` → `Overview` → `Desktop`) with live finger-tracking.
-- **Live workspace previews bar in Window Overview (optional):** Displays clickable live workspace thumbnails at the top of Window Overview, with per-workspace close (`×`), add workspace (`+`), and **All Workspaces** (`Expo`) buttons.
+- **Live workspace previews bar in Window Overview (optional):** Displays clickable live workspace thumbnails at the top of Window Overview, with drag-and-drop window moving onto thumbnails or `+`, per-workspace close (`×`), background `+` creation (configurable focus switch), **All Workspaces** (`Expo`), and a quick **Settings** gear button.
 - **Alt+Tab across all workspaces:** Toggle synchronized bidirectionally with `org.cinnamon alttab-switcher-show-all-workspaces`.
 - **Application blacklist (`WM_CLASS`):** Native editable list in Cinnamon Settings (case-insensitive match).
 

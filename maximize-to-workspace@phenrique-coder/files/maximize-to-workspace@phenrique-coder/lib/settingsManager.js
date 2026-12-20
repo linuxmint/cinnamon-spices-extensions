@@ -24,6 +24,7 @@ var SettingsManager = class SettingsManager {
         this.countMinimizedWindows = false;
         this.enableTwoStageSwipe = true;
         this.showWorkspaceBarInOverview = true;
+        this.switchToNewWorkspaceOnAdd = false;
         this.altTabAllWorkspaces = false;
         this.appBlacklist = [];
 
@@ -38,6 +39,7 @@ var SettingsManager = class SettingsManager {
         this._settings.bind('countMinimizedWindows', 'countMinimizedWindows', this._onSettingChanged.bind(this));
         this._settings.bind('enableTwoStageSwipe', 'enableTwoStageSwipe', this._onSettingChanged.bind(this));
         this._settings.bind('showWorkspaceBarInOverview', 'showWorkspaceBarInOverview', this._onSettingChanged.bind(this));
+        this._settings.bind('switchToNewWorkspaceOnAdd', 'switchToNewWorkspaceOnAdd', this._onSettingChanged.bind(this));
         this._settings.bind('altTabAllWorkspaces', 'altTabAllWorkspaces', this._onAltTabAllWorkspacesSettingChanged.bind(this));
         this._settings.bind('appBlacklist', 'appBlacklist', this._onSettingChanged.bind(this));
 

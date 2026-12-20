@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.0.0\n"
+"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon/issues\n"
-"POT-Creation-Date: 2026-12-19 16:50-0300\n"
-"PO-Revision-Date: 2026-12-19 16:50-0300\n"
+"POT-Creation-Date: 2026-12-20 06:20-0300\n"
+"PO-Revision-Date: 2026-12-20 06:20-0300\n"
 "Last-Translator: phenrique-coder\n"
 "Language-Team: Portuguese (Brazil)\n"
 "Language: pt_BR\n"
@@ -156,6 +156,14 @@ msgstr "Mostrar barra de áreas de trabalho no topo da Visão de Janelas"
 msgid "Displays a clickable bar of workspaces (plus '+' and 'All Workspaces' buttons) at the top of the screen when Window Overview is open."
 msgstr "Exibe uma barra clicável de áreas de trabalho (mais botões '+' e 'Todas as Áreas') no topo da tela quando a Visão de Janelas estiver aberta."
 
+#. settings-schema.json->switchToNewWorkspaceOnAdd->description
+msgid "Switch to new workspace when clicking '+' in Overview bar"
+msgstr "Alternar para a nova área de trabalho ao clicar em '+' na barra"
+
+#. settings-schema.json->switchToNewWorkspaceOnAdd->tooltip
+msgid "When disabled, clicking '+' creates a new workspace in the background without leaving the current workspace or closing Window Overview."
+msgstr "Quando desativado, clicar em '+' cria uma nova área de trabalho em segundo plano sem sair da área atual nem fechar a Visão de Janelas."
+
 #. settings-schema.json->altTabAllWorkspaces->description
 msgid "Show windows from all workspaces in Alt+Tab"
 msgstr "Mostrar janelas de todas as áreas de trabalho no Alt+Tab"
@@ -167,3 +175,7 @@ msgstr "Sincronizado com org.cinnamon alttab-switcher-show-all-workspaces. Útil
 #. lib/overviewWorkspaceBar.js
 msgid "All Workspaces"
 msgstr "Todas as Áreas"
+
+#. lib/overviewWorkspaceBar.js
+msgid "Settings"
+msgstr "Configurações"

@@ -1,11 +1,15 @@
 const Clutter = imports.gi.Clutter;
+const GLib = imports.gi.GLib;
 const Meta = imports.gi.Meta;
 const St = imports.gi.St;
+const DND = imports.ui.dnd;
 const Main = imports.ui.main;
+const Util = imports.misc.util;
 
 const THUMB_HEIGHT = 76;
 const MIN_THUMB_WIDTH = 112;
 const MAX_THUMB_WIDTH = 156;
+const DRAG_CLONE_MAX_SIZE = 240;
 
 var OverviewWorkspaceBar = class OverviewWorkspaceBar {
     constructor(uuid, settingsManager, workspaceManager, gestureManager, translateFn) {
@@ -16,6 +20,8 @@ var OverviewWorkspaceBar = class OverviewWorkspaceBar {
         this._ = translateFn || ((s) => s);
 
         this._bar = null;
+        this._activeDropReset = null;
+        this._dragRefreshTimerId = null;
         this._overviewShowingId = null;
         this._overviewShownId = null;
         this._overviewHidingId = null;
@@ -66,6 +72,8 @@ var OverviewWorkspaceBar = class OverviewWorkspaceBar {
             Main.switcherGroup.set_child_above_sibling(this._bar, null);
             this._positionBar();
         }
+
+        this._enableOverviewWindowDragging();
     }
 
     _onOverviewHiding() {
@@ -85,7 +93,159 @@ var OverviewWorkspaceBar = class OverviewWorkspaceBar {
         this._buildAndShowBar();
     }
 
+    _clearDropHighlight() {
+        if (this._activeDropReset) {
+            try {
+                this._activeDropReset();
+            } catch (e) {}
+            this._activeDropReset = null;
+        }
+    }
+
+    _setDropHighlight(resetFn) {
+        if (this._activeDropReset && this._activeDropReset !== resetFn) {
+            try {
+                this._activeDropReset();
+            } catch (e) {}
+        }
+        this._activeDropReset = resetFn;
+    }
+
+    _enableOverviewWindowDragging() {
+        if (!Main.overview || !Main.overview.workspacesView) {
+            return;
+        }
+
+        const workspaces = Main.overview.workspacesView._workspaces;
+        if (!Array.isArray(workspaces)) {
+            return;
+        }
+
+        for (let i = 0; i < workspaces.length; i++) {
+            const wsWrapper = workspaces[i];
+            const monitors = wsWrapper && wsWrapper._monitors;
+            if (!Array.isArray(monitors)) {
+                continue;
+            }
+
+            for (let m = 0; m < monitors.length; m++) {
+                const monitorWs = monitors[m];
+                const clones = monitorWs && monitorWs._windows;
+                if (!Array.isArray(clones)) {
+                    continue;
+                }
+
+                for (let w = 0; w < clones.length; w++) {
+                    this._attachDraggableToClone(clones[w]);
+                }
+            }
+        }
+    }
+
+    _attachDraggableToClone(clone) {
+        if (!clone || clone._mtwDraggable || !clone.metaWindow || !clone.realWindow) {
+            return;
+        }
+
+        clone._delegate = clone;
+
+        if (!clone.getDragActor) {
+            clone.getDragActor = () => {
+                const actor = new Clutter.Clone({ source: clone.realWindow });
+                const [w, h] = actor.get_size();
+                if (w > 0 && h > 0) {
+                    const scale = Math.min(1, DRAG_CLONE_MAX_SIZE / Math.max(w, h));
+                    actor.set_size(Math.round(w * scale), Math.round(h * scale));
+                }
+                return actor;
+            };
+        }
+
+        if (!clone.getDragActorSource) {
+            clone.getDragActorSource = () => clone;
+        }
+
+        const draggable = DND.makeDraggable(clone, {
+            restoreOnSuccess: false,
+            dragActorMaxSize: DRAG_CLONE_MAX_SIZE,
+            dragActorOpacity: 215
+        });
+
+        draggable.connect('drag-begin', () => {
+            clone.opacity = 110;
+            if (clone.overlay && typeof clone.overlay.hide === 'function') {
+                clone.overlay.hide();
+            }
+        });
+
+        const restoreClone = () => {
+            this._clearDropHighlight();
+            try {
+                clone.opacity = 255;
+            } catch (e) {}
+        };
+
+        draggable.connect('drag-end', restoreClone);
+        draggable.connect('drag-cancelled', restoreClone);
+
+        clone._mtwDraggable = draggable;
+    }
+
+    _moveWindowFromOverview(metaWindow, targetWorkspace) {
+        if (!metaWindow || !targetWorkspace) {
+            return false;
+        }
+
+        const sourceWorkspace = metaWindow.get_workspace();
+        if (sourceWorkspace === targetWorkspace) {
+            return false;
+        }
+
+        metaWindow.change_workspace(targetWorkspace);
+
+        GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            if (Main.overview && Main.overview.visible && Main.overview.workspacesView) {
+                const workspaces = Main.overview.workspacesView._workspaces;
+                if (Array.isArray(workspaces)) {
+                    for (let i = 0; i < workspaces.length; i++) {
+                        const wsWrapper = workspaces[i];
+                        const monitors = wsWrapper && wsWrapper._monitors;
+                        if (!Array.isArray(monitors)) {
+                            continue;
+                        }
+                        for (let m = 0; m < monitors.length; m++) {
+                            const monitorWs = monitors[m];
+                            if (monitorWs && monitorWs.metaWorkspace !== targetWorkspace && typeof monitorWs._doRemoveWindow === 'function') {
+                                monitorWs._doRemoveWindow(metaWindow);
+                            }
+                        }
+                    }
+                }
+            }
+
+            this._scheduleBarRefresh();
+            return GLib.SOURCE_REMOVE;
+        });
+
+        return true;
+    }
+
+    _scheduleBarRefresh() {
+        if (this._dragRefreshTimerId) {
+            GLib.source_remove(this._dragRefreshTimerId);
+            this._dragRefreshTimerId = null;
+        }
+
+        this._dragRefreshTimerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 40, () => {
+            this._dragRefreshTimerId = null;
+            this._refreshIfVisible();
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
     _destroyBarActor() {
+        this._clearDropHighlight();
+
         if (this._bar) {
             const parent = this._bar.get_parent();
             if (parent) {
@@ -227,18 +387,51 @@ var OverviewWorkspaceBar = class OverviewWorkspaceBar {
                     : 'spacing: 5px; margin-right: 10px;'
             });
 
+            const previewNormalStyle = isActive
+                ? 'border: 2px solid rgba(110, 175, 255, 0.95); ' +
+                  'border-radius: 8px; ' +
+                  'background-color: rgba(12, 12, 16, 0.9);'
+                : 'border: 1px solid rgba(255, 255, 255, 0.22); ' +
+                  'border-radius: 8px; ' +
+                  'background-color: rgba(12, 12, 16, 0.9);';
+            const previewDropStyle =
+                'border: 2px solid rgba(128, 216, 255, 1.0); ' +
+                'border-radius: 8px; ' +
+                'background-color: rgba(30, 80, 140, 0.55);';
+
             const previewStack = new St.Widget({
                 reactive: true,
                 width: thumbWidth,
                 height: thumbHeight,
-                style: isActive
-                    ? 'border: 2px solid rgba(110, 175, 255, 0.95); ' +
-                      'border-radius: 8px; ' +
-                      'background-color: rgba(12, 12, 16, 0.9);'
-                    : 'border: 1px solid rgba(255, 255, 255, 0.22); ' +
-                      'border-radius: 8px; ' +
-                      'background-color: rgba(12, 12, 16, 0.9);'
+                style: previewNormalStyle
             });
+
+            const resetPreviewStyle = () => {
+                try {
+                    previewStack.set_style(previewNormalStyle);
+                } catch (e) {}
+            };
+
+            previewStack._delegate = {
+                handleDragOver: (source) => {
+                    if (!source || !source.metaWindow) {
+                        return DND.DragMotionResult.CONTINUE;
+                    }
+                    if (source.metaWindow.get_workspace() === ws) {
+                        return DND.DragMotionResult.NO_DROP;
+                    }
+                    this._setDropHighlight(resetPreviewStyle);
+                    previewStack.set_style(previewDropStyle);
+                    return DND.DragMotionResult.MOVE_DROP;
+                },
+                acceptDrop: (source) => {
+                    this._clearDropHighlight();
+                    if (!source || !source.metaWindow || !ws) {
+                        return false;
+                    }
+                    return this._moveWindowFromOverview(source.metaWindow, ws);
+                }
+            };
 
             const previewActor = this._createWorkspacePreview(ws, monitor, thumbWidth, thumbHeight);
             previewActor.set_position(0, 0);
@@ -324,29 +517,72 @@ var OverviewWorkspaceBar = class OverviewWorkspaceBar {
             style: 'spacing: 6px; padding-top: 8px;'
         });
 
+        const addNormalStyle =
+            'background-color: rgba(255, 255, 255, 0.12); ' +
+            'color: #ffffff; ' +
+            'font-weight: bold; ' +
+            'font-size: 16px; ' +
+            'border: 1px solid rgba(255, 255, 255, 0.20); ' +
+            'border-radius: 8px; ' +
+            'padding: 6px 14px;';
+        const addDropStyle =
+            'background-color: rgba(90, 180, 255, 0.35); ' +
+            'color: #ffffff; ' +
+            'font-weight: bold; ' +
+            'font-size: 16px; ' +
+            'border: 2px solid rgba(128, 216, 255, 1.0); ' +
+            'border-radius: 8px; ' +
+            'padding: 5px 13px;';
+
         const addBtn = new St.Button({
             label: '+',
             reactive: true,
             can_focus: true,
             track_hover: true,
-            style:
-                'background-color: rgba(255, 255, 255, 0.12); ' +
-                'color: #ffffff; ' +
-                'font-weight: bold; ' +
-                'font-size: 16px; ' +
-                'border: 1px solid rgba(255, 255, 255, 0.20); ' +
-                'border-radius: 8px; ' +
-                'padding: 6px 14px;'
+            style: addNormalStyle
         });
+
+        const resetAddStyle = () => {
+            try {
+                addBtn.set_style(addNormalStyle);
+            } catch (e) {}
+        };
+
+        addBtn._delegate = {
+            handleDragOver: (source) => {
+                if (!source || !source.metaWindow) {
+                    return DND.DragMotionResult.CONTINUE;
+                }
+                this._setDropHighlight(resetAddStyle);
+                addBtn.set_style(addDropStyle);
+                return DND.DragMotionResult.MOVE_DROP;
+            },
+            acceptDrop: (source) => {
+                this._clearDropHighlight();
+                if (!source || !source.metaWindow) {
+                    return false;
+                }
+                Main._addWorkspace();
+                const newWs = wsManager.get_workspace_by_index(wsManager.n_workspaces - 1);
+                if (newWs) {
+                    return this._moveWindowFromOverview(source.metaWindow, newWs);
+                }
+                return false;
+            }
+        };
 
         addBtn.connect('clicked', () => {
             Main._addWorkspace();
             const newWs = wsManager.get_workspace_by_index(wsManager.n_workspaces - 1);
-            if (newWs) {
-                newWs.activate(global.get_current_time());
-            }
-            if (Main.overview && Main.overview.visible) {
-                Main.overview.hide();
+            if (this._settingsManager && this._settingsManager.switchToNewWorkspaceOnAdd) {
+                if (newWs) {
+                    newWs.activate(global.get_current_time());
+                }
+                if (Main.overview && Main.overview.visible) {
+                    Main.overview.hide();
+                }
+            } else {
+                this._scheduleBarRefresh();
             }
         });
 
@@ -381,6 +617,52 @@ var OverviewWorkspaceBar = class OverviewWorkspaceBar {
 
         bar.add_child(actionsCol);
 
+        const settingsCol = new St.BoxLayout({
+            vertical: true,
+            style: 'padding-top: 0px;'
+        });
+
+        const settingsNormalStyle =
+            'background-color: rgba(255, 255, 255, 0.10); ' +
+            'color: rgba(255, 255, 255, 0.85); ' +
+            'border: 1px solid rgba(255, 255, 255, 0.18); ' +
+            'border-radius: 99px; ' +
+            'padding: 5px;';
+        const settingsHoverStyle =
+            'background-color: rgba(255, 255, 255, 0.22); ' +
+            'color: #ffffff; ' +
+            'border: 1px solid rgba(255, 255, 255, 0.35); ' +
+            'border-radius: 99px; ' +
+            'padding: 5px;';
+
+        const settingsIcon = new St.Icon({
+            icon_name: 'emblem-system-symbolic',
+            icon_size: 14
+        });
+
+        const settingsBtn = new St.Button({
+            child: settingsIcon,
+            reactive: true,
+            can_focus: true,
+            track_hover: true,
+            accessible_name: this._('Settings'),
+            style: settingsNormalStyle
+        });
+
+        settingsBtn.connect('notify::hover', () => {
+            settingsBtn.set_style(settingsBtn.hover ? settingsHoverStyle : settingsNormalStyle);
+        });
+
+        settingsBtn.connect('clicked', () => {
+            if (Main.overview && Main.overview.visible) {
+                Main.overview.hide();
+            }
+            Util.spawnCommandLine(`xlet-settings extension ${this._uuid}`);
+        });
+
+        settingsCol.add_child(settingsBtn);
+        bar.add_child(settingsCol);
+
         Main.switcherGroup.add_child(bar);
         Main.switcherGroup.set_child_above_sibling(bar, null);
 
@@ -412,6 +694,11 @@ var OverviewWorkspaceBar = class OverviewWorkspaceBar {
     }
 
     destroy() {
+        if (this._dragRefreshTimerId) {
+            GLib.source_remove(this._dragRefreshTimerId);
+            this._dragRefreshTimerId = null;
+        }
+
         this._destroyBarActor();
 
         if (Main.overview && this._overviewShowingId) {

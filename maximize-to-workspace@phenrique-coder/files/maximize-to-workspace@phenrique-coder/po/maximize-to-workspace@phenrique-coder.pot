@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.0.0\n"
+"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon/issues\n"
 "POT-Creation-Date: 2026-12-19 14:35-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -157,6 +157,14 @@ msgstr ""
 msgid "Displays a clickable bar of workspaces (plus '+' and 'All Workspaces' buttons) at the top of the screen when Window Overview is open."
 msgstr ""
 
+#. settings-schema.json->switchToNewWorkspaceOnAdd->description
+msgid "Switch to new workspace when clicking '+' in Overview bar"
+msgstr ""
+
+#. settings-schema.json->switchToNewWorkspaceOnAdd->tooltip
+msgid "When disabled, clicking '+' creates a new workspace in the background without leaving the current workspace or closing Window Overview."
+msgstr ""
+
 #. settings-schema.json->altTabAllWorkspaces->description
 msgid "Show windows from all workspaces in Alt+Tab"
 msgstr ""
@@ -167,4 +175,8 @@ msgstr ""
 
 #. lib/overviewWorkspaceBar.js
 msgid "All Workspaces"
+msgstr ""
+
+#. lib/overviewWorkspaceBar.js
+msgid "Settings"
 msgstr ""

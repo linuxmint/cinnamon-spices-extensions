@@ -60,7 +60,8 @@
       "title": "Window Overview and Touchpad Gestures",
       "keys": [
         "enableTwoStageSwipe",
-        "showWorkspaceBarInOverview"
+        "showWorkspaceBarInOverview",
+        "switchToNewWorkspaceOnAdd"
       ]
     },
     "switcher-section": {
@@ -135,6 +136,12 @@
     "default": true,
     "description": "Show workspace bar at the top of Window Overview",
     "tooltip": "Displays a clickable bar of workspaces (plus '+' and 'All Workspaces' buttons) at the top of the screen when Window Overview is open."
+  },
+  "switchToNewWorkspaceOnAdd": {
+    "type": "switch",
+    "default": false,
+    "description": "Switch to new workspace when clicking '+' in Overview bar",
+    "tooltip": "When disabled, clicking '+' creates a new workspace in the background without leaving the current workspace or closing Window Overview."
   },
   "altTabAllWorkspaces": {
     "type": "switch",
