@@ -2,6 +2,8 @@
 
 ## Description
 
+> **Caution: flickering icons** may occur on some themes/setups. If dock icons flicker, disable the zoom effect in the dock settings (right-click panel → Centered Dock Settings).
+
 A Cinnamon extension that transforms the system panel into a centered, floating dock with macOS-style aesthetics. The panel dynamically sizes itself based on content, features customizable transparency and positioning, and includes an optional auto-hide mode that reveals the dock when hovering near the bottom of the screen.
 
 Key features:
