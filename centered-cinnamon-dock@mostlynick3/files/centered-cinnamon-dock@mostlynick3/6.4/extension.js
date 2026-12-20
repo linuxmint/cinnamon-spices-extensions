@@ -7,8 +7,6 @@ const Tweener = imports.ui.tweener;
 const PopupMenu = imports.ui.popupMenu;
 const St = imports.gi.St;
 const ModalDialog = imports.ui.modalDialog;
-const Gtk = imports.gi.Gtk;
-const Gdk = imports.gi.Gdk;
 const UUID = "centered-cinnamon-dock@mostlynick3";
 const GLib = imports.gi.GLib;
 const Gettext = imports.gettext;
@@ -54,23 +52,13 @@ const DEFAULT_PANEL_SETTINGS = {
 };
 
 // Cinnamon 6.8 logs a warning on every panel height/width getter access,
-// so read the allocation box instead of actor.width / actor.height.
+// so use get_width()/get_height() instead of actor.width / actor.height.
 function actorWidth(actor) {
-    try {
-        let box = actor.get_allocation_box();
-        return Math.max(0, box.x2 - box.x1);
-    } catch(e) {
-        return 0;
-    }
+    try { return actor.get_width(); } catch(e) { return 0; }
 }
 
 function actorHeight(actor) {
-    try {
-        let box = actor.get_allocation_box();
-        return Math.max(0, box.y2 - box.y1);
-    } catch(e) {
-        return 0;
-    }
+    try { return actor.get_height(); } catch(e) { return 0; }
 }
 
 function uiScaleFactor() {
@@ -880,15 +868,15 @@ function enable() {
         showFirstRun = true;
     }
     
-    editModeSignal = global.settings.connect("changed::panel-edit-mode", function() {
+    try { editModeSignal = global.settings.connect("changed::panel-edit-mode", function() {
         let newEditMode = global.settings.get_boolean("panel-edit-mode");
         if (newEditMode !== isInEditMode) {
             isInEditMode = newEditMode;
             handleEditModeChange();
         }
-    });
+    }); } catch(e) { editModeSignal = null; }
     
-    displayStateSignal = Main.layoutManager.connect('monitors-changed', function() {
+    try { displayStateSignal = Main.layoutManager.connect('monitors-changed', function() {
         if (isInEditMode) return;
         
         try {
@@ -920,16 +908,20 @@ function enable() {
                 return false;
             });
         } catch(e) {}
-    });
-    
-    panelAddedSignal = Main.panelManager.connect('panel-added', function(manager, panel) {
-        try {
-            addPanelMenuItem(panel);
-            if (shouldApplyToPanel(panel)) {
-                initPanel(panel);
-            }
-        } catch(e) {}
-    });
+    }); } catch(e) { displayStateSignal = null; }
+
+    // 'panel-added' was removed in Cinnamon 6.8; new panels are picked up
+    // by the size monitor instead (see startSizeMonitoring).
+    try {
+        panelAddedSignal = Main.panelManager.connect('panel-added', function(manager, panel) {
+            try {
+                addPanelMenuItem(panel);
+                if (shouldApplyToPanel(panel)) {
+                    initPanel(panel);
+                }
+            } catch(e) {}
+        });
+    } catch(e) { panelAddedSignal = null; }
     
     addPanelMenuItems();
     
@@ -1253,7 +1245,7 @@ function initializePanels() {
         } catch(e) {}
     });
     
-    if (!actorAddedSignal) actorAddedSignal = global.stage.connect('actor-added', function(stage, actor) {
+    try { if (!actorAddedSignal) actorAddedSignal = global.stage.connect('actor-added', function(stage, actor) {
         try {
             if (actor.has_style_class_name && actor.has_style_class_name('popup-menu')) {
                 Main.panelManager.panels.forEach(panel => {
@@ -1271,9 +1263,9 @@ function initializePanels() {
                 });
             }
         } catch(e) {}
-    });
-    
-    if (!workspaceSignal) workspaceSignal = global.screen.connect('workspace-switched', function() {
+    }); } catch(e) { actorAddedSignal = null; }
+
+    try { if (!workspaceSignal) workspaceSignal = global.screen.connect('workspace-switched', function() {
         if (isInEditMode) return;
         
         Main.panelManager.panels.forEach(panel => {
@@ -1327,15 +1319,15 @@ function initializePanels() {
             });
             return false;
         });
-    });
+    }); } catch(e) { workspaceSignal = null; }
 
-    if (!windowCreatedSignal) windowCreatedSignal = global.display.connect('window-created', function(display, win) {
+    try { if (!windowCreatedSignal) windowCreatedSignal = global.display.connect('window-created', function(display, win) {
         trackWindow(win);
         if (isInEditMode) return;
         Main.panelManager.panels.forEach(panel => {
             if (shouldApplyToPanel(panel) && panel.actor) checkAndApplyStyle(panel, true);
         });
-    });
+    }); } catch(e) { windowCreatedSignal = null; }
 
     try {
         global.screen.get_active_workspace().list_windows().forEach(trackWindow);
@@ -2897,9 +2889,17 @@ function startSizeMonitoring() {
         if (isInEditMode || isTransitioningWorkspace) return true;
         
         Main.panelManager.panels.forEach(panel => {
-            if (!shouldApplyToPanel(panel)) return;
             if (!panel || !panel.actor) return;
-            
+            addPanelMenuItem(panel);
+            if (!shouldApplyToPanel(panel)) return;
+
+            if (!panelStates[panel.panelId]) {
+                initPanel(panel);
+                checkAndApplyStyle(panel, true);
+                setupAppletZoom(panel);
+                toggleAutoHide();
+            }
+
             let state = panelStates[panel.panelId];
             if (!state || !state.isEnabled) return;
             
