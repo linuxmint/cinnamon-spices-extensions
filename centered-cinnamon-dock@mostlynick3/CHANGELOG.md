@@ -1,5 +1,5 @@
-### 1.5
- * Add optional 'Group open apps into one button' toggle for a clean panel: hides the window-list applet, shows one button with open-app count, click lists windows grouped by app (click toggles focus/minimize)
+### 1.6
+ * Replace grouped-apps button with running-apps dropdown: one small dropdown button, running apps shown as minimized icons in a dropdown row (click icon toggles focus/minimize)
 
 ### 1.4
  * Linux Mint 27 / Cinnamon 6.8 support (X11 and Wayland): guard removed 'panel-added' signal, discover new panels via size monitor, avoid panel width/height getters that flood the log on 6.8
