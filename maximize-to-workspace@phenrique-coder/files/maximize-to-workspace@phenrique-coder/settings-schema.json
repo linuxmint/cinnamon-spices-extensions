@@ -20,6 +20,7 @@
       "title": "Overview and Gestures",
       "sections": [
         "overview-gestures-section",
+        "mouse-keyboard-section",
         "switcher-section"
       ]
     },
@@ -62,6 +63,19 @@
         "enableTwoStageSwipe",
         "showWorkspaceBarInOverview",
         "switchToNewWorkspaceOnAdd"
+      ]
+    },
+    "mouse-keyboard-section": {
+      "type": "section",
+      "title": "Mouse and Keyboard Navigation",
+      "keys": [
+        "enableSuperScrollWorkspace",
+        "enableDoubleTapSuper",
+        "doubleTapSuperInterval",
+        "enableOverviewScrollWorkspace",
+        "invertScrollDirection",
+        "wrapAroundWorkspaceScroll",
+        "toggleOverviewStageShortcut"
       ]
     },
     "switcher-section": {
@@ -142,6 +156,53 @@
     "default": false,
     "description": "Switch to new workspace when clicking '+' in Overview bar",
     "tooltip": "When disabled, clicking '+' creates a new workspace in the background without leaving the current workspace or closing Window Overview."
+  },
+  "enableSuperScrollWorkspace": {
+    "type": "switch",
+    "default": true,
+    "description": "Switch workspaces with Super + mouse scroll",
+    "tooltip": "Hold the Super key and scroll the mouse wheel anywhere on the screen to switch between workspaces without scrolling the window underneath."
+  },
+  "enableDoubleTapSuper": {
+    "type": "switch",
+    "default": true,
+    "description": "Open Window Overview by double-tapping Super",
+    "tooltip": "Press the Super key twice quickly (under 1 second) to open Window Overview showing active windows."
+  },
+  "doubleTapSuperInterval": {
+    "type": "spinbutton",
+    "default": 450,
+    "min": 200,
+    "max": 950,
+    "step": 50,
+    "units": "ms",
+    "dependency": "enableDoubleTapSuper",
+    "description": "Maximum interval for double-tapping Super",
+    "tooltip": "Maximum time in milliseconds between the two Super key presses to trigger Window Overview (must be under 1000 ms)."
+  },
+  "enableOverviewScrollWorkspace": {
+    "type": "switch",
+    "default": true,
+    "description": "Switch workspaces with mouse scroll in Window Overview",
+    "tooltip": "Scroll the mouse wheel while Window Overview is open to move smoothly between workspaces without leaving Overview."
+  },
+  "invertScrollDirection": {
+    "type": "switch",
+    "default": false,
+    "description": "Invert mouse scroll direction when switching workspaces",
+    "tooltip": "By default, scrolling up moves to the previous workspace and scrolling down moves to the next workspace. Enable this to reverse the direction."
+  },
+  "wrapAroundWorkspaceScroll": {
+    "type": "switch",
+    "default": false,
+    "description": "Wrap around when scrolling past the first or last workspace",
+    "tooltip": "Cycle from the last workspace back to the first (and vice versa) when switching workspaces with the mouse wheel."
+  },
+  "toggleOverviewStageShortcut": {
+    "type": "keybinding",
+    "default": "",
+    "description": "Keyboard shortcut to cycle Desktop → Overview → All Workspaces",
+    "tooltip": "Optional shortcut to step through Window Overview and All Workspaces (Expo) using the keyboard, mirroring the 3-finger touchpad gesture."
   },
   "altTabAllWorkspaces": {
     "type": "switch",

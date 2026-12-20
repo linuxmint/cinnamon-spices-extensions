@@ -25,6 +25,13 @@ var SettingsManager = class SettingsManager {
         this.enableTwoStageSwipe = true;
         this.showWorkspaceBarInOverview = true;
         this.switchToNewWorkspaceOnAdd = false;
+        this.enableSuperScrollWorkspace = true;
+        this.enableDoubleTapSuper = true;
+        this.doubleTapSuperInterval = 450;
+        this.enableOverviewScrollWorkspace = true;
+        this.invertScrollDirection = false;
+        this.wrapAroundWorkspaceScroll = false;
+        this.toggleOverviewStageShortcut = '';
         this.altTabAllWorkspaces = false;
         this.appBlacklist = [];
 
@@ -40,6 +47,13 @@ var SettingsManager = class SettingsManager {
         this._settings.bind('enableTwoStageSwipe', 'enableTwoStageSwipe', this._onSettingChanged.bind(this));
         this._settings.bind('showWorkspaceBarInOverview', 'showWorkspaceBarInOverview', this._onSettingChanged.bind(this));
         this._settings.bind('switchToNewWorkspaceOnAdd', 'switchToNewWorkspaceOnAdd', this._onSettingChanged.bind(this));
+        this._settings.bind('enableSuperScrollWorkspace', 'enableSuperScrollWorkspace', this._onSettingChanged.bind(this));
+        this._settings.bind('enableDoubleTapSuper', 'enableDoubleTapSuper', this._onSettingChanged.bind(this));
+        this._settings.bind('doubleTapSuperInterval', 'doubleTapSuperInterval', this._onSettingChanged.bind(this));
+        this._settings.bind('enableOverviewScrollWorkspace', 'enableOverviewScrollWorkspace', this._onSettingChanged.bind(this));
+        this._settings.bind('invertScrollDirection', 'invertScrollDirection', this._onSettingChanged.bind(this));
+        this._settings.bind('wrapAroundWorkspaceScroll', 'wrapAroundWorkspaceScroll', this._onSettingChanged.bind(this));
+        this._settings.bind('toggleOverviewStageShortcut', 'toggleOverviewStageShortcut', this._onSettingChanged.bind(this));
         this._settings.bind('altTabAllWorkspaces', 'altTabAllWorkspaces', this._onAltTabAllWorkspacesSettingChanged.bind(this));
         this._settings.bind('appBlacklist', 'appBlacklist', this._onSettingChanged.bind(this));
 

@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.2.0\n"
+"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon/issues\n"
-"POT-Creation-Date: 2026-12-20 06:30-0300\n"
-"PO-Revision-Date: 2026-12-20 06:30-0300\n"
+"POT-Creation-Date: 2026-12-20 19:35-0300\n"
+"PO-Revision-Date: 2026-12-20 19:35-0300\n"
 "Last-Translator: phenrique-coder\n"
 "Language-Team: Italian\n"
 "Language: it\n"
@@ -179,3 +179,63 @@ msgstr "Tutti gli spazi"
 #. lib/overviewWorkspaceBar.js
 msgid "Settings"
 msgstr "Impostazioni"
+
+#. settings-schema.json->mouse-keyboard-section->title
+msgid "Mouse and Keyboard Navigation"
+msgstr "Navigazione con mouse e tastiera"
+
+#. settings-schema.json->enableSuperScrollWorkspace->description
+msgid "Switch workspaces with Super + mouse scroll"
+msgstr "Cambia spazio di lavoro con Super + rotella del mouse"
+
+#. settings-schema.json->enableSuperScrollWorkspace->tooltip
+msgid "Hold the Super key and scroll the mouse wheel anywhere on the screen to switch between workspaces without scrolling the window underneath."
+msgstr "Tieni premuto il tasto Super e gira la rotella del mouse ovunque sullo schermo per cambiare spazio di lavoro senza scorrere la finestra sottostante."
+
+#. settings-schema.json->enableDoubleTapSuper->description
+msgid "Open Window Overview by double-tapping Super"
+msgstr "Apri la panoramica finestre premendo Super due volte"
+
+#. settings-schema.json->enableDoubleTapSuper->tooltip
+msgid "Press the Super key twice quickly (under 1 second) to open Window Overview showing active windows."
+msgstr "Premi rapidamente il tasto Super due volte (in meno di 1 secondo) per aprire la panoramica con le finestre attive."
+
+#. settings-schema.json->doubleTapSuperInterval->description
+msgid "Maximum interval for double-tapping Super"
+msgstr "Intervallo massimo per il doppio tocco di Super"
+
+#. settings-schema.json->doubleTapSuperInterval->tooltip
+msgid "Maximum time in milliseconds between the two Super key presses to trigger Window Overview (must be under 1000 ms)."
+msgstr "Tempo massimo in millisecondi tra le due pressioni del tasto Super per aprire la panoramica finestre (deve essere inferiore a 1000 ms)."
+
+#. settings-schema.json->enableOverviewScrollWorkspace->description
+msgid "Switch workspaces with mouse scroll in Window Overview"
+msgstr "Cambia spazio di lavoro con la rotella nella panoramica finestre"
+
+#. settings-schema.json->enableOverviewScrollWorkspace->tooltip
+msgid "Scroll the mouse wheel while Window Overview is open to move smoothly between workspaces without leaving Overview."
+msgstr "Gira la rotella del mouse mentre la panoramica finestre è aperta per spostarti fluidamente tra gli spazi di lavoro senza uscire dalla panoramica."
+
+#. settings-schema.json->invertScrollDirection->description
+msgid "Invert mouse scroll direction when switching workspaces"
+msgstr "Inverti la direzione dello scorrimento nel cambio spazio di lavoro"
+
+#. settings-schema.json->invertScrollDirection->tooltip
+msgid "By default, scrolling up moves to the previous workspace and scrolling down moves to the next workspace. Enable this to reverse the direction."
+msgstr "Per impostazione predefinita, scorrere verso l'alto passa allo spazio precedente e verso il basso al successivo. Attiva questa opzione per invertire la direzione."
+
+#. settings-schema.json->wrapAroundWorkspaceScroll->description
+msgid "Wrap around when scrolling past the first or last workspace"
+msgstr "Ciclo continuo oltre il primo o l'ultimo spazio di lavoro"
+
+#. settings-schema.json->wrapAroundWorkspaceScroll->tooltip
+msgid "Cycle from the last workspace back to the first (and vice versa) when switching workspaces with the mouse wheel."
+msgstr "Torna dall'ultimo spazio di lavoro al primo (e viceversa) quando cambi spazio di lavoro con la rotella del mouse."
+
+#. settings-schema.json->toggleOverviewStageShortcut->description
+msgid "Keyboard shortcut to cycle Desktop → Overview → All Workspaces"
+msgstr "Scorciatoia da tastiera per scorrere Scrivania → Panoramica → Tutti gli spazi"
+
+#. settings-schema.json->toggleOverviewStageShortcut->tooltip
+msgid "Optional shortcut to step through Window Overview and All Workspaces (Expo) using the keyboard, mirroring the 3-finger touchpad gesture."
+msgstr "Scorciatoia facoltativa per passare tra la panoramica finestre e Tutti gli spazi di lavoro (Expo) da tastiera, replicando il gesto a 3 dita del touchpad."

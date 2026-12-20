@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.2.0\n"
+"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon/issues\n"
-"POT-Creation-Date: 2026-12-20 06:30-0300\n"
-"PO-Revision-Date: 2026-12-20 06:30-0300\n"
+"POT-Creation-Date: 2026-12-20 19:35-0300\n"
+"PO-Revision-Date: 2026-12-20 19:35-0300\n"
 "Last-Translator: phenrique-coder\n"
 "Language-Team: Dutch\n"
 "Language: nl\n"
@@ -179,3 +179,63 @@ msgstr "Alle werkbladen"
 #. lib/overviewWorkspaceBar.js
 msgid "Settings"
 msgstr "Instellingen"
+
+#. settings-schema.json->mouse-keyboard-section->title
+msgid "Mouse and Keyboard Navigation"
+msgstr "Muis- en toetsenbordnavigatie"
+
+#. settings-schema.json->enableSuperScrollWorkspace->description
+msgid "Switch workspaces with Super + mouse scroll"
+msgstr "Wissel van werkblad met Super + muiswiel"
+
+#. settings-schema.json->enableSuperScrollWorkspace->tooltip
+msgid "Hold the Super key and scroll the mouse wheel anywhere on the screen to switch between workspaces without scrolling the window underneath."
+msgstr "Houd de Super-toets ingedrukt en scroll met het muiswiel overal op het scherm om tussen werkbladen te wisselen zonder het onderliggende venster te scrollen."
+
+#. settings-schema.json->enableDoubleTapSuper->description
+msgid "Open Window Overview by double-tapping Super"
+msgstr "Vensteroverzicht openen door tweemaal op Super te tikken"
+
+#. settings-schema.json->enableDoubleTapSuper->tooltip
+msgid "Press the Super key twice quickly (under 1 second) to open Window Overview showing active windows."
+msgstr "Druk tweemaal snel (binnen 1 seconde) op de Super-toets om het vensteroverzicht met actieve vensters te openen."
+
+#. settings-schema.json->doubleTapSuperInterval->description
+msgid "Maximum interval for double-tapping Super"
+msgstr "Maximaal interval voor dubbel tikken op Super"
+
+#. settings-schema.json->doubleTapSuperInterval->tooltip
+msgid "Maximum time in milliseconds between the two Super key presses to trigger Window Overview (must be under 1000 ms)."
+msgstr "Maximale tijd in milliseconden tussen de twee drukken op de Super-toets om het vensteroverzicht te openen (moet onder 1000 ms zijn)."
+
+#. settings-schema.json->enableOverviewScrollWorkspace->description
+msgid "Switch workspaces with mouse scroll in Window Overview"
+msgstr "Wissel van werkblad met muiswiel in het vensteroverzicht"
+
+#. settings-schema.json->enableOverviewScrollWorkspace->tooltip
+msgid "Scroll the mouse wheel while Window Overview is open to move smoothly between workspaces without leaving Overview."
+msgstr "Scroll met het muiswiel terwijl het vensteroverzicht geopend is om vloeiend tussen werkbladen te wisselen zonder het overzicht te verlaten."
+
+#. settings-schema.json->invertScrollDirection->description
+msgid "Invert mouse scroll direction when switching workspaces"
+msgstr "Scrollrichting omkeren bij het wisselen van werkblad"
+
+#. settings-schema.json->invertScrollDirection->tooltip
+msgid "By default, scrolling up moves to the previous workspace and scrolling down moves to the next workspace. Enable this to reverse the direction."
+msgstr "Standaard gaat omhoog scrollen naar het vorige werkblad en omlaag scrollen naar het volgende. Schakel dit in om de richting om te keren."
+
+#. settings-schema.json->wrapAroundWorkspaceScroll->description
+msgid "Wrap around when scrolling past the first or last workspace"
+msgstr "Doorlopen na het eerste of laatste werkblad"
+
+#. settings-schema.json->wrapAroundWorkspaceScroll->tooltip
+msgid "Cycle from the last workspace back to the first (and vice versa) when switching workspaces with the mouse wheel."
+msgstr "Spring van het laatste werkblad terug naar het eerste (en omgekeerd) bij het wisselen van werkblad met het muiswiel."
+
+#. settings-schema.json->toggleOverviewStageShortcut->description
+msgid "Keyboard shortcut to cycle Desktop → Overview → All Workspaces"
+msgstr "Sneltoets om te wisselen tussen Bureaublad → Overzicht → Alle werkbladen"
+
+#. settings-schema.json->toggleOverviewStageShortcut->tooltip
+msgid "Optional shortcut to step through Window Overview and All Workspaces (Expo) using the keyboard, mirroring the 3-finger touchpad gesture."
+msgstr "Optionele sneltoets om met het toetsenbord door het vensteroverzicht en Alle werkbladen (Expo) te stappen, vergelijkbaar met het 3-vingergebaar."

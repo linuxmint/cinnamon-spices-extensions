@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.2.0\n"
+"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon/issues\n"
-"POT-Creation-Date: 2026-12-20 06:30-0300\n"
-"PO-Revision-Date: 2026-12-20 06:30-0300\n"
+"POT-Creation-Date: 2026-12-20 19:35-0300\n"
+"PO-Revision-Date: 2026-12-20 19:35-0300\n"
 "Last-Translator: phenrique-coder\n"
 "Language-Team: Portuguese (Portugal)\n"
 "Language: pt_PT\n"
@@ -179,3 +179,63 @@ msgstr "Todas as Áreas"
 #. lib/overviewWorkspaceBar.js
 msgid "Settings"
 msgstr "Definições"
+
+#. settings-schema.json->mouse-keyboard-section->title
+msgid "Mouse and Keyboard Navigation"
+msgstr "Navegação com Rato e Teclado"
+
+#. settings-schema.json->enableSuperScrollWorkspace->description
+msgid "Switch workspaces with Super + mouse scroll"
+msgstr "Mudar de área de trabalho com Super + roda do rato"
+
+#. settings-schema.json->enableSuperScrollWorkspace->tooltip
+msgid "Hold the Super key and scroll the mouse wheel anywhere on the screen to switch between workspaces without scrolling the window underneath."
+msgstr "Mantenha a tecla Super premida e rode a roda do rato em qualquer ponto do ecrã para mudar de área de trabalho sem deslocar a janela por baixo."
+
+#. settings-schema.json->enableDoubleTapSuper->description
+msgid "Open Window Overview by double-tapping Super"
+msgstr "Abrir Vista de Janelas com duplo toque na tecla Super"
+
+#. settings-schema.json->enableDoubleTapSuper->tooltip
+msgid "Press the Super key twice quickly (under 1 second) to open Window Overview showing active windows."
+msgstr "Prima a tecla Super duas vezes rapidamente (menos de 1 segundo) para abrir a Vista de Janelas com as janelas ativas."
+
+#. settings-schema.json->doubleTapSuperInterval->description
+msgid "Maximum interval for double-tapping Super"
+msgstr "Intervalo máximo para o duplo toque na tecla Super"
+
+#. settings-schema.json->doubleTapSuperInterval->tooltip
+msgid "Maximum time in milliseconds between the two Super key presses to trigger Window Overview (must be under 1000 ms)."
+msgstr "Tempo máximo em milissegundos entre os dois toques na tecla Super para abrir a Vista de Janelas (inferior a 1000 ms)."
+
+#. settings-schema.json->enableOverviewScrollWorkspace->description
+msgid "Switch workspaces with mouse scroll in Window Overview"
+msgstr "Mudar de área de trabalho com a roda do rato na Vista de Janelas"
+
+#. settings-schema.json->enableOverviewScrollWorkspace->tooltip
+msgid "Scroll the mouse wheel while Window Overview is open to move smoothly between workspaces without leaving Overview."
+msgstr "Rode a roda do rato com a Vista de Janelas aberta para navegar suavemente entre as áreas de trabalho sem sair da vista."
+
+#. settings-schema.json->invertScrollDirection->description
+msgid "Invert mouse scroll direction when switching workspaces"
+msgstr "Inverter direção da roda do rato ao mudar de área de trabalho"
+
+#. settings-schema.json->invertScrollDirection->tooltip
+msgid "By default, scrolling up moves to the previous workspace and scrolling down moves to the next workspace. Enable this to reverse the direction."
+msgstr "Por predefinição, deslocar para cima vai para a área anterior e para baixo vai para a seguinte. Ative para inverter a direção."
+
+#. settings-schema.json->wrapAroundWorkspaceScroll->description
+msgid "Wrap around when scrolling past the first or last workspace"
+msgstr "Ciclo contínuo ao ultrapassar a primeira ou última área"
+
+#. settings-schema.json->wrapAroundWorkspaceScroll->tooltip
+msgid "Cycle from the last workspace back to the first (and vice versa) when switching workspaces with the mouse wheel."
+msgstr "Volta da última área de trabalho para a primeira (e vice-versa) ao alternar áreas com a roda do rato."
+
+#. settings-schema.json->toggleOverviewStageShortcut->description
+msgid "Keyboard shortcut to cycle Desktop → Overview → All Workspaces"
+msgstr "Atalho de teclado para alternar Ambiente de Trabalho → Vista de Janelas → Todas as Áreas"
+
+#. settings-schema.json->toggleOverviewStageShortcut->tooltip
+msgid "Optional shortcut to step through Window Overview and All Workspaces (Expo) using the keyboard, mirroring the 3-finger touchpad gesture."
+msgstr "Atalho opcional para percorrer a Vista de Janelas e Todas as Áreas de Trabalho (Expo) com o teclado, espelhando o gesto de 3 dedos do touchpad."

@@ -447,6 +447,23 @@ var OverviewWorkspaceBar = class OverviewWorkspaceBar {
             });
             selectOverlay.set_position(0, 0);
 
+            selectOverlay.connect('button-press-event', (_actor, event) => {
+                const btn = event.get_button();
+                if (btn === 2 && this._canRemoveWorkspace(i, count)) {
+                    if (ws && wsManager.n_workspaces > 1) {
+                        Main._removeWorkspace(ws);
+                    }
+                    return Clutter.EVENT_STOP;
+                }
+                if (btn === 3) {
+                    if (ws) {
+                        ws.activate(global.get_current_time());
+                    }
+                    return Clutter.EVENT_STOP;
+                }
+                return Clutter.EVENT_PROPAGATE;
+            });
+
             selectOverlay.connect('clicked', () => {
                 if (ws) {
                     ws.activate(global.get_current_time());

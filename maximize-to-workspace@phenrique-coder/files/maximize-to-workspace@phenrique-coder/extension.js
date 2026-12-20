@@ -8,6 +8,7 @@ const { WorkspaceManager } = LocalLib.workspaceManager;
 const { WindowTracker } = LocalLib.windowTracker;
 const { TwoStageGestureManager } = LocalLib.gestureManager;
 const { OverviewWorkspaceBar } = LocalLib.overviewWorkspaceBar;
+const { InputNavigationManager } = LocalLib.inputNavigationManager;
 
 Gettext.bindtextdomain(UUID, GLib.get_home_dir() + '/.local/share/locale');
 
@@ -20,11 +21,15 @@ let extensionInstance = null;
 class MaximizeToWorkspaceExtension {
     constructor(metadata) {
         this._uuid = (metadata && metadata.uuid) ? metadata.uuid : UUID;
+        this._path = (metadata && metadata.path)
+            ? metadata.path
+            : GLib.get_home_dir() + '/.local/share/cinnamon/extensions/' + this._uuid;
         this._settingsManager = null;
         this._workspaceManager = null;
         this._windowTracker = null;
         this._gestureManager = null;
         this._overviewWorkspaceBar = null;
+        this._inputNavigationManager = null;
     }
 
     enable() {
@@ -32,7 +37,11 @@ class MaximizeToWorkspaceExtension {
             return;
         }
 
-        this._settingsManager = new SettingsManager(this._uuid);
+        this._settingsManager = new SettingsManager(this._uuid, () => {
+            if (this._inputNavigationManager) {
+                this._inputNavigationManager.onSettingsChanged();
+            }
+        });
         this._workspaceManager = new WorkspaceManager(this._uuid, this._settingsManager);
         this._windowTracker = new WindowTracker(
             this._uuid,
@@ -47,9 +56,20 @@ class MaximizeToWorkspaceExtension {
             this._gestureManager,
             _
         );
+        this._inputNavigationManager = new InputNavigationManager(
+            this._uuid,
+            this._path,
+            this._settingsManager,
+            this._gestureManager
+        );
     }
 
     disable() {
+        if (this._inputNavigationManager) {
+            this._inputNavigationManager.destroy();
+            this._inputNavigationManager = null;
+        }
+
         if (this._overviewWorkspaceBar) {
             this._overviewWorkspaceBar.destroy();
             this._overviewWorkspaceBar = null;
