@@ -48,7 +48,8 @@ const DEFAULT_PANEL_SETTINGS = {
     showIndicator: true,
     hideDelay: 2000,
     minWidth: 50,
-    hideOnFullscreen: true
+    hideOnFullscreen: true,
+    groupOpenApps: false
 };
 
 // Cinnamon 6.8 logs a warning on every panel height/width getter access,
@@ -297,8 +298,13 @@ class PanelSettingsDialog {
             this.settings.enabled
         );
         
+        this.groupOpenAppsSwitch = this._addSwitch(
+            _('Group open apps into one button (clean panel)'),
+            this.settings.groupOpenApps
+        );
+
         this._addSeparator();
-        
+
         this.heightOffsetSlider = this._addSlider(
             _('Height offset (negative = up, positive = down)'),
             this.settings.heightOffset,
@@ -807,7 +813,8 @@ class PanelSettingsDialog {
             showIndicator: this.showIndicatorSwitch.checked,
             hideDelay: this.hideDelaySlider._value,
             minWidth: this.minWidthSlider._value,
-            hideOnFullscreen: this.hideOnFullscreenSwitch.checked
+            hideOnFullscreen: this.hideOnFullscreenSwitch.checked,
+            groupOpenApps: this.groupOpenAppsSwitch.checked
         };
     }
     
@@ -997,7 +1004,7 @@ function sanitizePanelSettings(stored) {
         if (!isFinite(value)) value = DEFAULT_PANEL_SETTINGS[key];
         settings[key] = Math.max(numeric[key][0], Math.min(numeric[key][1], value));
     }
-    ['enabled','autoHide','noWindowShift','showOnNoFocus','zoomEnabled','showIndicator','hideOnFullscreen']
+    ['enabled','autoHide','noWindowShift','showOnNoFocus','zoomEnabled','showIndicator','hideOnFullscreen','groupOpenApps']
         .forEach(key => { settings[key] = !!settings[key]; });
     if (typeof settings.indicatorColor !== 'string' ||
         !/^rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*(,\s*[\d.]+\s*)?\)$/.test(settings.indicatorColor)) {
@@ -1132,6 +1139,7 @@ function enterEditMode() {
             }
             
             cleanupAppletZoom(panel);
+            cleanupGroupOpenApps(panel);
         } catch(e) {}
     });
 }
@@ -1163,6 +1171,7 @@ function exitEditMode() {
                 state.lastHeight = 0;
                 checkAndApplyStyle(panel, true);
                 setupAppletZoom(panel);
+                setupGroupOpenApps(panel);
                 
                 if (state.wasHidden && getPanelSetting(panel, "autoHide")) {
                     Mainloop.timeout_add(100, function() {
@@ -1228,6 +1237,147 @@ function trackWindow(win) {
         });
         windowStateChangedSignals.push({ window: win, signalId: unmanagedId });
     } catch(e) {}
+}
+
+
+// ---- Group open apps into one panel button (clean panel) ----
+function isWindowListActor(child) {
+    try {
+        let applet = child._applet || (child._delegate && child._delegate._applet) || child._delegate;
+        let uuid = (applet && applet.metadata && applet.metadata.uuid) || (applet && applet._uuid) || "";
+        return uuid.includes("window-list") || uuid.includes("windowlist") ||
+               uuid.includes("grouped-window") || uuid.includes("windowList");
+    } catch(e) { return false; }
+}
+
+function getOpenWindows(panel) {
+    try {
+        let monitor = Main.layoutManager.findMonitorForActor(panel.actor);
+        let monitorIndex = monitor ? Main.layoutManager.monitors.indexOf(monitor) : -1;
+        return global.screen.get_active_workspace().list_windows().filter(win => {
+            try {
+                return win.window_type === Meta.WindowType.NORMAL &&
+                       !win.is_skip_taskbar() &&
+                       (monitorIndex < 0 || win.get_monitor() === monitorIndex);
+            } catch(e) { return false; }
+        });
+    } catch(e) { return []; }
+}
+
+function updateGroupButton(panel) {
+    let state = panelStates[panel.panelId];
+    if (!state || !state.groupButton) return;
+    let count = getOpenWindows(panel).length;
+    state.groupButton.set_label(count > 0 ? "\u25a6 " + count : "\u25a6");
+    state.groupButton.visible = count > 0;
+}
+
+function buildGroupMenu(panel) {
+    let state = panelStates[panel.panelId];
+    if (!state) return;
+    if (state.groupMenu) {
+        try { state.groupMenu.destroy(); } catch(e) {}
+        state.groupMenu = null;
+    }
+    let side = St.Side.BOTTOM;
+    if (state.location === "bottom") side = St.Side.TOP;
+    else if (state.location === "left") side = St.Side.RIGHT;
+    else if (state.location === "right") side = St.Side.LEFT;
+    let menu = new PopupMenu.PopupMenu(state.groupButton, 0.0, side);
+    Main.uiGroup.add_actor(menu.actor);
+    menu.actor.hide();
+
+    let windows = getOpenWindows(panel);
+    if (!windows.length) {
+        menu.addMenuItem(new PopupMenu.PopupMenuItem(_("No open apps"), { reactive: false }));
+    }
+    let groups = {};
+    windows.forEach(win => {
+        let app = "App";
+        try { app = win.get_wm_class() || win.title || "App"; } catch(e) {}
+        if (!groups[app]) groups[app] = [];
+        groups[app].push(win);
+    });
+    Object.keys(groups).sort().forEach(app => {
+        let wins = groups[app];
+        let header = new PopupMenu.PopupMenuItem(app + (wins.length > 1 ? " (" + wins.length + ")" : ""), { reactive: false });
+        header.label.set_style('font-weight: bold;');
+        menu.addMenuItem(header);
+        wins.forEach(win => {
+            let title = win.title || app;
+            if (title.length > 60) title = title.substring(0, 57) + "...";
+            let item = new PopupMenu.PopupMenuItem("    " + title);
+            if (global.display.focus_window === win) item.setOrnament(PopupMenu.Ornament.DOT);
+            item.connect('activate', function() {
+                try {
+                    if (global.display.focus_window === win) win.minimize();
+                    else win.activate(global.get_current_time());
+                } catch(e) {}
+            });
+            menu.addMenuItem(item);
+        });
+    });
+    state.groupMenu = menu;
+}
+
+function setupGroupOpenApps(panel) {
+    let state = panelStates[panel.panelId];
+    if (!state) return;
+    if (!getPanelSetting(panel, "groupOpenApps") || isInEditMode) {
+        cleanupGroupOpenApps(panel);
+        return;
+    }
+    let boxes = [panel._leftBox, panel._centerBox, panel._rightBox].filter(Boolean);
+    let insertBox = panel._centerBox || boxes[0];
+    let insertIndex = -1;
+    boxes.forEach(box => {
+        box.get_children().forEach((child, index) => {
+            if (child !== state.groupButton && isWindowListActor(child)) {
+                if (!state.hiddenWindowListActors.includes(child)) {
+                    state.hiddenWindowListActors.push(child);
+                }
+                if (child.visible) child.hide();
+                insertBox = box;
+                insertIndex = index;
+            }
+        });
+    });
+    if (!state.groupButton) {
+        let button = new St.Button({
+            style_class: 'panel-button',
+            label: "\u25a6",
+            reactive: true,
+            can_focus: true,
+            track_hover: true
+        });
+        button.connect('clicked', function() {
+            buildGroupMenu(panel);
+            if (state.groupMenu) state.groupMenu.toggle();
+        });
+        state.groupButton = button;
+        if (insertBox) {
+            if (insertIndex >= 0) insertBox.insert_child_at_index(button, insertIndex);
+            else insertBox.add_actor(button);
+        }
+    }
+    updateGroupButton(panel);
+}
+
+function cleanupGroupOpenApps(panel) {
+    let state = panelStates[panel.panelId];
+    if (!state) return;
+    if (state.groupMenu) {
+        try { state.groupMenu.destroy(); } catch(e) {}
+        state.groupMenu = null;
+    }
+    if (state.groupButton) {
+        try { state.groupButton.destroy(); } catch(e) {}
+        state.groupButton = null;
+    }
+    (state.hiddenWindowListActors || []).forEach(actor => {
+        try { actor.show(); } catch(e) {}
+    });
+    state.hiddenWindowListActors = [];
 }
 
 function initializePanels() {
@@ -1342,6 +1492,7 @@ function initializePanels() {
                 try {
                     checkAndApplyStyle(panel);
                     setupAppletZoom(panel);
+                    setupGroupOpenApps(panel);
                 } catch(e) {}
             });
         }
@@ -1446,7 +1597,10 @@ function initPanel(panel) {
         allocationId: null,
         previousPadding: 20,
         isEnabled: true,
-        marginAnimationTimer: null
+        marginAnimationTimer: null,
+        groupButton: null,
+        groupMenu: null,
+        hiddenWindowListActors: []
     };
     
     let state = panelStates[panel.panelId];
@@ -1634,7 +1788,8 @@ function cleanupAllPanels(fullCleanup) {
             }
             
             cleanupAppletZoom(panel);
-            
+            cleanupGroupOpenApps(panel);
+
             try {
                 panel.actor.y = state.originalY;
                 panel.actor.x = state.originalX;
@@ -2897,8 +3052,10 @@ function startSizeMonitoring() {
                 initPanel(panel);
                 checkAndApplyStyle(panel, true);
                 setupAppletZoom(panel);
+                setupGroupOpenApps(panel);
                 toggleAutoHide();
             }
+            if (getPanelSetting(panel, "groupOpenApps")) setupGroupOpenApps(panel);
 
             let state = panelStates[panel.panelId];
             if (!state || !state.isEnabled) return;
