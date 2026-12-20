@@ -278,7 +278,7 @@ Flipper.prototype = {
         //if(settings.includeBackground) {
         if(settings.transitionEffect === TransitionEffect.Cube){
           let background = new St.Group();
-          background.add_child(Meta.BackgroundActor.new_for_screen(global.screen));
+          background.add_child(Meta.X11BackgroundActor.new_for_display(global.display));
           clone.add_child(background);
         }
 
@@ -1517,7 +1517,7 @@ Flipper.prototype = {
        this._backgroundGroup = new St.Group({});
        Main.uiGroup.add_child(this._backgroundGroup);
        this._backgroundGroup.hide();
-       this.metaBackgroundActor = Meta.BackgroundActor.new_for_screen(global.screen);
+       this.metaBackgroundActor = Meta.X11BackgroundActor.new_for_display(global.display);
        this._backgroundGroup.add_child(this.metaBackgroundActor);
        Main.uiGroup.set_child_above_sibling(this._backgroundGroup, null);
        Main.uiGroup.set_child_below_sibling(this._backgroundGroup, this.actor);
