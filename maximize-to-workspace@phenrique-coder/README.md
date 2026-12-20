@@ -36,6 +36,10 @@ A **Cinnamon / Muffin** extension (`maximize-to-workspace@phenrique-coder`) insp
 
 - Linux Mint / Cinnamon **5.4 – 6.8**
 
+## Supported Languages
+
+English (default), Brazilian Portuguese (`pt_BR`), European Portuguese (`pt_PT`), Spanish (`es`), French (`fr`), German (`de`), Italian (`it`), Russian (`ru`), Simplified Chinese (`zh_CN`), Japanese (`ja`), Dutch (`nl`), Polish (`pl`), and Ukrainian (`uk`).
+
 ## Installation
 
 ```bash

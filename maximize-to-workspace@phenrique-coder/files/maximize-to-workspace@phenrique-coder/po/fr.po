@@ -1,0 +1,181 @@
+# French translation for maximize-to-workspace@phenrique-coder.
+# Copyright (C) 2026 phenrique-coder
+# This file is distributed under the same license as the maximize-to-workspace@phenrique-coder package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon/issues\n"
+"POT-Creation-Date: 2026-12-20 06:30-0300\n"
+"PO-Revision-Date: 2026-12-20 06:30-0300\n"
+"Last-Translator: phenrique-coder\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. metadata.json->name
+msgid "Maximize to Workspace"
+msgstr "Maximiser vers un Espace de Travail"
+
+#. metadata.json->description
+msgid "Automatically move maximized (and optionally fullscreen) windows to a dedicated workspace, returning them and cleaning up empty temporary workspaces on restore or close."
+msgstr "Déplace automatiquement les fenêtres maximisées (et éventuellement en plein écran) vers un espace de travail dédié, les replace et supprime les espaces temporaires vides lors de la restauration ou de la fermeture."
+
+#. settings-schema.json->general-page->title
+msgid "General"
+msgstr "Général"
+
+#. settings-schema.json->exclusions-page->title
+msgid "Ignored Apps"
+msgstr "Applications ignorées"
+
+#. settings-schema.json->workspace-section->title
+msgid "Workspace Allocation"
+msgstr "Attribution des espaces de travail"
+
+#. settings-schema.json->behavior-section->title
+msgid "Window Behavior"
+msgstr "Comportement des fenêtres"
+
+#. settings-schema.json->monitor-section->title
+msgid "Multi-Monitor"
+msgstr "Multi-écrans"
+
+#. settings-schema.json->blacklist-section->title
+msgid "Application Blacklist (WM_CLASS)"
+msgstr "Liste d'exclusion des applications (WM_CLASS)"
+
+#. settings-schema.json->workspaceStrategy->description
+msgid "Target workspace strategy"
+msgstr "Stratégie d'espace de travail cible"
+
+#. settings-schema.json->workspaceStrategy->tooltip
+msgid "Choose whether to reuse an existing empty workspace or always create a new workspace at the end."
+msgstr "Choisissez de réutiliser un espace de travail vide existant ou de toujours en créer un nouveau à la fin."
+
+#. settings-schema.json->workspaceStrategy->options
+msgid "Reuse existing empty workspace (create new if none)"
+msgstr "Réutiliser un espace de travail vide existant (en créer un nouveau sinon)"
+
+#. settings-schema.json->workspaceStrategy->options
+msgid "Always create a new workspace at the end"
+msgstr "Toujours créer un nouvel espace de travail à la fin"
+
+#. settings-schema.json->dynamicWorkspaces->description
+msgid "Enable native Muffin dynamic workspaces"
+msgstr "Activer les espaces de travail dynamiques natifs de Muffin"
+
+#. settings-schema.json->dynamicWorkspaces->tooltip
+msgid "Synchronized with org.cinnamon.muffin dynamic-workspaces. When enabled, Muffin manages dynamic empty workspaces automatically; when disabled, this extension creates and removes temporary workspaces on demand."
+msgstr "Synchronisé avec org.cinnamon.muffin dynamic-workspaces. Lorsqu'activé, Muffin gère automatiquement les espaces de travail dynamiques vides ; lorsqu'inactif, cette extension crée et supprime des espaces temporaires à la demande."
+
+#. settings-schema.json->removeEmptyWorkspace->description
+msgid "Automatically remove empty workspaces"
+msgstr "Supprimer automatiquement les espaces de travail vides"
+
+#. settings-schema.json->removeEmptyWorkspace->tooltip
+msgid "Automatically removes any workspace once it becomes empty on window close, unmaximize, or move (always keeps at least 1 workspace)."
+msgstr "Supprime automatiquement tout espace de travail devenu vide après la fermeture, la restauration ou le déplacement d'une fenêtre (conserve toujours au moins 1 espace de travail)."
+
+#. settings-schema.json->handleFullscreen->description
+msgid "Also move fullscreen windows"
+msgstr "Déplacer également les fenêtres en plein écran"
+
+#. settings-schema.json->handleFullscreen->tooltip
+msgid "Apply the same dedicated-workspace behavior when a window enters fullscreen mode."
+msgstr "Applique le même comportement d'espace de travail dédié lorsqu'une fenêtre passe en mode plein écran."
+
+#. settings-schema.json->returnToOriginalWorkspace->description
+msgid "Return window to original workspace on unmaximize"
+msgstr "Renvoyer la fenêtre vers son espace de travail d'origine lors de la restauration"
+
+#. settings-schema.json->returnToOriginalWorkspace->tooltip
+msgid "When unmaximizing a window that was moved by this extension, move it back to its original workspace if it still exists."
+msgstr "Lors de la restauration d'une fenêtre déplacée par cette extension, la renvoie vers son espace de travail d'origine s'il existe encore."
+
+#. settings-schema.json->countMinimizedWindows->description
+msgid "Count minimized windows when checking if workspace is occupied"
+msgstr "Compter les fenêtres réduites pour vérifier si l'espace de travail est occupé"
+
+#. settings-schema.json->countMinimizedWindows->tooltip
+msgid "When disabled, minimized windows are ignored so a maximized window with only minimized siblings stays in the current workspace."
+msgstr "Lorsque cette option est désactivée, les fenêtres réduites sont ignorées afin qu'une fenêtre maximisée accompagnée uniquement de fenêtres réduites reste dans l'espace de travail actuel."
+
+#. settings-schema.json->primaryMonitorOnly->description
+msgid "Primary monitor only"
+msgstr "Écran principal uniquement"
+
+#. settings-schema.json->primaryMonitorOnly->tooltip
+msgid "Only move maximized windows located on the primary monitor. When disabled, checks for other windows on the same monitor (secondary monitors are still ignored if Muffin workspaces-only-on-primary is enabled)."
+msgstr "Déplace uniquement les fenêtres maximisées situées sur l'écran principal. Lorsque désactivé, vérifie les autres fenêtres sur le même écran (les écrans secondaires restent ignorés si workspaces-only-on-primary de Muffin est activé)."
+
+#. settings-schema.json->appBlacklist->description
+msgid "Ignored applications (WM_CLASS)"
+msgstr "Applications ignorées (WM_CLASS)"
+
+#. settings-schema.json->appBlacklist->tooltip
+msgid "Windows matching any enabled WM_CLASS (case-insensitive) will not be moved when maximized. You can find an app's WM_CLASS using 'xprop WM_CLASS' or Looking Glass."
+msgstr "Les fenêtres correspondant à un WM_CLASS activé (insensible à la casse) ne seront pas déplacées lorsqu'elles sont maximisées. Vous pouvez trouver le WM_CLASS d'une application avec 'xprop WM_CLASS' ou Looking Glass."
+
+#. settings-schema.json->appBlacklist->columns->title
+msgid "Enabled"
+msgstr "Activé"
+
+#. settings-schema.json->appBlacklist->columns->title
+msgid "Application (WM_CLASS)"
+msgstr "Application (WM_CLASS)"
+
+#. settings-schema.json->overview-page->title
+msgid "Overview and Gestures"
+msgstr "Aperçu et gestes"
+
+#. settings-schema.json->overview-gestures-section->title
+msgid "Window Overview and Touchpad Gestures"
+msgstr "Aperçu des fenêtres et gestes du pavé tactile"
+
+#. settings-schema.json->switcher-section->title
+msgid "Window Switcher (Alt+Tab)"
+msgstr "Sélecteur de fenêtres (Alt+Tab)"
+
+#. settings-schema.json->enableTwoStageSwipe->description
+msgid "Two-stage 3-finger swipe (Window Overview ↔ All Workspaces)"
+msgstr "Balayage en 2 étapes à 3 doigts (Aperçu des fenêtres ↔ Tous les espaces)"
+
+#. settings-schema.json->enableTwoStageSwipe->tooltip
+msgid "Swipe up with 3 fingers once to open Window Overview (Scale), and swipe up a second time to open All Workspaces (Expo). Swipe down with 3 fingers steps back one stage at a time (Expo → Overview → Desktop)."
+msgstr "Balayez vers le haut avec 3 doigts une fois pour ouvrir l'Aperçu des fenêtres (Scale), et une seconde fois pour ouvrir Tous les espaces de travail (Expo). Balayer vers le bas avec 3 doigts revient d'une étape à la fois (Expo → Aperçu → Bureau)."
+
+#. settings-schema.json->showWorkspaceBarInOverview->description
+msgid "Show workspace bar at the top of Window Overview"
+msgstr "Afficher la barre des espaces de travail en haut de l'Aperçu des fenêtres"
+
+#. settings-schema.json->showWorkspaceBarInOverview->tooltip
+msgid "Displays a clickable bar of workspaces (plus '+' and 'All Workspaces' buttons) at the top of the screen when Window Overview is open."
+msgstr "Affiche une barre cliquable des espaces de travail (ainsi que les boutons '+' et 'Tous les espaces') en haut de l'écran lorsque l'Aperçu des fenêtres est ouvert."
+
+#. settings-schema.json->switchToNewWorkspaceOnAdd->description
+msgid "Switch to new workspace when clicking '+' in Overview bar"
+msgstr "Basculer vers le nouvel espace de travail en cliquant sur '+' dans la barre"
+
+#. settings-schema.json->switchToNewWorkspaceOnAdd->tooltip
+msgid "When disabled, clicking '+' creates a new workspace in the background without leaving the current workspace or closing Window Overview."
+msgstr "Lorsque cette option est désactivée, cliquer sur '+' crée un nouvel espace de travail en arrière-plan sans quitter l'espace actuel ni fermer l'Aperçu des fenêtres."
+
+#. settings-schema.json->altTabAllWorkspaces->description
+msgid "Show windows from all workspaces in Alt+Tab"
+msgstr "Afficher les fenêtres de tous les espaces de travail dans Alt+Tab"
+
+#. settings-schema.json->altTabAllWorkspaces->tooltip
+msgid "Synchronized with org.cinnamon alttab-switcher-show-all-workspaces. Useful when maximized windows live in separate dedicated workspaces."
+msgstr "Synchronisé avec org.cinnamon alttab-switcher-show-all-workspaces. Utile lorsque les fenêtres maximisées se trouvent dans des espaces de travail dédiés séparés."
+
+#. lib/overviewWorkspaceBar.js
+msgid "All Workspaces"
+msgstr "Tous les espaces"
+
+#. lib/overviewWorkspaceBar.js
+msgid "Settings"
+msgstr "Paramètres"

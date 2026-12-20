@@ -2,7 +2,7 @@
   "uuid": "maximize-to-workspace@phenrique-coder",
   "name": "Maximize to Workspace",
   "description": "Automatically move maximized (and optionally fullscreen) windows to a dedicated workspace, returning them and cleaning up empty temporary workspaces on restore or close.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "max-instances": 1,
   "author": "phenrique-coder",
   "url": "https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon",

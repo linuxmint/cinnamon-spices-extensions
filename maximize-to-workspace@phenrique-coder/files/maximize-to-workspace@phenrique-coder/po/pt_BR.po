@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.1.0\n"
+"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon/issues\n"
-"POT-Creation-Date: 2026-12-20 06:20-0300\n"
-"PO-Revision-Date: 2026-12-20 06:20-0300\n"
+"POT-Creation-Date: 2026-12-20 06:30-0300\n"
+"PO-Revision-Date: 2026-12-20 06:30-0300\n"
 "Last-Translator: phenrique-coder\n"
 "Language-Team: Portuguese (Brazil)\n"
 "Language: pt_BR\n"
