@@ -7,8 +7,6 @@ const Tweener = imports.ui.tweener;
 const PopupMenu = imports.ui.popupMenu;
 const St = imports.gi.St;
 const ModalDialog = imports.ui.modalDialog;
-const Gtk = imports.gi.Gtk;
-const Gdk = imports.gi.Gdk;
 const UUID = "centered-cinnamon-dock@mostlynick3";
 const GLib = imports.gi.GLib;
 const Gettext = imports.gettext;
@@ -34,6 +32,62 @@ let panelAddedSignal;
 let windowStateChangedSignals = [];
 
 const SCHEMA_VERSION = 2;
+
+const DEFAULT_PANEL_SETTINGS = {
+    enabled: false,
+    transparency: 85,
+    heightOffset: -8,
+    autoHide: false,
+    hoverPixels: 8,
+    noWindowShift: true,
+    animationTime: 500,
+    showOnNoFocus: false,
+    zoomFactor: 1.3,
+    zoomEnabled: true,
+    indicatorColor: "rgba(30, 30, 30, 1.0)",
+    showIndicator: true,
+    hideDelay: 2000,
+    minWidth: 50,
+    hideOnFullscreen: true
+};
+
+// Cinnamon 6.8 logs a warning on every panel height/width getter access,
+// so use get_width()/get_height() instead of actor.width / actor.height.
+function actorWidth(actor) {
+    try { return actor.get_width(); } catch(e) { return 0; }
+}
+
+function actorHeight(actor) {
+    try { return actor.get_height(); } catch(e) { return 0; }
+}
+
+function uiScaleFactor() {
+    try {
+        return St.ThemeContext.get_for_stage(global.stage).scale_factor || 1;
+    } catch(e) {
+        return 1;
+    }
+}
+
+// Only touch the panel style when it actually changes. Re-setting the
+// same style fires 'style-changed', which re-applied the style again
+// every 10ms and made dock icons flicker/redraw continuously.
+function setPanelStyle(panel, style) {
+    let state = panelStates[panel.panelId];
+    if (state && state.lastStyle === style) return;
+    if (state) { state.lastStyle = style; state.applyingStyle = true; }
+    try { panel.actor.set_style(style); } catch(e) {}
+    if (state) state.applyingStyle = false;
+}
+
+function setPanelInputRegion(panel, enabled) {
+    try {
+        if (Main.layoutManager._chrome && Main.layoutManager._chrome.modifyActorParams) {
+            Main.layoutManager._chrome.modifyActorParams(panel.actor, { affectsInputRegion: enabled });
+        }
+    } catch(e) {}
+    try { panel.actor.reactive = enabled; } catch(e) {}
+}
 
 class FirstRunDialog {
     constructor() {
@@ -138,11 +192,9 @@ class FirstRunDialog {
 
     _apply() {
         for (let panelId in this.panelCheckboxes) {
-            if (this.panelCheckboxes[panelId].checked) {
-                let settings = getPanelSettings(panelId);
-                settings.enabled = true;
-                savePanelSettings(panelId, settings);
-            }
+            let settings = getPanelSettings(panelId);
+            settings.enabled = !!this.panelCheckboxes[panelId].checked;
+            savePanelSettings(panelId, settings);
         }
         
         try {
@@ -253,14 +305,12 @@ class PanelSettingsDialog {
         
         this.enabledSwitch = this._addSwitch(
             _('Enable Centered Dock for this panel'),
-            this.settings.enabled || false
+            this.settings.enabled
         );
-        
-        this._addSeparator();
         
         this.heightOffsetSlider = this._addSlider(
             _('Height offset (negative = up, positive = down)'),
-            this.settings.heightOffset || -8,
+            this.settings.heightOffset,
             -500,
             500,
             1
@@ -268,12 +318,12 @@ class PanelSettingsDialog {
         
         this.noWindowShiftSwitch = this._addSwitch(
             _("Don't shift windows (disable panel struts)"),
-            this.settings.noWindowShift || false
+            this.settings.noWindowShift
         );
         
         this.animationTimeSlider = this._addSlider(
             _('Fade animation duration (ms)'),
-            this.settings.animationTime || 500,
+            this.settings.animationTime,
             0,
             1000,
             50
@@ -283,7 +333,7 @@ class PanelSettingsDialog {
         
         this.transparencySlider = this._addSlider(
             _('Transparency (%)'),
-            this.settings.transparency || 85,
+            this.settings.transparency,
             0,
             100,
             5
@@ -291,7 +341,7 @@ class PanelSettingsDialog {
         
         this.minWidthSlider = this._addSlider(
             _('Minimum dock width'),
-            this.settings.minWidth || 50,
+            this.settings.minWidth,
             50,
             2000,
             50
@@ -299,12 +349,12 @@ class PanelSettingsDialog {
         
         this.zoomEnabledSwitch = this._addSwitch(
             _('Enable zoom effect on hover'),
-            this.settings.zoomEnabled || false
+            this.settings.zoomEnabled
         );
         
         this.zoomFactorSlider = this._addSlider(
             _('Zoom scale factor'),
-            this.settings.zoomFactor || 1.3,
+            this.settings.zoomFactor,
             1.0,
             2.0,
             0.1
@@ -321,9 +371,9 @@ class PanelSettingsDialog {
             y_fill: false
         });
         
-        let hideOnFullscreen = this.settings.hideOnFullscreen || false;
-        let autoHide = this.settings.autoHide || false;
-        let showOnNoFocus = this.settings.showOnNoFocus || false;
+        let hideOnFullscreen = this.settings.hideOnFullscreen;
+        let autoHide = this.settings.autoHide;
+        let showOnNoFocus = this.settings.showOnNoFocus;
         
         this.autoHideSwitch = this._addSwitch(
             _('Auto-hide dock when focusing apps'),
@@ -364,7 +414,7 @@ class PanelSettingsDialog {
         
         this.hideDelaySlider = this._addSlider(
             _('Delay before auto-hiding (ms)'),
-            this.settings.hideDelay || 2000,
+            this.settings.hideDelay,
             0,
             5000,
             100
@@ -372,7 +422,7 @@ class PanelSettingsDialog {
         
         this.hoverPixelsSlider = this._addSlider(
             _('Height of trigger zone to show panel (px)'),
-            this.settings.hoverPixels || 8,
+            this.settings.hoverPixels,
             1,
             100,
             1
@@ -382,12 +432,12 @@ class PanelSettingsDialog {
         
         this.showIndicatorSwitch = this._addSwitch(
             _('Show indicator of dock location in trigger zone'),
-            this.settings.showIndicator || false
+            this.settings.showIndicator
         );
         
         this.indicatorColorButton = this._addColorButton(
             _('Indicator color'),
-            this.settings.indicatorColor || 'rgba(30, 30, 30, 1.0)'
+            this.settings.indicatorColor
         );
         
         let self = this;
@@ -808,13 +858,15 @@ function enable() {
         return;
     }
     
+    try { migrateSettings(); } catch(e) {}
+
     let showFirstRun = false;
     try {
         let allSettings = globalSettings.getValue("panel-settings");
         if (!allSettings.welcomeShown) {
             let hasEnabledPanels = false;
             for (let key in allSettings) {
-                if (key !== 'welcomeShown' && allSettings[key].enabled) {
+                if (key !== 'welcomeShown' && allSettings[key] && typeof allSettings[key] === 'object' && allSettings[key].enabled) {
                     hasEnabledPanels = true;
                     break;
                 }
@@ -825,15 +877,15 @@ function enable() {
         showFirstRun = true;
     }
     
-    editModeSignal = global.settings.connect("changed::panel-edit-mode", function() {
+    try { editModeSignal = global.settings.connect("changed::panel-edit-mode", function() {
         let newEditMode = global.settings.get_boolean("panel-edit-mode");
         if (newEditMode !== isInEditMode) {
             isInEditMode = newEditMode;
             handleEditModeChange();
         }
-    });
+    }); } catch(e) { editModeSignal = null; }
     
-    displayStateSignal = Main.layoutManager.connect('monitors-changed', function() {
+    try { displayStateSignal = Main.layoutManager.connect('monitors-changed', function() {
         if (isInEditMode) return;
         
         try {
@@ -865,16 +917,20 @@ function enable() {
                 return false;
             });
         } catch(e) {}
-    });
-    
-    panelAddedSignal = Main.panelManager.connect('panel-added', function(manager, panel) {
-        try {
-            addPanelMenuItem(panel);
-            if (shouldApplyToPanel(panel)) {
-                initPanel(panel);
-            }
-        } catch(e) {}
-    });
+    }); } catch(e) { displayStateSignal = null; }
+
+    // 'panel-added' was removed in Cinnamon 6.8; new panels are picked up
+    // by the size monitor instead (see startSizeMonitoring).
+    try {
+        panelAddedSignal = Main.panelManager.connect('panel-added', function(manager, panel) {
+            try {
+                addPanelMenuItem(panel);
+                if (shouldApplyToPanel(panel)) {
+                    initPanel(panel);
+                }
+            } catch(e) {}
+        });
+    } catch(e) { panelAddedSignal = null; }
     
     addPanelMenuItems();
     
@@ -933,33 +989,41 @@ function migrateSettings() {
     }
 }
 
+function sanitizePanelSettings(stored) {
+    let settings = Object.assign({}, DEFAULT_PANEL_SETTINGS);
+    if (stored && typeof stored === 'object') {
+        for (let key in DEFAULT_PANEL_SETTINGS) {
+            if (stored[key] !== undefined) settings[key] = stored[key];
+        }
+    }
+    let numeric = {
+        transparency: [0, 100], heightOffset: [-500, 500], hoverPixels: [1, 100],
+        animationTime: [0, 1000], zoomFactor: [1.0, 2.0], hideDelay: [0, 5000],
+        minWidth: [50, 2000]
+    };
+    for (let key in numeric) {
+        let value = Number(settings[key]);
+        if (!isFinite(value)) value = DEFAULT_PANEL_SETTINGS[key];
+        settings[key] = Math.max(numeric[key][0], Math.min(numeric[key][1], value));
+    }
+    ['enabled','autoHide','noWindowShift','showOnNoFocus','zoomEnabled','showIndicator','hideOnFullscreen']
+        .forEach(key => { settings[key] = !!settings[key]; });
+    if (typeof settings.indicatorColor !== 'string' ||
+        !/^rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*(,\s*[\d.]+\s*)?\)$/.test(settings.indicatorColor)) {
+        settings.indicatorColor = DEFAULT_PANEL_SETTINGS.indicatorColor;
+    }
+    return settings;
+}
+
 function getPanelSettings(panelId) {
     try {
         let allSettings = globalSettings.getValue("panel-settings");
-        
-        if (allSettings[panelId]) {
-            return allSettings[panelId];
+        if (allSettings && allSettings[panelId]) {
+            return sanitizePanelSettings(allSettings[panelId]);
         }
     } catch(e) {
     }
-    
-    return {
-        enabled: false,
-        transparency: 85,
-        heightOffset: -8,
-        autoHide: false,
-        hoverPixels: 8,
-        noWindowShift: true,
-        animationTime: 500,
-        showOnNoFocus: false,
-        zoomFactor: 1.3,
-        zoomEnabled: true,
-        indicatorColor: "rgba(30, 30, 30, 1.0)",
-        showIndicator: true,
-        hideDelay: 2000,
-        minWidth: 50,
-        hideOnFullscreen: true
-    };
+    return sanitizePanelSettings(null);
 }
 
 function hasMaximizedOrFullscreenWindow(panel) {
@@ -995,8 +1059,8 @@ function hasMaximizedOrFullscreenWindow(panel) {
 
 function savePanelSettings(panelId, settings) {
     try {
-        let allSettings = globalSettings.getValue("panel-settings");
-        allSettings[panelId] = settings;
+        let allSettings = globalSettings.getValue("panel-settings") || {};
+        allSettings[panelId] = sanitizePanelSettings(settings);
         globalSettings.setValue("panel-settings", allSettings);
     } catch(e) {
     }
@@ -1012,6 +1076,7 @@ function addPanelMenuItems() {
 
 function addPanelMenuItem(panel) {
     if (!panel._context_menu) return;
+    if (panelMenuItems[panel.panelId] && panelMenuItems[panel.panelId].length) return;
     
     let separator = new PopupMenu.PopupSeparatorMenuItem();
     panel._context_menu.addMenuItem(separator);
@@ -1065,7 +1130,7 @@ function enterEditMode() {
             
             Tweener.removeTweens(panel.actor);
             panel.actor.set_scale(1.0, 1.0);
-            panel.actor.set_style('');
+            panel.actor.set_style(''); if (state) state.lastStyle = null;
             panel.actor.y = state.originalY;
             panel.actor.x = state.originalX;
             panel.actor.opacity = 255;
@@ -1121,6 +1186,60 @@ function exitEditMode() {
     });
 }
 
+function onWindowStateChanged() {
+    if (isInEditMode) return;
+    Main.panelManager.panels.forEach(panel => {
+        if (!shouldApplyToPanel(panel) || !panel.actor) return;
+        if (!getPanelSetting(panel, "hideOnFullscreen")) return;
+        let state = panelStates[panel.panelId];
+        if (!state) return;
+        Mainloop.timeout_add(50, function() {
+            let current = panelStates[panel.panelId];
+            if (!current || !current.isEnabled) return false;
+            if (hasMaximizedOrFullscreenWindow(panel) && !current.isHidden) {
+                hidePanel(panel);
+            } else if (!hasMaximizedOrFullscreenWindow(panel) && current.isHidden) {
+                showPanel(panel);
+            }
+            return false;
+        });
+    });
+}
+
+function trackWindow(win) {
+    if (!win || win._centeredDockTracked) return;
+    try {
+        win._centeredDockTracked = true;
+        ['notify::fullscreen', 'notify::maximized-horizontally', 'notify::maximized-vertically']
+            .forEach(signal => {
+                let signalId = win.connect(signal, onWindowStateChanged);
+                windowStateChangedSignals.push({ window: win, signalId: signalId });
+            });
+        let unmanagedId = win.connect('unmanaged', function() {
+            win._centeredDockTracked = false;
+            windowStateChangedSignals = windowStateChangedSignals.filter(item => {
+                if (item.window !== win) return true;
+                try { win.disconnect(item.signalId); } catch(e) {}
+                return false;
+            });
+            if (isInEditMode) return;
+            Main.panelManager.panels.forEach(panel => {
+                if (!shouldApplyToPanel(panel) || !panel.actor) return;
+                checkAndApplyStyle(panel, true);
+                let state = panelStates[panel.panelId];
+                if (getPanelSetting(panel, "hideOnFullscreen") && state && state.isHidden) {
+                    Mainloop.timeout_add(100, function() {
+                        if (!hasMaximizedOrFullscreenWindow(panel)) showPanel(panel);
+                        return false;
+                    });
+                }
+            });
+        });
+        windowStateChangedSignals.push({ window: win, signalId: unmanagedId });
+    } catch(e) {}
+}
+
+
 function initializePanels() {
     Main.panelManager.panels.forEach(panel => {
         if (!shouldApplyToPanel(panel)) return;
@@ -1136,7 +1255,7 @@ function initializePanels() {
         } catch(e) {}
     });
     
-    actorAddedSignal = global.stage.connect('actor-added', function(stage, actor) {
+    try { if (!actorAddedSignal) actorAddedSignal = global.stage.connect('actor-added', function(stage, actor) {
         try {
             if (actor.has_style_class_name && actor.has_style_class_name('popup-menu')) {
                 Main.panelManager.panels.forEach(panel => {
@@ -1145,7 +1264,8 @@ function initializePanels() {
                     
                     let state = panelStates[panel.panelId];
                     if (state) {
-                        state.trackedMenus.push(actor);
+                        cleanupTrackedMenus(panel);
+                        if (!state.trackedMenus.includes(actor)) state.trackedMenus.push(actor);
                         if (!isInEditMode) {
                             updateMenuPosition(panel, actor);
                         }
@@ -1153,9 +1273,9 @@ function initializePanels() {
                 });
             }
         } catch(e) {}
-    });
-    
-    workspaceSignal = global.screen.connect('workspace-switched', function() {
+    }); } catch(e) { actorAddedSignal = null; }
+
+    try { if (!workspaceSignal) workspaceSignal = global.screen.connect('workspace-switched', function() {
         if (isInEditMode) return;
         
         Main.panelManager.panels.forEach(panel => {
@@ -1183,7 +1303,9 @@ function initializePanels() {
                 state.isHidden = false;
                 state.isHiding = false;
                 state.isShowing = false;
-                panel.actor.opacity = 0;
+                setPanelInputRegion(panel, true);
+                panel.actor.set_scale(1.0, 1.0);
+                panel.actor.opacity = 255;
                 panel.actor.show();
                 
                 checkAndApplyStyle(panel, true);
@@ -1207,106 +1329,20 @@ function initializePanels() {
             });
             return false;
         });
-    });
+    }); } catch(e) { workspaceSignal = null; }
 
-    windowCreatedSignal = global.display.connect('window-created', function(display, win) {
+    try { if (!windowCreatedSignal) windowCreatedSignal = global.display.connect('window-created', function(display, win) {
+        trackWindow(win);
         if (isInEditMode) return;
-        
-        try {
-            let stateChangedId = win.connect('notify::fullscreen', function() {
-                if (isInEditMode) return;
-                
-                Main.panelManager.panels.forEach(panel => {
-                    if (!shouldApplyToPanel(panel)) return;
-                    if (!panel || !panel.actor) return;
-                    
-                    let hideOnFullscreen = getPanelSetting(panel, "hideOnFullscreen");
-                    if (!hideOnFullscreen) return;
-                    
-                    let state = panelStates[panel.panelId];
-                    if (!state) return;
-                    
-                    Mainloop.timeout_add(50, function() {
-                        let isFullscreen = hasMaximizedOrFullscreenWindow(panel);
-                        
-                        if (isFullscreen && !state.isHidden) {
-                            hidePanel(panel);
-                        } else if (!isFullscreen && state.isHidden) {
-                            showPanel(panel);
-                        }
-                        return false;
-                    });
-                });
-            });
-            
-            windowStateChangedSignals.push({ window: win, signalId: stateChangedId });
-            
-            win.connect('unmanaged', function() {
-                if (isInEditMode) return;
-                Main.panelManager.panels.forEach(panel => {
-                    if (shouldApplyToPanel(panel) && panel && panel.actor) {
-                        checkAndApplyStyle(panel, true);
-                        
-                        let hideOnFullscreen = getPanelSetting(panel, "hideOnFullscreen");
-                        if (hideOnFullscreen) {
-                            let state = panelStates[panel.panelId];
-                            if (state && state.isHidden) {
-                                Mainloop.timeout_add(100, function() {
-                                    if (!hasMaximizedOrFullscreenWindow(panel)) {
-                                        showPanel(panel);
-                                    }
-                                    return false;
-                                });
-                            }
-                        }
-                    }
-                });
-            });
-            
-            Main.panelManager.panels.forEach(panel => {
-                if (shouldApplyToPanel(panel) && panel && panel.actor) {
-                    checkAndApplyStyle(panel, true);
-                }
-            });
-        } catch(e) {}
-    });
-    
-    try {
-        let workspace = global.screen.get_active_workspace();
-        let windows = workspace.list_windows();
-        windows.forEach(win => {
-            try {
-                let stateChangedId = win.connect('notify::fullscreen', function() {
-                    if (isInEditMode) return;
-                    
-                    Main.panelManager.panels.forEach(panel => {
-                        if (!shouldApplyToPanel(panel)) return;
-                        if (!panel || !panel.actor) return;
-                        
-                        let hideOnFullscreen = getPanelSetting(panel, "hideOnFullscreen");
-                        if (!hideOnFullscreen) return;
-                        
-                        let state = panelStates[panel.panelId];
-                        if (!state) return;
-                        
-                        Mainloop.timeout_add(50, function() {
-                            let isFullscreen = hasMaximizedOrFullscreenWindow(panel);
-                            
-                            if (isFullscreen && !state.isHidden) {
-                                hidePanel(panel);
-                            } else if (!isFullscreen && state.isHidden) {
-                                showPanel(panel);
-                            }
-                            return false;
-                        });
-                    });
-                });
-                
-                windowStateChangedSignals.push({ window: win, signalId: stateChangedId });
-            } catch(e) {}
+        Main.panelManager.panels.forEach(panel => {
+            if (shouldApplyToPanel(panel) && panel.actor) checkAndApplyStyle(panel, true);
         });
+    }); } catch(e) { windowCreatedSignal = null; }
+
+    try {
+        global.screen.get_active_workspace().list_windows().forEach(trackWindow);
     } catch(e) {}
-    
+
     Mainloop.timeout_add(100, function() {
         if (!isInEditMode) {
             Main.panelManager.panels.forEach(panel => {
@@ -1331,22 +1367,17 @@ function getPanelLocation(panel) {
     let monitor = Main.layoutManager.findMonitorForActor(panel.actor);
     if (!monitor) return "unknown";
     
-    let panelY = panel.actor.y;
-    let panelX = panel.actor.x;
-    let panelWidth = panel.actor.width;
-    let panelHeight = panel.actor.height;
-    
-    if (panelY <= monitor.y + 10) {
-        return "top";
-    } else if (panelY + panelHeight >= monitor.y + monitor.height - 10) {
-        return "bottom";
-    } else if (panelX <= monitor.x + 10) {
-        return "left";
-    } else if (panelX + panelWidth >= monitor.x + monitor.width - 10) {
-        return "right";
+    let distances = {
+        top: Math.abs(panel.actor.y - monitor.y),
+        bottom: Math.abs((panel.actor.y + actorHeight(panel.actor)) - (monitor.y + monitor.height)),
+        left: Math.abs(panel.actor.x - monitor.x),
+        right: Math.abs((panel.actor.x + actorWidth(panel.actor)) - (monitor.x + monitor.width))
+    };
+    let location = "bottom";
+    for (let key in distances) {
+        if (distances[key] < distances[location]) location = key;
     }
-    
-    return "unknown";
+    return location;
 }
 
 function handleEditModeChange() {
@@ -1358,22 +1389,45 @@ function handleEditModeChange() {
 }
 
 function getPanelIdentifier(panel) {
+    // panelId is assigned by Cinnamon and survives monitor reordering and
+    // dock offsets, unlike a monitor-index/location key.
+    if (panel && panel.panelId !== undefined && panel.panelId !== null) {
+        return `panel${panel.panelId}`;
+    }
     let monitor = Main.layoutManager.findMonitorForActor(panel.actor);
     let monitorIndex = monitor ? Main.layoutManager.monitors.indexOf(monitor) : 0;
-    let location = getPanelLocation(panel);
-    return `monitor${monitorIndex}_${location}`;
+    return `monitor${monitorIndex}_${getPanelLocation(panel)}`;
+}
+
+function legacyPanelIdentifier(panel) {
+    let monitor = Main.layoutManager.findMonitorForActor(panel.actor);
+    let monitorIndex = monitor ? Main.layoutManager.monitors.indexOf(monitor) : 0;
+    return `monitor${monitorIndex}_${getPanelLocation(panel)}`;
+}
+
+// One-time migration of settings stored under the old monitor/location key.
+function resolvePanelSettings(panel) {
+    let panelId = getPanelIdentifier(panel);
+    try {
+        let allSettings = globalSettings.getValue("panel-settings") || {};
+        if (!allSettings[panelId]) {
+            let legacyId = legacyPanelIdentifier(panel);
+            if (legacyId !== panelId && allSettings[legacyId]) {
+                allSettings[panelId] = allSettings[legacyId];
+                delete allSettings[legacyId];
+                globalSettings.setValue("panel-settings", allSettings);
+            }
+        }
+    } catch(e) {}
+    return getPanelSettings(panelId);
 }
 
 function shouldApplyToPanel(panel) {
-    let panelId = getPanelIdentifier(panel);
-    let settings = getPanelSettings(panelId);
-    return settings.enabled;
+    return resolvePanelSettings(panel).enabled;
 }
 
 function getPanelSetting(panel, key) {
-    let panelId = getPanelIdentifier(panel);
-    let settings = getPanelSettings(panelId);
-    return settings[key];
+    return resolvePanelSettings(panel)[key];
 }
 
 function initPanel(panel) {
@@ -1402,7 +1456,11 @@ function initPanel(panel) {
         allocationId: null,
         previousPadding: 20,
         isEnabled: true,
-        marginAnimationTimer: null
+        marginAnimationTimer: null,
+        lastStyle: null,
+        applyingStyle: false,
+        styleTimeout: null,
+        zoomedActor: null
     };
     
     let state = panelStates[panel.panelId];
@@ -1442,13 +1500,16 @@ function initPanel(panel) {
         if (!panel || !panel.actor) return;
         
         let state = panelStates[panel.panelId];
-        if (!state || !state.isEnabled || state.isAnimating) return;
-        
-        Mainloop.timeout_add(10, function() {
-            if (!panel || !panel.actor) return false;
-            
+        if (!state || !state.isEnabled || state.isAnimating || state.applyingStyle) return;
+        if (state.styleTimeout) return;
+
+        state.styleTimeout = Mainloop.timeout_add(50, function() {
             let state = panelStates[panel.panelId];
+            if (state) state.styleTimeout = null;
+            if (!panel || !panel.actor) return false;
             if (state && state.isEnabled) {
+                // Theme changed underneath us: force one re-apply.
+                state.lastStyle = null;
                 applyStyle(panel);
             }
             return false;
@@ -1462,14 +1523,14 @@ function initPanel(panel) {
         let state = panelStates[panel.panelId];
         if (!state || !state.isEnabled) return;
         
-        if (state.isHidden && getPanelSetting(panel, "autoHide")) {
+        if (state.isHidden && (getPanelSetting(panel, "autoHide") || getPanelSetting(panel, "hideOnFullscreen"))) {
+            setPanelInputRegion(panel, false);
             panel.actor.hide();
-            state.isHidden = false;
         }
     });
 }
 
-function cleanupAllPanels() {
+function cleanupAllPanels(fullCleanup) {
     disableAutoHide();
 
     Main.panelManager.panels.forEach(panel => {
@@ -1479,7 +1540,7 @@ function cleanupAllPanels() {
         }
     });
 
-    if (displayStateSignal) {
+    if (fullCleanup && displayStateSignal) {
         try {
             Main.layoutManager.disconnect(displayStateSignal);
         } catch(e) {}
@@ -1491,44 +1552,45 @@ function cleanupAllPanels() {
         sizeCheckTimeout = null;
     }
     
-    if (workspaceSignal) {
+    if (fullCleanup && workspaceSignal) {
         try {
             global.screen.disconnect(workspaceSignal);
         } catch(e) {}
         workspaceSignal = null;
     }
     
-    if (actorAddedSignal) {
+    if (fullCleanup && actorAddedSignal) {
         try {
             global.stage.disconnect(actorAddedSignal);
         } catch(e) {}
         actorAddedSignal = null;
     }
     
-    if (editModeSignal) {
+    if (fullCleanup && editModeSignal) {
         try {
             global.settings.disconnect(editModeSignal);
         } catch(e) {}
         editModeSignal = null;
     }
     
-    if (windowCreatedSignal) {
+    if (fullCleanup && windowCreatedSignal) {
         try {
             global.display.disconnect(windowCreatedSignal);
         } catch(e) {}
         windowCreatedSignal = null;
     }
     
-    windowStateChangedSignals.forEach(item => {
+    if (fullCleanup) windowStateChangedSignals.forEach(item => {
         try {
+            if (item.window) item.window._centeredDockTracked = false;
             if (item.window && item.signalId) {
                 item.window.disconnect(item.signalId);
             }
         } catch(e) {}
     });
-    windowStateChangedSignals = [];
-    
-    if (panelAddedSignal) {
+    if (fullCleanup) windowStateChangedSignals = [];
+
+    if (fullCleanup && panelAddedSignal) {
         try {
             Main.panelManager.disconnect(panelAddedSignal);
         } catch(e) {}
@@ -1589,7 +1651,7 @@ function cleanupAllPanels() {
             }
             
             cleanupAppletZoom(panel);
-            
+
             try {
                 panel.actor.y = state.originalY;
                 panel.actor.x = state.originalX;
@@ -1598,10 +1660,11 @@ function cleanupAllPanels() {
         
         try {
             panel.actor.set_scale(1.0, 1.0);
-            panel.actor.set_style('');
+            panel.actor.set_style(''); if (state) state.lastStyle = null;
             panel.actor.opacity = 255;
+            setPanelInputRegion(panel, true);
             panel.actor.show();
-            
+
             if (Main.layoutManager._chrome && Main.layoutManager._chrome.modifyActorParams) {
                 Main.layoutManager._chrome.modifyActorParams(panel.actor, { affectsStruts: true });
             }
@@ -1626,21 +1689,41 @@ function setupAppletZoom(panel) {
     
     try {
         state.zoomEnterId = panel.actor.connect('enter-event', function(actor, event) {
-            let target = event.get_source();
-            if (target && target !== panel.actor && !isLayoutContainer(target)) {
+            let target = directPanelChild(panel, event.get_source());
+            if (target && target !== state.zoomedActor) {
+                if (state.zoomedActor) zoomApplet(panel, state.zoomedActor, false);
+                state.zoomedActor = target;
                 zoomApplet(panel, target, true);
             }
         });
-        
+
         state.zoomLeaveId = panel.actor.connect('leave-event', function(actor, event) {
-            let target = event.get_source();
-            if (target && target !== panel.actor) {
+            let target = directPanelChild(panel, event.get_source());
+            if (target && target === state.zoomedActor) {
+                // Ignore moves between children of the same applet.
+                let [x, y] = global.get_pointer();
+                let under = global.stage.get_actor_at_pos(Clutter.PickMode.REACTIVE, x, y);
+                if (directPanelChild(panel, under) === target) return;
+                state.zoomedActor = null;
                 zoomApplet(panel, target, false);
             }
         });
     } catch(e) {
         cleanupAppletZoom(panel);
     }
+}
+
+function directPanelChild(panel, actor) {
+    if (!actor || actor === panel.actor) return null;
+    let boxes = [panel._leftBox, panel._centerBox, panel._rightBox].filter(Boolean);
+    let current = actor;
+    while (current && current !== panel.actor) {
+        let parent = null;
+        try { parent = current.get_parent(); } catch(e) { return null; }
+        if (boxes.includes(parent)) return isLayoutContainer(current) ? null : current;
+        current = parent;
+    }
+    return null;
 }
 
 function isLayoutContainer(actor) {
@@ -1676,6 +1759,13 @@ function cleanupAppletZoom(panel) {
         } catch(e) {}
         state.zoomLeaveId = null;
     }
+    if (state.zoomedActor) {
+        try {
+            Tweener.removeTweens(state.zoomedActor);
+            state.zoomedActor.set_scale(1.0, 1.0);
+        } catch(e) {}
+        state.zoomedActor = null;
+    }
 }
 
 function zoomApplet(panel, actor, zoomIn) {
@@ -1683,12 +1773,11 @@ function zoomApplet(panel, actor, zoomIn) {
     if (!actor) return;
     
     try {
-        Tweener.removeTweens(actor);
-        
-        actor.set_pivot_point(0.5, 0.5);
-        
         let zoomFactor = getPanelSetting(panel, "zoomFactor") || 1.3;
         let targetScale = zoomIn ? zoomFactor : 1.0;
+        if (Math.abs(actor.scale_x - targetScale) < 0.01) return;
+        Tweener.removeTweens(actor);
+        actor.set_pivot_point(0.5, 0.5);
         
         Tweener.addTween(actor, {
             scale_x: targetScale,
@@ -1899,9 +1988,9 @@ function isMouseInTriggerZone(panel, x, y) {
             if (!otherMonitor || !thisMonitor || otherMonitor !== thisMonitor) return;
             
             if (otherLocation === "top") {
-                usableHeight -= otherPanel.actor.height;
+                usableHeight -= actorHeight(otherPanel.actor);
             } else if (otherLocation === "bottom") {
-                usableHeight -= otherPanel.actor.height;
+                usableHeight -= actorHeight(otherPanel.actor);
             }
         });
         
@@ -1984,10 +2073,10 @@ function getUsableHeight(panel) {
         if (!otherMonitor || !thisMonitor || otherMonitor !== thisMonitor) return;
         
         if (otherLocation === "top") {
-            usableTopOffset = otherPanel.actor.height;
-            usableHeight -= otherPanel.actor.height;
+            usableTopOffset = actorHeight(otherPanel.actor);
+            usableHeight -= actorHeight(otherPanel.actor);
         } else if (otherLocation === "bottom") {
-            usableHeight -= otherPanel.actor.height;
+            usableHeight -= actorHeight(otherPanel.actor);
         }
     });
     
@@ -2004,7 +2093,10 @@ function enableAutoHide(indicatorStatus) {
         let state = panelStates[panel.panelId];
         if (!state) return;
         
-        state.hideDelayTimeout = null;
+        if (state.hideDelayTimeout) {
+            Mainloop.source_remove(state.hideDelayTimeout);
+            state.hideDelayTimeout = null;
+        }
         state.isEnabled = true;
     });
     
@@ -2042,12 +2134,10 @@ function enableAutoHide(indicatorStatus) {
                 if (state.isHidden && !state.isShowing && !state.isHiding) {
                     if (!panel._leftBox || !panel._centerBox || !panel._rightBox) return;
                     
-                    if (!panel.actor.visible) {
-                        panel.actor.show();
-                    }
-                    if (panel.actor.opacity !== 0) {
-                        panel.actor.opacity = 0;
-                    }
+                    // Keep the actor hidden and out of the input region so
+                    // clicks pass through to windows underneath.
+                    if (panel.actor.visible) panel.actor.hide();
+                    if (panel.actor.opacity !== 0) panel.actor.opacity = 0;
                     
                     if (state.location === "bottom" || state.location === "top") {
                         let [minWidth, leftWidth] = panel._leftBox.get_preferred_width(-1);
@@ -2197,7 +2287,7 @@ function createIndicator(panel) {
             if (state.location === "left") {
                 indicatorX = state.originalX;
             } else {
-                indicatorX = state.originalX + panel.actor.width - hoverPixels;
+                indicatorX = state.originalX + actorWidth(panel.actor) - hoverPixels;
             }
         }
         
@@ -2291,7 +2381,7 @@ function updateIndicator(panel) {
             if (state.location === "left") {
                 indicatorX = state.originalX;
             } else {
-                indicatorX = state.originalX + panel.actor.width - hoverPixels;
+                indicatorX = state.originalX + actorWidth(panel.actor) - hoverPixels;
             }
             
             state.indicator.set_position(indicatorX, indicatorY);
@@ -2361,6 +2451,7 @@ function showPanel(panel) {
     state.lastCheckState = true;
     
     panel.actor.set_scale(1.0, 1.0);
+    setPanelInputRegion(panel, true);
     panel.actor.show();
     panel.actor.raise_top();
     
@@ -2379,7 +2470,7 @@ function showPanel(panel) {
         
         if (state.location === "bottom" || state.location === "top") {
             let adjustedOffset = state.location === "top" ? -heightOffset : heightOffset;
-            panelCenterPos = state.originalY + (panel.actor.height / 2) + adjustedOffset;
+            panelCenterPos = state.originalY + (actorHeight(panel.actor) / 2) + adjustedOffset;
             
             let indicatorStartY = state.indicator.y;
             let indicatorStartOpacity = state.indicator.opacity;
@@ -2421,7 +2512,7 @@ function showPanel(panel) {
             });
         } else if (state.location === "left" || state.location === "right") {
             let adjustedOffset = state.location === "left" ? -heightOffset : heightOffset;
-            panelCenterPos = state.originalX + (panel.actor.width / 2) + adjustedOffset;
+            panelCenterPos = state.originalX + (actorWidth(panel.actor) / 2) + adjustedOffset;
             
             let indicatorStartX = state.indicator.x;
             let indicatorStartOpacity = state.indicator.opacity;
@@ -2563,7 +2654,7 @@ function hidePanel(panel) {
         
         if (state.location === "bottom" || state.location === "top") {
             let adjustedOffset = state.location === "top" ? -heightOffset : heightOffset;
-            panelCenterPos = state.originalY + (panel.actor.height / 2) + adjustedOffset;
+            panelCenterPos = state.originalY + (actorHeight(panel.actor) / 2) + adjustedOffset;
             
             if (!state.indicator) {
                 createIndicator(panel);
@@ -2620,6 +2711,8 @@ function hidePanel(panel) {
                         state.isHiding = false;
                         if (!hasActiveMenus(panel)) {
                             panel.actor.set_scale(0.0, 0.0);
+                            setPanelInputRegion(panel, false);
+                            panel.actor.hide();
                         } else {
                             state.isHidden = false;
                             showPanel(panel);
@@ -2632,7 +2725,7 @@ function hidePanel(panel) {
             });
         } else if (state.location === "left" || state.location === "right") {
             let adjustedOffset = state.location === "left" ? -heightOffset : heightOffset;
-            panelCenterPos = state.originalX + (panel.actor.width / 2) + adjustedOffset;
+            panelCenterPos = state.originalX + (actorWidth(panel.actor) / 2) + adjustedOffset;
             
             if (!state.indicator) {
                 createIndicator(panel);
@@ -2689,6 +2782,8 @@ function hidePanel(panel) {
                         state.isHiding = false;
                         if (!hasActiveMenus(panel)) {
                             panel.actor.set_scale(0.0, 0.0);
+                            setPanelInputRegion(panel, false);
+                            panel.actor.hide();
                         } else {
                             state.isHidden = false;
                             showPanel(panel);
@@ -2733,6 +2828,8 @@ function hidePanel(panel) {
                     state.isHiding = false;
                     if (!hasActiveMenus(panel)) {
                         panel.actor.set_scale(0.0, 0.0);
+                        setPanelInputRegion(panel, false);
+                        panel.actor.hide();
                     } else {
                         state.isHidden = false;
                         showPanel(panel);
@@ -2755,30 +2852,35 @@ function disableAutoHide(indicatorStatus) {
     Main.panelManager.panels.forEach(panel => {
         let state = panelStates[panel.panelId];
         if (state) {
-            state.isEnabled = false;
-            
+            // Note: state.isEnabled is the panel lifecycle flag, not the
+            // auto-hide flag. Clearing it here froze styling/size updates
+            // for panels without auto-hide.
             if (state.hideDelayTimeout) {
                 Mainloop.source_remove(state.hideDelayTimeout);
                 state.hideDelayTimeout = null;
             }
-            
+
             if (state.animationTimer) {
                 Mainloop.source_remove(state.animationTimer);
                 state.animationTimer = null;
             }
-            
+
             if (state.marginAnimationTimer) {
                 Mainloop.source_remove(state.marginAnimationTimer);
                 state.marginAnimationTimer = null;
             }
-            
+
             Tweener.removeTweens(panel.actor);
-            
+
             if (indicatorStatus !== "keepIndicators") {
                 destroyIndicator(panel);
+                panel.actor.set_scale(1.0, 1.0);
                 panel.actor.opacity = 255;
+                setPanelInputRegion(panel, true);
                 panel.actor.show();
                 state.isHidden = false;
+                state.isHiding = false;
+                state.isShowing = false;
             }
         }
     });
@@ -2825,13 +2927,22 @@ function updateMenuPosition(panel, menu) {
 }
 
 function startSizeMonitoring() {
+    if (sizeCheckTimeout) return;
     sizeCheckTimeout = Mainloop.timeout_add(500, function() {
         if (isInEditMode || isTransitioningWorkspace) return true;
         
         Main.panelManager.panels.forEach(panel => {
-            if (!shouldApplyToPanel(panel)) return;
             if (!panel || !panel.actor) return;
-            
+            addPanelMenuItem(panel);
+            if (!shouldApplyToPanel(panel)) return;
+
+            if (!panelStates[panel.panelId]) {
+                initPanel(panel);
+                checkAndApplyStyle(panel, true);
+                setupAppletZoom(panel);
+                toggleAutoHide();
+            }
+
             let state = panelStates[panel.panelId];
             if (!state || !state.isEnabled) return;
             
@@ -2840,15 +2951,14 @@ function startSizeMonitoring() {
                     showPanel(panel);
                 }
                 
-                if (state.lastOpacity !== undefined && state.lastOpacity === panel.actor.opacity) {
-                    if (panel.actor.opacity > 0 && panel.actor.opacity < 255) {
-                        panel.actor.opacity = state.isHidden ? 0 : 255;
-                    }
+                if (!state.isHidden && !state.isShowing && panel.actor.opacity < 255) {
+                    panel.actor.opacity = 255;
+                    setPanelInputRegion(panel, true);
+                    if (!panel.actor.visible) panel.actor.show();
                 }
-                state.lastOpacity = panel.actor.opacity;
-                
+
                 if (!state.isHidden) {
-                    checkAndApplyStyle(panel, true);
+                    checkAndApplyStyle(panel, false);
                 }
             } catch(e) {}
         });
@@ -2869,20 +2979,11 @@ function checkAndApplyStyle(panel, forceApply) {
     
     if (!panel._leftBox || !panel._centerBox || !panel._rightBox) return;
     
-    [panel._leftBox, panel._centerBox, panel._rightBox].forEach(box => {
-        box.get_children().forEach(child => {
-            if (child._applet && child._applet._updateApplet) {
-                child._applet._updateApplet();
-            }
-            if (child._applet && child._applet.on_panel_height_changed) {
-                child._applet.on_panel_height_changed();
-            }
-            if (child.actor) {
-                child.actor.queue_relayout();
-            }
-        });
-    });
-    
+    // Do not poke every applet (_updateApplet / on_panel_height_changed)
+    // here: this runs on the 500ms size monitor and caused systray
+    // recentering failures and needless CPU. Preferred-size reads below
+    // pick up late-loading applets when their width actually changes.
+
     let panelPadding = 20;
     let newWidth, newHeight;
     
@@ -2939,6 +3040,7 @@ function applyStyle(panel, forceApply) {
     let monitor = getMonitorGeometry(panel);
     
     let savedOpacity = state.isHidden ? 0 : panel.actor.opacity;
+    let scale = uiScaleFactor();
     
     let panelPadding = 20;
     
@@ -2997,11 +3099,11 @@ function applyStyle(panel, forceApply) {
                     let currentPadding = Math.floor(startPadding + (endPadding - startPadding) * eased);
                     
                     try {
-                        panel.actor.set_style(
+                        setPanelStyle(panel,
                             'border-radius: 12px;' +
-                            'padding: 0px ' + currentPadding + 'px;' +
-                            'margin-left: ' + currentMargin + 'px;' +
-                            'margin-right: ' + currentMargin + 'px;' +
+                            'padding: 0px ' + (currentPadding / scale) + 'px;' +
+                            'margin-left: ' + (currentMargin / scale) + 'px;' +
+                            'margin-right: ' + (currentMargin / scale) + 'px;' +
                             'box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);' +
                             'opacity: ' + transparency + ';'
                         );
@@ -3031,11 +3133,11 @@ function applyStyle(panel, forceApply) {
                     return true;
                 });
             } else {
-                panel.actor.set_style(
+                setPanelStyle(panel,
                     'border-radius: 12px;' +
-                    'padding: 0px ' + totalPadding + 'px;' +
-                    'margin-left: ' + desiredMargin + 'px;' +
-                    'margin-right: ' + desiredMargin + 'px;' +
+                    'padding: 0px ' + (totalPadding / scale) + 'px;' +
+                    'margin-left: ' + (desiredMargin / scale) + 'px;' +
+                    'margin-right: ' + (desiredMargin / scale) + 'px;' +
                     'box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);' +
                     'opacity: ' + transparency + ';'
                 );
@@ -3092,11 +3194,11 @@ function applyStyle(panel, forceApply) {
                     let currentMargin = startMargin + (endMargin - startMargin) * eased;
                     
                     try {
-                        panel.actor.set_style(
+                        setPanelStyle(panel,
                             'border-radius: 12px;' +
-                            'padding: ' + panelPadding + 'px 0px;' +
-                            'margin-top: ' + currentMargin + 'px;' +
-                            'margin-bottom: ' + currentMargin + 'px;' +
+                            'padding: ' + (panelPadding / scale) + 'px 0px;' +
+                            'margin-top: ' + (currentMargin / scale) + 'px;' +
+                            'margin-bottom: ' + (currentMargin / scale) + 'px;' +
                             'box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);' +
                             'opacity: ' + transparency + ';'
                         );
@@ -3125,11 +3227,11 @@ function applyStyle(panel, forceApply) {
                     return true;
                 });
             } else {
-                panel.actor.set_style(
+                setPanelStyle(panel,
                     'border-radius: 12px;' +
-                    'padding: ' + panelPadding + 'px 0px;' +
-                    'margin-top: ' + desiredMargin + 'px;' +
-                    'margin-bottom: ' + desiredMargin + 'px;' +
+                    'padding: ' + (panelPadding / scale) + 'px 0px;' +
+                    'margin-top: ' + (desiredMargin / scale) + 'px;' +
+                    'margin-bottom: ' + (desiredMargin / scale) + 'px;' +
                     'box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);' +
                     'opacity: ' + transparency + ';'
                 );
@@ -3163,7 +3265,7 @@ function applyStyleToAll() {
 }
 
 function disable() {
-    cleanupAllPanels();
+    cleanupAllPanels(true);
     if (globalSettings) {
         globalSettings.finalize();
         globalSettings = null;
