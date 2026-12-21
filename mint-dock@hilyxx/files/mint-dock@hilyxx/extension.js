@@ -19,6 +19,16 @@ let dock;
 
 const SETTINGS_APP_ID = 'cinnamon-settings.desktop';
 
+const GENERIC_EXECUTABLES = new Set([
+    'env', 'sh', 'bash', 'dash', 'zsh', 'flatpak', 'snap', 'python', 'python3',
+    'java', 'javaw', 'node', 'electron', 'wine', 'wine64', 'xdg-open', 'gio',
+    'dbus-launch', 'progl', 'prime-run', 'gamemoderun', 'mangohud', 'optirun',
+    'primusrun', 'bwrap', 'pkexec', 'sudo', 'gksudo',
+    'libreoffice', 'soffice', 'soffice.bin', 'firefox', 'firefox-esr',
+    'chromium', 'chromium-browser', 'google-chrome', 'google-chrome-stable',
+    'brave-browser', 'vivaldi', 'vivaldi-stable', 'opera', 'microsoft-edge'
+]);
+
 // === UI CONSTANTS ===
 const UI_DOCK_MARGIN = 10;
 const UI_SCREEN_MARGIN = 20;
@@ -64,6 +74,69 @@ function getDraggedAppId(source) {
     return null;
 }
 
+function getTargetMonitorIndex(settings) {
+    let totalMonitors = Main.layoutManager.monitors.length;
+    if (settings.getValue('use-primary-monitor')) {
+        return Main.layoutManager.primaryIndex;
+    }
+    let rawIndex = settings.getValue('monitor-index');
+    let mIndex = parseInt(rawIndex, 10);
+    if (isNaN(mIndex) || mIndex >= totalMonitors || mIndex < 0) {
+        return Main.layoutManager.primaryIndex;
+    }
+    return mIndex;
+}
+
+function getDockButtonStyle(dockPosition, spacing) {
+    let safeSpacing = (spacing !== undefined && spacing !== null) ? spacing : 6;
+    let halfSpacing = Math.floor(safeSpacing / 2);
+    let isVert = dockPosition === 'left' || dockPosition === 'right';
+    return isVert
+        ? `padding: 0px 4px; margin: ${halfSpacing}px 3px;`
+        : `padding: 0px 4px; margin: 0px ${halfSpacing}px;`;
+}
+
+function positionPopupActor(actor, anchorActor, dockActor, dockPosition, settings) {
+    let [x, y] = anchorActor.get_transformed_position();
+    if (isNaN(x) || isNaN(y)) return;
+
+    let aW = anchorActor.get_width();
+    let aH = anchorActor.get_height();
+    let [, natW] = actor.get_preferred_width(-1);
+    let [, natH] = actor.get_preferred_height(natW);
+
+    let [dockX, dockY] = dockActor.get_transformed_position();
+    let dockW = dockActor.get_width();
+    let dockH = dockActor.get_height();
+
+    let posX, posY;
+    if (dockPosition === 'left' || dockPosition === 'right') {
+        posY = Math.round(y + (aH / 2) - (natH / 2));
+        posX = Math.round(dockPosition === 'left' ? dockX + dockW + 2 : dockX - natW - 2);
+    } else {
+        posX = Math.round(x + (aW / 2) - (natW / 2));
+        posY = Math.round(dockPosition === 'top' ? dockY + dockH + 2 : dockY - natH - 2);
+    }
+
+    let targetIndex = getTargetMonitorIndex(settings);
+    let monitor = Main.layoutManager.monitors[targetIndex] || Main.layoutManager.primaryMonitor;
+    if (monitor) {
+        let activeWorkspace = global.workspace_manager.get_active_workspace();
+        let area = activeWorkspace ? activeWorkspace.get_work_area_for_monitor(targetIndex) : monitor;
+        const pad = 4;
+
+        if (dockPosition === 'left' || dockPosition === 'right') {
+            posY = Math.max(area.y + pad, Math.min(posY, area.y + area.height - natH - pad));
+            posX = Math.max(monitor.x + pad, Math.min(posX, monitor.x + monitor.width - natW - pad));
+        } else {
+            posX = Math.max(area.x + pad, Math.min(posX, area.x + area.width - natW - pad));
+            posY = Math.max(monitor.y + pad, Math.min(posY, monitor.y + monitor.height - natH - pad));
+        }
+    }
+
+    actor.set_position(Math.round(posX), Math.round(posY));
+}
+
 // === CLASSES ===
 class DockAppList {
     constructor(settings) {
@@ -84,6 +157,8 @@ class DockAppList {
 
         this.runningOrder = [];
         this.startingApps = new Set();
+        this.lastFocusedWindow = new Map();
+        this._desktopMetaCache = new Map();
 
         this._stateChangedId = this.appSystem.connect('app-state-changed', (appSys, app) => {
             if (app) {
@@ -96,9 +171,12 @@ class DockAppList {
             this._updateAppList();
         });
         this._favoritesChangedId = this.settings.connect('changed::pinned-apps', () => this._updateAppList());
-        this._installedChangedId = this.appSystem.connect('installed-changed', () => this._updateAppList());
         this._windowCreatedId = global.display.connect('window-created', () => this._updateAppList());
         this._focusWindowId = global.display.connect('notify::focus-window', () => this._updateFocusState());
+        this._installedChangedId = this.appSystem.connect('installed-changed', () => {
+            this._desktopMetaCache.clear();
+            this._updateAppList();
+        });
 
         let themeContext = St.ThemeContext.get_for_stage(global.stage);
         this._scaleChangedId = themeContext.connect('notify::scale-factor', () => {
@@ -133,14 +211,18 @@ class DockAppList {
         this.dockPosition = newPosition;
         let isVert = newPosition === 'left' || newPosition === 'right';
         this.actor.set_vertical(isVert);
-        
-        let sepElements = this.buttons.get('dock-separator');
-        if (sepElements && sepElements.button) {
-            let sepStyle = isVert ? 'width: 30px; height: 2px; margin: 6px 0px;' : 'width: 2px; height: 30px; margin: 0px 6px;';
-            sepElements.button.get_child().set_style(sepStyle);
-        }
 
-        this._updateAppList(true);
+        if (this._updateAppListTimeoutId > 0) {
+            Mainloop.source_remove(this._updateAppListTimeoutId);
+            this._updateAppListTimeoutId = 0;
+        }
+        if (this._removeAnimTimeoutId > 0) {
+            Mainloop.source_remove(this._removeAnimTimeoutId);
+            this._removeAnimTimeoutId = 0;
+        }
+        this._pendingForceRebuild = false;
+
+        this._renderAppList(true, true);
     }
 
     reorderApp(sourceId, targetId, position = 'before') {
@@ -156,6 +238,63 @@ class DockAppList {
         }
         this.settings.setValue('pinned-apps', favs);
         this._updateAppList(true);
+    }
+
+    _extractExecBasename(appInfo) {
+        if (!appInfo) return '';
+        let exe = (typeof appInfo.get_executable === 'function' ? (appInfo.get_executable() || '') : '')
+            .split('/').pop().toLowerCase();
+        if (exe && !GENERIC_EXECUTABLES.has(exe)) {
+            return exe;
+        }
+
+        if (exe === 'sh' || exe === 'bash' || exe === 'dash' || exe === 'zsh') {
+            return '';
+        }
+
+        let cmd = (typeof appInfo.get_commandline === 'function' ? (appInfo.get_commandline() || '') : '');
+        if (!cmd) return '';
+
+        for (let rawToken of cmd.split(/\s+/)) {
+            let token = rawToken.replace(/^["']|["']$/g, '');
+            if (!token || token.startsWith('-') || token.startsWith('%') || token.includes('=')) continue;
+            let base = token.split('/').pop().toLowerCase();
+            if (!base || base === 'run' || GENERIC_EXECUTABLES.has(base)) continue;
+            if (/^[a-z0-9._-]+$/.test(base)) {
+                return base;
+            }
+        }
+        return '';
+    }
+
+    _getDesktopMeta(appId) {
+        if (!appId || appId.startsWith('window:') || appId.includes('/')) return null;
+        if (this._desktopMetaCache.has(appId)) {
+            return this._desktopMetaCache.get(appId);
+        }
+
+        let meta = null;
+        try {
+            let app = this.appSystem.lookup_app(appId);
+            let info = (app && typeof app.get_app_info === 'function') ? app.get_app_info() : null;
+            if (!info && appId.endsWith('.desktop')) info = Gio.DesktopAppInfo.new(appId);
+
+            if (info) {
+                let startupWm = (typeof info.get_startup_wm_class === 'function' ? (info.get_startup_wm_class() || '') : '').toLowerCase();
+                let execName = this._extractExecBasename(info);
+                meta = {
+                    startupWm: startupWm,
+                    cleanStartupWm: startupWm.replace(/-/g, ''),
+                    execName: execName,
+                    cleanExec: execName.replace(/-/g, '')
+                };
+            }
+        } catch (e) {
+            meta = null;
+        }
+
+        this._desktopMetaCache.set(appId, meta);
+        return meta;
     }
 
     _matchAppToWindow(targetAppId, runningApp, window) {
@@ -189,6 +328,24 @@ class DockAppList {
         // 6. Reverse-DNS / Flatpak segment match
         if (cleanWm.length > 2 && cleanTarget.split('.').slice(1).includes(cleanWm)) return true;
 
+        // 7. StartupWMClass (or Exec binary fallback only for unidentified window:* apps)
+        let meta = this._getDesktopMeta(targetAppId);
+        if (meta) {
+            if (meta.startupWm) {
+                let wmInstance = (window && typeof window.get_wm_class_instance === 'function')
+                    ? (window.get_wm_class_instance() || '').toLowerCase()
+                    : '';
+                let cleanInstance = wmInstance.replace(/-/g, '');
+                if (meta.startupWm === wmClass || meta.cleanStartupWm === cleanWm) return true;
+                if (wmInstance && (meta.startupWm === wmInstance || meta.cleanStartupWm === cleanInstance)) return true;
+                return false;
+            }
+            let runningId = runningApp.get_id() || '';
+            if (meta.cleanExec.length > 2 && runningId.startsWith('window:')) {
+                if (meta.cleanExec === cleanWm) return true;
+            }
+        }
+
         return false;
     }
 
@@ -202,7 +359,7 @@ class DockAppList {
      *         wm_class differs from its package name. This scans all apps, stripping 
      *         dashes and casing to force a match.
      */
-    _getDesktopAppInfo(app, appId, wmClassLower) {
+    _getDesktopAppInfo(app, appId, wmClassLower, wmInstanceLower = '') {
         if (app && typeof app.get_app_info === 'function') {
             let nativeInfo = app.get_app_info();
             if (nativeInfo && typeof nativeInfo.list_actions === 'function') {
@@ -210,40 +367,68 @@ class DockAppList {
             }
         }
 
-        let info = Gio.DesktopAppInfo.new(appId);
-        if (info) return { info: info, fuzzy: false };
+        if (appId && appId.endsWith('.desktop') && !appId.includes('/')) {
+            let info = Gio.DesktopAppInfo.new(appId);
+            if (info) return { info: info, fuzzy: false };
+        }
 
         let allApps = Gio.AppInfo.get_all();
-        let cleanWm = wmClassLower.replace(/-/g, '');
-        let cleanAppId = appId.toLowerCase().replace('.desktop', '').replace(/-/g, '');
-        
+        let cleanWm = (wmClassLower || '').replace(/-/g, '');
+        let cleanInstance = (wmInstanceLower || '').replace(/-/g, '');
+        let cleanAppId = (appId && !appId.startsWith('window:'))
+            ? appId.toLowerCase().replace('.desktop', '').replace(/-/g, '')
+            : '';
+
         let exactMatch = null;
         let partialMatch = null;
+        let execMatch = null;
 
         for (let appInfo of allApps) {
             let id = appInfo.get_id();
             if (!id) continue;
-            
+
+            // Official StartupWMClass match (e.g., DaVinci Resolve)
+            let startupWm = (typeof appInfo.get_startup_wm_class === 'function' ? (appInfo.get_startup_wm_class() || '') : '').toLowerCase();
+            if (startupWm) {
+                let cleanStartup = startupWm.replace(/-/g, '');
+                if ((wmClassLower && (startupWm === wmClassLower || cleanStartup === cleanWm)) ||
+                    (wmInstanceLower && (startupWm === wmInstanceLower || cleanStartup === cleanInstance))) {
+                    exactMatch = appInfo;
+                    break;
+                }
+            }
+
             let lowerId = id.toLowerCase();
-            let cleanId = lowerId.replace('.desktop', '').replace(/-/g, ''); 
-            
+            let cleanId = lowerId.replace('.desktop', '').replace(/-/g, '');
+
+            // Exact .desktop ID match
             if (cleanWm && (cleanId === cleanWm || lowerId === wmClassLower + '.desktop')) {
                 exactMatch = appInfo; break;
             }
-            if (cleanId === cleanAppId || lowerId === appId.toLowerCase()) {
+            if (cleanAppId && (cleanId === cleanAppId || lowerId === appId.toLowerCase())) {
                 exactMatch = appInfo; break;
             }
-            
+
+            // Reverse-DNS / Flatpak segment match
             let segments = cleanId.split('.').slice(1);
-            if (segments.length > 0) {
+            if (segments.length > 0 && !partialMatch) {
                 if (cleanWm.length > 2 && segments.includes(cleanWm)) partialMatch = appInfo;
-                if (cleanAppId.length > 2 && segments.includes(cleanAppId)) partialMatch = appInfo;
+                else if (cleanAppId.length > 2 && segments.includes(cleanAppId)) partialMatch = appInfo;
+            }
+
+            // Executable basename fallback (only if StartupWMClass is absent)
+            if (!execMatch && !startupWm && cleanWm.length > 2) {
+                let execName = this._extractExecBasename(appInfo);
+                let cleanExec = execName.replace(/-/g, '');
+                if (cleanExec.length > 2 && cleanExec === cleanWm) {
+                    execMatch = appInfo;
+                }
             }
         }
-        
-        let matchInfo = exactMatch || partialMatch;
+
+        let matchInfo = exactMatch || partialMatch || execMatch;
         if (matchInfo && matchInfo.get_id()) {
-            info = Gio.DesktopAppInfo.new(matchInfo.get_id());
+            let info = Gio.DesktopAppInfo.new(matchInfo.get_id());
             if (info) return { info: info, fuzzy: true };
         }
 
@@ -298,7 +483,7 @@ class DockAppList {
         });
     }
 
-    _renderAppList(forceRebuild = false) {
+    _renderAppList(forceRebuild = false, skipSizeAnim = false) {
         try {
             let favIds = this._getPinnedApps();
             let allRunningApps = this.appSystem.get_running().slice();
@@ -330,7 +515,7 @@ class DockAppList {
                     appData.push({ isSeparator: false, app: app, id: id });
                     newIds.push(id);
                     validFavIds.push(id);
-                } else if (id === SETTINGS_APP_ID) {
+                } else if (id === SETTINGS_APP_ID || (id && id.endsWith('.desktop') && !id.includes('/') && Gio.DesktopAppInfo.new(id))) {
                     appData.push({ isSeparator: false, app: null, id: id });
                     newIds.push(id);
                     validFavIds.push(id);
@@ -393,6 +578,12 @@ class DockAppList {
                 newIds.push(item.id);
             }
 
+            for (let trackedId of this.lastFocusedWindow.keys()) {
+                if (!newIds.includes(trackedId)) {
+                    this.lastFocusedWindow.delete(trackedId);
+                }
+            }
+
             let appDataCount = 0;
             let sepCount = 0;
             for (let d of appData) {
@@ -400,13 +591,7 @@ class DockAppList {
                 else appDataCount++;
             }
 
-            let usePrimary = this.settings.getValue('use-primary-monitor');
-            let rawIndexList = this.settings.getValue('monitor-index');
-            let mIndex = parseInt(rawIndexList, 10);
-            let targetIndex = (usePrimary || isNaN(mIndex) || mIndex >= Main.layoutManager.monitors.length || mIndex < 0) 
-                ? Main.layoutManager.primaryIndex 
-                : mIndex;
-                
+            let targetIndex = getTargetMonitorIndex(this.settings);
             let monitor = Main.layoutManager.monitors[targetIndex] || Main.layoutManager.primaryMonitor;
             if (!monitor) return;
             
@@ -427,7 +612,12 @@ class DockAppList {
             
             let sf = St.ThemeContext.get_for_stage(global.stage).scale_factor || 1;
 
-            let fixedSpace = screenMargin + (totalIcons * UI_ICON_CSS_SPACE * sf) + (totalSeps * UI_SEP_CSS_SPACE * sf);
+            let rawSpacing = this.settings.getValue('icon-spacing');
+            let iconSpacing = (rawSpacing !== undefined && rawSpacing !== null) ? rawSpacing : 6;
+            let extraMargin = Math.floor(iconSpacing / 2) * 2;
+            let iconCssSpace = (UI_ICON_CSS_SPACE - 6) + extraMargin;
+
+            let fixedSpace = screenMargin + (totalIcons * iconCssSpace * sf) + (totalSeps * UI_SEP_CSS_SPACE * sf);
 
             // Dynamically scale icon size to prevent overflow by calculating available
             // screen space minus fixed UI elements and margins.            
@@ -452,67 +642,67 @@ class DockAppList {
             let hasChanged = forceRebuild || sizeChanged || currentIds.length !== newIds.length || currentIds.some((id, index) => id !== newIds[index]);
 
             if (hasChanged) {
-            let animEnabled = this.settings.getValue('enable-animations');
-            
-            let idsToRemove = currentIds.filter(id => {
-                let elements = this.buttons.get(id);
-                return !newIds.includes(id) && elements && elements.button && !elements.button._isDying;
-            });
-
-            let realAppsToRemove = idsToRemove.filter(id => id !== 'dock-separator');
-
-            if (animEnabled && realAppsToRemove.length > 0 && !sizeChanged) {
-                let isVert = this.dockPosition === 'left' || this.dockPosition === 'right';
+                let animEnabled = this.settings.getValue('enable-animations');
                 
-                for (let id of idsToRemove) {
+                let idsToRemove = currentIds.filter(id => {
                     let elements = this.buttons.get(id);
-                    if (elements && elements.button) {
-                        elements.button._isDying = true;
-                        
-                        elements.button.set_style('min-width: 0px; min-height: 0px; margin: 0px; padding: 0px;');
-                        
-                        let easeProps = { 
-                            duration: 100, 
-                            mode: Clutter.AnimationMode.EASE_OUT_QUAD 
-                        };
-                        
-                        if (isVert) easeProps.height = 0;
-                        else easeProps.width = 0;
-                        
-                        if (id === 'dock-separator') {
-                            let child = elements.button.get_child();
-                            if (child) child.opacity = 0;
-                        } else {
-                            elements.button.set_pivot_point(0.5, 0.5);
-                            easeProps.opacity = 0;
-                            easeProps.scale_x = 0;
-                            easeProps.scale_y = 0;
-                        }
-                        
-                        elements.button.ease(easeProps);
-                    }
-                }
-                
-                if (this._removeAnimTimeoutId) {
-                    Mainloop.source_remove(this._removeAnimTimeoutId);
-                }
-                
-                this._removeAnimTimeoutId = Mainloop.timeout_add(250, () => {
-                    this._removeAnimTimeoutId = 0;
-                    if (this.actor) {
-                        this._updateAppList(true);
-                    }
-                    return false; 
+                    return !newIds.includes(id) && elements && elements.button && !elements.button._isDying;
                 });
-                
-                return;
-            }
+
+                let realAppsToRemove = idsToRemove.filter(id => id !== 'dock-separator');
+
+                if (animEnabled && realAppsToRemove.length > 0 && !sizeChanged && !skipSizeAnim) {
+                    let isVert = this.dockPosition === 'left' || this.dockPosition === 'right';
+                    
+                    for (let id of idsToRemove) {
+                        let elements = this.buttons.get(id);
+                        if (elements && elements.button) {
+                            elements.button._isDying = true;
+                            
+                            elements.button.set_style('min-width: 0px; min-height: 0px; margin: 0px; padding: 0px;');
+                            
+                            let easeProps = { 
+                                duration: 100, 
+                                mode: Clutter.AnimationMode.EASE_OUT_QUAD 
+                            };
+                            
+                            if (isVert) easeProps.height = 0;
+                            else easeProps.width = 0;
+                            
+                            if (id === 'dock-separator') {
+                                let child = elements.button.get_child();
+                                if (child) child.opacity = 0;
+                            } else {
+                                elements.button.set_pivot_point(0.5, 0.5);
+                                easeProps.opacity = 0;
+                                easeProps.scale_x = 0;
+                                easeProps.scale_y = 0;
+                            }
+                            
+                            elements.button.ease(easeProps);
+                        }
+                    }
+                    
+                    if (this._removeAnimTimeoutId) {
+                        Mainloop.source_remove(this._removeAnimTimeoutId);
+                    }
+                    
+                    this._removeAnimTimeoutId = Mainloop.timeout_add(250, () => {
+                        this._removeAnimTimeoutId = 0;
+                        if (this.actor) {
+                            this._updateAppList(true);
+                        }
+                        return false; 
+                    });
+                    
+                    return;
+                }
 
                 this.actor.destroy_all_children();
                 this.buttons.clear();
                 
                 for (let data of appData) {
-                     if (data.isSeparator) {
+                    if (data.isSeparator) {
                         let isVert = this.dockPosition === 'left' || this.dockPosition === 'right';
                         let sepStyle = isVert ? 'width: 30px; height: 2px; margin: 6px 0px;' : 'width: 2px; height: 30px; margin: 0px 6px;';
                         
@@ -529,45 +719,46 @@ class DockAppList {
                         let elements = this._createAppButton(app, appId);
                         this.buttons.set(appId, elements);
                         
-                      let animEnabled = this.settings.getValue('enable-animations');
-                      let spawnAnimType = this.settings.getValue('spawn-animation-type');
+                        let animEnabled = this.settings.getValue('enable-animations');
+                        let spawnAnimType = this.settings.getValue('spawn-animation-type');
+                        let shouldAnimate = (isNewApp && animEnabled && !forceRebuild) || (sizeChanged && animEnabled && !skipSizeAnim);
 
-                      if ((isNewApp && animEnabled && !forceRebuild) || sizeChanged) {
-                          elements.button.opacity = 0; 
-                          
-                          if (!sizeChanged && spawnAnimType === 'slide') {
-                              if (this.dockPosition === 'top') elements.button.translation_y = -UI_ANIM_SLIDE;
-                              else if (this.dockPosition === 'bottom') elements.button.translation_y = UI_ANIM_SLIDE;
-                              else if (this.dockPosition === 'left') elements.button.translation_x = -UI_ANIM_SLIDE;
-                              else if (this.dockPosition === 'right') elements.button.translation_x = UI_ANIM_SLIDE;
-                          } else {
-                              elements.button.set_pivot_point(0.5, 0.5);
-                              elements.button.set_scale(0.5, 0.5);
-                          }
-                      }
-                      
-                      this.actor.add_actor(elements.button);
-                      
-                      if ((isNewApp && animEnabled && !forceRebuild) || sizeChanged) {
-                          if (!sizeChanged && spawnAnimType === 'slide') {
-                              elements.button.ease({
-                                  opacity: 255, translation_x: 0, translation_y: 0,
-                                  duration: 350, mode: Clutter.AnimationMode.EASE_OUT_QUAD
-                              });
-                          } else { // bounce
-                              elements.button.ease({
-                                  opacity: 255,
-                                  duration: 450,
-                                  mode: Clutter.AnimationMode.EASE_OUT_QUAD
-                              });
-                              elements.button.ease({
-                                  scale_x: 1,
-                                  scale_y: 1,
-                                  duration: 450,
-                                  mode: Clutter.AnimationMode.EASE_OUT_BACK
-                              });
-                          }
-                      }
+                        if (shouldAnimate) {
+                            elements.button.opacity = 0; 
+
+                            if (!sizeChanged && spawnAnimType === 'slide') {
+                                if (this.dockPosition === 'top') elements.button.translation_y = -UI_ANIM_SLIDE;
+                                else if (this.dockPosition === 'bottom') elements.button.translation_y = UI_ANIM_SLIDE;
+                                else if (this.dockPosition === 'left') elements.button.translation_x = -UI_ANIM_SLIDE;
+                                else if (this.dockPosition === 'right') elements.button.translation_x = UI_ANIM_SLIDE;
+                            } else {
+                                elements.button.set_pivot_point(0.5, 0.5);
+                                elements.button.set_scale(0.5, 0.5);
+                            }
+                        }
+
+                        this.actor.add_actor(elements.button);
+
+                        if (shouldAnimate) {
+                            if (!sizeChanged && spawnAnimType === 'slide') {
+                                elements.button.ease({
+                                    opacity: 255, translation_x: 0, translation_y: 0,
+                                    duration: 350, mode: Clutter.AnimationMode.EASE_OUT_QUAD
+                                });
+                            } else { // bounce
+                                elements.button.ease({
+                                    opacity: 255,
+                                    duration: 450,
+                                    mode: Clutter.AnimationMode.EASE_OUT_QUAD
+                                });
+                                elements.button.ease({
+                                    scale_x: 1,
+                                    scale_y: 1,
+                                    duration: 450,
+                                    mode: Clutter.AnimationMode.EASE_OUT_BACK
+                                });
+                            }
+                        }
                     }
                 }
                 // Force parent dock to recenter
@@ -587,7 +778,11 @@ class DockAppList {
         let wmClass = windows.length > 0 ? (windows[0].get_wm_class() || '') : '';
         let wmClassLower = wmClass.toLowerCase();
 
-        let { info: desktopAppInfo, fuzzy: usedFuzzyMatch } = this._getDesktopAppInfo(app, appId, wmClassLower);
+        let wmInstanceLower = (windows.length > 0 && typeof windows[0].get_wm_class_instance === 'function')
+          ? (windows[0].get_wm_class_instance() || '').toLowerCase()
+          : '';
+
+        let { info: desktopAppInfo, fuzzy: usedFuzzyMatch } = this._getDesktopAppInfo(app, appId, wmClassLower, wmInstanceLower);
 
         let appName = app ? app.get_name() : '';
         if (appId === SETTINGS_APP_ID) {
@@ -607,7 +802,7 @@ class DockAppList {
             style_class: 'dock-app-button', 
             reactive: true, 
             track_hover: true,
-            style: 'padding: 0px 4px; margin: 0px 3px;'
+            style: getDockButtonStyle(this.dockPosition, this.settings.getValue('icon-spacing'))
         });
         
         let sf = St.ThemeContext.get_for_stage(global.stage).scale_factor || 1;
@@ -618,7 +813,7 @@ class DockAppList {
 
         if (appId === SETTINGS_APP_ID) {
             icon = new St.Icon({ icon_name: 'preferences-desktop', icon_size: scaledIconSize, icon_type: St.IconType.FULLCOLOR });
-        } else if (usedFuzzyMatch && gicon) {
+        } else if ((usedFuzzyMatch || !app) && gicon) {
             icon = new St.Icon({ gicon: gicon, icon_size: scaledIconSize, icon_type: St.IconType.FULLCOLOR });
         } else if (app) {
             icon = app.create_icon_texture(scaledIconSize);
@@ -683,18 +878,20 @@ class DockAppList {
         badgeBin.set_text = (text) => badgeLabel.set_text(text);
         iconWrapper.add_actor(badgeBin);
 
+        let isVert = this.dockPosition === 'left' || this.dockPosition === 'right';
+
         let paddedBin = new St.Bin({ 
             child: iconWrapper,
             x_align: St.Align.MIDDLE, 
             y_align: St.Align.MIDDLE,
-            style: 'padding: 9px 0px;'
+            style: isVert ? 'padding: 0px 0px 8px 0px;' : 'padding: 9px 0px;'
         });
 
         let indicator = new St.Widget({ style_class: 'dock-app-indicator' });
         let indicatorBin = new St.Bin({
             child: indicator,
             width: scaledIconSize,
-            height: scaledIconSize + Math.round(18 * sf),
+            height: scaledIconSize + Math.round((isVert ? 8 : 18) * sf),
             x_align: St.Align.MIDDLE,
             y_align: this.dockPosition === 'top' ? St.Align.START : St.Align.END
         });
@@ -772,25 +969,8 @@ class DockAppList {
                 tooltipLabel.show();
                 tooltipLabel.raise_top(); 
 
-                let bW = button.get_width();
-                let bH = button.get_height();
-                let [, natW] = tooltipLabel.get_preferred_width(-1);
-                let [, natH] = tooltipLabel.get_preferred_height(natW);
-                
                 let dockActor = this.actor.get_parent() || this.actor;
-                let [dockX, dockY] = dockActor.get_transformed_position();
-                let dockW = dockActor.get_width();
-                let dockH = dockActor.get_height();
-                let tx, ty;
-                
-                if (this.dockPosition === 'left' || this.dockPosition === 'right') {
-                    ty = Math.round(y + (bH / 2) - (natH / 2));
-                    tx = Math.round(this.dockPosition === 'left' ? dockX + dockW + 2 : dockX - natW - 2);
-                } else {
-                    tx = Math.round(x + (bW / 2) - (natW / 2));
-                    ty = Math.round(this.dockPosition === 'top' ? dockY + dockH + 2 : dockY - natH - 2);
-                }
-                tooltipLabel.set_position(tx, ty);
+                positionPopupActor(tooltipLabel, button, dockActor, this.dockPosition, this.settings);
                 return false;
             });
         });
@@ -940,21 +1120,23 @@ class DockAppList {
                 }
 
                 // Scripts must not be pinned except for some scripts such as cinnamon-settings.py
-                let isRawScript = appId && appId.match(/\.(py|sh|c|cpp|rb|js|php|pl|java|go)$/i) !== null;
-                let isFlatpakOrDesktop = appId && (appId.endsWith('.desktop') || appId.split('.').length > 2);
-                let canPin = desktopAppInfo !== null || appId === SETTINGS_APP_ID || (isFlatpakOrDesktop && !isRawScript);
+                let pinId = (desktopAppInfo && desktopAppInfo.get_id()) ? desktopAppInfo.get_id() : appId;
+                let isWindowBacked = !pinId || pinId.startsWith('window:');
+                let isRawScript = pinId && pinId.match(/\.(py|sh|c|cpp|rb|js|php|pl|java|go)$/i) !== null;
+                let isFlatpakOrDesktop = pinId && (pinId.endsWith('.desktop') || pinId.split('.').length > 2);
+                let canPin = !isWindowBacked && (desktopAppInfo !== null || pinId === SETTINGS_APP_ID || (isFlatpakOrDesktop && !isRawScript));
 
                 if (canPin) {
                     let favs = this._getPinnedApps();
-                    let isPinned = favs.includes(appId);
-                    
+                    let isPinned = favs.includes(pinId) || favs.includes(appId);
+
                     let pinItem = new PopupMenu.PopupMenuItem(isPinned ? _("Unpin from dock") : _("Pin to dock"));
                     pinItem.connect('activate', () => {
                         let currentFavs = this._getPinnedApps();
                         if (isPinned) {
-                            currentFavs = currentFavs.filter(id => id !== appId);
-                        } else {
-                            currentFavs.push(appId);
+                            currentFavs = currentFavs.filter(id => id !== pinId && id !== appId);
+                        } else if (!currentFavs.includes(pinId)) {
+                            currentFavs.push(pinId);
                         }
                         this.settings.setValue('pinned-apps', currentFavs);
                         this._updateAppList(true);
@@ -979,29 +1161,8 @@ class DockAppList {
 
                 menu.connect('open-state-changed', (m, open) => {
                     if (open) {
-                        let [x, y] = button.get_transformed_position();
-                        if (isNaN(x) || isNaN(y)) return;
-                        
-                        let bW = button.get_width();
-                        let bH = button.get_height();
-                        
-                        let [, natW] = menu.actor.get_preferred_width(-1);
-                        let [, natH] = menu.actor.get_preferred_height(natW);
-
                         let dockActor = this.actor.get_parent() || this.actor;
-                        let [dockX, dockY] = dockActor.get_transformed_position();
-                        let dockW = dockActor.get_width();
-                        let dockH = dockActor.get_height();
-                        let menuX, menuY;
-                        
-                        if (this.dockPosition === 'left' || this.dockPosition === 'right') {
-                            menuY = Math.round(y + (bH / 2) - (natH / 2));
-                            menuX = Math.round(this.dockPosition === 'left' ? dockX + dockW + 2 : dockX - natW - 2);
-                        } else {
-                            menuX = Math.round(x + (bW / 2) - (natW / 2));
-                            menuY = Math.round(this.dockPosition === 'top' ? dockY + dockH + 2 : dockY - natH - 2);
-                        }
-                        menu.actor.set_position(menuX, menuY);
+                        positionPopupActor(menu.actor, button, dockActor, this.dockPosition, this.settings);
                     }
                 });
 
@@ -1123,8 +1284,6 @@ class DockAppList {
     }
 
     _updateFocusState() {
-        let focusedWindow = global.display.focus_window;
-
         for (let [appId, elements] of this.buttons.entries()) {
             let app = this.appSystem.lookup_app(appId);
             
@@ -1136,7 +1295,16 @@ class DockAppList {
             let isRunning = windows.length > 0 || isStarting;
             
             if (isRunning) {
-                let isFocused = windows.some(win => this._isWindowFocused(win));
+                let focusedAppWin = windows.find(win => this._isWindowFocused(win));
+                let isFocused = Boolean(focusedAppWin);
+                if (focusedAppWin) {
+                    this.lastFocusedWindow.set(appId, focusedAppWin);
+                } else {
+                    let storedWin = this.lastFocusedWindow.get(appId);
+                    if (storedWin && !windows.includes(storedWin)) {
+                        this.lastFocusedWindow.delete(appId);
+                    }
+                }
                 
                 // The dot is only displayed if there is no progress bar
                 if (!elements.currentProgress || elements.currentProgress === 0) {
@@ -1164,6 +1332,8 @@ class DockAppList {
                         win.set_icon_geometry(rect);
                     }
                 }
+            } else {
+                this.lastFocusedWindow.delete(appId);
             }
         }
 
@@ -1397,16 +1567,33 @@ class DockAppList {
         }
 
         if (windows.length > 0) {
-            let hasFocus = windows.some(win => this._isWindowFocused(win) && !win.minimized && win.showing_on_its_workspace());
+            let focusedWin = windows.find(win => this._isWindowFocused(win) && !win.minimized && win.showing_on_its_workspace());
 
-            if (hasFocus) {
+            if (focusedWin) {
+                this.lastFocusedWindow.set(appId, focusedWin);
                 for (let win of windows) {
                     win.minimize();
                 }
             } else {
-                for (let i = windows.length - 1; i >= 0; i--) {
-                    Main.activateWindow(windows[i]);
+                let lastWin = this.lastFocusedWindow.get(appId);
+                if (!lastWin || !windows.includes(lastWin)) {
+                    lastWin = windows.reduce((best, w) => {
+                        let bestTime = (typeof best.get_user_time === 'function') ? best.get_user_time() : 0;
+                        let wTime = (typeof w.get_user_time === 'function') ? w.get_user_time() : 0;
+                        return wTime > bestTime ? w : best;
+                    }, windows[0]);
                 }
+
+                let targetWorkspace = lastWin.get_workspace();
+                for (let win of windows) {
+                    if (win === lastWin) continue;
+                    if (!targetWorkspace || win.get_workspace() === targetWorkspace || win.is_on_all_workspaces()) {
+                        if (win.minimized) win.unminimize();
+                        if (typeof win.raise === 'function') win.raise();
+                    }
+                }
+
+                Main.activateWindow(lastWin, global.get_current_time());
             }
         } else {
             let app = this.appSystem.lookup_app(appId);
@@ -1416,6 +1603,15 @@ class DockAppList {
                  }
             } else if (appId === SETTINGS_APP_ID) {
                 Util.spawn(['cinnamon-settings']);
+            } else if (appId && appId.endsWith('.desktop') && !appId.includes('/')) {
+                let desktopInfo = Gio.DesktopAppInfo.new(appId);
+                if (desktopInfo) {
+                    try {
+                        desktopInfo.launch([], null);
+                    } catch (e) {
+                        global.logError(`[${UUID}] Failed to launch ${appId}: ${e}`);
+                    }
+                }
             }
         }
     }
@@ -1458,6 +1654,14 @@ class DockAppList {
 
         if (this.startingApps) {
             this.startingApps.clear();
+        }
+
+        if (this.lastFocusedWindow) {
+            this.lastFocusedWindow.clear();
+        }
+
+        if (this._desktopMetaCache) {
+            this._desktopMetaCache.clear();
         }
 
         this.actor.destroy();
@@ -1543,6 +1747,7 @@ class DashDock {
         this._connectSignals();
 
         // Initial setup calls
+        this._updateSystemButtonsStyle();
         this._updateSettingsIcon(); 
         this._onHideSettingsChanged();
         this._updateAppearance(); 
@@ -1554,7 +1759,7 @@ class DashDock {
             style_class: 'dock-app-button', 
             reactive: true, 
             track_hover: true,
-            style: 'padding: 0px 4px; margin: 0px 3px;'
+            style: getDockButtonStyle(this.dockPosition, this.settings.getValue('icon-spacing'))
         });
         
         let btnContainer = new St.Widget({ layout_manager: new Clutter.BinLayout() });
@@ -1569,15 +1774,15 @@ class DashDock {
             icon_type: St.IconType.FULLCOLOR
         });
         
-        let iconBin = new St.Bin({ 
-            child: this.settingsIcon, 
-            x_align: St.Align.MIDDLE, 
-            y_align: St.Align.MIDDLE,
-            x_expand: true,
-            y_expand: true,
-            style: 'padding: 9px 0px;'
-        });
-        btnContainer.add_actor(iconBin);
+        this.settingsIconBin = new St.Bin({ 
+          child: this.settingsIcon, 
+          x_align: St.Align.MIDDLE, 
+          y_align: St.Align.MIDDLE,
+          x_expand: true,
+          y_expand: true,
+          style: 'padding: 9px 0px;'
+      });
+      btnContainer.add_actor(this.settingsIconBin);
 
         this.settingsButton.connect('clicked', () => { Util.spawn(['xlet-settings', 'extension', UUID]); });
         
@@ -1610,7 +1815,7 @@ class DashDock {
             reactive: true, 
             track_hover: true,
             y_expand: false,
-            style: 'padding: 0px 4px; margin: 0px 3px;'
+            style: getDockButtonStyle(this.dockPosition, this.settings.getValue('icon-spacing'))
         });
         
         let trashContainer = new St.Widget({ layout_manager: new Clutter.BinLayout() });
@@ -1622,7 +1827,7 @@ class DashDock {
             icon_type: St.IconType.FULLCOLOR
         });
         
-        let trashIconBin = new St.Bin({ 
+        this.trashIconBin = new St.Bin({ 
             child: this.trashIcon, 
             x_align: St.Align.MIDDLE, 
             y_align: St.Align.MIDDLE,
@@ -1630,7 +1835,7 @@ class DashDock {
             y_expand: true,
             style: 'padding: 9px 0px;'
         });
-        trashContainer.add_actor(trashIconBin);
+        trashContainer.add_actor(this.trashIconBin);
 
         this._trashFile = Gio.File.new_for_uri('trash:///');
         this._trashMonitor = this._trashFile.monitor_directory(0, null);
@@ -1663,25 +1868,7 @@ class DashDock {
 
                 this.trashTooltip.show();
                 this.trashTooltip.raise_top();
-                
-                let bW = this.trashButton.get_width();
-                let bH = this.trashButton.get_height();
-                let [, natW] = this.trashTooltip.get_preferred_width(-1);
-                let [, natH] = this.trashTooltip.get_preferred_height(natW);
-                
-                let [dockX, dockY] = this.actor.get_transformed_position();
-                let dockW = this.actor.get_width();
-                let dockH = this.actor.get_height();
-                let tx, ty;
-                
-                if (this.dockPosition === 'left' || this.dockPosition === 'right') {
-                    ty = Math.round(y + (bH / 2) - (natH / 2));
-                    tx = Math.round(this.dockPosition === 'left' ? dockX + dockW + 2 : dockX - natW - 2);
-                } else {
-                    tx = Math.round(x + (bW / 2) - (natW / 2));
-                    ty = Math.round(this.dockPosition === 'top' ? dockY + dockH + 2 : dockY - natH - 2);
-                }
-                this.trashTooltip.set_position(tx, ty);
+                positionPopupActor(this.trashTooltip, this.trashButton, this.actor, this.dockPosition, this.settings);
                 return false;
             });
         });
@@ -1740,26 +1927,7 @@ class DashDock {
         this.trashMenu.connect('open-state-changed', (m, open) => {
             if (open) {
                 this._hideTrashTooltip();
-                let [x, y] = this.trashButton.get_transformed_position();
-                if (isNaN(x) || isNaN(y)) return;
-                let bW = this.trashButton.get_width();
-                let bH = this.trashButton.get_height();
-                let [, natW] = this.trashMenu.actor.get_preferred_width(-1);
-                let [, natH] = this.trashMenu.actor.get_preferred_height(natW);
-                
-                let [dockX, dockY] = this.actor.get_transformed_position();
-                let dockW = this.actor.get_width();
-                let dockH = this.actor.get_height();
-                let menuX, menuY;
-                
-                if (this.dockPosition === 'left' || this.dockPosition === 'right') {
-                    menuY = Math.round(y + (bH / 2) - (natH / 2));
-                    menuX = Math.round(this.dockPosition === 'left' ? dockX + dockW + 2 : dockX - natW - 2);
-                } else {
-                    menuX = Math.round(x + (bW / 2) - (natW / 2));
-                    menuY = Math.round(this.dockPosition === 'top' ? dockY + dockH + 2 : dockY - natH - 2);
-                }
-                this.trashMenu.actor.set_position(menuX, menuY);
+                positionPopupActor(this.trashMenu.actor, this.trashButton, this.actor, this.dockPosition, this.settings);
             }
         });
 
@@ -1780,13 +1948,16 @@ class DashDock {
         this.settings.bindProperty(Settings.BindingDirection.IN, 'hide-mode', 'hideMode', this._updateVisibility.bind(this), null);
         this.settings.bindProperty(Settings.BindingDirection.IN, 'show-settings-icon', 'showSettingsIcon', this._updateSettingsIcon.bind(this), null);
         this.settings.bindProperty(Settings.BindingDirection.IN, 'icon-size', 'iconSize', this._updateSettingsIconSize.bind(this), null);
+        this.settings.bindProperty(Settings.BindingDirection.IN, 'icon-spacing', 'iconSpacing', this._onIconSpacingChanged.bind(this), null);
         this.settings.bindProperty(Settings.BindingDirection.IN, 'bg-color', 'bgColor', this._updateAppearance.bind(this), null);
         this.settings.bindProperty(Settings.BindingDirection.IN, 'bg-opacity', 'bgOpacity', this._updateAppearance.bind(this), null);
         this.settings.bindProperty(Settings.BindingDirection.IN, 'border-radius', 'borderRadius', this._updateAppearance.bind(this), null);
         this.settings.bindProperty(Settings.BindingDirection.IN, 'dock-position', 'dockPosition', this._onPositionSettingsChanged.bind(this), null);
         this.settings.bindProperty(Settings.BindingDirection.IN, 'dock-alignment', 'dockAlignment', this._updatePosition.bind(this), null);
         this.settings.bindProperty(Settings.BindingDirection.IN, 'full-width', 'fullWidth', this._onFullWidthChanged.bind(this), null);
+        this.settings.bindProperty(Settings.BindingDirection.IN, 'dock-margin', 'dockMargin', this._onDockMarginChanged.bind(this), null);
         this.settings.bindProperty(Settings.BindingDirection.IN, 'show-delay', 'showDelay', () => {}, null);
+        this.settings.bindProperty(Settings.BindingDirection.IN, 'hide-delay', 'hideDelay', () => {}, null);
         this.settings.bindProperty(Settings.BindingDirection.IN, 'show-tooltips', 'showTooltips', this._onShowTooltipsChanged.bind(this), null);
         this.settings.bindProperty(Settings.BindingDirection.IN, 'show-trash', 'showTrash', this._updateTrashVisibility.bind(this), null);
         this.settings.bindProperty(Settings.BindingDirection.IN, 'show-separators', 'showSeparators', this._onShowSeparatorsChanged.bind(this), null);
@@ -1996,7 +2167,7 @@ class DashDock {
         if (this.appList) this.appList._updateAppList(true);
     }
 
-    _updateSeparatorsVisibility() {
+    _updateSeparatorsVisibility(updatePos = true) {
         let isVert = this.dockPosition === 'left' || this.dockPosition === 'right';
         let sepStyle = isVert ? 'width: 30px; height: 2px; margin: 6px 0px;' : 'width: 2px; height: 30px; margin: 0px 6px;';
 
@@ -2018,7 +2189,9 @@ class DashDock {
         }
 
         this.actor.queue_relayout();
-        this._updatePosition();
+        if (updatePos) {
+            this._updatePosition();
+        }
     }
 
     _onShowSeparatorsChanged() {
@@ -2064,40 +2237,64 @@ class DashDock {
 
         this.dockMenu.connect('open-state-changed', (m, open) => {
             if (open) {
-                let [x, y] = this.actor.get_transformed_position();
-                if (isNaN(x) || isNaN(y)) return;
-                let dW = this.actor.get_width();
-                let dH = this.actor.get_height();
-                let [, natW] = this.dockMenu.actor.get_preferred_width(-1);
-                let [, natH] = this.dockMenu.actor.get_preferred_height(natW);
-                
-                let menuX, menuY;
-                if (this.dockPosition === 'left' || this.dockPosition === 'right') {
-                    menuY = Math.round(y + (dH / 2) - (natH / 2));
-                    menuX = Math.round(this.dockPosition === 'left' ? x + dW + 2 : x - natW - 2);
-                } else {
-                    menuX = Math.round(x + (dW / 2) - (natW / 2));
-                    menuY = Math.round(this.dockPosition === 'top' ? y + dH + 2 : y - natH - 2);
-                }
-                this.dockMenu.actor.set_position(menuX, menuY);
+                positionPopupActor(this.dockMenu.actor, this.actor, this.actor, this.dockPosition, this.settings);
             }
         });
     }
 
     _onPositionSettingsChanged() {
+        this._isChangingPosition = true;
+        try {
+            let isVert = this.dockPosition === 'left' || this.dockPosition === 'right';
+            this.actor.set_vertical(isVert);
+
+            this.actor.remove_all_transitions();
+            this.actor.translation_x = 0;
+            this.actor.translation_y = 0;
+
+            this._updateSystemButtonsStyle();
+            this._updateSeparatorsVisibility(false);
+            this.appList.setPosition(this.dockPosition);
+            this._buildDockMenu();
+            this._updatePosition();
+
+            this._showDock();
+            this._updateVisibility();
+        } finally {
+            this._isChangingPosition = false;
+        }
+    }
+
+    _getDockMargin() {
+        if (this.fullWidth) return 0;
+        return (this.dockMargin !== undefined && this.dockMargin !== null) ? this.dockMargin : UI_DOCK_MARGIN;
+    }
+
+    _updateSystemButtonsStyle() {
         let isVert = this.dockPosition === 'left' || this.dockPosition === 'right';
-        this.actor.set_vertical(isVert);
+        let btnStyle = getDockButtonStyle(this.dockPosition, this.iconSpacing);
+        let binStyle = isVert ? 'padding: 4px 0px;' : 'padding: 9px 0px;';
+        if (this.settingsButton) this.settingsButton.set_style(btnStyle);
+        if (this.trashButton) this.trashButton.set_style(btnStyle);
+        if (this.settingsIconBin) this.settingsIconBin.set_style(binStyle);
+        if (this.trashIconBin) this.trashIconBin.set_style(binStyle);
+    }
 
-        this.actor.remove_all_transitions();
-        this.actor.translation_x = 0;
-        this.actor.translation_y = 0;
+    _onIconSpacingChanged() {
+        this._updateSystemButtonsStyle();
+        if (this.appList) this.appList._updateAppList(true);
+    }
 
-        this.appList.setPosition(this.dockPosition);
-        this._buildDockMenu();
-        this._updateSeparatorsVisibility();
-
-        this._showDock();
-        this._updateVisibility();
+    _onDockMarginChanged() {
+        this._updatePosition();
+        if (this.isHidden && this.actor) {
+            let margin = this._getDockMargin();
+            this.actor.remove_all_transitions();
+            if (this.dockPosition === 'left') this.actor.translation_x = -(this.actor.width + margin);
+            else if (this.dockPosition === 'right') this.actor.translation_x = (this.actor.width + margin);
+            else if (this.dockPosition === 'top') this.actor.translation_y = -(this.actor.height + margin);
+            else if (this.dockPosition === 'bottom') this.actor.translation_y = (this.actor.height + margin);
+        }
     }
 
     _onMonitorSettingsChanged() {
@@ -2235,49 +2432,35 @@ class DashDock {
         this._isUpdatingPosition = true;
 
         if (this.appList && this.appList.currentIconSize) {
-          let dynSize = this.appList.currentIconSize;
-          let systemIconsResized = false;
-          
-          if (this.settingsIcon && this.settingsIcon.get_icon_size() !== dynSize) {
-              this.settingsIcon.set_icon_size(dynSize);
-              systemIconsResized = true;
-          }
-          if (this.trashIcon && this.trashIcon.get_icon_size() !== dynSize) {
-              this.trashIcon.set_icon_size(dynSize);
-              systemIconsResized = true;
-          }
-
-          if (systemIconsResized) {
-              let bounceIcon = (btn) => {
-                  if (!btn) return;
-                  btn.set_pivot_point(0.5, 0.5);
-                  btn.set_scale(0.5, 0.5);
-                  btn.ease({ scale_x: 1, scale_y: 1, duration: 450, mode: Clutter.AnimationMode.EASE_OUT_BACK });
-              };
-              bounceIcon(this.settingsButton);
-              bounceIcon(this.trashButton);
-          }
-      }
-        
-        // Multi screens
-        let targetIndex;
-        let totalMonitors = Main.layoutManager.monitors.length;
-
-        if (this.usePrimaryMonitor) {
-            targetIndex = Main.layoutManager.primaryIndex;
-        } else {
-            let rawIndex = this.settings.getValue('monitor-index');
-            targetIndex = parseInt(rawIndex, 10);
+            let dynSize = this.appList.currentIconSize;
+            let systemIconsResized = false;
             
-            if (isNaN(targetIndex) || targetIndex >= totalMonitors || targetIndex < 0) {
-                targetIndex = Main.layoutManager.primaryIndex;
+            if (this.settingsIcon && this.settingsIcon.get_icon_size() !== dynSize) {
+                this.settingsIcon.set_icon_size(dynSize);
+                systemIconsResized = true;
+            }
+            if (this.trashIcon && this.trashIcon.get_icon_size() !== dynSize) {
+                this.trashIcon.set_icon_size(dynSize);
+                systemIconsResized = true;
+            }
+
+            if (systemIconsResized && !this._isChangingPosition && this.settings.getValue('enable-animations')) {
+                let bounceIcon = (btn) => {
+                    if (!btn) return;
+                    btn.set_pivot_point(0.5, 0.5);
+                    btn.set_scale(0.5, 0.5);
+                    btn.ease({ scale_x: 1, scale_y: 1, duration: 450, mode: Clutter.AnimationMode.EASE_OUT_BACK });
+                };
+                bounceIcon(this.settingsButton);
+                bounceIcon(this.trashButton);
             }
         }
-
+        
         let isVert = this.dockPosition === 'left' || this.dockPosition === 'right';
         let alignment = this.dockAlignment || 'center';
 
         try {
+            let targetIndex = getTargetMonitorIndex(this.settings);
             let monitor = Main.layoutManager.monitors[targetIndex] || Main.layoutManager.primaryMonitor;
             if (!monitor) return;
 
@@ -2338,7 +2521,7 @@ class DashDock {
             let dockW = this.fullWidth && !isVert ? workArea.width : natW;
             let dockH = this.fullWidth && isVert ? workArea.height : natH;
             
-            let margin = this.fullWidth ? 0 : UI_DOCK_MARGIN;
+            let margin = this._getDockMargin();
             let orthoMargin = this.fullWidth ? 0 : UI_DOCK_MARGIN;
             
             let finalX = 0;
@@ -2383,7 +2566,6 @@ class DashDock {
             this.visibleX = finalX;
             this.visibleY = finalY;
 
-            
             // The wrapper settles into the calculated position
             this.wrapper.set_position(finalX, finalY);
             this.wrapper.set_size(dockW, dockH);
@@ -2456,19 +2638,21 @@ class DashDock {
         if (!this.hideEnabled || this._grabInProgress) return;
         if (!this.actor) return;
 
-        let rawIndexVis = this.settings.getValue('monitor-index');
-        let mIndexVis = parseInt(rawIndexVis, 10);
-        let targetIndex = (this.usePrimaryMonitor || isNaN(mIndexVis) || mIndexVis >= Main.layoutManager.monitors.length || mIndexVis < 0) 
-            ? Main.layoutManager.primaryIndex 
-            : mIndexVis;
+        let targetIndex = getTargetMonitorIndex(this.settings);
         let monitor = Main.layoutManager.monitors[targetIndex] || Main.layoutManager.primaryMonitor;
         if (!monitor) return;
 
         let [mouseX, mouseY] = global.get_pointer();
         let [dockX, dockY] = this.actor.get_transformed_position();
-        
-        let isHoveringDock = (mouseX >= dockX - UI_HOVER_ZONE && mouseX <= dockX + this.actor.width + UI_HOVER_ZONE && 
-                              mouseY >= dockY - UI_HOVER_ZONE && mouseY <= dockY + this.actor.height + UI_HOVER_ZONE);
+
+        let margin = this._getDockMargin();
+        let leftPad = UI_HOVER_ZONE + (this.dockPosition === 'left' ? margin : 0);
+        let rightPad = UI_HOVER_ZONE + (this.dockPosition === 'right' ? margin : 0);
+        let topPad = UI_HOVER_ZONE + (this.dockPosition === 'top' ? margin : 0);
+        let bottomPad = UI_HOVER_ZONE + (this.dockPosition === 'bottom' ? margin : 0);
+
+        let isHoveringDock = (mouseX >= dockX - leftPad && mouseX <= dockX + this.actor.width + rightPad && 
+                              mouseY >= dockY - topPad && mouseY <= dockY + this.actor.height + bottomPad);
         
         let isHoveringEdge = false;
         
@@ -2531,7 +2715,13 @@ class DashDock {
         if (this.isHidden) return;
         if (this._hideTimeoutId > 0) return;
 
-        this._hideTimeoutId = Mainloop.timeout_add(350, () => {
+        let delay = (this.hideDelay !== undefined && this.hideDelay !== null) ? this.hideDelay : 350;
+        if (delay <= 0) {
+            this._hideDock();
+            return;
+        }
+
+        this._hideTimeoutId = Mainloop.timeout_add(delay, () => {
             this._hideTimeoutId = 0;
             this._hideDock();
             return false; 
@@ -2546,7 +2736,7 @@ class DashDock {
         let isVert = this.dockPosition === 'left' || this.dockPosition === 'right';
         let [actualX, actualY] = this.actor.get_transformed_position();
         
-         // On the axis along which the dock slides to hide, we check for a collision with its theoretical visible position.
+        // On the axis along which the dock slides to hide, we check for a collision with its theoretical visible position.
         // On the axis along which it does not move, we retain its actual coordinate (which respects Start/Center/End).
         let dockX = isVert ? this.visibleX : actualX;
         let dockY = isVert ? actualY : this.visibleY;
@@ -2558,11 +2748,7 @@ class DashDock {
         if (!activeWorkspace) return false;
         let windows = activeWorkspace.list_windows();
 
-        let rawIndexOver = this.settings.getValue('monitor-index');
-        let mIndexOver = parseInt(rawIndexOver, 10);
-        let targetIndex = (this.usePrimaryMonitor || isNaN(mIndexOver) || mIndexOver >= Main.layoutManager.monitors.length || mIndexOver < 0) 
-            ? Main.layoutManager.primaryIndex 
-            : mIndexOver;
+        let targetIndex = getTargetMonitorIndex(this.settings);
 
         for (let win of windows) {
             if (win.minimized || !win.showing_on_its_workspace()) continue;
@@ -2652,7 +2838,7 @@ class DashDock {
         this._updateZIndex();
         
         let tweenProps = { duration: 150, mode: Clutter.AnimationMode.EASE_OUT_QUAD };
-        let margin = this.fullWidth ? 0 : UI_DOCK_MARGIN;
+        let margin = this._getDockMargin();
         
         if (this.dockPosition === 'left') tweenProps.translation_x = -(this.actor.width + margin);
         else if (this.dockPosition === 'right') tweenProps.translation_x = (this.actor.width + margin);

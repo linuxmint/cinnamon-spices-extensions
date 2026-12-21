@@ -5,10 +5,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: mint-dock@hilyxx 1.0.1\n"
+"Project-Id-Version: mint-dock@hilyxx 1.0.2\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
 "extensions/issues\n"
-"POT-Creation-Date: 2026-10-25 21:46+0100\n"
+"POT-Creation-Date: 2026-12-21 18:23+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,35 +17,35 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. extension.js:594
+#. extension.js:789
 msgid "System Settings"
 msgstr ""
 
-#. extension.js:598
+#. extension.js:793
 msgid "Application"
 msgstr ""
 
-#. extension.js:951
+#. extension.js:1133
 msgid "Unpin from dock"
 msgstr ""
 
-#. extension.js:951
+#. extension.js:1133
 msgid "Pin to dock"
 msgstr ""
 
-#. extension.js:971
+#. extension.js:1153
 msgid "Quit"
 msgstr ""
 
-#. extension.js:1650
+#. extension.js:1855
 msgid "Trash"
 msgstr ""
 
-#. extension.js:1733
+#. extension.js:1920
 msgid "Empty Trash"
 msgstr ""
 
-#. extension.js:2058
+#. extension.js:2231
 msgid "Dock settings"
 msgstr ""
 
@@ -140,6 +140,8 @@ msgstr ""
 
 #. settings-schema.json->border-radius->units
 #. settings-schema.json->icon-size->units
+#. settings-schema.json->dock-margin->units
+#. settings-schema.json->icon-spacing->units
 msgid "px"
 msgstr ""
 
@@ -223,6 +225,7 @@ msgid "Auto hide"
 msgstr ""
 
 #. settings-schema.json->show-delay->units
+#. settings-schema.json->hide-delay->units
 msgid "ms"
 msgstr ""
 
@@ -246,4 +249,20 @@ msgstr ""
 
 #. settings-schema.json->scroll-action->options
 msgid "Minimize / Restore window"
+msgstr ""
+
+#. settings-schema.json->dock-margin->description
+msgid "Distance from screen edge"
+msgstr ""
+
+#. settings-schema.json->icon-spacing->description
+msgid "Spacing between icons"
+msgstr ""
+
+#. settings-schema.json->hide-delay->description
+msgid "Hide delay"
+msgstr ""
+
+#. settings-schema.json->hide-delay->tooltip
+msgid "Time to wait before hiding the dock (default: 350ms)."
 msgstr ""
