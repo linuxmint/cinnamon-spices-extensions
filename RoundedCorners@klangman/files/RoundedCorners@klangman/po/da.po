@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
 "extensions/issues\n"
 "POT-Creation-Date: 2026-11-22 14:06-0500\n"
-"PO-Revision-Date: 2026-12-16 13:00+0100\n"
+"PO-Revision-Date: 2026-12-21 17:01+0100\n"
 "Last-Translator: Alan Mortensen <over.tackiness223@passinbox.com>\n"
 "Language-Team: \n"
 "Language: da\n"
@@ -160,9 +160,8 @@ msgid "Shadows"
 msgstr "Skygger"
 
 #. 6.0->settings-schema.json->page-theme->title
-#, fuzzy
 msgid "Theme Corners"
-msgstr "Hjørner"
+msgstr "Temahjørner"
 
 #. 6.0->settings-schema.json->page-about->title
 msgid "About"
@@ -190,25 +189,23 @@ msgstr "Vinduesskygge"
 
 #. 6.0->settings-schema.json->section-theme->title
 msgid "Remove the theme's rounding"
-msgstr ""
+msgstr "Fjern temaets afrunding"
 
 #. 6.0->settings-schema.json->section-about->title
 msgid "About Rounded Corners"
 msgstr "Om Afrundede hjørner"
 
 #. 6.0->settings-schema.json->note-corners->description
-#, fuzzy
 msgid ""
 "Most themes round the top corners of title bars themselves. A radius smaller "
 "than the theme’s will leave a gap between the border/shadow and the window "
 "corners. The <b>Theme Corners</b> tab can remove the theme’s rounding so "
 "that only this extension’s radius is used."
 msgstr ""
-"De fleste temaer afrunder de øverste hjørner på titellinjerne, og denne "
-"udvidelse kan ikke ændre på det. Hvis radius er mindre end temaets, vil der "
-"opstå et mellemrum mellem rammen/skyggen og vinduets hjørner. Se webstedet "
-"<a href=\"https://github.com/klangman/CinnamonRoundedCorners\">Rounded "
-"Corners</a> for at se, hvordan du kan tilsidesætte temaets afrunding."
+"De fleste temaer afrunder de øverste hjørner på titellinjerne. Hvis radius "
+"er mindre end temaets, vil der opstå et mellemrum mellem rammen/skyggen og "
+"vinduets hjørner. I fanebladet <b>Temahjørner</b> kan du fjerne temaets "
+"afrunding, så kun denne udvidelses radius anvendes."
 
 #. 6.0->settings-schema.json->note-borders->description
 msgid ""
@@ -290,19 +287,17 @@ msgstr ""
 "fuldskærm har aldrig afrundede hjørner."
 
 #. 6.0->settings-schema.json->disable-tiled->description
-#, fuzzy
 msgid "Don't round tiled windows"
-msgstr "Afrund ikke maksimerede vinduer"
+msgstr "Afrund ikke fliselagte vinduer"
 
 #. 6.0->settings-schema.json->disable-tiled->tooltip
-#, fuzzy
 msgid ""
 "Removes the rounded corners, border and shadow while a window is tiled to "
 "half or a quarter of the screen, and restores them when it is untiled."
 msgstr ""
-"Fjerner de afrundede hjørner, rammen og skyggen, når et vindue er "
-"maksimeret, og gendanner dem, når det ikke længere er maksimeret. Vinduer i "
-"fuldskærm har aldrig afrundede hjørner."
+"Fjerner de afrundede hjørner, rammen og skyggen, når et vindue er placeret i "
+"en halv eller en fjerdedel af skærmen, og gendanner dem, når det ikke "
+"længere er placeret på den måde."
 
 #. 6.0->settings-schema.json->windows-inclusion-list->description
 msgid "Application window inclusion list"
@@ -332,7 +327,6 @@ msgid "Rounded Bottom"
 msgstr "Afrundet bund"
 
 #. 6.0->settings-schema.json->windows-inclusion-list->tooltip
-#, fuzzy
 msgid ""
 "Defines a list of application windows where rounded corner effects will be "
 "applied and what effects to apply. The \"Application\" field can be a "
@@ -341,7 +335,9 @@ msgid ""
 msgstr ""
 "En liste over programvinduer hvor effekter med afrundede hjørner skal "
 "anvendes, samt hvilke effekter der skal anvendes. Feltet “Program” kan "
-"indeholde en WM_CLASS eller et skrivebordsfilnavn."
+"indeholde en WM_CLASS eller et skrivebordsfilnavn. Der kan bruges * som "
+"jokertegn (og ? for et enkelt tegn), f.eks. steam_app_* for alle spil, der "
+"køres via Proton."
 
 #. 6.0->settings-schema.json->windows-exclusion-list->description
 msgid "Application window exclusion list"
@@ -352,7 +348,6 @@ msgid "Exclude"
 msgstr "Udelad"
 
 #. 6.0->settings-schema.json->windows-exclusion-list->tooltip
-#, fuzzy
 msgid ""
 "Defines a list of application windows where rounded corner effects will NOT "
 "be applied. The \"Application\" field can be a WM_CLASS or a desktop file "
@@ -361,7 +356,8 @@ msgid ""
 msgstr ""
 "En liste over programvinduer hvor effekter med afrundede hjørner IKKE skal "
 "anvendes. Feltet “Program” kan indeholde en WM_CLASS eller et "
-"skrivebordsfilnavn."
+"skrivebordsfilnavn. Der kan bruges * som jokertegn (og ? for et enkelt "
+"tegn), f.eks. steam_app_* for alle spil, der køres via Proton."
 
 #. 6.0->settings-schema.json->pick-application-window->description
 #. 6.0->settings-schema.json->pick-border-window->description
@@ -522,7 +518,6 @@ msgid "Colour (unfocused)"
 msgstr "Farve (uden fokus)"
 
 #. 6.0->settings-schema.json->border-app-list->tooltip
-#, fuzzy
 msgid ""
 "Gives particular applications their own border, overriding the settings "
 "above. The \"Application\" field can be a WM_CLASS or a desktop file name. "
@@ -533,10 +528,12 @@ msgid ""
 msgstr ""
 "Giver bestemte programmer deres egen ramme, hvilket tilsidesætter "
 "indstillingerne ovenfor. Feltet “Program” kan indeholde en WM_CLASS eller et "
-"skrivebordsfilnavn. Kontrast anvendes kun ved indstillingen “Automatisk”, og "
-"farverne kun ved indstillingen “Brugerdefineret”. Klik på en farve i listen "
-"for at ændre den. En farve, der er indstillet til “Standard”, bruger den "
-"tilsvarende farve ovenfor."
+"skrivebordsfilnavn. Der kan bruges * som jokertegn (og ? for et enkelt "
+"tegn), f.eks. steam_app_* for alle spil, der køres via Proton. Kontrast "
+"anvendes kun ved indstillingen “Automatisk”, og farverne kun ved "
+"indstillingen “Brugerdefineret”. Klik på en farve i listen for at ændre den. "
+"En farve, der er indstillet til “Standard”, bruger den tilsvarende farve "
+"ovenfor."
 
 #. 6.0->settings-schema.json->pick-border-window->tooltip
 msgid ""
@@ -682,19 +679,19 @@ msgstr ""
 
 #. 6.0->settings-schema.json->shadow-fire-mode->description
 msgid "Fire effect"
-msgstr ""
+msgstr "Ildeffekt"
 
 #. 6.0->settings-schema.json->shadow-fire-mode->options
 msgid "Off"
-msgstr ""
+msgstr "Fra"
 
 #. 6.0->settings-schema.json->shadow-fire-mode->options
 msgid "When a new window is first focused"
-msgstr ""
+msgstr "Når et nyt vindue første gang får fokus"
 
 #. 6.0->settings-schema.json->shadow-fire-mode->options
 msgid "Whenever a window gets focus"
-msgstr ""
+msgstr "Når et vindue får fokus"
 
 #. 6.0->settings-schema.json->shadow-fire-mode->tooltip
 msgid ""
@@ -702,20 +699,26 @@ msgid ""
 "die down to the shadow set above. With “When a new window is first focused”, "
 "windows that were already open when Rounded Corners started don't get it."
 msgstr ""
+"Der brænder flammer omkring vinduet i et par sekunder i stedet for dets "
+"skygge, hvorefter de dæmpes til den skygge, der er angivet ovenfor. Med "
+"indstillingen “Når et nyt vindue første gang får fokus” får vinduer, der "
+"allerede var åbne, da Afrundede hjørner blev startet, ikke denne effekt."
 
 #. 6.0->settings-schema.json->shadow-fire-duration->description
 msgid "Fire duration"
-msgstr ""
+msgstr "Varighed af ilden"
 
 #. 6.0->settings-schema.json->shadow-fire-height->description
 msgid "Flame height"
-msgstr ""
+msgstr "Flammehøjde"
 
 #. 6.0->settings-schema.json->shadow-fire-height->tooltip
 msgid ""
 "How far the tallest flames reach above the window. They are shorter at the "
 "sides and shortest below it."
 msgstr ""
+"Hvor højt de højeste flammer rager op over vinduet. De er lavere på siderne "
+"og lavest under vinduet."
 
 #. 6.0->settings-schema.json->note-theme->description
 msgid ""
@@ -739,14 +742,34 @@ msgid ""
 "out again. You will need to restart your applications, and Cinnamon, to "
 "fully restore the theme’s rounding."
 msgstr ""
+"Denne udvidelse kan ikke i sig selv reducere den afrunding, som dit tema "
+"definerer. Indstillingen nedenfor fjerner temaets afrunding ved at tilføje "
+"et stilark til dine personlige GTK-indstillinger (<tt>~/.config/gtk-3.0/gtk."
+"css</tt> og <tt>~/.config/gtk-4.0/gtk.css</tt>), hvilket gør denne "
+"udvidelses radius til den eneste afrunding, der gælder. Læs venligst "
+"følgende, inden du aktiverer den:\n"
+"\n"
+"• Den gør hjørnerne på <b>alle</b> GTK-vinduer og alle titellinjer, som "
+"Cinnamon tegner (f.eks. VLC’s), firkantede, herunder vinduer, som denne "
+"udvidelse ikke afrunder (udelukket eller ikke på inklusionslisten).\n"
+"• Programmerne skal genstartes, for at ændringen træder i kraft. "
+"Titellinjer, der tegnes af Cinnamon, kræver også en genstart af Cinnamon.\n"
+"• Flatpak-programmer, der tegner deres egne titellinjer, påvirkes normalt "
+"ikke, da de som standard ikke kan læse <tt>~/.config/gtk-3.0</tt> eller "
+"<tt>~/.config/gtk-4.0</tt>.\n"
+"• Hvis din gtk.css er et link til et temas egne filer (nogle "
+"temainstallationsprogrammer gør dette), forbliver den uændret.\n"
+"• Hvis du deaktiverer denne indstilling eller fjerner udvidelsen, fjernes "
+"stilarket igen. Du skal genstarte dine programmer og Cinnamon for fuldt ud "
+"at gendanne temaets afrundinger."
 
 #. 6.0->settings-schema.json->theme-override-understood->description
 msgid "I have read and understood the limitations described above"
-msgstr ""
+msgstr "Jeg har læst og forstået begrænsningerne beskrevet ovenfor"
 
 #. 6.0->settings-schema.json->theme-override-enabled->description
 msgid "Remove the theme’s window corner rounding"
-msgstr ""
+msgstr "Fjern temaets afrunding af vindueshjørner"
 
 #. 6.0->settings-schema.json->theme-override-enabled->tooltip
 msgid ""
@@ -754,6 +777,10 @@ msgid ""
 "gtk-4.0/gtk.css that loads a stylesheet squaring off GTK window corners and "
 "title bars. Restart applications to see the change."
 msgstr ""
+"Tilføjer en @import-linje øverst i filerne ~/.config/gtk-3.0/gtk.css og ~/."
+"config/gtk-4.0/gtk.css, som indlæser et stilark, der gør hjørnerne og "
+"titellinjerne i GTK-vinduer firkantede. Genstart programmerne for at se "
+"ændringen."
 
 #. 6.0->settings-schema.json->about-text->description
 msgid ""
