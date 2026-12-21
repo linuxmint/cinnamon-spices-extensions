@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.10\n"
 
 #. extension.js:789
 msgid "System Settings"
@@ -259,20 +259,17 @@ msgstr "Minimizar / Restaurar ventana"
 
 #. settings-schema.json->dock-margin->description
 msgid "Distance from screen edge"
-msgstr ""
+msgstr "Distancia desde el borde de la pantalla"
 
 #. settings-schema.json->icon-spacing->description
 msgid "Spacing between icons"
-msgstr ""
+msgstr "Espaciado entre iconos"
 
 #. settings-schema.json->hide-delay->description
-#, fuzzy
 msgid "Hide delay"
-msgstr "Ocultar el dock"
+msgstr "Retraso de ocultación"
 
 #. settings-schema.json->hide-delay->tooltip
-#, fuzzy
 msgid "Time to wait before hiding the dock (default: 350ms)."
 msgstr ""
-"Tiempo de espera antes de mostrar el dock. Un valor más alto evita "
-"activaciones accidentales (predeterminado: 500 ms)."
+"Tiempo de espera antes de ocultar el dock (predeterminado: 350 ms)."
