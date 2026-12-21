@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: mint-dock@hilyxx 1.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
 "extensions/issues\n"
-"POT-Creation-Date: 2026-10-25 21:46+0100\n"
+"POT-Creation-Date: 2026-12-21 18:23+0100\n"
 "PO-Revision-Date: 2026-10-17 15:00+0100\n"
 "Last-Translator: Alan Mortensen <over.tackiness223@passinbox.com>\n"
 "Language-Team: \n"
@@ -18,35 +18,35 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#. extension.js:594
+#. extension.js:789
 msgid "System Settings"
 msgstr "Systemindstillinger"
 
-#. extension.js:598
+#. extension.js:793
 msgid "Application"
 msgstr "Program"
 
-#. extension.js:951
+#. extension.js:1133
 msgid "Unpin from dock"
 msgstr "Frigør fra dok"
 
-#. extension.js:951
+#. extension.js:1133
 msgid "Pin to dock"
 msgstr "Fastgør til dok"
 
-#. extension.js:971
+#. extension.js:1153
 msgid "Quit"
 msgstr "Afslut"
 
-#. extension.js:1650
+#. extension.js:1855
 msgid "Trash"
 msgstr "Papirkurv"
 
-#. extension.js:1733
+#. extension.js:1920
 msgid "Empty Trash"
 msgstr "Tøm papirkurv"
 
-#. extension.js:2058
+#. extension.js:2231
 msgid "Dock settings"
 msgstr "Indstillinger for dok"
 
@@ -141,6 +141,8 @@ msgstr "Baggrundsfarve"
 
 #. settings-schema.json->border-radius->units
 #. settings-schema.json->icon-size->units
+#. settings-schema.json->dock-margin->units
+#. settings-schema.json->icon-spacing->units
 msgid "px"
 msgstr "px"
 
@@ -226,6 +228,7 @@ msgid "Auto hide"
 msgstr "Skjul automatisk"
 
 #. settings-schema.json->show-delay->units
+#. settings-schema.json->hide-delay->units
 msgid "ms"
 msgstr "ms"
 
@@ -252,3 +255,23 @@ msgstr "Bladr gennem åbne vinduer"
 #. settings-schema.json->scroll-action->options
 msgid "Minimize / Restore window"
 msgstr "Minimér/gendan vindue"
+
+#. settings-schema.json->dock-margin->description
+msgid "Distance from screen edge"
+msgstr ""
+
+#. settings-schema.json->icon-spacing->description
+msgid "Spacing between icons"
+msgstr ""
+
+#. settings-schema.json->hide-delay->description
+#, fuzzy
+msgid "Hide delay"
+msgstr "Skjul dok"
+
+#. settings-schema.json->hide-delay->tooltip
+#, fuzzy
+msgid "Time to wait before hiding the dock (default: 350ms)."
+msgstr ""
+"Ventetid før dokken vises. En højere værdi forhindrer utilsigtede "
+"aktiveringer (standard: 500 ms)."

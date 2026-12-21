@@ -29,9 +29,11 @@
                 "dock-position",
                 "dock-alignment",
                 "full-width",
+                "dock-margin",
                 "bg-color",
                 "border-radius",
                 "icon-size",
+                "icon-spacing",
                 "bg-opacity"
             ]
         },
@@ -63,7 +65,8 @@
                 "hide-unpinned",
                 "hide-enabled",
                 "hide-mode",
-                "show-delay"
+                "show-delay",
+                "hide-delay"
             ]
         },
         "section_windows": {
@@ -230,6 +233,36 @@
             "Cycle through open windows": "cycle",
             "Minimize / Restore window": "minimize"
         }
+    },
+    "dock-margin": {
+        "type": "spinbutton",
+        "default": 10,
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "units": "px",
+        "description": "Distance from screen edge",
+        "dependency": "!full-width"
+    },
+    "icon-spacing": {
+        "type": "spinbutton",
+        "default": 6,
+        "min": 0,
+        "max": 30,
+        "step": 2,
+        "units": "px",
+        "description": "Spacing between icons"
+    },
+    "hide-delay": {
+        "type": "spinbutton",
+        "default": 350,
+        "min": 0,
+        "max": 2000,
+        "step": 50,
+        "units": "ms",
+        "description": "Hide delay",
+        "tooltip": "Time to wait before hiding the dock (default: 350ms).",
+        "dependency": "hide-enabled"
     },
     "pinned-apps": {
         "type": "generic",
