@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.3.0\n"
+"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon/issues\n"
-"POT-Creation-Date: 2026-12-20 19:35-0300\n"
-"PO-Revision-Date: 2026-12-20 19:35-0300\n"
+"POT-Creation-Date: 2026-12-21 11:25-0300\n"
+"PO-Revision-Date: 2026-12-21 11:25-0300\n"
 "Last-Translator: phenrique-coder\n"
 "Language-Team: Polish\n"
 "Language: pl\n"
@@ -239,3 +239,35 @@ msgstr "Skrót klawiszowy do przełączania Pulpit → Przegląd → Wszystkie o
 #. settings-schema.json->toggleOverviewStageShortcut->tooltip
 msgid "Optional shortcut to step through Window Overview and All Workspaces (Expo) using the keyboard, mirroring the 3-finger touchpad gesture."
 msgstr "Opcjonalny skrót klawiszowy do przechodzenia między przeglądem okien a wszystkimi obszarami roboczymi (Expo), odpowiednik gestu 3 palców."
+
+#. settings-schema.json->panel-section->title
+msgid "Panel and System Tray"
+msgstr "Panel i zasobnik systemowy"
+
+#. settings-schema.json->showWorkspacesInPanel->description
+msgid "Show workspaces in the panel"
+msgstr "Pokaż obszary robocze na panelu"
+
+#. settings-schema.json->showWorkspacesInPanel->tooltip
+msgid "Displays a compact workspace switcher (1, 2, 3...) in the panel to switch workspaces with a single click or mouse wheel."
+msgstr "Wyświetla kompaktowy przełącznik obszarów roboczych (1, 2, 3...) na panelu do przełączania jednym kliknięciem lub kółkiem myszy."
+
+#. settings-schema.json->showTrayIcon->description
+msgid "Show icon in the system tray"
+msgstr "Pokaż ikonę w zasobniku systemowym"
+
+#. settings-schema.json->showTrayIcon->tooltip
+msgid "Places the extension icon in the panel tray with a quick menu for workspaces, Window Overview, All Workspaces, and Settings."
+msgstr "Umieszcza ikonę rozszerzenia w zasobniku panelu z szybkim menu obszarów roboczych, Przeglądu okien, Wszystkich obszarów i Ustawień."
+
+#. lib/panelIndicatorManager.js
+msgid "Workspace"
+msgstr "Obszar roboczy"
+
+#. lib/panelIndicatorManager.js
+msgid "Add Workspace"
+msgstr "Dodaj obszar roboczy"
+
+#. lib/panelIndicatorManager.js
+msgid "Window Overview"
+msgstr "Przegląd okien"

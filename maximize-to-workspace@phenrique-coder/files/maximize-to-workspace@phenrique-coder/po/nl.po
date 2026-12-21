@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.3.0\n"
+"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon/issues\n"
-"POT-Creation-Date: 2026-12-20 19:35-0300\n"
-"PO-Revision-Date: 2026-12-20 19:35-0300\n"
+"POT-Creation-Date: 2026-12-21 11:25-0300\n"
+"PO-Revision-Date: 2026-12-21 11:25-0300\n"
 "Last-Translator: phenrique-coder\n"
 "Language-Team: Dutch\n"
 "Language: nl\n"
@@ -239,3 +239,35 @@ msgstr "Sneltoets om te wisselen tussen Bureaublad → Overzicht → Alle werkbl
 #. settings-schema.json->toggleOverviewStageShortcut->tooltip
 msgid "Optional shortcut to step through Window Overview and All Workspaces (Expo) using the keyboard, mirroring the 3-finger touchpad gesture."
 msgstr "Optionele sneltoets om met het toetsenbord door het vensteroverzicht en Alle werkbladen (Expo) te stappen, vergelijkbaar met het 3-vingergebaar."
+
+#. settings-schema.json->panel-section->title
+msgid "Panel and System Tray"
+msgstr "Paneel en systeemvak"
+
+#. settings-schema.json->showWorkspacesInPanel->description
+msgid "Show workspaces in the panel"
+msgstr "Werkbladen in het paneel tonen"
+
+#. settings-schema.json->showWorkspacesInPanel->tooltip
+msgid "Displays a compact workspace switcher (1, 2, 3...) in the panel to switch workspaces with a single click or mouse wheel."
+msgstr "Toont een compacte werkbladwisselaar (1, 2, 3...) in het paneel om met één klik of het muiswiel van werkblad te wisselen."
+
+#. settings-schema.json->showTrayIcon->description
+msgid "Show icon in the system tray"
+msgstr "Pictogram in het systeemvak tonen"
+
+#. settings-schema.json->showTrayIcon->tooltip
+msgid "Places the extension icon in the panel tray with a quick menu for workspaces, Window Overview, All Workspaces, and Settings."
+msgstr "Plaatst het extensiepictogram in het systeemvak met een snelmenu voor werkbladen, Vensteroverzicht, Alle werkbladen en Instellingen."
+
+#. lib/panelIndicatorManager.js
+msgid "Workspace"
+msgstr "Werkblad"
+
+#. lib/panelIndicatorManager.js
+msgid "Add Workspace"
+msgstr "Werkblad toevoegen"
+
+#. lib/panelIndicatorManager.js
+msgid "Window Overview"
+msgstr "Vensteroverzicht"

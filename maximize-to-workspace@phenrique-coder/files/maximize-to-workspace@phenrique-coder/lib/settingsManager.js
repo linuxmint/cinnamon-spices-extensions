@@ -21,6 +21,8 @@ var SettingsManager = class SettingsManager {
         this.returnToOriginalWorkspace = true;
         this.removeEmptyWorkspace = true;
         this.primaryMonitorOnly = true;
+        this.showWorkspacesInPanel = false;
+        this.showTrayIcon = false;
         this.countMinimizedWindows = false;
         this.enableTwoStageSwipe = true;
         this.showWorkspaceBarInOverview = true;
@@ -43,6 +45,8 @@ var SettingsManager = class SettingsManager {
         this._settings.bind('returnToOriginalWorkspace', 'returnToOriginalWorkspace', this._onSettingChanged.bind(this));
         this._settings.bind('removeEmptyWorkspace', 'removeEmptyWorkspace', this._onSettingChanged.bind(this));
         this._settings.bind('primaryMonitorOnly', 'primaryMonitorOnly', this._onSettingChanged.bind(this));
+        this._settings.bind('showWorkspacesInPanel', 'showWorkspacesInPanel', this._onSettingChanged.bind(this));
+        this._settings.bind('showTrayIcon', 'showTrayIcon', this._onSettingChanged.bind(this));
         this._settings.bind('countMinimizedWindows', 'countMinimizedWindows', this._onSettingChanged.bind(this));
         this._settings.bind('enableTwoStageSwipe', 'enableTwoStageSwipe', this._onSettingChanged.bind(this));
         this._settings.bind('showWorkspaceBarInOverview', 'showWorkspaceBarInOverview', this._onSettingChanged.bind(this));

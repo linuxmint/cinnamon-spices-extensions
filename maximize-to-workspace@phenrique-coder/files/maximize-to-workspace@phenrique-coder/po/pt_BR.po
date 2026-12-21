@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.3.0\n"
+"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon/issues\n"
-"POT-Creation-Date: 2026-12-20 19:35-0300\n"
-"PO-Revision-Date: 2026-12-20 19:35-0300\n"
+"POT-Creation-Date: 2026-12-21 11:25-0300\n"
+"PO-Revision-Date: 2026-12-21 11:25-0300\n"
 "Last-Translator: phenrique-coder\n"
 "Language-Team: Portuguese (Brazil)\n"
 "Language: pt_BR\n"
@@ -239,3 +239,35 @@ msgstr "Atalho de teclado para alternar Área de Trabalho → Visão de Janelas 
 #. settings-schema.json->toggleOverviewStageShortcut->tooltip
 msgid "Optional shortcut to step through Window Overview and All Workspaces (Expo) using the keyboard, mirroring the 3-finger touchpad gesture."
 msgstr "Atalho opcional para percorrer a Visão de Janelas e Todas as Áreas de Trabalho (Expo) usando o teclado, espelhando o gesto de 3 dedos do touchpad."
+
+#. settings-schema.json->panel-section->title
+msgid "Panel and System Tray"
+msgstr "Painel e Bandeja do Sistema"
+
+#. settings-schema.json->showWorkspacesInPanel->description
+msgid "Show workspaces in the panel"
+msgstr "Mostrar áreas de trabalho no painel"
+
+#. settings-schema.json->showWorkspacesInPanel->tooltip
+msgid "Displays a compact workspace switcher (1, 2, 3...) in the panel to switch workspaces with a single click or mouse wheel."
+msgstr "Exibe um seletor compacto de áreas de trabalho (1, 2, 3...) no painel para alternar com um clique ou pela roda do mouse."
+
+#. settings-schema.json->showTrayIcon->description
+msgid "Show icon in the system tray"
+msgstr "Mostrar ícone na bandeja de aplicativos"
+
+#. settings-schema.json->showTrayIcon->tooltip
+msgid "Places the extension icon in the panel tray with a quick menu for workspaces, Window Overview, All Workspaces, and Settings."
+msgstr "Coloca o ícone da extensão na bandeja do painel com um menu rápido para áreas de trabalho, Visão de Janelas, Todas as Áreas e Configurações."
+
+#. lib/panelIndicatorManager.js
+msgid "Workspace"
+msgstr "Área de trabalho"
+
+#. lib/panelIndicatorManager.js
+msgid "Add Workspace"
+msgstr "Adicionar área de trabalho"
+
+#. lib/panelIndicatorManager.js
+msgid "Window Overview"
+msgstr "Visão de Janelas"

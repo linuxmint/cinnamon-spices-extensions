@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.3.0\n"
+"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon/issues\n"
-"POT-Creation-Date: 2026-12-20 19:35-0300\n"
-"PO-Revision-Date: 2026-12-20 19:35-0300\n"
+"POT-Creation-Date: 2026-12-21 11:25-0300\n"
+"PO-Revision-Date: 2026-12-21 11:25-0300\n"
 "Last-Translator: phenrique-coder\n"
 "Language-Team: Chinese (Simplified)\n"
 "Language: zh_CN\n"
@@ -239,3 +239,35 @@ msgstr "循环切换桌面 → 窗口概览 → 所有工作区的快捷键"
 #. settings-schema.json->toggleOverviewStageShortcut->tooltip
 msgid "Optional shortcut to step through Window Overview and All Workspaces (Expo) using the keyboard, mirroring the 3-finger touchpad gesture."
 msgstr "可选快捷键，使用键盘在窗口概览和所有工作区（Expo）之间逐步切换，对应三指触控板手势。"
+
+#. settings-schema.json->panel-section->title
+msgid "Panel and System Tray"
+msgstr "面板与系统托盘"
+
+#. settings-schema.json->showWorkspacesInPanel->description
+msgid "Show workspaces in the panel"
+msgstr "在面板中显示工作区"
+
+#. settings-schema.json->showWorkspacesInPanel->tooltip
+msgid "Displays a compact workspace switcher (1, 2, 3...) in the panel to switch workspaces with a single click or mouse wheel."
+msgstr "在面板中显示紧凑的工作区切换器（1、2、3...），支持单击或使用鼠标滚轮切换工作区。"
+
+#. settings-schema.json->showTrayIcon->description
+msgid "Show icon in the system tray"
+msgstr "在系统托盘中显示图标"
+
+#. settings-schema.json->showTrayIcon->tooltip
+msgid "Places the extension icon in the panel tray with a quick menu for workspaces, Window Overview, All Workspaces, and Settings."
+msgstr "将扩展图标放在面板托盘中，提供工作区、窗口概览、所有工作区和设置的快捷菜单。"
+
+#. lib/panelIndicatorManager.js
+msgid "Workspace"
+msgstr "工作区"
+
+#. lib/panelIndicatorManager.js
+msgid "Add Workspace"
+msgstr "添加工作区"
+
+#. lib/panelIndicatorManager.js
+msgid "Window Overview"
+msgstr "窗口概览"

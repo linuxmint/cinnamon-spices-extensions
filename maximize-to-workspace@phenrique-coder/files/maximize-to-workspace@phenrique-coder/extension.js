@@ -9,6 +9,7 @@ const { WindowTracker } = LocalLib.windowTracker;
 const { TwoStageGestureManager } = LocalLib.gestureManager;
 const { OverviewWorkspaceBar } = LocalLib.overviewWorkspaceBar;
 const { InputNavigationManager } = LocalLib.inputNavigationManager;
+const { PanelIndicatorManager } = LocalLib.panelIndicatorManager;
 
 Gettext.bindtextdomain(UUID, GLib.get_home_dir() + '/.local/share/locale');
 
@@ -30,6 +31,7 @@ class MaximizeToWorkspaceExtension {
         this._gestureManager = null;
         this._overviewWorkspaceBar = null;
         this._inputNavigationManager = null;
+        this._panelIndicatorManager = null;
     }
 
     enable() {
@@ -40,6 +42,9 @@ class MaximizeToWorkspaceExtension {
         this._settingsManager = new SettingsManager(this._uuid, () => {
             if (this._inputNavigationManager) {
                 this._inputNavigationManager.onSettingsChanged();
+            }
+            if (this._panelIndicatorManager) {
+                this._panelIndicatorManager.onSettingsChanged();
             }
         });
         this._workspaceManager = new WorkspaceManager(this._uuid, this._settingsManager);
@@ -62,9 +67,22 @@ class MaximizeToWorkspaceExtension {
             this._settingsManager,
             this._gestureManager
         );
+        this._panelIndicatorManager = new PanelIndicatorManager(
+            this._uuid,
+            this._path,
+            this._settingsManager,
+            this._workspaceManager,
+            this._gestureManager,
+            _
+        );
     }
 
     disable() {
+        if (this._panelIndicatorManager) {
+            this._panelIndicatorManager.destroy();
+            this._panelIndicatorManager = null;
+        }
+
         if (this._inputNavigationManager) {
             this._inputNavigationManager.destroy();
             this._inputNavigationManager = null;

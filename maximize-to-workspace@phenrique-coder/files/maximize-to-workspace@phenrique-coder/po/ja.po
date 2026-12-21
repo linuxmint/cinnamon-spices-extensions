@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.3.0\n"
+"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon/issues\n"
-"POT-Creation-Date: 2026-12-20 19:35-0300\n"
-"PO-Revision-Date: 2026-12-20 19:35-0300\n"
+"POT-Creation-Date: 2026-12-21 11:25-0300\n"
+"PO-Revision-Date: 2026-12-21 11:25-0300\n"
 "Last-Translator: phenrique-coder\n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
@@ -239,3 +239,35 @@ msgstr "デスクトップ → ウィンドウ一覧 → すべてのワーク�
 #. settings-schema.json->toggleOverviewStageShortcut->tooltip
 msgid "Optional shortcut to step through Window Overview and All Workspaces (Expo) using the keyboard, mirroring the 3-finger touchpad gesture."
 msgstr "タッチパッドの3本指ジェスチャーと同様に、キーボードでウィンドウ一覧とすべてのワークスペース（Expo）を順に切り替える任意のショートカットです。"
+
+#. settings-schema.json->panel-section->title
+msgid "Panel and System Tray"
+msgstr "パネルとシステムトレイ"
+
+#. settings-schema.json->showWorkspacesInPanel->description
+msgid "Show workspaces in the panel"
+msgstr "パネルにワークスペースを表示"
+
+#. settings-schema.json->showWorkspacesInPanel->tooltip
+msgid "Displays a compact workspace switcher (1, 2, 3...) in the panel to switch workspaces with a single click or mouse wheel."
+msgstr "パネルにコンパクトなワークスペース切替（1, 2, 3...）を表示し、クリックまたはマウスホイールで切り替えられます。"
+
+#. settings-schema.json->showTrayIcon->description
+msgid "Show icon in the system tray"
+msgstr "システムトレイにアイコンを表示"
+
+#. settings-schema.json->showTrayIcon->tooltip
+msgid "Places the extension icon in the panel tray with a quick menu for workspaces, Window Overview, All Workspaces, and Settings."
+msgstr "パネルのトレイに拡張機能のアイコンを配置し、ワークスペース、ウィンドウ一覧、すべてのワークスペース、設定へのクイックメニューを開きます。"
+
+#. lib/panelIndicatorManager.js
+msgid "Workspace"
+msgstr "ワークスペース"
+
+#. lib/panelIndicatorManager.js
+msgid "Add Workspace"
+msgstr "ワークスペースを追加"
+
+#. lib/panelIndicatorManager.js
+msgid "Window Overview"
+msgstr "ウィンドウ一覧"

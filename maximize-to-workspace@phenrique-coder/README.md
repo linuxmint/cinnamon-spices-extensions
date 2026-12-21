@@ -31,6 +31,7 @@ A **Cinnamon / Muffin** extension (`maximize-to-workspace@phenrique-coder`) insp
 - **Mouse and keyboard navigation:** Switch workspaces anywhere on screen with `Super + mouse scroll` (without scrolling the window underneath), double-tap `Super` (< 1s, configurable) to open Window Overview, scroll inside Window Overview to move between workspaces without closing it, customize scroll direction and wrap-around, and optionally bind a keyboard shortcut to cycle `Desktop → Overview → All Workspaces`.
 - **Live workspace previews bar in Window Overview (optional):** Displays clickable live workspace thumbnails at the top of Window Overview, with drag-and-drop window moving onto thumbnails or `+`, right-click to preview without closing Overview, middle-click or `×` to close a workspace, background `+` creation (configurable focus switch), **All Workspaces** (`Expo`), and a quick **Settings** gear button.
 - **Alt+Tab across all workspaces:** Toggle synchronized bidirectionally with `org.cinnamon alttab-switcher-show-all-workspaces`.
+- **Panel workspace switcher & system tray icon (optional):** Display a compact workspace indicator (`1`, `2`, `3`...) in the Cinnamon panel (click to switch, middle-click to remove, scroll to navigate) and/or place the extension icon in the panel tray with a quick menu for workspaces, Window Overview, All Workspaces, and Settings.
 - **Application blacklist (`WM_CLASS`):** Native editable list in Cinnamon Settings (case-insensitive match).
 
 ## Compatibility

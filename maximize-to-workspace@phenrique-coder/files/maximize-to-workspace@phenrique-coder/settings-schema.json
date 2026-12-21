@@ -12,7 +12,8 @@
       "sections": [
         "workspace-section",
         "behavior-section",
-        "monitor-section"
+        "monitor-section",
+        "panel-section"
       ]
     },
     "overview-page": {
@@ -54,6 +55,14 @@
       "title": "Multi-Monitor",
       "keys": [
         "primaryMonitorOnly"
+      ]
+    },
+    "panel-section": {
+      "type": "section",
+      "title": "Panel and System Tray",
+      "keys": [
+        "showWorkspacesInPanel",
+        "showTrayIcon"
       ]
     },
     "overview-gestures-section": {
@@ -138,6 +147,18 @@
     "default": true,
     "description": "Primary monitor only",
     "tooltip": "Only move maximized windows located on the primary monitor. When disabled, checks for other windows on the same monitor (secondary monitors are still ignored if Muffin workspaces-only-on-primary is enabled)."
+  },
+  "showWorkspacesInPanel": {
+    "type": "switch",
+    "default": false,
+    "description": "Show workspaces in the panel",
+    "tooltip": "Displays a compact workspace switcher (1, 2, 3...) in the panel to switch workspaces with a single click or mouse wheel."
+  },
+  "showTrayIcon": {
+    "type": "switch",
+    "default": false,
+    "description": "Show icon in the system tray",
+    "tooltip": "Places the extension icon in the panel tray with a quick menu for workspaces, Window Overview, All Workspaces, and Settings."
   },
   "enableTwoStageSwipe": {
     "type": "switch",
