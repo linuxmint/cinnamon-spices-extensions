@@ -1,0 +1,14 @@
+{
+    "uuid": "seasonal-overlay@ianinit",
+    "name": "Seasonal Desktop Overlay",
+    "description": "Subtle, click-through seasonal weather and ambient effects (snow, leaves, rain, fireflies) with window-top awareness.",
+    "version": "1.0.1",
+    "cinnamon-version": [
+        "6.0",
+        "6.2",
+        "6.4",
+        "6.6"
+    ],
+    "author": "ianinit",
+    "url": "https://github.com/ianinit/cinnamon-seasonal-overlay"
+}
