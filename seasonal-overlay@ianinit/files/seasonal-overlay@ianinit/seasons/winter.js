@@ -38,6 +38,7 @@ class WinterRenderer {
         // Bottom-of-screen heightmap
         this.bottomHeights = new Float32Array(Math.ceil(this.width / CELL_SIZE) + 1);
         this._lastBottomBounds = [{ x: 0, x2: this.width, y: this.height }];
+        this._crystalSprites = null;
 
         this._syncFlakeCount();
     }
@@ -53,8 +54,8 @@ class WinterRenderer {
     }
 
     _targetCount() {
-        const areaFactor = Math.max(0.5, (this.width * this.height) / (1920 * 1080));
-        return Math.round((45 + this.options.density * 140) * areaFactor);
+        const areaFactor = Math.min(2.0, Math.max(0.5, Math.sqrt((this.width * this.height) / (1920 * 1080))));
+        return Math.min(240, Math.round((45 + this.options.density * 140) * areaFactor));
     }
 
     _createFlake(randomY) {
@@ -517,88 +518,102 @@ class WinterRenderer {
             cr.lineTo(lastX, baseY);
             cr.closePath();
 
-            // Soft vertical gradient: crisp bright snow crest fading to pale cool base
-            const grad = new Cairo.LinearGradient(0, baseY - maxH, 0, baseY);
-            grad.addColorStopRGBA(0.0, 0.98, 0.99, 1.0, alpha);
-            grad.addColorStopRGBA(0.65, 0.91, 0.95, 1.0, alpha * 0.92);
-            grad.addColorStopRGBA(1.0, 0.82, 0.88, 0.96, alpha * 0.78);
-            cr.setSource(grad);
+            // Single solid soft snow-white fill (avoids per-mound LinearGradient allocations on 4K)
+            cr.setSourceRGBA(0.94, 0.97, 1.0, alpha);
             cr.fill();
         }
     }
 
+    _ensureCrystalSprites() {
+        if (this._crystalSprites) {
+            return;
+        }
+        const size = 32;
+        const half = size * 0.5;
+        const r = 12.5;
+        const step = Math.PI / 3;
+        this._crystalSprites = [];
+
+        for (let variant = 0; variant < 3; variant++) {
+            const surface = new Cairo.ImageSurface(Cairo.Format.ARGB32, size, size);
+            const ctx = new Cairo.Context(surface);
+            ctx.translate(half, half);
+            ctx.setSourceRGBA(0.95, 0.98, 1.0, 1.0);
+            ctx.setLineCap(Cairo.LineCap.ROUND);
+            ctx.setLineWidth(Math.max(1.5, r * 0.19));
+
+            ctx.newPath();
+            for (let i = 0; i < 6; i++) {
+                const angle = i * step;
+                const ca = Math.cos(angle);
+                const sa = Math.sin(angle);
+
+                ctx.moveTo(0, 0);
+                ctx.lineTo(ca * r, sa * r);
+
+                if (variant === 0 || variant === 1) {
+                    const bDist = r * 0.56;
+                    const bLen = r * 0.34;
+                    const bx = ca * bDist;
+                    const by = sa * bDist;
+                    const a1 = angle + 0.72;
+                    const a2 = angle - 0.72;
+                    ctx.moveTo(bx, by);
+                    ctx.lineTo(bx + Math.cos(a1) * bLen, by + Math.sin(a1) * bLen);
+                    ctx.moveTo(bx, by);
+                    ctx.lineTo(bx + Math.cos(a2) * bLen, by + Math.sin(a2) * bLen);
+
+                    if (variant === 1) {
+                        const b2Dist = r * 0.78;
+                        const b2Len = r * 0.2;
+                        const b2x = ca * b2Dist;
+                        const b2y = sa * b2Dist;
+                        ctx.moveTo(b2x, b2y);
+                        ctx.lineTo(b2x + Math.cos(a1) * b2Len, b2y + Math.sin(a1) * b2Len);
+                        ctx.moveTo(b2x, b2y);
+                        ctx.lineTo(b2x + Math.cos(a2) * b2Len, b2y + Math.sin(a2) * b2Len);
+                    }
+                }
+            }
+            ctx.stroke();
+
+            if (variant === 1) {
+                const hr = r * 0.3;
+                ctx.newPath();
+                for (let i = 0; i < 6; i++) {
+                    const a = i * step;
+                    const hx = Math.cos(a) * hr;
+                    const hy = Math.sin(a) * hr;
+                    if (i === 0) {
+                        ctx.moveTo(hx, hy);
+                    } else {
+                        ctx.lineTo(hx, hy);
+                    }
+                }
+                ctx.closePath();
+                ctx.setLineWidth(Math.max(1.2, r * 0.14));
+                ctx.stroke();
+            } else if (variant === 2) {
+                ctx.arc(0, 0, Math.max(1.6, r * 0.2), 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.$dispose();
+            this._crystalSprites.push({ surface, half, baseRadius: r });
+        }
+    }
+
     _drawCrystalFlake(cr, f, alpha) {
-        const r = f.radius;
-        const step = Math.PI / 3; // 60 deg
+        this._ensureCrystalSprites();
+        const sprite = this._crystalSprites[f.variant] || this._crystalSprites[0];
+        const scale = f.radius / sprite.baseRadius;
 
         cr.save();
         cr.translate(f.x, f.y);
         cr.rotate(f.rot);
-        cr.setSourceRGBA(0.95, 0.98, 1.0, alpha);
-        cr.setLineCap(Cairo.LineCap.ROUND);
-        cr.setLineWidth(Math.max(0.65, r * 0.19));
-
-        cr.newPath();
-        for (let i = 0; i < 6; i++) {
-            const angle = i * step;
-            const ca = Math.cos(angle);
-            const sa = Math.sin(angle);
-
-            // Main radial arm
-            cr.moveTo(0, 0);
-            cr.lineTo(ca * r, sa * r);
-
-            if (f.variant === 0 || f.variant === 1) {
-                // Primary V-barb pair along each arm
-                const bDist = r * 0.56;
-                const bLen = r * 0.34;
-                const bx = ca * bDist;
-                const by = sa * bDist;
-
-                const a1 = angle + 0.72;
-                const a2 = angle - 0.72;
-                cr.moveTo(bx, by);
-                cr.lineTo(bx + Math.cos(a1) * bLen, by + Math.sin(a1) * bLen);
-                cr.moveTo(bx, by);
-                cr.lineTo(bx + Math.cos(a2) * bLen, by + Math.sin(a2) * bLen);
-
-                if (f.variant === 1 && r >= 4.4) {
-                    // Secondary smaller tip barb for larger crystals
-                    const b2Dist = r * 0.78;
-                    const b2Len = r * 0.2;
-                    const b2x = ca * b2Dist;
-                    const b2y = sa * b2Dist;
-                    cr.moveTo(b2x, b2y);
-                    cr.lineTo(b2x + Math.cos(a1) * b2Len, b2y + Math.sin(a1) * b2Len);
-                    cr.moveTo(b2x, b2y);
-                    cr.lineTo(b2x + Math.cos(a2) * b2Len, b2y + Math.sin(a2) * b2Len);
-                }
-            }
-        }
-        cr.stroke();
-
-        // Subtle inner hexagon on variant 1 or center dot on variant 2
-        if (f.variant === 1) {
-            const hr = r * 0.3;
-            cr.newPath();
-            for (let i = 0; i < 6; i++) {
-                const a = i * step;
-                const hx = Math.cos(a) * hr;
-                const hy = Math.sin(a) * hr;
-                if (i === 0) {
-                    cr.moveTo(hx, hy);
-                } else {
-                    cr.lineTo(hx, hy);
-                }
-            }
-            cr.closePath();
-            cr.setLineWidth(Math.max(0.55, r * 0.14));
-            cr.stroke();
-        } else if (f.variant === 2) {
-            cr.arc(0, 0, Math.max(0.8, r * 0.2), 0, Math.PI * 2);
-            cr.fill();
-        }
-
+        cr.scale(scale, scale);
+        cr.setSourceSurface(sprite.surface, -sprite.half, -sprite.half);
+        cr.paintWithAlpha(alpha);
         cr.restore();
     }
 
@@ -677,6 +692,7 @@ class WinterRenderer {
         this.windowBanks.clear();
         this._lastSurfaces = [];
         this.bottomHeights.fill(0);
+        this._crystalSprites = null;
     }
 }
 

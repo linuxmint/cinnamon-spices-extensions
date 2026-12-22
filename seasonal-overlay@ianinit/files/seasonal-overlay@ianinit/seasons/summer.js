@@ -23,8 +23,8 @@ class SummerRenderer {
     }
 
     _targetCount() {
-        const areaFactor = Math.max(0.5, (this.width * this.height) / (1920 * 1080));
-        return Math.round((14 + this.options.density * 42) * areaFactor);
+        const areaFactor = Math.min(2.0, Math.max(0.5, Math.sqrt((this.width * this.height) / (1920 * 1080))));
+        return Math.min(72, Math.round((14 + this.options.density * 42) * areaFactor));
     }
 
     _biasedPosition() {

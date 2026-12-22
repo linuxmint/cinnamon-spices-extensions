@@ -35,8 +35,8 @@ class FallRenderer {
     }
 
     _targetCount() {
-        const areaFactor = Math.max(0.5, (this.width * this.height) / (1920 * 1080));
-        return Math.round((16 + this.options.density * 48) * areaFactor);
+        const areaFactor = Math.min(2.0, Math.max(0.5, Math.sqrt((this.width * this.height) / (1920 * 1080))));
+        return Math.min(90, Math.round((16 + this.options.density * 48) * areaFactor));
     }
 
     _createLeaf(randomY) {

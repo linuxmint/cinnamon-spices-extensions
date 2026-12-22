@@ -13,6 +13,8 @@ const { SummerRenderer } = require('./seasons/summer');
 const { FallRenderer } = require('./seasons/fall');
 
 const UUID = 'seasonal-overlay@ianinit';
+const MAX_RENDER_PIXELS = 2560 * 1440;
+const MAX_RENDER_HEIGHT = 1440;
 
 function getSeasonForDate(date) {
     const month = date.getMonth(); // 0=Jan .. 11=Dec
@@ -46,6 +48,9 @@ class SeasonalOverlay {
         this._activeSeason = null;
         this._enabled = false;
         this._paused = false;
+        this._renderScale = 1.0;
+        this._renderWidth = 1;
+        this._renderHeight = 1;
 
         // Bound settings values
         this.mode = 'auto';
@@ -149,12 +154,26 @@ class SeasonalOverlay {
         if (!this.actor) {
             return;
         }
-        const width = Math.max(1, global.screen_width);
-        const height = Math.max(1, global.screen_height);
+        const stageW = Math.max(1, global.screen_width);
+        const stageH = Math.max(1, global.screen_height);
+
+        const scaleByHeight = stageH > MAX_RENDER_HEIGHT ? (MAX_RENDER_HEIGHT / stageH) : 1.0;
+        const scaleByPixels = (stageW * stageH) > MAX_RENDER_PIXELS
+            ? Math.sqrt(MAX_RENDER_PIXELS / (stageW * stageH))
+            : 1.0;
+        this._renderScale = Math.max(0.4, Math.min(1.0, scaleByHeight, scaleByPixels));
+        this._renderWidth = Math.max(1, Math.round(stageW * this._renderScale));
+        this._renderHeight = Math.max(1, Math.round(stageH * this._renderScale));
+
         this.actor.set_position(0, 0);
-        this.actor.set_size(width, height);
+        this.actor.set_size(this._renderWidth, this._renderHeight);
+        if (typeof this.actor.set_pivot_point === 'function') {
+            this.actor.set_pivot_point(0, 0);
+        }
+        this.actor.set_scale(stageW / this._renderWidth, stageH / this._renderHeight);
+
         if (this.renderer) {
-            this.renderer.resize(width, height);
+            this.renderer.resize(this._renderWidth, this._renderHeight);
         }
     }
 
@@ -202,8 +221,8 @@ class SeasonalOverlay {
             return;
         }
 
-        const width = Math.max(1, global.screen_width);
-        const height = Math.max(1, global.screen_height);
+        const width = this._renderWidth;
+        const height = this._renderHeight;
         const opts = this._getRendererOptions();
 
         switch (effective) {
@@ -239,9 +258,59 @@ class SeasonalOverlay {
         this._restartLoop();
     }
 
+    _scaleRect(rect) {
+        if (!rect || this._renderScale === 1.0) {
+            return rect;
+        }
+        const s = this._renderScale;
+        return {
+            x: rect.x * s,
+            y: rect.y * s,
+            width: rect.width * s,
+            height: rect.height * s
+        };
+    }
+
+    _scaleSurfaces(surfaces) {
+        if (this._renderScale === 1.0 || surfaces.length === 0) {
+            return surfaces;
+        }
+        const s = this._renderScale;
+        const out = new Array(surfaces.length);
+        for (let i = 0; i < surfaces.length; i++) {
+            const surf = surfaces[i];
+            out[i] = {
+                id: surf.id,
+                x: surf.x * s,
+                x2: surf.x2 * s,
+                y: surf.y * s,
+                fullX: surf.fullX * s,
+                fullWidth: surf.fullWidth * s
+            };
+        }
+        return out;
+    }
+
+    _scaleBounds(bounds) {
+        if (this._renderScale === 1.0 || bounds.length === 0) {
+            return bounds;
+        }
+        const s = this._renderScale;
+        const out = new Array(bounds.length);
+        for (let i = 0; i < bounds.length; i++) {
+            const b = bounds[i];
+            out[i] = {
+                x: b.x * s,
+                x2: b.x2 * s,
+                y: b.y * s
+            };
+        }
+        return out;
+    }
+
     _onWindowChanged(windowId, reason, oldRect, newRect) {
         if (this.renderer && typeof this.renderer.onWindowChanged === 'function') {
-            this.renderer.onWindowChanged(windowId, reason, oldRect, newRect);
+            this.renderer.onWindowChanged(windowId, reason, this._scaleRect(oldRect), this._scaleRect(newRect));
         }
     }
 
@@ -313,14 +382,14 @@ class SeasonalOverlay {
         }
 
         if (!this._paused && this.renderer) {
-            const surfaces = (this.windowInteraction && this.windowTracker)
+            const rawSurfaces = (this.windowInteraction && this.windowTracker)
                 ? this.windowTracker.getWindowSurfaces()
                 : [];
-            const bottomBounds = this.windowTracker
+            const rawBounds = this.windowTracker
                 ? this.windowTracker.getBottomBounds()
                 : [{ x: 0, x2: Math.max(1, global.screen_width), y: Math.max(1, global.screen_height) }];
 
-            this.renderer.update(dt, surfaces, bottomBounds);
+            this.renderer.update(dt, this._scaleSurfaces(rawSurfaces), this._scaleBounds(rawBounds));
             if (this.actor) {
                 this.actor.queue_repaint();
             }

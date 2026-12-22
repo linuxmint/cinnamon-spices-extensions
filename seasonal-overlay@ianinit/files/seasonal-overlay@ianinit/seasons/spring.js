@@ -24,8 +24,8 @@ class SpringRenderer {
     }
 
     _targetCount() {
-        const areaFactor = Math.max(0.5, (this.width * this.height) / (1920 * 1080));
-        return Math.round((55 + this.options.density * 190) * areaFactor);
+        const areaFactor = Math.min(2.0, Math.max(0.5, Math.sqrt((this.width * this.height) / (1920 * 1080))));
+        return Math.min(320, Math.round((55 + this.options.density * 190) * areaFactor));
     }
 
     _createDrop(randomY) {
