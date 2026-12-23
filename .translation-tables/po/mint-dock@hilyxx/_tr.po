@@ -1,0 +1,22 @@
+# MINT-DOCK
+# This file is put in the public domain.
+# hilyxx, 2017
+#
+msgid ""
+msgstr ""
+
+#. settings-schema.json->dock-margin->description
+msgid "Distance from screen edge"
+msgstr ""
+
+#. settings-schema.json->icon-spacing->description
+msgid "Spacing between icons"
+msgstr ""
+
+#. settings-schema.json->hide-delay->description
+msgid "Hide delay"
+msgstr ""
+
+#. settings-schema.json->hide-delay->tooltip
+msgid "Time to wait before hiding the dock (default: 350ms)."
+msgstr ""
