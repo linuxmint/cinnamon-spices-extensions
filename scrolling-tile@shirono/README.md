@@ -1,4 +1,4 @@
-# scrolling-tile
+# 📜 scrolling-tile 📜
 
 
 ![Scrolling strip in action: the focused window fills its area, the
