@@ -1,9 +1,9 @@
-# omarchy-scrolling-tile
+# scrolling-tile
 
 
 ![Scrolling strip in action: the focused window fills its area, the
 out-of-view window peeks in from the left edge as an activation sliver, and
-the other monitor is left untouched](https://raw.githubusercontent.com/shironoY6/omarchy-scrolling-tile/main/OST_demo.png)
+the other monitor is left untouched](https://raw.githubusercontent.com/shironoY6/scrolling-tile/main/OST_demo.png)
 
 An extension that adds a Niri/hyprland-style horizontal scrolling layout on
 X11/Cinnamon.
@@ -55,7 +55,7 @@ them you just get the English settings menu and no edge-click transitions.
 - `--remove` — uninstall
 
 Manual install: symlink this folder as
-`~/.local/share/cinnamon/extensions/omarchy-scrolling-tile@shirono` and
+`~/.local/share/cinnamon/extensions/scrolling-tile@shirono` and
 enable it in Extension Settings.
 
 CLI tools:
@@ -136,7 +136,7 @@ GitHub repo.
 
 ## External tools & IPC
 
-`~/.config/omarchy-scrolling-tile@shirono/hooks/` — `command.json` (consumed
+`~/.config/scrolling-tile@shirono/hooks/` — `command.json` (consumed
 every 100 ms), `status.json`, `tile-order.json` (the engine's strip-order
 mirror, rewritten only when the order changes — the companion applet reads
 it), and the edge-state gate the edge strips consult.
@@ -155,7 +155,7 @@ setup, it is not really needed.
 
 ## strip-window-list applet
 
-![strip-window-list on the panel: window icons in strip order](https://raw.githubusercontent.com/shironoY6/omarchy-scrolling-tile/main/OST_applet.png)
+![strip-window-list on the panel: window icons in strip order](https://raw.githubusercontent.com/shironoY6/scrolling-tile/main/OST_applet.png)
 
 The strip-window-list applet shows the tiles around the focused window in
 strip order, and is handy for switching to windows farther away than a
@@ -183,7 +183,7 @@ looks best). Every instance renders ITS monitor's strip.
 
 Configure dialog (Cinnamon → Preferences → Extensions → Configure):
 
-![omarchy-scrolling-tile settings](https://raw.githubusercontent.com/shironoY6/omarchy-scrolling-tile/main/OST_extension_settings.png)
+![scrolling-tile settings](https://raw.githubusercontent.com/shironoY6/scrolling-tile/main/OST_extension_settings.png)
 
 By default, two windows are shown at once. Steam is set as an exception to
 the tiling engine. The spacer pixels around each window, the pixels between

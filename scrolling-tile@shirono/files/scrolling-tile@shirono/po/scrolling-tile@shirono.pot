@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. metadata.json->name
-msgid "omarchy-scrolling-tile"
+msgid "scrolling-tile"
 msgstr ""
 
 #. metadata.json->description

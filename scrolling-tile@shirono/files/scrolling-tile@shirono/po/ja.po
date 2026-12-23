@@ -1,11 +1,11 @@
-# Japanese translation for omarchy-scrolling-tile.
+# Japanese translation for scrolling-tile.
 # Copyright (C) 2026 shirono
-# This file is distributed under the same license as the omarchy-scrolling-tile package.
+# This file is distributed under the same license as the scrolling-tile package.
 # shirono, 2026.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: omarchy-scrolling-tile@shirono 0.719\n"
+"Project-Id-Version: scrolling-tile@shirono 0.719\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-19 22:11+0000\n"
 "PO-Revision-Date: 2026-12-18 23:20+0100\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. metadata.json->name
-msgid "omarchy-scrolling-tile"
+msgid "scrolling-tile"
 msgstr ""
 
 # metadata.json->description

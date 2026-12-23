@@ -32,7 +32,7 @@ class EngineLog {
     }
 
     #header(why) {
-        return `# omarchy-scrolling-tile engine log — opened ${GLib.DateTime.new_now_local().format('%Y-%m-%d %H:%M:%S')}${why ? ` (${why})` : ''}\n`;
+        return `# scrolling-tile engine log — opened ${GLib.DateTime.new_now_local().format('%Y-%m-%d %H:%M:%S')}${why ? ` (${why})` : ''}\n`;
     }
 
     #open() {
@@ -60,7 +60,7 @@ class EngineLog {
             this.#stream = this.#file.append_to(Gio.FileCreateFlags.NONE, null);
         } catch (e) {
             this.#stream = null;
-            try { global.log(`omarchy-scrolling-tile: engine-log unavailable: ${e}`); } catch (e2) {}
+            try { global.log(`scrolling-tile: engine-log unavailable: ${e}`); } catch (e2) {}
         }
     }
 

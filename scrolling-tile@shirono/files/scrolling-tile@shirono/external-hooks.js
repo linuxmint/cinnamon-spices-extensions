@@ -99,7 +99,7 @@ class ExternalHooks {
             const dir = Gio.File.new_for_path(this.#baseDir);
             if (!dir.query_exists(null)) dir.make_directory_with_parents(null);
         } catch (e) {
-            global.logError(`omarchy-scrolling-tile: external-hooks ensureDir failed: ${e}`);
+            global.logError(`scrolling-tile: external-hooks ensureDir failed: ${e}`);
         }
     }
 
@@ -126,7 +126,7 @@ class ExternalHooks {
             this.#statusDirty = false;
             this.#lastStatusWriteAt = Date.now();
         } catch (e) {
-            global.logError(`omarchy-scrolling-tile: external-hooks write status failed: ${e}`);
+            global.logError(`scrolling-tile: external-hooks write status failed: ${e}`);
         }
 
         // Edge-click gate + gap width for the hyprmon-edge helper: strips stay
@@ -172,7 +172,7 @@ class ExternalHooks {
             file.replace_contents(data, null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null);
             this.#lastTileOrderMonitors = payload;
         } catch (e) {
-            global.logError(`omarchy-scrolling-tile: external-hooks write tile-order failed: ${e}`);
+            global.logError(`scrolling-tile: external-hooks write tile-order failed: ${e}`);
         }
     }
 
@@ -187,7 +187,7 @@ class ExternalHooks {
             if (!ok) return;
             text = String(contents || '').trim();
         } catch (e) {
-            global.logError(`omarchy-scrolling-tile: external-hooks read command failed: ${e}`);
+            global.logError(`scrolling-tile: external-hooks read command failed: ${e}`);
             return;
         }
 
@@ -199,7 +199,7 @@ class ExternalHooks {
         } catch (e) {
             const now = Date.now();
             if (text !== this.#lastBadCommandText || (now - this.#lastBadCommandAt) > 2000) {
-                global.logError(`omarchy-scrolling-tile: external-hooks invalid command json: ${e}`);
+                global.logError(`scrolling-tile: external-hooks invalid command json: ${e}`);
                 this.#lastBadCommandText = text;
                 this.#lastBadCommandAt = now;
             }
@@ -213,7 +213,7 @@ class ExternalHooks {
         try {
             if (file && file.query_exists(null)) file.delete(null);
         } catch (e) {
-            global.logError(`omarchy-scrolling-tile: external-hooks delete command failed: ${e}`);
+            global.logError(`scrolling-tile: external-hooks delete command failed: ${e}`);
             return;
         }
 
@@ -262,7 +262,7 @@ class ExternalHooks {
             try {
                 this.#ctx.onXClick(x, y, button, !!ev.press, Number.isFinite(Number(ev.time)) ? Number(ev.time) : null);
             } catch (e3) {
-                global.logError(`omarchy-scrolling-tile: external-hooks x-click failed: ${e3}`);
+                global.logError(`scrolling-tile: external-hooks x-click failed: ${e3}`);
             }
         }
     }
@@ -441,9 +441,9 @@ class ExternalHooks {
                 return;
             }
 
-            global.log(`omarchy-scrolling-tile: external-hooks unknown action: ${action}`);
+            global.log(`scrolling-tile: external-hooks unknown action: ${action}`);
         } catch (e) {
-            global.logError(`omarchy-scrolling-tile: external-hooks execute action '${action}' failed: ${e}`);
+            global.logError(`scrolling-tile: external-hooks execute action '${action}' failed: ${e}`);
         }
     }
 }

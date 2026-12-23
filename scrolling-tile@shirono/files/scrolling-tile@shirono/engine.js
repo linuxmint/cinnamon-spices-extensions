@@ -1,5 +1,5 @@
 /* engine.js */
-// omarchy-scrolling-tile — the scrolling-strip half of the hyprmon split.
+// scrolling-tile — the scrolling-strip half of the hyprmon split.
 //
 // Focus rule (spec): if the whole window area is visible, no movement. If the
 // activated window lacks its whole area, snap it to the work-area edge it came
@@ -3133,7 +3133,7 @@ class Engine {
         } catch (e) {
             // Muffin signal sets differ from Shell's; a missing signal must not
             // break enable(), it only means that path never fires.
-            global.logError(`omarchy-scrolling-tile: no signal '${name}' on object; skipped`);
+            global.logError(`scrolling-tile: no signal '${name}' on object; skipped`);
             return 0;
         }
         this.#connected.push([target, id]);
@@ -4351,7 +4351,7 @@ class Engine {
     }
 
     #notify(msg) {
-        try { Main.notify('omarchy-scrolling-tile', msg); } catch (e) {}
+        try { Main.notify('scrolling-tile', msg); } catch (e) {}
     }
 }
 
