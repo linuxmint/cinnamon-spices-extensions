@@ -1,0 +1,15 @@
+{
+    "cinnamon-version": [
+        "6.2",
+        "6.4",
+        "6.6"
+    ],
+    "uuid": "omarchy-scrolling-tile@shirono",
+    "name": "omarchy-scrolling-tile",
+    "description": "Scrolling-strip tiling engine (derived from hyprmon). Focus rule: zero motion when the focused window shows its whole area, otherwise snap it to the edge it came from; resize pushes neighbours. Optional hotkeys (enableHotkeys, macOS-style Super keys) dispatch straight into the command dispatcher; file IPC stays for external tools.",
+    "version": "0.770",
+    "multiversion": false,
+    "url": "https://github.com/shironoY6/omarchy-scrolling-tile",
+    "license": "GPL-3.0",
+    "author": "shirono"
+}

@@ -1,0 +1,358 @@
+# Japanese translation for omarchy-scrolling-tile.
+# Copyright (C) 2026 shirono
+# This file is distributed under the same license as the omarchy-scrolling-tile package.
+# shirono, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: omarchy-scrolling-tile@shirono 0.719\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 22:11+0000\n"
+"PO-Revision-Date: 2026-12-18 23:20+0100\n"
+"Last-Translator: shirono\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. metadata.json->name
+msgid "omarchy-scrolling-tile"
+msgstr ""
+
+# metadata.json->description
+#. metadata.json->description
+msgid ""
+"Scrolling-strip tiling engine (derived from hyprmon). Focus rule: zero "
+"motion when the focused window shows its whole area, otherwise snap it to "
+"the edge it came from; resize pushes neighbours. Optional hotkeys "
+"(enableHotkeys, macOS-style Super keys) dispatch straight into the command "
+"dispatcher; file IPC stays for external tools."
+msgstr ""
+"Niriやhyprlandである無限横スクロールのタイルマネージャーをX11で実現します。"
+
+# settings-schema.json->tilingDefaultEnabled->description
+#. settings-schema.json->tilingDefaultEnabled->description
+msgid ""
+"New workspaces start with tiling enabled (per-workspace toggles persist in "
+"tiling-state.json)"
+msgstr ""
+"新規ワークスペースでスクロールを有効にする。(ワークスペース毎の設定は tiling-"
+"state.json に保存)"
+
+# settings-schema.json->scrollingDefaultEnabled->description
+#. settings-schema.json->scrollingDefaultEnabled->description
+msgid ""
+"New monitors start in scrolling-strip mode (per-monitor toggles persist in "
+"tiling-state.json)"
+msgstr ""
+"新しいモニターでスクロールモードを有効にする(モニター別の設定は tiling-"
+"state.json に保存)"
+
+# settings-schema.json->scrollingVisibleColumns->description
+#. settings-schema.json->scrollingVisibleColumns->description
+msgid "Scrolling mode: visible columns"
+msgstr "スクロールモード:表示するウィンドウの数"
+
+#. settings-schema.json->scrollingVisibleColumns->tooltip
+msgid "How many strip windows fit on screen at once in scrolling mode."
+msgstr "スクロールモードで画面に一度に表示されるウィンドウの数。"
+
+# settings-schema.json->revealEdgeMaxShrinkPx->description
+#. settings-schema.json->revealEdgeMaxShrinkPx->description
+msgid "Scrolling strip: reveal-edge shrink limit (px)"
+msgstr "スクロールストリップ:ウィンドウを縮めて端にゴーストを出すための縮小下限(px)"
+
+#. settings-schema.json->revealEdgeMaxShrinkPx->tooltip
+msgid ""
+"The reveal-edge action shrinks the visible windows by the smallest amount "
+"that exposes the off-view window's edge band. A change larger than this "
+"limit is reported, not applied. Never a grow."
+msgstr ""
+"reveal-edgeアクションは、ウィンドウを最小限で縮めることで端にはみ出ているウイン"
+"ドウの端がちょうど見える程度まで調整しようと試みます。ある制限を超える変更は"
+"ログに記録されるだけで適用されません。"
+
+# settings-schema.json->snapPeekPx->description
+#. settings-schema.json->snapPeekPx->description
+msgid "Activation sliver (px)"
+msgstr "アクティベーション時に残すゴースト幅(px)"
+
+#. settings-schema.json->snapPeekPx->tooltip
+msgid ""
+"When a cropped window is activated, the strip moves inland by this many "
+"pixels instead of snapping it flush, so the neighbour on the cropped side "
+"keeps a clickable ghost sliver at the edge (the focus stays fully visible). "
+"Falls back to the flush snap when there is no neighbour on that side or the "
+"focus is too wide. 0 restores the flush behavior."
+msgstr ""
+"ゴーストがアクティブになった時、画面外の次のウィンドウのゴーストを配置可能に"
+"するため、このピクセル分余計に移動します。アクティブなウィンドウのフォーカ"
+"スは維持）。そのようなウィンドウがない場合は、端にぴったり吸着する動作に"
+"戻ります。0を指定すると、常にぴったり吸着する動作になります。"
+
+#. settings-schema.json->ghostSliverPx->description
+msgid "Parked-window ghost sliver (px)"
+msgstr "最小化されたウィンドウのゴースト片 (px)"
+
+#. settings-schema.json->ghostSliverPx->tooltip
+msgid ""
+"Width of the ghost sliver a parked minimized window keeps at the strip end "
+"(a thin clickable marker, never a full-size clone). The computed default "
+"column widths reserve room for it, so the default strip (two visible columns "
+"plus a ghost at each end) tiles the work area exactly with full inner-gap "
+"seams. A remembered or user width that leaves no room drops the ghost (the "
+"user's choice). 0 or a bad value falls back to 18."
+msgstr ""
+"最小化ウィンドウされたゴーストがストリップ末端に保持するゴースト片"
+"（クリックしてフォーカスを戻すためのターゲットであり、UIは無効）の幅。既定のウィ"
+"ンドウ幅はゴーストの幅分を予約するため、デフォルトのストリップ（表示2列 + 両"
+"端のゴースト）がワークエリアを正確に埋めます。記憶またはユーザーの幅で余裕"
+"がない場合はゴーストは消えます（ユーザーの選択）。0または無効な値の場合は"
+"18になります。"
+
+# settings-schema.json->outerGap->description
+#. settings-schema.json->outerGap->description
+msgid "Outer gap (px) — distance from screen edge"
+msgstr "外側ギャップ(px) — ウィンドウ周りに置くスペーサー"
+
+#. settings-schema.json->outerGap->tooltip
+msgid ""
+"Applied between the usable work area (panels excluded) and the tiled window "
+"region. The band contract uses no outer gap by default."
+msgstr ""
+"ウィンドウの四方を囲むスペーサーの幅。しかし、各ウインドウ間の距離は別に設定される。"
+"画面端までのスペース、ウィンドウ上下のパネルや画面端までの距離のこと。"
+"バンド契約では既定で外側ギャップは使用されません。"
+
+# settings-schema.json->innerGap->description
+#. settings-schema.json->innerGap->description
+msgid "Inner gap (px) — distance between tiled windows"
+msgstr "内側ギャップ(px) — タイル状ウィンドウ同士の距離"
+
+#. settings-schema.json->innerGap->tooltip
+msgid "Applied between adjacent tiled windows."
+msgstr "隣接するタイル状のウィンドウ間に適用されます。"
+
+# settings-schema.json->resizeStepPx->description
+#. settings-schema.json->resizeStepPx->description
+msgid "Keyboard resize step (px)"
+msgstr "キーボードでのリサイズ幅(px)"
+
+#. settings-schema.json->resizeStepPx->tooltip
+msgid ""
+"Pixels of width change per resize-step action. In scrolling mode a step "
+"records a width override for the focused window and re-lays the strip around "
+"it (the neighbours follow, like a push during an interactive resize)."
+msgstr ""
+"resize-stepアクションごとに幅のピクセルが変わります。スクロールモードでは、ス"
+"テップごとにフォーカス中のウィンドウの幅の上書き指定を記録し、その周囲のスト"
+"リップを再配置します（隣り合うウィンドウは、インタラクティブなリサイズ中の押"
+"し込みのように追従します）。"
+
+# settings-schema.json->minTileSizePx->description
+#. settings-schema.json->minTileSizePx->description
+msgid "Minimum tile size (px)"
+msgstr "最小タイルサイズ(px)"
+
+#. settings-schema.json->minTileSizePx->tooltip
+msgid ""
+"Best-effort safety clamp: keyboard resize steps and reveal-edge shrinks "
+"never push a strip window below this."
+msgstr ""
+"タイルリセット時の縮小限界を決めるウィンドウの最低保証値: キーボードショート"
+"カットのresize-stepおよびreveal-edgeの縮小は、この値を下回ってリサイズで"
+"きません。"
+
+# settings-schema.json->terminalCommand->description
+#. settings-schema.json->terminalCommand->description
+msgid "Command launched by the open-terminal action"
+msgstr "ターミナルを開くショートカットキーで起動するシェル"
+
+#. settings-schema.json->terminalCommand->tooltip
+msgid ""
+"Any command line; e.g. \"gnome-terminal\", \"xterm\", \"alacritty\". The new "
+"window is tiled by the engine like any other."
+msgstr ""
+"任意のシェルを指定; 例: \"gnome-terminal\", \"xterm\", \"alacritty\"。新し"
+"いウィンドウは他のウィンドウと同様にエンジンによってタイル状に配置されます。"
+
+# settings-schema.json->forceFloatingRules->description
+#. settings-schema.json->forceFloatingRules->description
+msgid "Force floating windows (optional rules)"
+msgstr "フローティングを強制するルール(任意)"
+
+#. settings-schema.json->forceFloatingRules->tooltip
+msgid ""
+"Comma/newline-separated regex rules. If a rule matches a window's WM_CLASS "
+"or title, the engine will IGNORE it for tiling (it remains floating). "
+"Prefixes: class:<regex> or title:<regex>. Without prefix, matches both. "
+"Lines starting with # are comments."
+msgstr ""
+"カンマまたは改行で区切られた正規表現ルール。ルールがウィンドウのWM_CLASSまた"
+"はタイトルに一致する場合、エンジンはそのウィンドウのタイル配置を無視します"
+"（フローティング状態のままになります）。プレフィックス：class:<regex> または "
+"title:<regex>。プレフィックスがない場合は両方に一致します。#で始まる行はコメ"
+"ントです。"
+
+# settings-schema.json->minimizeOffscreenWindows->description
+#. settings-schema.json->minimizeOffscreenWindows->description
+msgid "Minimize strip windows that hang off the work area (hyprland-like)"
+msgstr "作業領域からはみ出したストリップのウィンドウを最小化(hyprland 風)"
+
+#. settings-schema.json->minimizeOffscreenWindows->tooltip
+msgid ""
+"A non-focused scrolling-strip window whose tile is not fully inside the work "
+"area (protruding onto the next monitor, or off-view) is minimized, and a "
+"static ghost (clipped screenshot with decorations) marks its spot as a click "
+"target to bring it back. Parked and seam-touching slots ghost on a marker "
+"lane at the strip end (width ghostSliverPx, a full inner-gap seam to the "
+"neighbouring window); the computed default column widths reserve room for "
+"the lane, so the default strip tiles the work area exactly. A remembered or "
+"user width that leaves no room drops the ghost (the user's choice); without "
+"a lane the ghost falls back to an edge sliver, and only a slot fully outside "
+"the monitor gets no ghost. Turn off to keep the old lower/park behavior."
+msgstr ""
+"フォーカスしていないウィンドウのうち、タイルがワークエリア内に完全に入ってい"
+"ないもの（次のモニターにはみ出している、または画面外にある）は最小化され、静"
+"的なゴースト（装飾付きのクリップされたスクリーンショット）が、それを呼び戻す"
+"ためのクリックターゲットとしてその場所をマークします。退避したスロットや継ぎ"
+"目に接しているスロットのゴーストは、ストリップ末端のマーカーレーン（幅 "
+"ghostSliverPx、隣接ウィンドウとの完全な内側ギャップ）として表示され、既定の"
+"計算ウィンドウ幅はレーンの分を予約するため、デフォルトのストリップがワーク"
+"エリアを正確に埋めます。記憶またはユーザーの幅で余裕がない場合はゴーストは"
+"消えます（ユーザーの選択）。レーンがない場合はエッジのゴースト片になり、"
+"モニターの完全に外側にあるスロットのみゴーストが表示されません。古い下げる"
+"／退避の動作に戻すにはオフにしてください。"
+
+# settings-schema.json->debugRetileLog->description
+#. settings-schema.json->debugRetileLog->description
+msgid "Log strip layout inputs and outputs on every re-tile"
+msgstr "再タイリングのたびにレイアウトの入力と出力をログに記録する"
+
+#. settings-schema.json->debugRetileLog->tooltip
+msgid ""
+"Diagnostics: one tile-DBG line per re-tile with the strip order, focus "
+"index, offsets, realized rects and the computed rects. Useful when hunting "
+"layout bugs; leave off for normal use."
+msgstr ""
+"診断: 再タイル配置ごとにストリップの順序、フォーカスインデックス、オフセッ"
+"ト、実現された矩形、および計算された矩形を含むtile-DBGの行を出力します。レイ"
+"アウトのバグを調査する際に便利です。通常の使用ではオフにしてください。"
+
+# settings-schema.json->enableHotkeys->description
+#. settings-schema.json->enableHotkeys->description
+msgid "Register the strip hotkeys (macOS-style Super keys)"
+msgstr "ストリップのホットキーを登録する(macOS 風の Super キー)"
+
+#. settings-schema.json->enableHotkeys->tooltip
+msgid ""
+"On: the engine registers the hotkeys below and dispatches presses straight "
+"into its command dispatcher. Off: keyless engine — the file IPC (~/.config/"
+"<uuid>/hooks/command.json) keeps working for external tools either way."
+msgstr ""
+"オン: エンジンは以下のホットキーを登録し、押下操作をコマンドディスパッチャー"
+"へ直接送信します。オフ: キーレスエンジン — ファイルIPC (~/.config/<uuid>/"
+"hooks/command.json) はどちらの状態でも外部ツールに対して動作し続けます。"
+
+# settings-schema.json->focusLeftHotkey->description
+#. settings-schema.json->focusLeftHotkey->description
+msgid "Focus strip window to the left"
+msgstr "左のストリップウィンドウへフォーカス"
+
+# settings-schema.json->focusRightHotkey->description
+#. settings-schema.json->focusRightHotkey->description
+msgid "Focus strip window to the right"
+msgstr "右のストリップウィンドウへフォーカス"
+
+# settings-schema.json->transitionLeftHotkey->description
+#. settings-schema.json->transitionLeftHotkey->description
+msgid "Transition into the window to the left (focus + pointer warp)"
+msgstr "左のウィンドウへ遷移(フォーカス + ポインター移動)"
+
+# settings-schema.json->transitionRightHotkey->description
+#. settings-schema.json->transitionRightHotkey->description
+msgid "Transition into the window to the right (focus + pointer warp)"
+msgstr "右のウィンドウへ遷移(フォーカス + ポインター移動)"
+
+# settings-schema.json->swapLeftHotkey->description
+#. settings-schema.json->swapLeftHotkey->description
+msgid "Swap strip order with the window to the left"
+msgstr "左のウィンドウとストリップ上の順番を入れ替える"
+
+# settings-schema.json->swapRightHotkey->description
+#. settings-schema.json->swapRightHotkey->description
+msgid "Swap strip order with the window to the right"
+msgstr "右のウィンドウとストリップ上の順番を入れ替える"
+
+# settings-schema.json->growLeftHotkey->description
+# settings-schema.json->growRightHotkey->description
+#. settings-schema.json->growLeftHotkey->description
+#. settings-schema.json->growRightHotkey->description
+msgid "Grow focused window width (neighbours are pushed away)"
+msgstr "フォーカス中のウィンドウの幅を広げる(隣は押し出される)"
+
+# settings-schema.json->shrinkLeftHotkey->description
+# settings-schema.json->shrinkRightHotkey->description
+#. settings-schema.json->shrinkLeftHotkey->description
+#. settings-schema.json->shrinkRightHotkey->description
+msgid "Shrink focused window width (neighbours follow)"
+msgstr "フォーカス中のウィンドウの幅を縮める(隣は追随する)"
+
+# settings-schema.json->scrollingToggleHotkey->description
+#. settings-schema.json->scrollingToggleHotkey->description
+msgid "Toggle scrolling strip layout for the focused window's monitor"
+msgstr "フォーカス中のウィンドウのモニターのスクロールストリップを切り替え"
+
+# settings-schema.json->revealEdgeHotkey->description
+#. settings-schema.json->revealEdgeHotkey->description
+msgid ""
+"Shrink the visible windows by the smallest amount that reveals the off-view "
+"window's band at the edge"
+msgstr ""
+"画面外のウィンドウの端が見える最小の縮小量で、表示中のウィンドウを縮める"
+
+# settings-schema.json->openTerminalHotkey->description
+#. settings-schema.json->openTerminalHotkey->description
+msgid "Open a new terminal on the focused monitor and tile it into the strip"
+msgstr "フォーカス中のモニターで新しいターミナルを開き、ストリップに組み込む"
+
+# settings-schema.json->tilingToggleHotkey->description
+#. settings-schema.json->tilingToggleHotkey->description
+msgid "Toggle engine tiling on the current workspace"
+msgstr "現在のワークスペースのエンジン・タイリングを切り替え"
+
+# settings-schema.json->gapsToggleHotkey->description
+#. settings-schema.json->gapsToggleHotkey->description
+msgid "Toggle gaps on/off on the current workspace (tiling-enabled only)"
+msgstr "現在のワークスペースのギャップを ON/OFF(タイリング時のみ)"
+
+# settings-schema.json->retileHotkey->description
+#. settings-schema.json->retileHotkey->description
+msgid "Force re-tile the strip on the current workspace"
+msgstr "現在のワークスペースのストリップを強制的に再タイリング"
+
+# settings-schema.json->resetHotkey->description
+#. settings-schema.json->resetHotkey->description
+msgid "Reset strip order and widths on the current workspace"
+msgstr "現在のワークスペースのストリップの順番と幅をリセット"
+
+# settings-schema.json->floatToggleHotkey->description
+#. settings-schema.json->floatToggleHotkey->description
+msgid "Toggle floating for the focused window"
+msgstr "フォーカス中のウィンドウのフローティングを切り替え"
+
+# settings-schema.json->defloatAllHotkey->description
+#. settings-schema.json->defloatAllHotkey->description
+msgid "Drop all engine-floating windows back into the strip"
+msgstr "フローティング中のすべてのウィンドウをストリップに戻す"
+
+# settings-schema.json->fullscreenToggleHotkey->description
+#. settings-schema.json->fullscreenToggleHotkey->description
+msgid "Toggle fullscreen for the focused window (press again to return it to its strip slot)"
+msgstr "フォーカス中のウィンドウのフルスクリーンを切り替え(もう一度押すとストリップの位置に戻る)"
+
+# settings-schema.json->showStatusHotkey->description
+#. settings-schema.json->showStatusHotkey->description
+msgid "Show the engine status for the current workspace (notification)"
+msgstr "現在のワークスペースのエンジンの状態を表示(通知)"
