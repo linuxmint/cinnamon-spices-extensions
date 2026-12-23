@@ -1,6 +1,5 @@
 # omarchy-scrolling-tile
 
-**English** | [日本語](README.ja.md)
 
 ![Scrolling strip in action: the focused window fills its area, the
 out-of-view window peeks in from the left edge as an activation sliver, and
