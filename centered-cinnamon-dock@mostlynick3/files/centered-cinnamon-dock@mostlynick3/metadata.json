@@ -1,9 +1,13 @@
 {
     "uuid": "centered-cinnamon-dock@mostlynick3",
     "name": "Centered Cinnamon Dock",
-    "description": "Centers the panel with dock styling and customization options. Configure per panel by right-clicking it.",
+    "description": "Centers the panel with dock styling and customization options. Configure per panel by right-clicking it. Caution: flickering icons may occur on some themes/setups; if icons flicker, disable the zoom effect in the dock settings.",
     "url": "https://github.com/mostlynick3/centered-cinnamon-dock",
-    "version": "1.2",
+    "version": "1.7",
     "hide-configuration": true,
-    "cinnamon-version": ["6.4"]
+    "cinnamon-version": [
+        "6.4",
+        "6.6",
+        "6.8"
+    ]
 }
