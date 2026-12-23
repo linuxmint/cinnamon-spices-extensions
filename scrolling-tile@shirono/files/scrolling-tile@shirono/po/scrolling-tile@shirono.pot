@@ -1,0 +1,216 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 22:11+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. metadata.json->name
+msgid "scrolling-tile"
+msgstr ""
+
+#. metadata.json->description
+msgid "Scrolling-strip tiling engine (derived from hyprmon). Focus rule: zero motion when the focused window shows its whole area, otherwise snap it to the edge it came from; resize pushes neighbours. Optional hotkeys (enableHotkeys, macOS-style Super keys) dispatch straight into the command dispatcher; file IPC stays for external tools."
+msgstr ""
+
+#. settings-schema.json->tilingDefaultEnabled->description
+msgid "New workspaces start with tiling enabled (per-workspace toggles persist in tiling-state.json)"
+msgstr ""
+
+#. settings-schema.json->scrollingDefaultEnabled->description
+msgid "New monitors start in scrolling-strip mode (per-monitor toggles persist in tiling-state.json)"
+msgstr ""
+
+#. settings-schema.json->scrollingVisibleColumns->description
+msgid "Scrolling mode: visible columns"
+msgstr ""
+
+#. settings-schema.json->scrollingVisibleColumns->tooltip
+msgid "How many strip windows fit on screen at once in scrolling mode."
+msgstr ""
+
+#. settings-schema.json->revealEdgeMaxShrinkPx->description
+msgid "Scrolling strip: reveal-edge shrink limit (px)"
+msgstr ""
+
+#. settings-schema.json->revealEdgeMaxShrinkPx->tooltip
+msgid "The reveal-edge action shrinks the visible windows by the smallest amount that exposes the off-view window's edge band. A change larger than this limit is reported, not applied. Never a grow."
+msgstr ""
+
+#. settings-schema.json->snapPeekPx->description
+msgid "Activation sliver (px)"
+msgstr ""
+
+#. settings-schema.json->snapPeekPx->tooltip
+msgid "When a cropped window is activated, the strip moves inland by this many pixels instead of snapping it flush, so the neighbour on the cropped side keeps a clickable ghost sliver at the edge (the focus stays fully visible). Falls back to the flush snap when there is no neighbour on that side or the focus is too wide. 0 restores the flush behavior."
+msgstr ""
+
+#. settings-schema.json->ghostSliverPx->description
+msgid "Parked-window ghost sliver (px)"
+msgstr ""
+
+#. settings-schema.json->ghostSliverPx->tooltip
+msgid "Width of the ghost sliver a parked minimized window keeps at the strip end (a thin clickable marker, never a full-size clone). The computed default column widths reserve room for it, so the default strip (two visible columns plus a ghost at each end) tiles the work area exactly with full inner-gap seams. A remembered or user width that leaves no room drops the ghost (the user's choice). 0 or a bad value falls back to 18."
+msgstr ""
+
+#. settings-schema.json->outerGap->description
+msgid "Outer gap (px) — distance from screen edge"
+msgstr ""
+
+#. settings-schema.json->outerGap->tooltip
+msgid "Applied between the usable work area (panels excluded) and the tiled window region. The band contract uses no outer gap by default."
+msgstr ""
+
+#. settings-schema.json->innerGap->description
+msgid "Inner gap (px) — distance between tiled windows"
+msgstr ""
+
+#. settings-schema.json->innerGap->tooltip
+msgid "Applied between adjacent tiled windows."
+msgstr ""
+
+#. settings-schema.json->resizeStepPx->description
+msgid "Keyboard resize step (px)"
+msgstr ""
+
+#. settings-schema.json->resizeStepPx->tooltip
+msgid "Pixels of width change per resize-step action. In scrolling mode a step records a width override for the focused window and re-lays the strip around it (the neighbours follow, like a push during an interactive resize)."
+msgstr ""
+
+#. settings-schema.json->minTileSizePx->description
+msgid "Minimum tile size (px)"
+msgstr ""
+
+#. settings-schema.json->minTileSizePx->tooltip
+msgid "Best-effort safety clamp: keyboard resize steps and reveal-edge shrinks never push a strip window below this."
+msgstr ""
+
+#. settings-schema.json->terminalCommand->description
+msgid "Command launched by the open-terminal action"
+msgstr ""
+
+#. settings-schema.json->terminalCommand->tooltip
+msgid "Any command line; e.g. \"gnome-terminal\", \"xterm\", \"alacritty\". The new window is tiled by the engine like any other."
+msgstr ""
+
+#. settings-schema.json->forceFloatingRules->description
+msgid "Force floating windows (optional rules)"
+msgstr ""
+
+#. settings-schema.json->forceFloatingRules->tooltip
+msgid "Comma/newline-separated regex rules. If a rule matches a window's WM_CLASS or title, the engine will IGNORE it for tiling (it remains floating). Prefixes: class:<regex> or title:<regex>. Without prefix, matches both. Lines starting with # are comments."
+msgstr ""
+
+#. settings-schema.json->minimizeOffscreenWindows->description
+msgid "Minimize strip windows that hang off the work area (hyprland-like)"
+msgstr ""
+
+#. settings-schema.json->minimizeOffscreenWindows->tooltip
+msgid "A non-focused scrolling-strip window whose tile is not fully inside the work area (protruding onto the next monitor, or off-view) is minimized, and a static ghost (clipped screenshot with decorations) marks its spot as a click target to bring it back. Parked and seam-touching slots ghost on a marker lane at the strip end (width ghostSliverPx, a full inner-gap seam to the neighbouring window); the computed default column widths reserve room for the lane, so the default strip tiles the work area exactly. A remembered or user width that leaves no room drops the ghost (the user's choice); without a lane the ghost falls back to an edge sliver, and only a slot fully outside the monitor gets no ghost. Turn off to keep the old lower/park behavior."
+msgstr ""
+
+#. settings-schema.json->debugRetileLog->description
+msgid "Log strip layout inputs and outputs on every re-tile"
+msgstr ""
+
+#. settings-schema.json->debugRetileLog->tooltip
+msgid "Diagnostics: one tile-DBG line per re-tile with the strip order, focus index, offsets, realized rects and the computed rects. Useful when hunting layout bugs; leave off for normal use."
+msgstr ""
+
+#. settings-schema.json->enableHotkeys->description
+msgid "Register the strip hotkeys (macOS-style Super keys)"
+msgstr ""
+
+#. settings-schema.json->enableHotkeys->tooltip
+msgid "On: the engine registers the hotkeys below and dispatches presses straight into its command dispatcher. Off: keyless engine — the file IPC (~/.config/<uuid>/hooks/command.json) keeps working for external tools either way."
+msgstr ""
+
+#. settings-schema.json->focusLeftHotkey->description
+msgid "Focus strip window to the left"
+msgstr ""
+
+#. settings-schema.json->focusRightHotkey->description
+msgid "Focus strip window to the right"
+msgstr ""
+
+#. settings-schema.json->transitionLeftHotkey->description
+msgid "Transition into the window to the left (focus + pointer warp)"
+msgstr ""
+
+#. settings-schema.json->transitionRightHotkey->description
+msgid "Transition into the window to the right (focus + pointer warp)"
+msgstr ""
+
+#. settings-schema.json->swapLeftHotkey->description
+msgid "Swap strip order with the window to the left"
+msgstr ""
+
+#. settings-schema.json->swapRightHotkey->description
+msgid "Swap strip order with the window to the right"
+msgstr ""
+
+#. settings-schema.json->growLeftHotkey->description
+#. settings-schema.json->growRightHotkey->description
+msgid "Grow focused window width (neighbours are pushed away)"
+msgstr ""
+
+#. settings-schema.json->shrinkLeftHotkey->description
+#. settings-schema.json->shrinkRightHotkey->description
+msgid "Shrink focused window width (neighbours follow)"
+msgstr ""
+
+#. settings-schema.json->scrollingToggleHotkey->description
+msgid "Toggle scrolling strip layout for the focused window's monitor"
+msgstr ""
+
+#. settings-schema.json->revealEdgeHotkey->description
+msgid "Shrink the visible windows by the smallest amount that reveals the off-view window's band at the edge"
+msgstr ""
+
+#. settings-schema.json->openTerminalHotkey->description
+msgid "Open a new terminal on the focused monitor and tile it into the strip"
+msgstr ""
+
+#. settings-schema.json->tilingToggleHotkey->description
+msgid "Toggle engine tiling on the current workspace"
+msgstr ""
+
+#. settings-schema.json->gapsToggleHotkey->description
+msgid "Toggle gaps on/off on the current workspace (tiling-enabled only)"
+msgstr ""
+
+#. settings-schema.json->retileHotkey->description
+msgid "Force re-tile the strip on the current workspace"
+msgstr ""
+
+#. settings-schema.json->resetHotkey->description
+msgid "Reset strip order and widths on the current workspace"
+msgstr ""
+
+#. settings-schema.json->floatToggleHotkey->description
+msgid "Toggle floating for the focused window"
+msgstr ""
+
+#. settings-schema.json->defloatAllHotkey->description
+msgid "Drop all engine-floating windows back into the strip"
+msgstr ""
+
+#. settings-schema.json->fullscreenToggleHotkey->description
+msgid "Toggle fullscreen for the focused window (press again to return it to its strip slot)"
+msgstr ""
+
+#. settings-schema.json->showStatusHotkey->description
+msgid "Show the engine status for the current workspace (notification)"
+msgstr ""

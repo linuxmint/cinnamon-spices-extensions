@@ -1,0 +1,219 @@
+{
+  "tilingDefaultEnabled": {
+    "type": "checkbox",
+    "default": true,
+    "description": "New workspaces start with tiling enabled (per-workspace toggles persist in tiling-state.json)"
+  },
+  "scrollingDefaultEnabled": {
+    "type": "checkbox",
+    "default": true,
+    "description": "New monitors start in scrolling-strip mode (per-monitor toggles persist in tiling-state.json)"
+  },
+  "scrollingVisibleColumns": {
+    "type": "spinbutton",
+    "description": "Scrolling mode: visible columns",
+    "tooltip": "How many strip windows fit on screen at once in scrolling mode.",
+    "default": 2,
+    "min": 1,
+    "max": 8,
+    "step": 1
+  },
+  "revealEdgeMaxShrinkPx": {
+    "type": "spinbutton",
+    "description": "Scrolling strip: reveal-edge shrink limit (px)",
+    "tooltip": "The reveal-edge action shrinks the visible windows by the smallest amount that exposes the off-view window's edge band. A change larger than this limit is reported, not applied. Never a grow.",
+    "default": 90,
+    "min": 10,
+    "max": 240,
+    "step": 5
+  },
+  "snapPeekPx": {
+    "type": "spinbutton",
+    "description": "Activation sliver (px)",
+    "tooltip": "When a cropped window is activated, the strip moves inland by this many pixels instead of snapping it flush, so the neighbour on the cropped side keeps a clickable ghost sliver at the edge (the focus stays fully visible). Falls back to the flush snap when there is no neighbour on that side or the focus is too wide. 0 restores the flush behavior.",
+    "default": 72,
+    "min": 0,
+    "max": 120,
+    "step": 2
+  },
+  "ghostSliverPx": {
+    "type": "spinbutton",
+    "description": "Parked-window ghost sliver (px)",
+    "tooltip": "Width of the ghost sliver a parked minimized window keeps at the strip end (a thin clickable marker, never a full-size clone). The computed default column widths reserve room for it, so the default strip (two visible columns plus a ghost at each end) tiles the work area exactly with full inner-gap seams. A remembered or user width that leaves no room drops the ghost (the user's choice). 0 or a bad value falls back to 18.",
+    "default": 18,
+    "min": 8,
+    "max": 240,
+    "step": 2
+  },
+  "outerGap": {
+    "type": "spinbutton",
+    "description": "Outer gap (px) — distance from screen edge",
+    "tooltip": "Applied between the usable work area (panels excluded) and the tiled window region. The band contract uses no outer gap by default.",
+    "default": 0,
+    "min": 0,
+    "max": 80,
+    "step": 1
+  },
+  "innerGap": {
+    "type": "spinbutton",
+    "description": "Inner gap (px) — distance between tiled windows",
+    "tooltip": "Applied between adjacent tiled windows.",
+    "default": 18,
+    "min": 0,
+    "max": 80,
+    "step": 1
+  },
+  "resizeStepPx": {
+    "type": "spinbutton",
+    "description": "Keyboard resize step (px)",
+    "tooltip": "Pixels of width change per resize-step action. In scrolling mode a step records a width override for the focused window and re-lays the strip around it (the neighbours follow, like a push during an interactive resize).",
+    "default": 8,
+    "min": 1,
+    "max": 160,
+    "step": 1
+  },
+  "minTileSizePx": {
+    "type": "spinbutton",
+    "description": "Minimum tile size (px)",
+    "tooltip": "Best-effort safety clamp: keyboard resize steps and reveal-edge shrinks never push a strip window below this.",
+    "default": 120,
+    "min": 40,
+    "max": 800,
+    "step": 5
+  },
+  "terminalCommand": {
+    "type": "entry",
+    "default": "gnome-terminal",
+    "description": "Command launched by the open-terminal action",
+    "tooltip": "Any command line; e.g. \"gnome-terminal\", \"xterm\", \"alacritty\". The new window is tiled by the engine like any other."
+  },
+  "forceFloatingRules": {
+    "type": "entry",
+    "description": "Force floating windows (optional rules)",
+    "tooltip": "Comma/newline-separated regex rules. If a rule matches a window's WM_CLASS or title, the engine will IGNORE it for tiling (it remains floating). Prefixes: class:<regex> or title:<regex>. Without prefix, matches both. Lines starting with # are comments.",
+    "default": "class:^steam$"
+  },
+  "minimizeOffscreenWindows": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Minimize strip windows that hang off the work area (hyprland-like)",
+    "tooltip": "A non-focused scrolling-strip window whose tile is not fully inside the work area (protruding onto the next monitor, or off-view) is minimized, and a static ghost (clipped screenshot with decorations) marks its spot as a click target to bring it back. Parked and seam-touching slots ghost on a marker lane at the strip end (width ghostSliverPx, a full inner-gap seam to the neighbouring window); the computed default column widths reserve room for the lane, so the default strip tiles the work area exactly. A remembered or user width that leaves no room drops the ghost (the user's choice); without a lane the ghost falls back to an edge sliver, and only a slot fully outside the monitor gets no ghost. Turn off to keep the old lower/park behavior."
+  },
+  "debugRetileLog": {
+    "type": "checkbox",
+    "default": false,
+    "description": "Log strip layout inputs and outputs on every re-tile",
+    "tooltip": "Diagnostics: one tile-DBG line per re-tile with the strip order, focus index, offsets, realized rects and the computed rects. Useful when hunting layout bugs; leave off for normal use."
+  },
+  "enableHotkeys": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Register the strip hotkeys (macOS-style Super keys)",
+    "tooltip": "On: the engine registers the hotkeys below and dispatches presses straight into its command dispatcher. Off: keyless engine — the file IPC (~/.config/<uuid>/hooks/command.json) keeps working for external tools either way. The mac-keys companion registers the same combos — keep only one of the two enabled (Cinnamon drops duplicate owners silently)."
+  },
+  "focusLeftHotkey": {
+    "type": "keybinding",
+    "default": "<Super><Alt>Left",
+    "description": "Focus strip window to the left"
+  },
+  "focusRightHotkey": {
+    "type": "keybinding",
+    "default": "<Super><Alt>Right",
+    "description": "Focus strip window to the right"
+  },
+  "transitionLeftHotkey": {
+    "type": "keybinding",
+    "default": "<Super>Left",
+    "description": "Transition into the window to the left (focus + pointer warp)"
+  },
+  "transitionRightHotkey": {
+    "type": "keybinding",
+    "default": "<Super>Right",
+    "description": "Transition into the window to the right (focus + pointer warp)"
+  },
+  "swapLeftHotkey": {
+    "type": "keybinding",
+    "default": "<Super><Shift>Left",
+    "description": "Swap strip order with the window to the left"
+  },
+  "swapRightHotkey": {
+    "type": "keybinding",
+    "default": "<Super><Shift>Right",
+    "description": "Swap strip order with the window to the right"
+  },
+  "growLeftHotkey": {
+    "type": "keybinding",
+    "default": "<Super><Control>Left",
+    "description": "Grow focused window width (neighbours are pushed away)"
+  },
+  "growRightHotkey": {
+    "type": "keybinding",
+    "default": "<Super><Control>Right",
+    "description": "Grow focused window width (neighbours are pushed away)"
+  },
+  "shrinkLeftHotkey": {
+    "type": "keybinding",
+    "default": "<Super><Control><Shift>Left",
+    "description": "Shrink focused window width (neighbours follow)"
+  },
+  "shrinkRightHotkey": {
+    "type": "keybinding",
+    "default": "<Super><Control><Shift>Right",
+    "description": "Shrink focused window width (neighbours follow)"
+  },
+  "scrollingToggleHotkey": {
+    "type": "keybinding",
+    "default": "<Super>l",
+    "description": "Toggle scrolling strip layout for the focused window's monitor"
+  },
+  "revealEdgeHotkey": {
+    "type": "keybinding",
+    "default": "<Super><Control>r",
+    "description": "Shrink the visible windows by the smallest amount that reveals the off-view window's band at the edge"
+  },
+  "openTerminalHotkey": {
+    "type": "keybinding",
+    "default": "<Super>Return",
+    "description": "Open a new terminal on the focused monitor and tile it into the strip"
+  },
+  "tilingToggleHotkey": {
+    "type": "keybinding",
+    "default": "<Super>t",
+    "description": "Toggle engine tiling on the current workspace"
+  },
+  "gapsToggleHotkey": {
+    "type": "keybinding",
+    "default": "<Super>g",
+    "description": "Toggle gaps on/off on the current workspace (tiling-enabled only)"
+  },
+  "retileHotkey": {
+    "type": "keybinding",
+    "default": "<Super><Shift>t",
+    "description": "Force re-tile the strip on the current workspace"
+  },
+  "resetHotkey": {
+    "type": "keybinding",
+    "default": "<Super><Shift>r",
+    "description": "Reset strip order and widths on the current workspace"
+  },
+  "floatToggleHotkey": {
+    "type": "keybinding",
+    "default": "<Super>v",
+    "description": "Toggle floating for the focused window"
+  },
+  "defloatAllHotkey": {
+    "type": "keybinding",
+    "default": "<Super><Shift>v",
+    "description": "Drop all engine-floating windows back into the strip"
+  },
+  "fullscreenToggleHotkey": {
+    "type": "keybinding",
+    "default": "<Super>f",
+    "description": "Toggle fullscreen for the focused window (press again to return it to its strip slot)"
+  },
+  "showStatusHotkey": {
+    "type": "keybinding",
+    "default": "<Super><Shift>s",
+    "description": "Show the engine status for the current workspace (notification)"
+  }
+}
