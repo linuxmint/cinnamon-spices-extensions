@@ -1,0 +1,75 @@
+{
+    "header-general": {
+        "type": "header",
+        "description": "General"
+    },
+    "mode": {
+        "type": "combobox",
+        "default": "auto",
+        "description": "Seasonal mode",
+        "tooltip": "Choose a season, follow the calendar date automatically, or turn off effects.",
+        "options": {
+            "Auto (by calendar date)": "auto",
+            "Winter (Snow)": "winter",
+            "Spring (Rain)": "spring",
+            "Summer (Fireflies)": "summer",
+            "Fall (Leaves)": "fall",
+            "Off": "off"
+        }
+    },
+    "opacity": {
+        "type": "scale",
+        "default": 50,
+        "min": 10,
+        "max": 100,
+        "step": 5,
+        "description": "Opacity / intensity (%)",
+        "tooltip": "Overall visibility of the seasonal overlay particles."
+    },
+    "density": {
+        "type": "scale",
+        "default": 45,
+        "min": 10,
+        "max": 100,
+        "step": 5,
+        "description": "Particle density (%)",
+        "tooltip": "Controls the number of active particles. Lower values reduce CPU usage."
+    },
+    "header-performance": {
+        "type": "header",
+        "description": "Performance & Behavior"
+    },
+    "fps": {
+        "type": "combobox",
+        "default": 30,
+        "description": "Frame rate cap (FPS)",
+        "tooltip": "Maximum redraw rate for the overlay animation loop.",
+        "options": {
+            "20 FPS": 20,
+            "30 FPS": 30,
+            "45 FPS": 45,
+            "60 FPS": 60
+        }
+    },
+    "window-interaction": {
+        "type": "switch",
+        "default": true,
+        "description": "Window-top interaction",
+        "tooltip": "Enable snow accumulation, rain splashes, leaf resting, and firefly landing on visible window top edges."
+    },
+    "accumulation": {
+        "type": "scale",
+        "default": 50,
+        "min": 10,
+        "max": 100,
+        "step": 5,
+        "description": "Snow accumulation (%)",
+        "tooltip": "Controls how deep snow piles up on window tops and the bottom of the screen. Even at 100%, drifts remain naturally contoured."
+    },
+    "pause-on-fullscreen": {
+        "type": "switch",
+        "default": true,
+        "description": "Pause on fullscreen window",
+        "tooltip": "Automatically pause rendering when a fullscreen window (e.g. video player or game) is focused."
+    }
+}
