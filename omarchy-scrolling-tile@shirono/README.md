@@ -3,7 +3,7 @@
 
 ![Scrolling strip in action: the focused window fills its area, the
 out-of-view window peeks in from the left edge as an activation sliver, and
-the other monitor is left untouched](OST_demo.png)
+the other monitor is left untouched](https://raw.githubusercontent.com/shironoY6/omarchy-scrolling-tile/main/OST_demo.png)
 
 An extension that adds a Niri/hyprland-style horizontal scrolling layout on
 X11/Cinnamon.
@@ -155,7 +155,7 @@ setup, it is not really needed.
 
 ## strip-window-list applet
 
-![strip-window-list on the panel: window icons in strip order](OST_applet.png)
+![strip-window-list on the panel: window icons in strip order](https://raw.githubusercontent.com/shironoY6/omarchy-scrolling-tile/main/OST_applet.png)
 
 The strip-window-list applet shows the tiles around the focused window in
 strip order, and is handy for switching to windows farther away than a
@@ -183,7 +183,7 @@ looks best). Every instance renders ITS monitor's strip.
 
 Configure dialog (Cinnamon → Preferences → Extensions → Configure):
 
-![omarchy-scrolling-tile settings](OST_extension_settings.png)
+![omarchy-scrolling-tile settings](https://raw.githubusercontent.com/shironoY6/omarchy-scrolling-tile/main/OST_extension_settings.png)
 
 By default, two windows are shown at once. Steam is set as an exception to
 the tiling engine. The spacer pixels around each window, the pixels between
