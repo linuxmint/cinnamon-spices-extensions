@@ -1,0 +1,5 @@
+{
+    "author": "legitimate-g",
+    "name": "ScaldingCorners",
+    "description": "Prevents accidental Hot Corner triggers by requiring a customizable mouse flick velocity, with 7 customizable per-corner animations (color, opacity, size, duration)."
+}
