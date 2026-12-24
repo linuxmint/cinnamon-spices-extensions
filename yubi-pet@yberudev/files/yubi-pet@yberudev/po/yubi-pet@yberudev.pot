@@ -1,0 +1,774 @@
+# YUBI & KAJI
+# This file is put in the public domain.
+# yberudev, 2026
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: yubi-pet@yberudev 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
+"extensions/issues\n"
+"POT-Creation-Date: 2026-12-24 12:17+0000\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. extension.js:195
+msgid "Copied!"
+msgstr ""
+
+#. fight.js:14
+msgid "POW!"
+msgstr ""
+
+#. fight.js:14
+msgid "BAM!"
+msgstr ""
+
+#. fight.js:14
+msgid "WHACK!"
+msgstr ""
+
+#. fight.js:14
+msgid "THUD!"
+msgstr ""
+
+#. fight.js:14
+msgid "SMACK!"
+msgstr ""
+
+#. fight.js:15
+msgid "GIANT CARROT!"
+msgstr ""
+
+#. fight.js:15
+msgid "GIANT ORB!"
+msgstr ""
+
+#. fight.js:207
+#, javascript-format
+msgid "%d HITS!"
+msgstr ""
+
+#. fight.js:440
+msgid "SLAM!"
+msgstr ""
+
+#. fight.js:456
+msgid "CRASH!"
+msgstr ""
+
+#. fight.js:559
+msgid "Can you see me?"
+msgstr ""
+
+#. fight.js:559
+msgid "Fast!"
+msgstr ""
+
+#. fight.js:668 fight.js:853
+msgid "BOOM!"
+msgstr ""
+
+#. fight.js:668 fight.js:1297
+msgid "KABOOM!"
+msgstr ""
+
+#. fight.js:744 rabbit.js:1523
+msgid "Ninja Clones!"
+msgstr ""
+
+#. fight.js:783
+msgid "Which one is real?"
+msgstr ""
+
+#. fight.js:783
+msgid "So many Kajis!"
+msgstr ""
+
+#. fight.js:805
+msgid "Ear hurricane!"
+msgstr ""
+
+#. fight.js:915
+msgid "You can't catch me!"
+msgstr ""
+
+#. fight.js:915
+msgid "See ya!"
+msgstr ""
+
+#. fight.js:916
+msgid "Come back here!"
+msgstr ""
+
+#. fight.js:979
+msgid "Missed!"
+msgstr ""
+
+#. fight.js:979 rabbit.js:1929
+msgid "Too slow!"
+msgstr ""
+
+#. fight.js:1007
+msgid "BONK!"
+msgstr ""
+
+#. fight.js:1030
+msgid "A log?!"
+msgstr ""
+
+#. fight.js:1034
+msgid "Substitution!"
+msgstr ""
+
+#. fight.js:1038
+msgid "Instinct!"
+msgstr ""
+
+#. fight.js:1075
+msgid "Done."
+msgstr ""
+
+#. fight.js:1075
+msgid "The end."
+msgstr ""
+
+#. fight.js:1125
+msgid "Carrot rain!"
+msgstr ""
+
+#. fight.js:1125
+msgid "Shuriken rain!"
+msgstr ""
+
+#. fight.js:1152 rabbit.js:959 rabbit.js:1045
+msgid "Phew..."
+msgstr ""
+
+#. fight.js:1169
+msgid "Vroooom!"
+msgstr ""
+
+#. fight.js:1260
+msgid "Oh no..."
+msgstr ""
+
+#. fight.js:1260
+msgid "That's huge!"
+msgstr ""
+
+#. fight.js:1307
+msgid "It's not over yet!"
+msgstr ""
+
+#. fight.js:1307
+msgid "Now I mean it!"
+msgstr ""
+
+#. fight.js:1332
+msgid "Wanna spar?"
+msgstr ""
+
+#. fight.js:1336
+msgid "I won't go easy on you!"
+msgstr ""
+
+#. fight.js:1348
+msgid "FIGHT!"
+msgstr ""
+
+#. fight.js:1411
+#, javascript-format
+msgid "%s wins!"
+msgstr ""
+
+#. fight.js:1442
+msgid "You okay? Here!"
+msgstr ""
+
+#. fight.js:1455
+msgid "You fight well!"
+msgstr ""
+
+#. fight.js:1455
+msgid "I'll win next time!"
+msgstr ""
+
+#. rabbit.js:51
+msgid "Hacker mode!"
+msgstr ""
+
+#. rabbit.js:51
+msgid "sudo carrot!"
+msgstr ""
+
+#. rabbit.js:54
+msgid "Let's surf!"
+msgstr ""
+
+#. rabbit.js:54
+msgid "Search for bunnies!"
+msgstr ""
+
+#. rabbit.js:56
+msgid "Time to tidy up!"
+msgstr ""
+
+#. rabbit.js:56
+msgid "Where's the carrot?"
+msgstr ""
+
+#. rabbit.js:57
+msgid "Let's code!"
+msgstr ""
+
+#. rabbit.js:57
+msgid "No bugs today!"
+msgstr ""
+
+#. rabbit.js:58
+msgid "Lots of work?"
+msgstr ""
+
+#. rabbit.js:58
+msgid "I'll read with you!"
+msgstr ""
+
+#. rabbit.js:59
+msgid "What an artist!"
+msgstr ""
+
+#. rabbit.js:59
+msgid "Draw me!"
+msgstr ""
+
+#. rabbit.js:60
+msgid "Bring popcorn!"
+msgstr ""
+
+#. rabbit.js:61
+msgid "Music!"
+msgstr ""
+
+#. rabbit.js:62
+msgid "I want to play too!"
+msgstr ""
+
+#. rabbit.js:87
+msgid "Super Yubi!"
+msgstr ""
+
+#. rabbit.js:88
+msgid "Super Yubi 2!"
+msgstr ""
+
+#. rabbit.js:89
+msgid "Super Yubi 3!"
+msgstr ""
+
+#. rabbit.js:90
+msgid "Goddess Yubi!"
+msgstr ""
+
+#. rabbit.js:91
+msgid "Blue Yubi!"
+msgstr ""
+
+#. rabbit.js:92
+msgid "Instinct awakening..."
+msgstr ""
+
+#. rabbit.js:93
+msgid "Supreme Instinct!"
+msgstr ""
+
+#. rabbit.js:95
+msgid "Hi! I'm Yubi!"
+msgstr ""
+
+#. rabbit.js:99
+msgid "Carrot blast!"
+msgstr ""
+
+#. rabbit.js:100 rabbit.js:1929 scenes.js:322 scenes.js:417
+msgid "Hehe!"
+msgstr ""
+
+#. rabbit.js:100
+msgid "More pets!"
+msgstr ""
+
+#. rabbit.js:100 scenes.js:322
+msgid "I like you!"
+msgstr ""
+
+#. rabbit.js:100 rabbit.js:121
+msgid "Boing!"
+msgstr ""
+
+#. rabbit.js:102
+msgid "Got any carrots?"
+msgstr ""
+
+#. rabbit.js:103
+msgid "Let's get things done!"
+msgstr ""
+
+#. rabbit.js:104
+msgid "Drink some water!"
+msgstr ""
+
+#. rabbit.js:105
+msgid "What a cute window!"
+msgstr ""
+
+#. rabbit.js:106
+msgid "Time for a break?"
+msgstr ""
+
+#. rabbit.js:107
+msgid "Kaji is so cute..."
+msgstr ""
+
+#. rabbit.js:115
+msgid "Hermit Mode!"
+msgstr ""
+
+#. rabbit.js:115
+msgid "Fox Cloak!"
+msgstr ""
+
+#. rabbit.js:115
+msgid "Golden Fox!"
+msgstr ""
+
+#. rabbit.js:115
+msgid "Six Orbs Mode!"
+msgstr ""
+
+#. rabbit.js:116
+msgid "And I'm Kaji!"
+msgstr ""
+
+#. rabbit.js:120
+msgid "Spiral Orb!"
+msgstr ""
+
+#. rabbit.js:121
+msgid "Heh heh!"
+msgstr ""
+
+#. rabbit.js:121
+msgid "I'm a ninja!"
+msgstr ""
+
+#. rabbit.js:121 rabbit.js:2389
+msgid "Again!"
+msgstr ""
+
+#. rabbit.js:123
+msgid "Time to train!"
+msgstr ""
+
+#. rabbit.js:124
+msgid "I never give up!"
+msgstr ""
+
+#. rabbit.js:125
+msgid "Where's Yubi?"
+msgstr ""
+
+#. rabbit.js:126
+msgid "I'm so hungry!"
+msgstr ""
+
+#. rabbit.js:127
+msgid "Silent like a ninja..."
+msgstr ""
+
+#. rabbit.js:219
+msgid "Hello!"
+msgstr ""
+
+#. rabbit.js:219
+msgid "Hi!"
+msgstr ""
+
+#. rabbit.js:219
+msgid "Are you there?"
+msgstr ""
+
+#. rabbit.js:219
+msgid "How are you?"
+msgstr ""
+
+#. rabbit.js:236
+msgid "Beep beep boop..."
+msgstr ""
+
+#. rabbit.js:236
+msgid "Just one more line!"
+msgstr ""
+
+#. rabbit.js:236
+msgid "Compiling..."
+msgstr ""
+
+#. rabbit.js:269
+msgid "A carrot!"
+msgstr ""
+
+#. rabbit.js:277 scenes.js:313
+msgid "Smells so good!"
+msgstr ""
+
+#. rabbit.js:277
+msgid "For me?"
+msgstr ""
+
+#. rabbit.js:285 rabbit.js:1929
+msgid "Almost!"
+msgstr ""
+
+#. rabbit.js:285
+msgid "Hmm..."
+msgstr ""
+
+#. rabbit.js:285
+msgid "I need more practice!"
+msgstr ""
+
+#. rabbit.js:296
+msgid "Hah!"
+msgstr ""
+
+#. rabbit.js:296
+msgid "One, two!"
+msgstr ""
+
+#. rabbit.js:521
+msgid "Energy!"
+msgstr ""
+
+#. rabbit.js:817
+#, javascript-format
+msgid "Ooh, %s!"
+msgstr ""
+
+#. rabbit.js:883
+msgid "Fight sounds on!"
+msgstr ""
+
+#. rabbit.js:883
+msgid "Shhh... silent fights."
+msgstr ""
+
+#. rabbit.js:924
+msgid "Can't do that here!"
+msgstr ""
+
+#. rabbit.js:932
+msgid "What command is that?"
+msgstr ""
+
+#. rabbit.js:933
+msgid "Ouch! An error..."
+msgstr ""
+
+#. rabbit.js:933
+msgid "Try again!"
+msgstr ""
+
+#. rabbit.js:933
+#, javascript-format
+msgid "Error %s... you got this!"
+msgstr ""
+
+#. rabbit.js:937
+#, javascript-format
+msgid "Done! (%s)"
+msgstr ""
+
+#. rabbit.js:941
+msgid "Pushed!"
+msgstr ""
+
+#. rabbit.js:941
+msgid "Nice commit!"
+msgstr ""
+
+#. rabbit.js:956
+msgid "Only while flying!"
+msgstr ""
+
+#. rabbit.js:1041
+msgid "I'm already maxed out!"
+msgstr ""
+
+#. rabbit.js:1058
+msgid "No energy... carrot?"
+msgstr ""
+
+#. rabbit.js:1058
+msgid "I need a rest!"
+msgstr ""
+
+#. rabbit.js:1150
+msgid "Running out of energy..."
+msgstr ""
+
+#. rabbit.js:1174
+msgid "Out of energy..."
+msgstr ""
+
+#. rabbit.js:1523
+msgid "Clone!"
+msgstr ""
+
+#. rabbit.js:1553
+msgid "That's Kaji's thing!"
+msgstr ""
+
+#. rabbit.js:1557
+msgid "No energy..."
+msgstr ""
+
+#. rabbit.js:2191
+#, javascript-format
+msgid "Battery: %d%%!"
+msgstr ""
+
+#. rabbit.js:2261
+msgid "I'll get you!"
+msgstr ""
+
+#. rabbit.js:2261
+msgid "Wait for me!"
+msgstr ""
+
+#. rabbit.js:2389
+msgid "I'm so dizzy..."
+msgstr ""
+
+#. rabbit.js:2389
+msgid "Whoa whoa whoa..."
+msgstr ""
+
+#. rabbit.js:2481
+msgid "Heeey!"
+msgstr ""
+
+#. rabbit.js:2687
+msgid "Yum!"
+msgstr ""
+
+#. rabbit.js:2719
+msgid "Good to see you!"
+msgstr ""
+
+#. scenes.js:95
+msgid "It'll be okay!"
+msgstr ""
+
+#. scenes.js:102
+msgid "Just a sec!"
+msgstr ""
+
+#. scenes.js:107
+#, javascript-format
+msgid "Not without %s!"
+msgstr ""
+
+#. scenes.js:272
+msgid "Mwah!"
+msgstr ""
+
+#. scenes.js:307
+msgid "For you!"
+msgstr ""
+
+#. scenes.js:317
+msgid "Hey, beautiful!"
+msgstr ""
+
+#. scenes.js:317
+msgid "I missed you!"
+msgstr ""
+
+#. scenes.js:317
+msgid "Yubi..."
+msgstr ""
+
+#. scenes.js:322
+msgid "My ninja!"
+msgstr ""
+
+#. scenes.js:350
+msgid "I brought you a carrot!"
+msgstr ""
+
+#. scenes.js:353
+msgid "So sweet!"
+msgstr ""
+
+#. scenes.js:361
+msgid "I'm so sleepy..."
+msgstr ""
+
+#. scenes.js:403
+msgid "Catch me!"
+msgstr ""
+
+#. scenes.js:430
+msgid "Got you!"
+msgstr ""
+
+#. metadata.json->name
+msgid "Yubi & Kaji"
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"Two pixel-art rabbits that live on your desktop: they hop onto your windows, "
+"react to what you do, power up, fly, fall in love and have anime fights"
+msgstr ""
+
+#. settings-schema.json->rabbits->title
+msgid "Rabbits"
+msgstr ""
+
+#. settings-schema.json->play->title
+msgid "Play"
+msgstr ""
+
+#. settings-schema.json->terminal->title
+msgid "Terminal"
+msgstr ""
+
+#. settings-schema.json->who->title
+msgid "Who lives on your desktop"
+msgstr ""
+
+#. settings-schema.json->sounds->title
+msgid "Sounds"
+msgstr ""
+
+#. settings-schema.json->keyboard->title
+msgid "Keyboard"
+msgstr ""
+
+#. settings-schema.json->together->title
+msgid "Ask them to do something together"
+msgstr ""
+
+#. settings-schema.json->powers->title
+#. settings-schema.json->power-sound->description
+msgid "Transformations"
+msgstr ""
+
+#. settings-schema.json->commands->title
+msgid "Commands for the terminal (optional)"
+msgstr ""
+
+#. settings-schema.json->yubi->description
+msgid "Yubi"
+msgstr ""
+
+#. settings-schema.json->kaji->description
+msgid "Kaji"
+msgstr ""
+
+#. settings-schema.json->size->description
+msgid "Size"
+msgstr ""
+
+#. settings-schema.json->size->options
+msgid "Small"
+msgstr ""
+
+#. settings-schema.json->size->options
+msgid "Normal"
+msgstr ""
+
+#. settings-schema.json->size->options
+msgid "Large"
+msgstr ""
+
+#. settings-schema.json->size->options
+msgid "Huge"
+msgstr ""
+
+#. settings-schema.json->size->tooltip
+msgid "They only grow as much as a fight still fits on your screen"
+msgstr ""
+
+#. settings-schema.json->power-sound->tooltip
+msgid ""
+"When you ask for one, open a terminal, plug in the charger or make a commit"
+msgstr ""
+
+#. settings-schema.json->fight-sound->description
+msgid "Fights that you ask for"
+msgstr ""
+
+#. settings-schema.json->fight-sound->tooltip
+msgid "The fights that they start by themselves are always silent"
+msgstr ""
+
+#. settings-schema.json->hotkey->description
+msgid "Hide both, or call them back"
+msgstr ""
+
+#. settings-schema.json->ask-fight->description
+msgid "Fight!"
+msgstr ""
+
+#. settings-schema.json->ask-kiss->description
+msgid "Kiss"
+msgstr ""
+
+#. settings-schema.json->ask-hug->description
+msgid "Hug"
+msgstr ""
+
+#. settings-schema.json->ask-carrot->description
+msgid "Share a carrot"
+msgstr ""
+
+#. settings-schema.json->ask-dance->description
+msgid "Dance"
+msgstr ""
+
+#. settings-schema.json->ask-tag->description
+msgid "Play tag"
+msgstr ""
+
+#. settings-schema.json->ask-nap->description
+msgid "Take a nap"
+msgstr ""
+
+#. settings-schema.json->yubi-power->description
+msgid "Yubi, power up!"
+msgstr ""
+
+#. settings-schema.json->kaji-power->description
+msgid "Kaji, power up!"
+msgstr ""
+
+#. settings-schema.json->terminal-about->description
+msgid ""
+"With one more line in your ~/.bashrc, the rabbits react when a command "
+"fails, takes long or makes a commit, and you can talk to them: try 'yubi "
+"help'. Only the exit code, the duration and the kind of command are sent to "
+"them, never its text. The button copies that line; paste it at the end of "
+"the file and open a new terminal."
+msgstr ""
+
+#. settings-schema.json->terminal-copy->description
+msgid "Copy the line"
+msgstr ""
