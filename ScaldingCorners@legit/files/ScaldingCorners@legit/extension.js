@@ -81,6 +81,18 @@ function getApproachSpeed() {
     return (dist / dt) * 25.0;
 }
 
+function isCornerEnabled(prefix) {
+    let idx = prefix === "tl" ? 0 : prefix === "tr" ? 1 : prefix === "bl" ? 2 : 3;
+    try {
+        let layout = global.settings.get_strv("hotcorner-layout");
+        if (layout && layout.length > idx) {
+            let parts = layout[idx].split(":");
+            return parts.length >= 2 && parts[1] === "true";
+        }
+    } catch (e) {}
+    return true;
+}
+
 function getCornerCoords(x, y) {
     let w = global.screen_width;
     let h = global.screen_height;
@@ -92,6 +104,7 @@ function getCornerCoords(x, y) {
     if (!((nearLeft || nearRight) && (nearTop || nearBottom))) return null;
 
     let prefix = (nearTop ? "t" : "b") + (nearLeft ? "l" : "r");
+    if (!isCornerEnabled(prefix)) return null;
     return {
         prefix: prefix,
         cx: nearLeft ? 0 : w,
