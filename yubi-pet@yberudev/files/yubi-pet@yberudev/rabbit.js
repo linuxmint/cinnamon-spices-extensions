@@ -61,6 +61,7 @@ const APPS = [
     [/spotify|rhythmbox|music|lollypop/i, [_('Music!')]],
     [/steam|lutris|heroic|game/i, [_('I want to play too!')]],
     [/calc/i, ['1 + 1 = 2!']],
+    [/xlet-settings/i, [_('What are we changing?'), _('Take your pick!')]], // not "Ooh, Xlet-settings.py!"
 ];
 const drain = f => 0.5 + 0.22 * f; // energy per second at level f (1: ~2 min, 7: ~45 s)
 const POWER_COST = n => 4 + 2 * n; // energy to transform into level n

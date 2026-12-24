@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: yubi-pet@yberudev 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
 "extensions/issues\n"
-"POT-Creation-Date: 2026-12-24 12:17+0000\n"
+"POT-Creation-Date: 2026-12-24 20:50+0000\n"
 "PO-Revision-Date: 2026-12-24 12:00+0000\n"
 "Last-Translator: yberudev\n"
 "Language-Team: \n"
@@ -78,7 +78,7 @@ msgstr "BUUM!"
 msgid "KABOOM!"
 msgstr "KABUM!"
 
-#. fight.js:744 rabbit.js:1523
+#. fight.js:744 rabbit.js:1524
 msgid "Ninja Clones!"
 msgstr "Clones Ninja!"
 
@@ -110,7 +110,7 @@ msgstr "Volta aqui!"
 msgid "Missed!"
 msgstr "Falhaste!"
 
-#. fight.js:979 rabbit.js:1929
+#. fight.js:979 rabbit.js:1930
 msgid "Too slow!"
 msgstr "Muito lento!"
 
@@ -146,7 +146,7 @@ msgstr "Chuva de cenouras!"
 msgid "Shuriken rain!"
 msgstr "Chuva de shurikens!"
 
-#. fight.js:1152 rabbit.js:959 rabbit.js:1045
+#. fight.js:1152 rabbit.js:960 rabbit.js:1046
 msgid "Phew..."
 msgstr "Ufa..."
 
@@ -259,315 +259,323 @@ msgstr "Música!"
 msgid "I want to play too!"
 msgstr "Também quero jogar!"
 
-#. rabbit.js:87
+#. rabbit.js:64
+msgid "What are we changing?"
+msgstr "Vais mudar o quê?"
+
+#. rabbit.js:64
+msgid "Take your pick!"
+msgstr "Escolhe à vontade!"
+
+#. rabbit.js:88
 msgid "Super Yubi!"
 msgstr "Super Yubi!"
 
-#. rabbit.js:88
+#. rabbit.js:89
 msgid "Super Yubi 2!"
 msgstr "Super Yubi 2!"
 
-#. rabbit.js:89
+#. rabbit.js:90
 msgid "Super Yubi 3!"
 msgstr "Super Yubi 3!"
 
-#. rabbit.js:90
+#. rabbit.js:91
 msgid "Goddess Yubi!"
 msgstr "Yubi Deusa!"
 
-#. rabbit.js:91
+#. rabbit.js:92
 msgid "Blue Yubi!"
 msgstr "Yubi Azul!"
 
-#. rabbit.js:92
+#. rabbit.js:93
 msgid "Instinct awakening..."
 msgstr "Instinto a despertar..."
 
-#. rabbit.js:93
+#. rabbit.js:94
 msgid "Supreme Instinct!"
 msgstr "Instinto Supremo!"
 
-#. rabbit.js:95
+#. rabbit.js:96
 msgid "Hi! I'm Yubi!"
 msgstr "Olá! Sou a Yubi!"
 
-#. rabbit.js:99
+#. rabbit.js:100
 msgid "Carrot blast!"
 msgstr "Cenourada!"
 
-#. rabbit.js:100 rabbit.js:1929 scenes.js:322 scenes.js:417
+#. rabbit.js:101 rabbit.js:1930 scenes.js:322 scenes.js:417
 msgid "Hehe!"
 msgstr "Hihi!"
 
-#. rabbit.js:100
+#. rabbit.js:101
 msgid "More pets!"
 msgstr "Mais festas!"
 
-#. rabbit.js:100 scenes.js:322
+#. rabbit.js:101 scenes.js:322
 msgid "I like you!"
 msgstr "Gosto de ti!"
 
-#. rabbit.js:100 rabbit.js:121
+#. rabbit.js:101 rabbit.js:122
 msgid "Boing!"
 msgstr "Boing!"
 
-#. rabbit.js:102
+#. rabbit.js:103
 msgid "Got any carrots?"
 msgstr "Tens cenouras?"
 
-#. rabbit.js:103
+#. rabbit.js:104
 msgid "Let's get things done!"
 msgstr "Hoje rende!"
 
-#. rabbit.js:104
+#. rabbit.js:105
 msgid "Drink some water!"
 msgstr "Bebe água!"
 
-#. rabbit.js:105
+#. rabbit.js:106
 msgid "What a cute window!"
 msgstr "Que janela gira!"
 
-#. rabbit.js:106
+#. rabbit.js:107
 msgid "Time for a break?"
 msgstr "Uma pausa?"
 
-#. rabbit.js:107
+#. rabbit.js:108
 msgid "Kaji is so cute..."
 msgstr "O Kaji é fofo..."
 
-#. rabbit.js:115
+#. rabbit.js:116
 msgid "Hermit Mode!"
 msgstr "Modo Eremita!"
 
-#. rabbit.js:115
+#. rabbit.js:116
 msgid "Fox Cloak!"
 msgstr "Manto da Raposa!"
 
-#. rabbit.js:115
+#. rabbit.js:116
 msgid "Golden Fox!"
 msgstr "Raposa Dourada!"
 
-#. rabbit.js:115
+#. rabbit.js:116
 msgid "Six Orbs Mode!"
 msgstr "Modo Seis Esferas!"
 
-#. rabbit.js:116
+#. rabbit.js:117
 msgid "And I'm Kaji!"
 msgstr "E eu sou o Kaji!"
 
-#. rabbit.js:120
+#. rabbit.js:121
 msgid "Spiral Orb!"
 msgstr "Esfera Espiral!"
 
-#. rabbit.js:121
+#. rabbit.js:122
 msgid "Heh heh!"
 msgstr "Eh eh!"
 
-#. rabbit.js:121
+#. rabbit.js:122
 msgid "I'm a ninja!"
 msgstr "Sou um ninja!"
 
-#. rabbit.js:121 rabbit.js:2389
+#. rabbit.js:122 rabbit.js:2390
 msgid "Again!"
 msgstr "Outra vez!"
 
-#. rabbit.js:123
+#. rabbit.js:124
 msgid "Time to train!"
 msgstr "Vou treinar!"
 
-#. rabbit.js:124
+#. rabbit.js:125
 msgid "I never give up!"
 msgstr "Nunca desisto!"
 
-#. rabbit.js:125
+#. rabbit.js:126
 msgid "Where's Yubi?"
 msgstr "Onde está a Yubi?"
 
-#. rabbit.js:126
+#. rabbit.js:127
 msgid "I'm so hungry!"
 msgstr "Que fome!"
 
-#. rabbit.js:127
+#. rabbit.js:128
 msgid "Silent like a ninja..."
 msgstr "Silêncio de ninja..."
 
-#. rabbit.js:219
+#. rabbit.js:220
 msgid "Hello!"
 msgstr "Olá!"
 
-#. rabbit.js:219
+#. rabbit.js:220
 msgid "Hi!"
 msgstr "Oi!"
 
-#. rabbit.js:219
+#. rabbit.js:220
 msgid "Are you there?"
 msgstr "Estás aí?"
 
-#. rabbit.js:219
+#. rabbit.js:220
 msgid "How are you?"
 msgstr "Tudo bem?"
 
-#. rabbit.js:236
+#. rabbit.js:237
 msgid "Beep beep boop..."
 msgstr "Bip bip bop..."
 
-#. rabbit.js:236
+#. rabbit.js:237
 msgid "Just one more line!"
 msgstr "Só mais uma linha!"
 
-#. rabbit.js:236
+#. rabbit.js:237
 msgid "Compiling..."
 msgstr "A compilar..."
 
-#. rabbit.js:269
+#. rabbit.js:270
 msgid "A carrot!"
 msgstr "Uma cenoura!"
 
-#. rabbit.js:277 scenes.js:313
+#. rabbit.js:278 scenes.js:313
 msgid "Smells so good!"
 msgstr "Que cheirosa!"
 
-#. rabbit.js:277
+#. rabbit.js:278
 msgid "For me?"
 msgstr "Para mim?"
 
-#. rabbit.js:285 rabbit.js:1929
+#. rabbit.js:286 rabbit.js:1930
 msgid "Almost!"
 msgstr "Quase!"
 
-#. rabbit.js:285
+#. rabbit.js:286
 msgid "Hmm..."
 msgstr "Hum..."
 
-#. rabbit.js:285
+#. rabbit.js:286
 msgid "I need more practice!"
 msgstr "Falta treino!"
 
-#. rabbit.js:296
+#. rabbit.js:297
 msgid "Hah!"
 msgstr "Hah!"
 
-#. rabbit.js:296
+#. rabbit.js:297
 msgid "One, two!"
 msgstr "Um, dois!"
 
-#. rabbit.js:521
+#. rabbit.js:522
 msgid "Energy!"
 msgstr "Energia!"
 
-#. rabbit.js:817
+#. rabbit.js:818
 #, javascript-format
 msgid "Ooh, %s!"
 msgstr "Olha: %s!"
 
-#. rabbit.js:883
+#. rabbit.js:884
 msgid "Fight sounds on!"
 msgstr "Lutas com som!"
 
-#. rabbit.js:883
+#. rabbit.js:884
 msgid "Shhh... silent fights."
 msgstr "Shhh... lutas sem som."
 
-#. rabbit.js:924
+#. rabbit.js:925
 msgid "Can't do that here!"
 msgstr "Aqui não dá!"
 
-#. rabbit.js:932
+#. rabbit.js:933
 msgid "What command is that?"
 msgstr "Que comando é esse?"
 
-#. rabbit.js:933
+#. rabbit.js:934
 msgid "Ouch! An error..."
 msgstr "Ui! Deu erro..."
 
-#. rabbit.js:933
+#. rabbit.js:934
 msgid "Try again!"
 msgstr "Tenta outra vez!"
 
-#. rabbit.js:933
+#. rabbit.js:934
 #, javascript-format
 msgid "Error %s... you got this!"
 msgstr "Erro %s... força!"
 
-#. rabbit.js:937
+#. rabbit.js:938
 #, javascript-format
 msgid "Done! (%s)"
 msgstr "Terminou! (%s)"
 
-#. rabbit.js:941
+#. rabbit.js:942
 msgid "Pushed!"
 msgstr "Enviado!"
 
-#. rabbit.js:941
+#. rabbit.js:942
 msgid "Nice commit!"
 msgstr "Bom commit!"
 
-#. rabbit.js:956
+#. rabbit.js:957
 msgid "Only while flying!"
 msgstr "Só a voar!"
 
-#. rabbit.js:1041
+#. rabbit.js:1042
 msgid "I'm already maxed out!"
 msgstr "Já estou no máximo!"
 
-#. rabbit.js:1058
+#. rabbit.js:1059
 msgid "No energy... carrot?"
 msgstr "Sem energia... cenoura?"
 
-#. rabbit.js:1058
+#. rabbit.js:1059
 msgid "I need a rest!"
 msgstr "Preciso de descansar!"
 
-#. rabbit.js:1150
+#. rabbit.js:1151
 msgid "Running out of energy..."
 msgstr "Estou a ficar sem energia..."
 
-#. rabbit.js:1174
+#. rabbit.js:1175
 msgid "Out of energy..."
 msgstr "Fiquei sem energia..."
 
-#. rabbit.js:1523
+#. rabbit.js:1524
 msgid "Clone!"
 msgstr "Clone!"
 
-#. rabbit.js:1553
+#. rabbit.js:1554
 msgid "That's Kaji's thing!"
 msgstr "Isso é com o Kaji!"
 
-#. rabbit.js:1557
+#. rabbit.js:1558
 msgid "No energy..."
 msgstr "Sem energia..."
 
-#. rabbit.js:2191
+#. rabbit.js:2192
 #, javascript-format
 msgid "Battery: %d%%!"
 msgstr "Bateria: %d%%!"
 
-#. rabbit.js:2261
+#. rabbit.js:2262
 msgid "I'll get you!"
 msgstr "Apanho-te!"
 
-#. rabbit.js:2261
+#. rabbit.js:2262
 msgid "Wait for me!"
 msgstr "Espera por mim!"
 
-#. rabbit.js:2389
+#. rabbit.js:2390
 msgid "I'm so dizzy..."
 msgstr "Que tontura..."
 
-#. rabbit.js:2389
+#. rabbit.js:2390
 msgid "Whoa whoa whoa..."
 msgstr "Ui ui ui..."
 
-#. rabbit.js:2481
+#. rabbit.js:2482
 msgid "Heeey!"
 msgstr "Eiii!"
 
-#. rabbit.js:2687
+#. rabbit.js:2688
 msgid "Yum!"
 msgstr "Nham!"
 
-#. rabbit.js:2719
+#. rabbit.js:2720
 msgid "Good to see you!"
 msgstr "Bom ver-te!"
 
