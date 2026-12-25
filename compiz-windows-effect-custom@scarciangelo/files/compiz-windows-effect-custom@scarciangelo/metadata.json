@@ -1,0 +1,19 @@
+{
+    "description": "Compiz wobbly windows effect thanks to compiz plugin engine",
+    "name": "Compiz windows effect by Scarci Angelo",
+    "cinnamon-version": [
+        "5.2",
+        "5.4",
+        "5.6",
+        "5.8",
+        "6.0",
+        "6.2",
+        "6.4",
+        "6.6",
+        "6.8"
+    ],
+    "url": "https://github.com/linuxmint/cinnamon-spices-extensions",
+    "uuid": "compiz-windows-effect-custom@scarciangelo",
+    "version": 3,
+    "author": "hermes83"
+}
