@@ -58,6 +58,7 @@ var OverviewWorkspaceBar = class OverviewWorkspaceBar {
         }
 
         this._buildAndShowBar();
+        this._enableOverviewWindowDragging();
     }
 
     _onOverviewShown() {
@@ -91,6 +92,7 @@ var OverviewWorkspaceBar = class OverviewWorkspaceBar {
         }
 
         this._buildAndShowBar();
+        this._enableOverviewWindowDragging();
     }
 
     _clearDropHighlight() {

@@ -257,6 +257,7 @@ var TwoStageGestureManager = class TwoStageGestureManager {
     _createOverviewToExpoAction(definition) {
         const self = this;
         let swipe = null;
+        let nonAnimatedFallback = false;
 
         return {
             definition: definition,
@@ -264,10 +265,19 @@ var TwoStageGestureManager = class TwoStageGestureManager {
             begin(_direction, percentage, time) {
                 self._activeTransitionDef = definition;
                 self._clearPendingShow();
+                nonAnimatedFallback = false;
+
+                if (!Main.animations_enabled) {
+                    nonAnimatedFallback = true;
+                    swipe = null;
+                    return;
+                }
+
                 self._closeOverviewImmediately();
 
                 if (!Main.expo || !Main.expo.gestureBegin()) {
                     swipe = null;
+                    self._showOverviewAlreadySpread();
                     return;
                 }
 
@@ -287,6 +297,14 @@ var TwoStageGestureManager = class TwoStageGestureManager {
             },
             end(_direction, percentage, time) {
                 self._activeTransitionDef = null;
+                if (nonAnimatedFallback) {
+                    nonAnimatedFallback = false;
+                    if (percentage >= VIEW_SWIPE_PERCENT * 0.5 && Main.overview && Main.expo) {
+                        self.transitionView(Main.overview, Main.expo);
+                    }
+                    return;
+                }
+
                 if (!swipe || !Main.expo) {
                     return;
                 }
@@ -303,6 +321,7 @@ var TwoStageGestureManager = class TwoStageGestureManager {
             },
             cancel() {
                 self._activeTransitionDef = null;
+                nonAnimatedFallback = false;
                 if (!swipe || !Main.expo) {
                     return;
                 }
@@ -322,6 +341,7 @@ var TwoStageGestureManager = class TwoStageGestureManager {
     _createExpoToOverviewAction(definition) {
         const self = this;
         let swipe = null;
+        let nonAnimatedFallback = false;
 
         return {
             definition: definition,
@@ -329,6 +349,13 @@ var TwoStageGestureManager = class TwoStageGestureManager {
             begin(_direction, percentage, time) {
                 self._activeTransitionDef = definition;
                 self._clearPendingShow();
+                nonAnimatedFallback = false;
+
+                if (!Main.animations_enabled) {
+                    nonAnimatedFallback = true;
+                    swipe = null;
+                    return;
+                }
 
                 if (!Main.expo || !Main.expo.gestureBegin()) {
                     swipe = null;
@@ -348,6 +375,14 @@ var TwoStageGestureManager = class TwoStageGestureManager {
             },
             end(_direction, percentage, time) {
                 self._activeTransitionDef = null;
+                if (nonAnimatedFallback) {
+                    nonAnimatedFallback = false;
+                    if (percentage >= VIEW_SWIPE_PERCENT * 0.5 && Main.expo && Main.overview) {
+                        self.transitionView(Main.expo, Main.overview);
+                    }
+                    return;
+                }
+
                 if (!swipe || !Main.expo) {
                     return;
                 }
@@ -364,6 +399,7 @@ var TwoStageGestureManager = class TwoStageGestureManager {
             },
             cancel() {
                 self._activeTransitionDef = null;
+                nonAnimatedFallback = false;
                 if (!swipe || !Main.expo) {
                     return;
                 }
@@ -371,7 +407,11 @@ var TwoStageGestureManager = class TwoStageGestureManager {
                 const [target, duration] = swipe.cancel();
                 swipe = null;
 
-                Main.expo.gestureEnd(target >= 0.5 ? 1 : 0, Math.max(duration, MIN_SETTLE_MS));
+                const finalTarget = target >= 0.5 ? 1 : 0;
+                if (finalTarget === 0) {
+                    self._scheduleOverviewAfterExpoHidden();
+                }
+                Main.expo.gestureEnd(finalTarget, Math.max(duration, MIN_SETTLE_MS));
             }
         };
     }

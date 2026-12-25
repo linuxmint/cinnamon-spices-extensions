@@ -145,6 +145,9 @@ def main():
     if not args.super_scroll and not args.super_double_tap:
         return 0
 
+    if os.environ.get("XDG_SESSION_TYPE") == "wayland" or os.environ.get("WAYLAND_DISPLAY"):
+        return 0
+
     try:
         x11 = ctypes.CDLL("libX11.so.6")
     except OSError:

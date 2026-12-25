@@ -1,3 +1,4 @@
+const Cinnamon = imports.gi.Cinnamon;
 const Gio = imports.gi.Gio;
 const Settings = imports.ui.settings;
 
@@ -251,15 +252,69 @@ var SettingsManager = class SettingsManager {
         return false;
     }
 
+    _collectWindowIdentifiers(metaWindow) {
+        const ids = new Set();
+        const addCandidate = (rawValue) => {
+            if (!rawValue) {
+                return;
+            }
+            let val = String(rawValue).trim().toLowerCase();
+            if (!val) {
+                return;
+            }
+            ids.add(val);
+            if (val.endsWith('.desktop')) {
+                val = val.slice(0, -8);
+                if (val) {
+                    ids.add(val);
+                }
+            }
+            if (val.includes('.')) {
+                const tail = val.split('.').pop();
+                if (tail) {
+                    ids.add(tail);
+                }
+            }
+        };
+
+        try {
+            addCandidate(metaWindow.get_wm_class());
+        } catch (e) {}
+
+        try {
+            addCandidate(metaWindow.get_wm_class_instance());
+        } catch (e) {}
+
+        try {
+            if (typeof metaWindow.get_gtk_application_id === 'function') {
+                addCandidate(metaWindow.get_gtk_application_id());
+            }
+        } catch (e) {}
+
+        try {
+            if (typeof metaWindow.get_sandboxed_app_id === 'function') {
+                addCandidate(metaWindow.get_sandboxed_app_id());
+            }
+        } catch (e) {}
+
+        try {
+            const tracker = Cinnamon.WindowTracker.get_default();
+            const app = tracker ? tracker.get_window_app(metaWindow) : null;
+            if (app && typeof app.get_id === 'function') {
+                addCandidate(app.get_id());
+            }
+        } catch (e) {}
+
+        return ids;
+    }
+
     isBlacklisted(metaWindow) {
         if (!metaWindow || !Array.isArray(this.appBlacklist) || this.appBlacklist.length === 0) {
             return false;
         }
 
-        const wmClass = (metaWindow.get_wm_class() || '').trim().toLowerCase();
-        const wmClassInstance = (metaWindow.get_wm_class_instance() || '').trim().toLowerCase();
-
-        if (!wmClass && !wmClassInstance) {
+        const windowIds = this._collectWindowIdentifiers(metaWindow);
+        if (windowIds.size === 0) {
             return false;
         }
 
@@ -269,12 +324,16 @@ var SettingsManager = class SettingsManager {
                 continue;
             }
 
-            const target = String(item.wmClass || '').trim().toLowerCase();
+            let target = String(item.wmClass || '').trim().toLowerCase();
             if (!target) {
                 continue;
             }
 
-            if (wmClass === target || wmClassInstance === target) {
+            if (target.endsWith('.desktop')) {
+                target = target.slice(0, -8);
+            }
+
+            if (target && windowIds.has(target)) {
                 return true;
             }
         }

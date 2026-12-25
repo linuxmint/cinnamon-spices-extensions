@@ -131,6 +131,12 @@ var WindowTracker = class WindowTracker {
         entry.signals.push(metaWindow.connect('notify::maximized-horizontally', onStateChanged));
         entry.signals.push(metaWindow.connect('notify::maximized-vertically', onStateChanged));
         entry.signals.push(metaWindow.connect('notify::fullscreen', onStateChanged));
+        entry.signals.push(metaWindow.connect('shown', onStateChanged));
+        entry.signals.push(metaWindow.connect('notify::wm-class', () => {
+            if (!entry.dedicatedWorkspace && this._isWindowInTargetState(metaWindow)) {
+                this._scheduleEvaluation(metaWindow, STATE_CHANGE_DEBOUNCE_MS);
+            }
+        }));
         entry.signals.push(metaWindow.connect('workspace-changed', () => {
             this._onWindowWorkspaceChanged(metaWindow);
         }));

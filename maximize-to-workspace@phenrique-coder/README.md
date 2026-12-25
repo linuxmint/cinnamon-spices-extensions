@@ -36,7 +36,7 @@ A **Cinnamon / Muffin** extension (`maximize-to-workspace@phenrique-coder`) insp
 
 ## Compatibility
 
-- Linux Mint / Cinnamon **5.4 – 6.8**
+- Linux Mint / Cinnamon **5.4 – 6.8** (**X11** and **Wayland** sessions)
 
 ## Supported Languages
 
@@ -62,11 +62,11 @@ To uninstall:
 
 - **Live logs:** `tail -f ~/.xsession-errors` or `journalctl -f /usr/bin/cinnamon`
 - **Looking Glass:** `Alt+F2` → `lg` → **Log** tab
-- **Reload extension (changes in `extension.js` or `settings-schema.json`):**
+- **Reload extension (works on both Wayland and X11, including `lib/*.js` on Cinnamon 6.x):**
   ```bash
   dbus-send --session --dest=org.Cinnamon --type=method_call /org/Cinnamon org.Cinnamon.ReloadXlet string:'maximize-to-workspace@phenrique-coder' string:'EXTENSION'
   ```
-- **Reload after changes in `lib/*.js`:** Press `Alt+F2` → `r` → `Enter` to restart the Cinnamon shell.
+- **Restart Cinnamon shell (X11 only, for older Cinnamon 5.x `lib/*.js` cache):** Press `Alt+F2` → `r` → `Enter`.
 - **Open settings window from terminal (for Python/GTK tracebacks):**
   ```bash
   python3 /usr/share/cinnamon/cinnamon-settings/xlet-settings.py extension maximize-to-workspace@phenrique-coder

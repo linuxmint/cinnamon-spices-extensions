@@ -1,11 +1,15 @@
 const Clutter = imports.gi.Clutter;
 const Gio = imports.gi.Gio;
+const GLib = imports.gi.GLib;
 const St = imports.gi.St;
 const Main = imports.ui.main;
 const Panel = imports.ui.panel;
 const PopupMenu = imports.ui.popupMenu;
 const Tooltips = imports.ui.tooltips;
 const Util = imports.misc.util;
+
+const PANEL_SCROLL_COOLDOWN_US = 120000;
+const PANEL_SMOOTH_SCROLL_THRESHOLD = 0.85;
 
 var PanelIndicatorManager = class PanelIndicatorManager {
     constructor(uuid, extensionPath, settingsManager, workspaceManager, gestureManager, translateFn) {
@@ -29,6 +33,8 @@ var PanelIndicatorManager = class PanelIndicatorManager {
 
         this._nWorkspacesChangedId = null;
         this._activeWorkspaceChangedId = null;
+        this._smoothScrollAccum = 0;
+        this._lastScrollSwitchUs = 0;
 
         this._connectWorkspaceSignals();
         this._rebuild();
@@ -294,10 +300,30 @@ var PanelIndicatorManager = class PanelIndicatorManager {
         let step = 0;
         if (dir === Clutter.ScrollDirection.UP || dir === Clutter.ScrollDirection.LEFT) {
             step = -1;
+            this._smoothScrollAccum = 0;
         } else if (dir === Clutter.ScrollDirection.DOWN || dir === Clutter.ScrollDirection.RIGHT) {
             step = 1;
+            this._smoothScrollAccum = 0;
+        } else if (dir === Clutter.ScrollDirection.SMOOTH) {
+            const [dx, dy] = event.get_scroll_delta();
+            const delta = Math.abs(dy) >= Math.abs(dx) ? dy : dx;
+            if (Math.abs(delta) < 0.001) {
+                return Clutter.EVENT_STOP;
+            }
+            this._smoothScrollAccum += delta;
+            if (Math.abs(this._smoothScrollAccum) >= PANEL_SMOOTH_SCROLL_THRESHOLD) {
+                step = this._smoothScrollAccum > 0 ? 1 : -1;
+                this._smoothScrollAccum = 0;
+            } else {
+                return Clutter.EVENT_STOP;
+            }
         } else {
             return Clutter.EVENT_PROPAGATE;
+        }
+
+        const nowUs = GLib.get_monotonic_time();
+        if (nowUs - this._lastScrollSwitchUs < PANEL_SCROLL_COOLDOWN_US) {
+            return Clutter.EVENT_STOP;
         }
 
         if (this._settingsManager && this._settingsManager.invertScrollDirection) {
@@ -317,6 +343,7 @@ var PanelIndicatorManager = class PanelIndicatorManager {
         if (next !== current) {
             const targetWs = wsManager.get_workspace_by_index(next);
             if (targetWs) {
+                this._lastScrollSwitchUs = nowUs;
                 targetWs.activate(global.get_current_time());
             }
         }

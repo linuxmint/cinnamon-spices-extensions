@@ -2,7 +2,29 @@ const Gettext = imports.gettext;
 const GLib = imports.gi.GLib;
 
 const UUID = 'maximize-to-workspace@phenrique-coder';
-const LocalLib = imports.ui.extensionSystem.extensions[UUID].lib;
+const ExtensionRootImporter = imports.ui.extensionSystem.extensions[UUID];
+if (ExtensionRootImporter && typeof ExtensionRootImporter.clearCache === 'function') {
+    try {
+        ExtensionRootImporter.clearCache('lib');
+    } catch (e) {}
+}
+const LocalLib = ExtensionRootImporter.lib;
+const LIB_MODULES = [
+    'settingsManager',
+    'workspaceManager',
+    'windowTracker',
+    'gestureManager',
+    'overviewWorkspaceBar',
+    'inputNavigationManager',
+    'panelIndicatorManager'
+];
+if (LocalLib && typeof LocalLib.clearCache === 'function') {
+    for (let i = 0; i < LIB_MODULES.length; i++) {
+        try {
+            LocalLib.clearCache(LIB_MODULES[i]);
+        } catch (e) {}
+    }
+}
 const { SettingsManager } = LocalLib.settingsManager;
 const { WorkspaceManager } = LocalLib.workspaceManager;
 const { WindowTracker } = LocalLib.windowTracker;
