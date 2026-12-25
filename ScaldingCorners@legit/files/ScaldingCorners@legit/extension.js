@@ -1,365 +1,691 @@
+/*
+ * ScaldingCorners@legit
+ * Velocity-gated Cinnamon hot corners with optional per-corner animations.
+ * Compatible with the HotCorner manager layouts used by Cinnamon 5.x-6.8.
+ */
+
+const Clutter = imports.gi.Clutter;
+const GLib = imports.gi.GLib;
+const St = imports.gi.St;
 const Main = imports.ui.main;
 const Settings = imports.ui.settings;
-const Clutter = imports.gi.Clutter;
-const St = imports.gi.St;
-const GLib = imports.gi.GLib;
 
 const UUID = "ScaldingCorners@legit";
+const CORNER_PREFIXES = ["tl", "tr", "bl", "br"];
+const MAX_SAMPLES = 8;
+const SAMPLE_INTERVAL_MS = 10;
 
 let settings = null;
-let trackerId = null;
-let stageSignalId = null;
-let rippleEnforcerId = null;
-let lastAnimTime = 0;
-let wasInCorner = false;
-
-let history = new Array();
-const MAX_SAMPLES = 6;
+let enabled = false;
+let pointerTimerId = 0;
+let managerRetryId = 0;
+let managerRetryCount = 0;
+let managerPatch = null;
+let patchedCorners = [];
+let pointerHistory = [];
 let activeActors = new Set();
+let pendingSources = new Set();
+let lastAnimationTime = { tl: 0, tr: 0, bl: 0, br: 0 };
 
-let config = {
-    minFlickSpeed: 120,
-    enableCustomAnim: true,
-    animStyle: "scalding-burst",
-    animColor: "rgb(255, 140, 20)",
-    animOpacity: 80,
-    animSize: 140,
-    animDuration: 450
-};
+function getSetting(key, fallback) {
+    if (!settings || !settings.isReady)
+        return fallback;
 
-const PREFIXES = new Array("tl", "tr", "bl", "br");
-PREFIXES.forEach(p => {
-    config[p + "_custom"] = false;
-    config[p + "_speed"] = 120;
-    config[p + "_anim_on"] = true;
-    config[p + "_style"] = "scalding-burst";
-    config[p + "_color"] = "rgb(255, 140, 20)";
-    config[p + "_opacity"] = 80;
-    config[p + "_size"] = 140;
-    config[p + "_duration"] = 450;
-});
+    try {
+        const value = settings.getValue(key);
+        return value === undefined || value === null ? fallback : value;
+    } catch (e) {
+        return fallback;
+    }
+}
+
+function numberSetting(key, fallback, minimum, maximum) {
+    const value = Number(getSetting(key, fallback));
+    if (!Number.isFinite(value))
+        return fallback;
+    return Math.max(minimum, Math.min(maximum, value));
+}
 
 function getCornerConfig(prefix) {
-    if (config[prefix + "_custom"]) {
-        return {
-            speed: config[prefix + "_speed"],
-            animOn: config[prefix + "_anim_on"],
-            style: config[prefix + "_style"],
-            color: config[prefix + "_color"],
-            opacity: config[prefix + "_opacity"],
-            size: config[prefix + "_size"],
-            duration: config[prefix + "_duration"]
-        };
-    }
+    const custom = !!getSetting(prefix + "-custom", false);
+    const speedKey = custom ? prefix + "-speed" : "min-flick-speed";
+    const animKey = custom ? prefix + "-anim-on" : "enable-custom-anim";
+    const styleKey = custom ? prefix + "-style" : "anim-style";
+    const colorKey = custom ? prefix + "-color" : "anim-color";
+    const opacityKey = custom ? prefix + "-opacity" : "anim-opacity";
+    const sizeKey = custom ? prefix + "-size" : "anim-size";
+    const durationKey = custom ? prefix + "-duration" : "anim-duration";
+
     return {
-        speed: config.minFlickSpeed,
-        animOn: config.enableCustomAnim,
-        style: config.animStyle,
-        color: config.animColor,
-        opacity: config.animOpacity,
-        size: config.animSize,
-        duration: config.animDuration
+        minSpeed: numberSetting(speedKey, 120, 10, 350),
+        animOn: !!getSetting(animKey, true),
+        style: String(getSetting(styleKey, "scalding-burst")),
+        color: String(getSetting(colorKey, "rgb(255, 140, 20)")),
+        opacity: numberSetting(opacityKey, 80, 10, 100),
+        size: numberSetting(sizeKey, 140, 40, 400),
+        duration: numberSetting(durationKey, 450, 150, 1200)
     };
 }
 
-function colorWithAlpha(colorStr, baseOpacityPct, alphaMultiplier) {
-    let alpha = Math.max(0.0, Math.min(1.0, (baseOpacityPct / 100.0) * alphaMultiplier));
-    let parts = colorStr.replace(/[^0-9,]/g, "").split(",");
-    if (parts.length >= 3) {
-        return "rgba(" + parts[0] + ", " + parts[1] + ", " + parts[2] + ", " + alpha.toFixed(2) + ")";
-    }
-    return colorStr;
-}
-
-function getApproachSpeed() {
-    if (history.length < 2) return 0;
-    let oldest = history[0];
-    let newest = history[history.length - 1];
-    let dt = (newest.t - oldest.t) / 1000.0;
-    if (dt <= 0) return 0;
-    let dist = Math.hypot(newest.x - oldest.x, newest.y - oldest.y);
-    return (dist / dt) * 25.0;
-}
-
-function isCornerEnabled(prefix) {
-    let idx = prefix === "tl" ? 0 : prefix === "tr" ? 1 : prefix === "bl" ? 2 : 3;
+function recordPointerSample() {
     try {
-        let layout = global.settings.get_strv("hotcorner-layout");
-        if (layout && layout.length > idx) {
-            let parts = layout[idx].split(":");
-            return parts.length >= 2 && parts[1] === "true";
-        }
-    } catch (e) {}
-    return true;
-}
+        const pointer = global.get_pointer();
+        if (!pointer || pointer.length < 2)
+            return;
 
-function getCornerCoords(x, y) {
-    let w = global.screen_width;
-    let h = global.screen_height;
-    let nearLeft = (x <= 1);
-    let nearRight = (x >= w - 2);
-    let nearTop = (y <= 1);
-    let nearBottom = (y >= h - 2);
-
-    if (!((nearLeft || nearRight) && (nearTop || nearBottom))) return null;
-
-    let prefix = (nearTop ? "t" : "b") + (nearLeft ? "l" : "r");
-    if (!isCornerEnabled(prefix)) return null;
-    return {
-        prefix: prefix,
-        cx: nearLeft ? 0 : w,
-        cy: nearTop ? 0 : h,
-        dirX: nearLeft ? 1 : -1,
-        dirY: nearTop ? 1 : -1
-    };
-}
-
-function enforceRippleSuppression() {
-    let anyCustom = config.enableCustomAnim || PREFIXES.some(p => config[p + "_custom"] && config[p + "_anim_on"]);
-    if (!anyCustom) return;
-    new Array(global.stage, Main.uiGroup).forEach(container => {
-        if (!container) return;
-        container.get_children().forEach(child => {
-            if (child.has_style_class_name && child.has_style_class_name("ripple-box")) {
-                if (child.visible || child.opacity > 0) {
-                    child.hide();
-                    child.opacity = 0;
-                }
-            }
+        pointerHistory.push({
+            x: Number(pointer[0]),
+            y: Number(pointer[1]),
+            time: GLib.get_monotonic_time()
         });
+
+        while (pointerHistory.length > MAX_SAMPLES)
+            pointerHistory.shift();
+    } catch (e) {
+        // Pointer sampling can briefly fail during session transitions.
+    }
+}
+
+function getCornerCenter(corner) {
+    const actor = corner && (corner.actor || corner);
+    if (!actor)
+        return null;
+
+    try {
+        let position;
+        if (typeof actor.get_transformed_position === "function")
+            position = actor.get_transformed_position();
+        else
+            position = actor.get_position();
+
+        const width = typeof actor.get_width === "function" ? actor.get_width() : 2;
+        const height = typeof actor.get_height === "function" ? actor.get_height() : 2;
+
+        return {
+            x: Number(position[0]) + Number(width) / 2,
+            y: Number(position[1]) + Number(height) / 2
+        };
+    } catch (e) {
+        return null;
+    }
+}
+
+function getApproachSpeed(corner) {
+    recordPointerSample();
+
+    if (pointerHistory.length < 3)
+        return 0;
+
+    const end = pointerHistory[pointerHistory.length - 1];
+    const start = pointerHistory[Math.max(0, pointerHistory.length - 4)];
+    const elapsedMs = (end.time - start.time) / 1000;
+    if (elapsedMs <= 0)
+        return 0;
+
+    const target = getCornerCenter(corner);
+    if (!target)
+        return 0;
+
+    const toCornerX = target.x - start.x;
+    const toCornerY = target.y - start.y;
+    const toCornerLength = Math.hypot(toCornerX, toCornerY);
+    if (toCornerLength < 1)
+        return 0;
+
+    const velocityX = ((end.x - start.x) / elapsedMs) * 25;
+    const velocityY = ((end.y - start.y) / elapsedMs) * 25;
+    const unitX = toCornerX / toCornerLength;
+    const unitY = toCornerY / toCornerLength;
+
+    return Math.max(0, velocityX * unitX + velocityY * unitY);
+}
+
+function cancelCornerHoverTimer(corner) {
+    if (!corner)
+        return;
+
+    const timeoutId = corner.hoverDelayId || corner.hover_delay_id || 0;
+    if (!(timeoutId > 0))
+        return;
+
+    try {
+        GLib.source_remove(timeoutId);
+    } catch (e) {
+        // The timeout may already have been fired or removed by Cinnamon.
+    }
+
+    if ("hoverDelayId" in corner)
+        corner.hoverDelayId = 0;
+    if ("hover_delay_id" in corner)
+        corner.hover_delay_id = 0;
+}
+
+function restoreObjectProperty(object, property, descriptor) {
+    if (!object)
+        return;
+
+    try {
+        if (descriptor)
+            Object.defineProperty(object, property, descriptor);
+        else
+            delete object[property];
+    } catch (e) {
+        global.logError("ScaldingCorners: could not restore " + property + ": " + e);
+    }
+}
+
+function restoreCornerPatches() {
+    for (let patch of patchedCorners) {
+        restoreObjectProperty(patch.corner, "_onCornerEntered", patch.enterDescriptor);
+        restoreObjectProperty(patch.corner, "rippleAnimation", patch.rippleDescriptor);
+    }
+    patchedCorners = [];
+}
+
+function patchCorner(corner, index) {
+    if (!corner || index < 0 || index > 3)
+        return;
+
+    const originalEnter = corner._onCornerEntered;
+    const originalRipple = corner.rippleAnimation;
+    if (typeof originalEnter !== "function" || typeof originalRipple !== "function")
+        return;
+
+    const prefix = CORNER_PREFIXES[index];
+    const enterDescriptor = Object.getOwnPropertyDescriptor(corner, "_onCornerEntered");
+    const rippleDescriptor = Object.getOwnPropertyDescriptor(corner, "rippleAnimation");
+
+    corner._onCornerEntered = function () {
+        if (enabled && settings) {
+            const config = getCornerConfig(prefix);
+            if (getApproachSpeed(this) < config.minSpeed) {
+                cancelCornerHoverTimer(this);
+                return Clutter.EVENT_PROPAGATE;
+            }
+        }
+
+        return originalEnter.apply(this, arguments);
+    };
+
+    corner.rippleAnimation = function () {
+        if (enabled && settings) {
+            const config = getCornerConfig(prefix);
+            if (config.animOn) {
+                playCustomAnimation(this, prefix, config);
+                return;
+            }
+        }
+
+        return originalRipple.apply(this, arguments);
+    };
+
+    patchedCorners.push({
+        corner: corner,
+        enterDescriptor: enterDescriptor,
+        rippleDescriptor: rippleDescriptor
     });
+}
+
+function patchCurrentCorners(manager) {
+    restoreCornerPatches();
+    if (!manager || !manager.corners)
+        return;
+
+    for (let i = 0; i < 4; i++) {
+        const corner = manager.corners[i];
+        if (corner)
+            patchCorner(corner, i);
+    }
+}
+
+function restoreManagerPatch() {
+    if (!managerPatch)
+        return;
+
+    restoreObjectProperty(managerPatch.manager, "update", managerPatch.updateDescriptor);
+    managerPatch = null;
+}
+
+function installHotCornerIntegration() {
+    if (!enabled)
+        return;
+
+    const layoutManager = Main.layoutManager;
+    const manager = layoutManager && layoutManager.hotCornerManager;
+
+    if (!manager) {
+        if (managerRetryId === 0 && managerRetryCount < 50) {
+            managerRetryCount++;
+            managerRetryId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 100, () => {
+                managerRetryId = 0;
+                if (enabled)
+                    installHotCornerIntegration();
+                return GLib.SOURCE_REMOVE;
+            });
+        }
+        return;
+    }
+
+    if (managerPatch && managerPatch.manager !== manager)
+        restoreManagerPatch();
+
+    if (!managerPatch) {
+        const originalUpdate = manager.update;
+        const updateDescriptor = Object.getOwnPropertyDescriptor(manager, "update");
+
+        if (typeof originalUpdate === "function") {
+            manager.update = function () {
+                restoreCornerPatches();
+                const result = originalUpdate.apply(this, arguments);
+                patchCurrentCorners(this);
+                return result;
+            };
+
+            managerPatch = {
+                manager: manager,
+                updateDescriptor: updateDescriptor
+            };
+        }
+    }
+
+    patchCurrentCorners(manager);
+}
+
+function colorChannels(color) {
+    const value = String(color || "rgb(255, 140, 20)").trim();
+
+    if (value[0] === "#") {
+        let hex = value.slice(1);
+        if (hex.length === 3)
+            hex = hex.split("").map(ch => ch + ch).join("");
+        if (hex.length === 6) {
+            return [
+                parseInt(hex.slice(0, 2), 16),
+                parseInt(hex.slice(2, 4), 16),
+                parseInt(hex.slice(4, 6), 16)
+            ];
+        }
+    }
+
+    const values = value.match(/[0-9]+(?:\.[0-9]+)?/g);
+    if (values && values.length >= 3) {
+        return [
+            Math.max(0, Math.min(255, Number(values[0]))),
+            Math.max(0, Math.min(255, Number(values[1]))),
+            Math.max(0, Math.min(255, Number(values[2])))
+        ];
+    }
+
+    return [255, 140, 20];
+}
+
+function rgb(color) {
+    const channels = colorChannels(color);
+    return "rgb(" + channels[0] + ", " + channels[1] + ", " + channels[2] + ")";
+}
+
+function shadeRgb(color, factor) {
+    const channels = colorChannels(color).map(value => {
+        return Math.max(0, Math.min(255, Math.round(value * factor)));
+    });
+    return "rgb(" + channels[0] + ", " + channels[1] + ", " + channels[2] + ")";
 }
 
 function destroyActorSafe(actor) {
-    if (!actor) return;
+    if (!actor)
+        return;
+
     activeActors.delete(actor);
     try {
-        actor.remove_all_transitions();
-        if (actor.get_parent()) actor.get_parent().remove_child(actor);
+        if (typeof actor.remove_all_transitions === "function")
+            actor.remove_all_transitions();
         actor.destroy();
-    } catch (e) {}
+    } catch (e) {
+        // Actor may already have been destroyed during extension shutdown.
+    }
 }
 
-function spawnActor(opts, defaultDur) {
-    if (activeActors.size >= 18) {
-        let oldest = activeActors.values().next().value;
-        destroyActorSafe(oldest);
-    }
+function opacityByte(percent) {
+    const value = Math.max(0, Math.min(100, Number(percent)));
+    return Math.round(value * 255 / 100);
+}
 
-    let w = opts.width || 20;
-    let h = opts.height || 20;
-    let actor = new St.Widget({
-        width: w,
-        height: h,
-        x: (opts.startX !== undefined) ? opts.startX : (opts.cx - w / 2),
-        y: (opts.startY !== undefined) ? opts.startY : (opts.cy - h / 2),
-        opacity: opts.startOpacity !== undefined ? opts.startOpacity : 255,
-        reactive: false
+/*
+ * The filled parameter controls whether the circle has an interior.
+ * Shockwave and sonar pass false; other pulse effects remain filled.
+ */
+function circleStyle(color, shade, borderWidth, filled = true) {
+    const fill = shadeRgb(color, shade === undefined ? 1 : shade);
+    const border = borderWidth > 0
+        ? "border: " + borderWidth + "px solid " + rgb(color) + "; "
+        : "";
+    const background = filled
+        ? "background-color: " + fill + "; "
+        : "background-color: transparent; ";
+
+    return border + background + "border-radius: 999px;";
+}
+
+function spawnShape(x, y, width, height, style, duration, startScale, endScale,
+                    opacity, mode, pivotX, pivotY) {
+    if (!enabled)
+        return null;
+
+    let actor = null;
+    try {
+        actor = new St.Widget({
+            reactive: false,
+            can_focus: false,
+            track_hover: false,
+            opacity: opacityByte(opacity),
+            style: style
+        });
+        actor.set_size(width, height);
+        actor.set_position(x, y);
+        actor.set_pivot_point(pivotX === undefined ? 0.5 : pivotX,
+                              pivotY === undefined ? 0.5 : pivotY);
+        actor.set_scale(startScale, startScale);
+        Main.uiGroup.add_actor(actor);
+        activeActors.add(actor);
+
+        actor.ease({
+            opacity: 0,
+            scale_x: endScale,
+            scale_y: endScale,
+            duration: Math.max(120, Math.round(duration)),
+            mode: mode || Clutter.AnimationMode.EASE_OUT_QUAD,
+            onComplete: function () {
+                destroyActorSafe(actor);
+            }
+        });
+        return actor;
+    } catch (e) {
+        if (actor)
+            destroyActorSafe(actor);
+        global.logError("ScaldingCorners: animation actor failed: " + e);
+        return null;
+    }
+}
+
+function spawnMovingSpark(x, y, targetX, targetY, size, color, duration, opacity) {
+    if (!enabled)
+        return null;
+
+    let actor = null;
+    try {
+        actor = new St.Widget({
+            reactive: false,
+            can_focus: false,
+            track_hover: false,
+            opacity: opacityByte(opacity),
+            style: "background-color: " + rgb(color) + "; border-radius: 999px;"
+        });
+        actor.set_size(size, size);
+        actor.set_position(x - size / 2, y - size / 2);
+        actor.set_pivot_point(0.5, 0.5);
+        actor.set_scale(1.0, 1.0);
+        Main.uiGroup.add_actor(actor);
+        activeActors.add(actor);
+
+        actor.ease({
+            x: targetX - size / 2,
+            y: targetY - size / 2,
+            opacity: 0,
+            scale_x: 0.22,
+            scale_y: 0.22,
+            duration: Math.max(180, Math.round(duration)),
+            mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
+            onComplete: function () {
+                destroyActorSafe(actor);
+            }
+        });
+        return actor;
+    } catch (e) {
+        if (actor)
+            destroyActorSafe(actor);
+        global.logError("ScaldingCorners: spark actor failed: " + e);
+        return null;
+    }
+}
+
+function scheduleEffect(delay, callback) {
+    let sourceId = 0;
+    sourceId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, delay, () => {
+        pendingSources.delete(sourceId);
+        if (enabled)
+            callback();
+        return GLib.SOURCE_REMOVE;
     });
-
-    actor.set_pivot_point(opts.pivotX !== undefined ? opts.pivotX : 0.5, opts.pivotY !== undefined ? opts.pivotY : 0.5);
-    if (opts.startScale !== undefined) actor.set_scale(opts.startScale, opts.startScale);
-
-    actor.set_style(opts.style);
-    global.stage.add_child(actor);
-    activeActors.add(actor);
-
-    let dur = Math.max(100, opts.duration || defaultDur);
-    let anim = {
-        opacity: opts.endOpacity !== undefined ? opts.endOpacity : 0,
-        duration: dur,
-        mode: opts.mode || Clutter.AnimationMode.EASE_OUT_QUAD,
-        onComplete: () => destroyActorSafe(actor)
-    };
-
-    if (opts.endScaleX !== undefined) anim.scale_x = opts.endScaleX;
-    if (opts.endScaleY !== undefined) anim.scale_y = opts.endScaleY;
-    if (opts.endX !== undefined) anim.x = opts.endX;
-    if (opts.endY !== undefined) anim.y = opts.endY;
-
-    actor.ease(anim);
+    pendingSources.add(sourceId);
 }
 
-function playCustomAnimation(corner, cCfg) {
-    if (!cCfg.animOn) return;
+function playCustomAnimation(corner, prefix, config) {
+    const now = GLib.get_monotonic_time() / 1000;
+    if (now - lastAnimationTime[prefix] < 120)
+        return;
+    lastAnimationTime[prefix] = now;
 
-    let now = GLib.get_monotonic_time() / 1000.0;
-    let cooldown = Math.min(350, Math.max(120, cCfg.duration * 0.6));
-    if (now - lastAnimTime < cooldown) return;
-    lastAnimTime = now;
+    const center = getCornerCenter(corner);
+    if (!center)
+        return;
 
-    enforceRippleSuppression();
+    const x = center.x;
+    const y = center.y;
+    const size = config.size;
+    const duration = config.duration;
+    const color = config.color;
+    const opacity = config.opacity;
 
-    let { cx, cy, dirX, dirY } = corner;
-    let baseSize = 20;
-    let targetScale = cCfg.size / baseSize;
-    let dur = cCfg.duration;
-    let col = cCfg.color;
-    let op = cCfg.opacity;
+    switch (config.style) {
+        case "shockwave-ring": {
+            // Hollow expanding ring.
+            const ringStyle = circleStyle(color, 1.0, 2, false);
+            spawnShape(x - size / 2, y - size / 2, size, size,
+                       ringStyle, duration, 0.10, 1.08, opacity,
+                       Clutter.AnimationMode.EASE_OUT_CUBIC);
+            break;
+        }
 
-    if (cCfg.style === "scalding-burst") {
-        let outer = colorWithAlpha(col, op, 0.65);
-        let core = colorWithAlpha(col, op, 1.0);
-        spawnActor({
-            cx: cx, cy: cy, width: baseSize, height: baseSize,
-            style: "background-color: " + outer + "; border-radius: 999px; box-shadow: 0 0 24px " + outer + ";",
-            endScaleX: targetScale * 1.15, endScaleY: targetScale * 1.15, duration: dur
-        }, dur);
-        spawnActor({
-            cx: cx, cy: cy, width: baseSize, height: baseSize,
-            style: "background-color: " + core + "; border-radius: 999px;",
-            endScaleX: targetScale * 0.55, endScaleY: targetScale * 0.55, duration: Math.round(dur * 0.75)
-        }, dur);
-    } else if (cCfg.style === "shockwave-ring") {
-        let ring = colorWithAlpha(col, op, 1.0);
-        spawnActor({
-            cx: cx, cy: cy, width: baseSize, height: baseSize,
-            style: "background-color: transparent; border: 2.5px solid " + ring + "; border-radius: 999px;",
-            endScaleX: targetScale, endScaleY: targetScale, duration: dur
-        }, dur);
-    } else if (cCfg.style === "triple-sonar") {
-        let ring = colorWithAlpha(col, op, 0.9);
-        new Array(0, 65, 130).forEach((offset, idx) => {
-            if (offset >= dur) return;
-            GLib.timeout_add(GLib.PRIORITY_DEFAULT, offset, () => {
-                if (!cCfg.animOn) return GLib.SOURCE_REMOVE;
-                spawnActor({
-                    cx: cx, cy: cy, width: baseSize, height: baseSize,
-                    style: "background-color: transparent; border: 2px solid " + ring + "; border-radius: 999px;",
-                    endScaleX: targetScale * (1.0 - idx * 0.15),
-                    endScaleY: targetScale * (1.0 - idx * 0.15),
-                    duration: Math.max(120, dur - offset)
-                }, dur);
-                return GLib.SOURCE_REMOVE;
+        case "triple-sonar": {
+            // Three hollow rings, staggered in time.
+            const shades = [0.62, 0.88, 1.12];
+            for (let i = 0; i < 3; i++) {
+                const delay = i * 105;
+                scheduleEffect(delay, () => {
+                    const ringSize = size * (0.72 + i * 0.12);
+                    const ringStyle = circleStyle(color, shades[i], 1, false);
+                    spawnShape(x - ringSize / 2, y - ringSize / 2,
+                               ringSize, ringSize, ringStyle,
+                               Math.max(200, duration - delay),
+                               0.12, 1.08, opacity,
+                               Clutter.AnimationMode.EASE_OUT_CUBIC);
+                });
+            }
+            break;
+        }
+
+        case "macos-bloom": {
+            const radius = Math.max(1, Math.round(size / 2));
+            const bloomStyle =
+                "background-color: " + rgb(color) + "; " +
+                "background-gradient-direction: radial; " +
+                "background-gradient-start: " + shadeRgb(color, 1.22) + "; " +
+                "background-gradient-end: " + shadeRgb(color, 0.58) + "; " +
+                "background-gradient-position: " + radius + "px " + radius + "px; " +
+                "background-gradient-radius: " + radius + "px; " +
+                "background-gradient-stop: " + radius + "px; " +
+                "border-radius: 999px;";
+
+            spawnShape(x - size / 2, y - size / 2, size, size,
+                       bloomStyle, duration, 0.48, 1.08, opacity,
+                       Clutter.AnimationMode.EASE_OUT_CUBIC);
+            break;
+        }
+
+        case "edge-laser": {
+            const isLeft = prefix === "tl" || prefix === "bl";
+            const isTop = prefix === "tl" || prefix === "tr";
+            const thickness = Math.max(3, Math.round(size * 0.024));
+            const lineStyle = "background-color: " + rgb(color) + "; " +
+                              "border-radius: 999px;";
+            const horizontalX = isLeft ? x : x - size;
+            const verticalY = isTop ? y : y - size;
+            const verticalX = isLeft ? x : x - thickness;
+            const horizontalY = isTop ? y : y - thickness;
+
+            spawnShape(horizontalX, horizontalY, size, thickness,
+                       lineStyle, duration, 0.06, 1.0, opacity,
+                       Clutter.AnimationMode.EASE_OUT_CUBIC,
+                       isLeft ? 0 : 1, 0.5);
+            spawnShape(verticalX, verticalY, thickness, size,
+                       lineStyle, duration, 0.06, 1.0, opacity,
+                       Clutter.AnimationMode.EASE_OUT_CUBIC,
+                       0.5, isTop ? 0 : 1);
+            break;
+        }
+
+        case "plasma-implosion": {
+            const plasmaStyle = circleStyle(color, 1.16, 2);
+            spawnShape(x - size / 2, y - size / 2, size, size,
+               plasmaStyle, duration, 1.10, 0.08,
+               opacity * 0.65,
+               Clutter.AnimationMode.EASE_IN_CUBIC);
+         break;
+}
+
+        case "ember-sparks": {
+            const angleRanges = {
+                tl: [18, 72],
+                tr: [108, 162],
+                bl: [-72, -18],
+                br: [198, 252]
+            };
+            const range = angleRanges[prefix] || angleRanges.tl;
+            const particleCount = 16;
+            const travelBase = size * 0.62;
+
+            for (let i = 0; i < particleCount; i++) {
+                const fraction = (i + 0.5) / particleCount;
+                const angle = (range[0] + (range[1] - range[0]) * fraction) *
+                    Math.PI / 180;
+                const travel = travelBase * (0.70 + (i % 4) * 0.12);
+                const startX = x + Math.cos(angle) * 3;
+                const startY = y + Math.sin(angle) * 3;
+                const endX = x + Math.cos(angle) * travel;
+                const endY = y + Math.sin(angle) * travel;
+                const particleSize = 8 + (i % 3) * 2;
+                const delay = (i % 4) * 24;
+
+                scheduleEffect(delay, () => {
+                    spawnMovingSpark(startX, startY, endX, endY,
+                                     particleSize, color,
+                                     Math.max(260, duration * 0.82), opacity);
+                });
+            }
+            break;
+        }
+
+        case "scalding-burst":
+        default: {
+            const outer = size;
+            const inner = size * 0.56;
+            const outerStyle = circleStyle(color, 0.68, 2);
+            const innerStyle = circleStyle(color, 1.18, 1);
+
+            spawnShape(x - outer / 2, y - outer / 2, outer, outer,
+                       outerStyle, duration, 0.12, 1.08, opacity,
+                       Clutter.AnimationMode.EASE_OUT_CUBIC);
+            scheduleEffect(65, () => {
+                spawnShape(x - inner / 2, y - inner / 2, inner, inner,
+                           innerStyle, Math.max(200, duration * 0.78),
+                           0.12, 1.05, opacity,
+                           Clutter.AnimationMode.EASE_OUT_CUBIC);
             });
-        });
-    } else if (cCfg.style === "macos-bloom") {
-        let aura = colorWithAlpha(col, op, 0.45);
-        let rim = colorWithAlpha(col, op, 0.25);
-        spawnActor({
-            cx: cx, cy: cy, width: baseSize, height: baseSize,
-            style: "background-color: " + aura + "; border: 1px solid " + rim + "; border-radius: 999px; box-shadow: 0 0 38px " + aura + ";",
-            endScaleX: targetScale * 1.35, endScaleY: targetScale * 1.35, duration: Math.round(dur * 1.2)
-        }, dur);
-    } else if (cCfg.style === "edge-laser") {
-        let beam = colorWithAlpha(col, op, 1.0);
-        let glow = colorWithAlpha(col, op, 0.6);
-        spawnActor({
-            startX: dirX === 1 ? 0 : cx - 10, startY: dirY === 1 ? 0 : cy - 4,
-            width: 10, height: 4, pivotX: dirX === 1 ? 0.0 : 1.0, pivotY: 0.5,
-            style: "background-color: " + beam + "; border-radius: 99px; box-shadow: 0 0 10px " + glow + ";",
-            endScaleX: (cCfg.size * 1.2) / 10.0, endScaleY: 1.0, duration: dur
-        }, dur);
-        spawnActor({
-            startX: dirX === 1 ? 0 : cx - 4, startY: dirY === 1 ? 0 : cy - 10,
-            width: 4, height: 10, pivotX: 0.5, pivotY: dirY === 1 ? 0.0 : 1.0,
-            style: "background-color: " + beam + "; border-radius: 99px; box-shadow: 0 0 10px " + glow + ";",
-            endScaleX: 1.0, endScaleY: (cCfg.size * 1.2) / 10.0, duration: dur
-        }, dur);
-    } else if (cCfg.style === "plasma-implosion") {
-        let shell = colorWithAlpha(col, op, 0.75);
-        spawnActor({
-            cx: cx, cy: cy, width: baseSize, height: baseSize,
-            startScale: targetScale, startOpacity: 60,
-            style: "background-color: transparent; border: 2px solid " + shell + "; border-radius: 999px; box-shadow: inset 0 0 16px " + shell + ";",
-            endScaleX: 0.1, endScaleY: 0.1, endOpacity: 255,
-            mode: Clutter.AnimationMode.EASE_IN_QUAD, duration: dur
-        }, dur);
-    } else if (cCfg.style === "ember-sparks") {
-        let spark = colorWithAlpha(col, op, 1.0);
-        let coreFlash = colorWithAlpha(col, op, 0.75);
-        spawnActor({
-            cx: cx, cy: cy, width: 16, height: 16,
-            style: "background-color: " + coreFlash + "; border-radius: 999px;",
-            endScaleX: 2.2, endScaleY: 2.2, duration: Math.round(dur * 0.5)
-        }, dur);
-
-        let angles = new Array(10, 22, 34, 45, 56, 68, 80, 16);
-        let dists = new Array(0.95, 1.15, 0.80, 1.25, 0.90, 1.10, 0.85, 0.60);
-        let sizes = new Array(9, 10, 8, 11, 8, 10, 9, 7);
-
-        angles.forEach((deg, idx) => {
-            let rad = (deg * Math.PI) / 180.0;
-            let travel = cCfg.size * 0.85 * dists[idx];
-            let sz = sizes[idx];
-            spawnActor({
-                cx: cx, cy: cy, width: sz, height: sz,
-                style: "background-color: " + spark + "; border-radius: 999px;",
-                endX: cx + Math.cos(rad) * travel * dirX - (sz / 2),
-                endY: cy + Math.sin(rad) * travel * dirY - (sz / 2),
-                endScaleX: 0.45, endScaleY: 0.45,
-                duration: Math.max(140, Math.round(dur * (0.75 + (idx % 4) * 0.08)))
-            }, dur);
-        });
+            break;
+        }
     }
 }
 
-function init() {}
+function startPointerSampler() {
+    if (pointerTimerId !== 0)
+        GLib.source_remove(pointerTimerId);
+
+    pointerHistory = [];
+    recordPointerSample();
+    pointerTimerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, SAMPLE_INTERVAL_MS, () => {
+        if (!enabled)
+            return GLib.SOURCE_REMOVE;
+        recordPointerSample();
+        return GLib.SOURCE_CONTINUE;
+    });
+}
+
+function init(metadata) {
+    // Settings and runtime hooks are created in enable(), not at import time.
+}
 
 function enable() {
-    settings = new Settings.ExtensionSettings(config, UUID);
-    settings.bind("min-flick-speed", "minFlickSpeed", null);
-    settings.bind("enable-custom-anim", "enableCustomAnim", null);
-    settings.bind("anim-style", "animStyle", null);
-    settings.bind("anim-color", "animColor", null);
-    settings.bind("anim-opacity", "animOpacity", null);
-    settings.bind("anim-size", "animSize", null);
-    settings.bind("anim-duration", "animDuration", null);
+    if (enabled)
+        return;
 
-    PREFIXES.forEach(p => {
-        settings.bind(p + "-custom", p + "_custom", null);
-        settings.bind(p + "-speed", p + "_speed", null);
-        settings.bind(p + "-anim-on", p + "_anim_on", null);
-        settings.bind(p + "-style", p + "_style", null);
-        settings.bind(p + "-color", p + "_color", null);
-        settings.bind(p + "-opacity", p + "_opacity", null);
-        settings.bind(p + "-size", p + "_size", null);
-        settings.bind(p + "-duration", p + "_duration", null);
-    });
+    enabled = true;
+    managerRetryCount = 0;
+    lastAnimationTime = { tl: 0, tr: 0, bl: 0, br: 0 };
+    activeActors = new Set();
+    pendingSources = new Set();
 
-    history = new Array();
-    wasInCorner = false;
+    settings = new Settings.ExtensionSettings({}, UUID);
+    if (!settings.isReady) {
+        global.logError("ScaldingCorners: settings could not be initialized.");
+        settings = null;
+        enabled = false;
+        return;
+    }
 
-    trackerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 10, () => {
-        let [nx, ny, mods] = global.get_pointer();
-        let now = GLib.get_monotonic_time();
-        history.push({ x: nx, y: ny, t: now });
-        if (history.length > MAX_SAMPLES) history.shift();
-        return GLib.SOURCE_CONTINUE;
-    });
-
-    rippleEnforcerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 30, () => {
-        enforceRippleSuppression();
-        return GLib.SOURCE_CONTINUE;
-    });
-
-    stageSignalId = global.stage.connect("captured-event", (actor, event) => {
-        let type = event.type();
-        if (type === Clutter.EventType.ENTER || type === Clutter.EventType.MOTION || type === Clutter.EventType.LEAVE) {
-            let [x, y] = event.get_coords();
-            let corner = getCornerCoords(x, y);
-            if (corner) {
-                let cCfg = getCornerConfig(corner.prefix);
-                if (getApproachSpeed() < cCfg.speed) {
-                    wasInCorner = false;
-                    return Clutter.EVENT_STOP;
-                } else if (!wasInCorner) {
-                    wasInCorner = true;
-                    playCustomAnimation(corner, cCfg);
-                }
-            } else {
-                wasInCorner = false;
-            }
-        }
-        return Clutter.EVENT_PROPAGATE;
-    });
+    startPointerSampler();
+    installHotCornerIntegration();
 }
 
 function disable() {
-    if (trackerId) { GLib.source_remove(trackerId); trackerId = null; }
-    if (rippleEnforcerId) { GLib.source_remove(rippleEnforcerId); rippleEnforcerId = null; }
-    if (stageSignalId) { global.stage.disconnect(stageSignalId); stageSignalId = null; }
-    activeActors.forEach(actor => destroyActorSafe(actor));
+    if (!enabled && !settings && !managerPatch)
+        return;
+
+    enabled = false;
+
+    if (pointerTimerId > 0) {
+        GLib.source_remove(pointerTimerId);
+        pointerTimerId = 0;
+    }
+
+    if (managerRetryId > 0) {
+        GLib.source_remove(managerRetryId);
+        managerRetryId = 0;
+    }
+
+    for (let sourceId of Array.from(pendingSources)) {
+        try {
+            GLib.source_remove(sourceId);
+        } catch (e) {
+            // Source may already have completed.
+        }
+    }
+    pendingSources.clear();
+
+    restoreCornerPatches();
+    restoreManagerPatch();
+
+    for (let actor of Array.from(activeActors))
+        destroyActorSafe(actor);
     activeActors.clear();
-    if (settings) { settings.finalize(); settings = null; }
+
+    pointerHistory = [];
+
+    if (settings) {
+        try {
+            settings.finalize();
+        } catch (e) {
+            global.logError("ScaldingCorners: settings cleanup failed: " + e);
+        }
+        settings = null;
+    }
 }
