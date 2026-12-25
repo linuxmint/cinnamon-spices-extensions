@@ -1,0 +1,273 @@
+# Russian translation for maximize-to-workspace@phenrique-coder.
+# Copyright (C) 2026 phenrique-coder
+# This file is distributed under the same license as the maximize-to-workspace@phenrique-coder package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.4.0\n"
+"Report-Msgid-Bugs-To: https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon/issues\n"
+"POT-Creation-Date: 2026-12-21 11:25-0300\n"
+"PO-Revision-Date: 2026-12-21 11:25-0300\n"
+"Last-Translator: phenrique-coder\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#. metadata.json->name
+msgid "Maximize to Workspace"
+msgstr "Разворачивать на рабочий стол"
+
+#. metadata.json->description
+msgid "Automatically move maximized (and optionally fullscreen) windows to a dedicated workspace, returning them and cleaning up empty temporary workspaces on restore or close."
+msgstr "Автоматически перемещает развёрнутые (и при желании полноэкранные) окна на отдельный рабочий стол, возвращая их и удаляя пустые временные рабочие столы при восстановлении или закрытии."
+
+#. settings-schema.json->general-page->title
+msgid "General"
+msgstr "Общие"
+
+#. settings-schema.json->exclusions-page->title
+msgid "Ignored Apps"
+msgstr "Игнорируемые приложения"
+
+#. settings-schema.json->workspace-section->title
+msgid "Workspace Allocation"
+msgstr "Выделение рабочих столов"
+
+#. settings-schema.json->behavior-section->title
+msgid "Window Behavior"
+msgstr "Поведение окон"
+
+#. settings-schema.json->monitor-section->title
+msgid "Multi-Monitor"
+msgstr "Несколько мониторов"
+
+#. settings-schema.json->blacklist-section->title
+msgid "Application Blacklist (WM_CLASS)"
+msgstr "Список исключений приложений (WM_CLASS)"
+
+#. settings-schema.json->workspaceStrategy->description
+msgid "Target workspace strategy"
+msgstr "Стратегия выбора целевого рабочего стола"
+
+#. settings-schema.json->workspaceStrategy->tooltip
+msgid "Choose whether to reuse an existing empty workspace or always create a new workspace at the end."
+msgstr "Выберите, использовать ли существующий пустой рабочий стол или всегда создавать новый в конце."
+
+#. settings-schema.json->workspaceStrategy->options
+msgid "Reuse existing empty workspace (create new if none)"
+msgstr "Использовать существующий пустой рабочий стол (создать новый, если нет)"
+
+#. settings-schema.json->workspaceStrategy->options
+msgid "Always create a new workspace at the end"
+msgstr "Всегда создавать новый рабочий стол в конце"
+
+#. settings-schema.json->dynamicWorkspaces->description
+msgid "Enable native Muffin dynamic workspaces"
+msgstr "Включить встроенные динамические рабочие столы Muffin"
+
+#. settings-schema.json->dynamicWorkspaces->tooltip
+msgid "Synchronized with org.cinnamon.muffin dynamic-workspaces. When enabled, Muffin manages dynamic empty workspaces automatically; when disabled, this extension creates and removes temporary workspaces on demand."
+msgstr "Синхронизировано с org.cinnamon.muffin dynamic-workspaces. Если включено, Muffin управляет пустыми динамическими рабочими столами автоматически; если выключено, это расширение создаёт и удаляет временные рабочие столы по мере необходимости."
+
+#. settings-schema.json->removeEmptyWorkspace->description
+msgid "Automatically remove empty workspaces"
+msgstr "Автоматически удалять пустые рабочие столы"
+
+#. settings-schema.json->removeEmptyWorkspace->tooltip
+msgid "Automatically removes any workspace once it becomes empty on window close, unmaximize, or move (always keeps at least 1 workspace)."
+msgstr "Автоматически удаляет любой рабочий стол, как только он становится пустым после закрытия, восстановления или перемещения окна (всегда сохраняет как минимум 1 рабочий стол)."
+
+#. settings-schema.json->handleFullscreen->description
+msgid "Also move fullscreen windows"
+msgstr "Также перемещать полноэкранные окна"
+
+#. settings-schema.json->handleFullscreen->tooltip
+msgid "Apply the same dedicated-workspace behavior when a window enters fullscreen mode."
+msgstr "Применять то же поведение с отдельным рабочим столом при переходе окна в полноэкранный режим."
+
+#. settings-schema.json->returnToOriginalWorkspace->description
+msgid "Return window to original workspace on unmaximize"
+msgstr "Возвращать окно на исходный рабочий стол при восстановлении размера"
+
+#. settings-schema.json->returnToOriginalWorkspace->tooltip
+msgid "When unmaximizing a window that was moved by this extension, move it back to its original workspace if it still exists."
+msgstr "При восстановлении размера окна, перемещённого этим расширением, возвращать его на исходный рабочий стол, если он ещё существует."
+
+#. settings-schema.json->countMinimizedWindows->description
+msgid "Count minimized windows when checking if workspace is occupied"
+msgstr "Учитывать свёрнутые окна при проверке занятости рабочего стола"
+
+#. settings-schema.json->countMinimizedWindows->tooltip
+msgid "When disabled, minimized windows are ignored so a maximized window with only minimized siblings stays in the current workspace."
+msgstr "Если выключено, свёрнутые окна игнорируются, поэтому развёрнутое окно, рядом с которым есть только свёрнутые окна, остаётся на текущем рабочем столе."
+
+#. settings-schema.json->primaryMonitorOnly->description
+msgid "Primary monitor only"
+msgstr "Только основной монитор"
+
+#. settings-schema.json->primaryMonitorOnly->tooltip
+msgid "Only move maximized windows located on the primary monitor. When disabled, checks for other windows on the same monitor (secondary monitors are still ignored if Muffin workspaces-only-on-primary is enabled)."
+msgstr "Перемещать только развёрнутые окна на основном мониторе. Если выключено, проверяются другие окна на том же мониторе (дополнительные мониторы всё равно игнорируются, если в Muffin включён параметр workspaces-only-on-primary)."
+
+#. settings-schema.json->appBlacklist->description
+msgid "Ignored applications (WM_CLASS)"
+msgstr "Игнорируемые приложения (WM_CLASS)"
+
+#. settings-schema.json->appBlacklist->tooltip
+msgid "Windows matching any enabled WM_CLASS (case-insensitive) will not be moved when maximized. You can find an app's WM_CLASS using 'xprop WM_CLASS' or Looking Glass."
+msgstr "Окна, соответствующие любому включённому WM_CLASS (без учёта регистра), не будут перемещаться при разворачивании. Узнать WM_CLASS приложения можно с помощью 'xprop WM_CLASS' или Looking Glass."
+
+#. settings-schema.json->appBlacklist->columns->title
+msgid "Enabled"
+msgstr "Включено"
+
+#. settings-schema.json->appBlacklist->columns->title
+msgid "Application (WM_CLASS)"
+msgstr "Приложение (WM_CLASS)"
+
+#. settings-schema.json->overview-page->title
+msgid "Overview and Gestures"
+msgstr "Обзор и жесты"
+
+#. settings-schema.json->overview-gestures-section->title
+msgid "Window Overview and Touchpad Gestures"
+msgstr "Обзор окон и жесты сенсорной панели"
+
+#. settings-schema.json->switcher-section->title
+msgid "Window Switcher (Alt+Tab)"
+msgstr "Переключатель окон (Alt+Tab)"
+
+#. settings-schema.json->enableTwoStageSwipe->description
+msgid "Two-stage 3-finger swipe (Window Overview ↔ All Workspaces)"
+msgstr "Двухэтапный свайп 3 пальцами (Обзор окон ↔ Все рабочие столы)"
+
+#. settings-schema.json->enableTwoStageSwipe->tooltip
+msgid "Swipe up with 3 fingers once to open Window Overview (Scale), and swipe up a second time to open All Workspaces (Expo). Swipe down with 3 fingers steps back one stage at a time (Expo → Overview → Desktop)."
+msgstr "Проведите 3 пальцами вверх один раз, чтобы открыть Обзор окон (Scale), и второй раз, чтобы открыть Все рабочие столы (Expo). Свайп 3 пальцами вниз возвращает на один шаг назад (Expo → Обзор → Рабочий стол)."
+
+#. settings-schema.json->showWorkspaceBarInOverview->description
+msgid "Show workspace bar at the top of Window Overview"
+msgstr "Показывать панель рабочих столов в верхней части Обзора окон"
+
+#. settings-schema.json->showWorkspaceBarInOverview->tooltip
+msgid "Displays a clickable bar of workspaces (plus '+' and 'All Workspaces' buttons) at the top of the screen when Window Overview is open."
+msgstr "Отображает кликабельную панель рабочих столов (а также кнопки '+' и 'Все рабочие столы') в верхней части экрана, когда открыт Обзор окон."
+
+#. settings-schema.json->switchToNewWorkspaceOnAdd->description
+msgid "Switch to new workspace when clicking '+' in Overview bar"
+msgstr "Переключаться на новый рабочий стол при нажатии '+' на панели обзора"
+
+#. settings-schema.json->switchToNewWorkspaceOnAdd->tooltip
+msgid "When disabled, clicking '+' creates a new workspace in the background without leaving the current workspace or closing Window Overview."
+msgstr "Если выключено, нажатие '+' создаёт новый рабочий стол в фоновом режиме, не покидая текущий рабочий стол и не закрывая Обзор окон."
+
+#. settings-schema.json->altTabAllWorkspaces->description
+msgid "Show windows from all workspaces in Alt+Tab"
+msgstr "Показывать окна со всех рабочих столов в Alt+Tab"
+
+#. settings-schema.json->altTabAllWorkspaces->tooltip
+msgid "Synchronized with org.cinnamon alttab-switcher-show-all-workspaces. Useful when maximized windows live in separate dedicated workspaces."
+msgstr "Синхронизировано с org.cinnamon alttab-switcher-show-all-workspaces. Полезно, когда развёрнутые окна находятся на отдельных выделенных рабочих столах."
+
+#. lib/overviewWorkspaceBar.js
+msgid "All Workspaces"
+msgstr "Все рабочие столы"
+
+#. lib/overviewWorkspaceBar.js
+msgid "Settings"
+msgstr "Настройки"
+
+#. settings-schema.json->mouse-keyboard-section->title
+msgid "Mouse and Keyboard Navigation"
+msgstr "Навигация мышью и клавиатурой"
+
+#. settings-schema.json->enableSuperScrollWorkspace->description
+msgid "Switch workspaces with Super + mouse scroll"
+msgstr "Переключать рабочие столы с помощью Super + колесо мыши"
+
+#. settings-schema.json->enableSuperScrollWorkspace->tooltip
+msgid "Hold the Super key and scroll the mouse wheel anywhere on the screen to switch between workspaces without scrolling the window underneath."
+msgstr "Удерживайте клавишу Super и прокручивайте колесо мыши в любом месте экрана, чтобы переключаться между рабочими столами без прокрутки окна под курсором."
+
+#. settings-schema.json->enableDoubleTapSuper->description
+msgid "Open Window Overview by double-tapping Super"
+msgstr "Открывать обзор окон двойным нажатием Super"
+
+#. settings-schema.json->enableDoubleTapSuper->tooltip
+msgid "Press the Super key twice quickly (under 1 second) to open Window Overview showing active windows."
+msgstr "Быстро нажмите клавишу Super дважды (менее чем за 1 секунду), чтобы открыть обзор активных окон."
+
+#. settings-schema.json->doubleTapSuperInterval->description
+msgid "Maximum interval for double-tapping Super"
+msgstr "Максимальный интервал для двойного нажатия Super"
+
+#. settings-schema.json->doubleTapSuperInterval->tooltip
+msgid "Maximum time in milliseconds between the two Super key presses to trigger Window Overview (must be under 1000 ms)."
+msgstr "Максимальное время в миллисекундах между двумя нажатиями Super для открытия обзора окон (меньше 1000 мс)."
+
+#. settings-schema.json->enableOverviewScrollWorkspace->description
+msgid "Switch workspaces with mouse scroll in Window Overview"
+msgstr "Переключать рабочие столы колесом мыши в обзоре окон"
+
+#. settings-schema.json->enableOverviewScrollWorkspace->tooltip
+msgid "Scroll the mouse wheel while Window Overview is open to move smoothly between workspaces without leaving Overview."
+msgstr "Прокручивайте колесо мыши при открытом обзоре окон, чтобы плавно переключаться между рабочими столами, не закрывая обзор."
+
+#. settings-schema.json->invertScrollDirection->description
+msgid "Invert mouse scroll direction when switching workspaces"
+msgstr "Инвертировать направление прокрутки при смене рабочих столов"
+
+#. settings-schema.json->invertScrollDirection->tooltip
+msgid "By default, scrolling up moves to the previous workspace and scrolling down moves to the next workspace. Enable this to reverse the direction."
+msgstr "По умолчанию прокрутка вверх переходит к предыдущему рабочему столу, а вниз — к следующему. Включите, чтобы поменять направление."
+
+#. settings-schema.json->wrapAroundWorkspaceScroll->description
+msgid "Wrap around when scrolling past the first or last workspace"
+msgstr "Циклический переход за первым и последним рабочим столом"
+
+#. settings-schema.json->wrapAroundWorkspaceScroll->tooltip
+msgid "Cycle from the last workspace back to the first (and vice versa) when switching workspaces with the mouse wheel."
+msgstr "Переходить с последнего рабочего стола обратно на первый (и наоборот) при переключении колесом мыши."
+
+#. settings-schema.json->toggleOverviewStageShortcut->description
+msgid "Keyboard shortcut to cycle Desktop → Overview → All Workspaces"
+msgstr "Сочетание клавиш для цикла Рабочий стол → Обзор окон → Все рабочие столы"
+
+#. settings-schema.json->toggleOverviewStageShortcut->tooltip
+msgid "Optional shortcut to step through Window Overview and All Workspaces (Expo) using the keyboard, mirroring the 3-finger touchpad gesture."
+msgstr "Дополнительное сочетание клавиш для переключения между обзором окон и всеми рабочими столами (Expo) с клавиатуры, аналогично жесту тремя пальцами."
+
+#. settings-schema.json->panel-section->title
+msgid "Panel and System Tray"
+msgstr "Панель и системный лоток"
+
+#. settings-schema.json->showWorkspacesInPanel->description
+msgid "Show workspaces in the panel"
+msgstr "Показывать рабочие столы на панели"
+
+#. settings-schema.json->showWorkspacesInPanel->tooltip
+msgid "Displays a compact workspace switcher (1, 2, 3...) in the panel to switch workspaces with a single click or mouse wheel."
+msgstr "Отображает компактный переключатель рабочих столов (1, 2, 3...) на панели для переключения одним кликом или колесом мыши."
+
+#. settings-schema.json->showTrayIcon->description
+msgid "Show icon in the system tray"
+msgstr "Показывать значок в системном лотке"
+
+#. settings-schema.json->showTrayIcon->tooltip
+msgid "Places the extension icon in the panel tray with a quick menu for workspaces, Window Overview, All Workspaces, and Settings."
+msgstr "Размещает значок расширения в лотке панели с быстрым меню для рабочих столов, обзора окон, всех рабочих столов и настроек."
+
+#. lib/panelIndicatorManager.js
+msgid "Workspace"
+msgstr "Рабочий стол"
+
+#. lib/panelIndicatorManager.js
+msgid "Add Workspace"
+msgstr "Добавить рабочий стол"
+
+#. lib/panelIndicatorManager.js
+msgid "Window Overview"
+msgstr "Обзор окон"

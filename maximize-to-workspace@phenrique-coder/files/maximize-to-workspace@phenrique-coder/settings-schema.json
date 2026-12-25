@@ -1,0 +1,254 @@
+{
+  "layout": {
+    "type": "layout",
+    "pages": [
+      "general-page",
+      "overview-page",
+      "exclusions-page"
+    ],
+    "general-page": {
+      "type": "page",
+      "title": "General",
+      "sections": [
+        "workspace-section",
+        "behavior-section",
+        "monitor-section",
+        "panel-section"
+      ]
+    },
+    "overview-page": {
+      "type": "page",
+      "title": "Overview and Gestures",
+      "sections": [
+        "overview-gestures-section",
+        "mouse-keyboard-section",
+        "switcher-section"
+      ]
+    },
+    "exclusions-page": {
+      "type": "page",
+      "title": "Ignored Apps",
+      "sections": [
+        "blacklist-section"
+      ]
+    },
+    "workspace-section": {
+      "type": "section",
+      "title": "Workspace Allocation",
+      "keys": [
+        "workspaceStrategy",
+        "dynamicWorkspaces",
+        "removeEmptyWorkspace"
+      ]
+    },
+    "behavior-section": {
+      "type": "section",
+      "title": "Window Behavior",
+      "keys": [
+        "handleFullscreen",
+        "returnToOriginalWorkspace",
+        "countMinimizedWindows"
+      ]
+    },
+    "monitor-section": {
+      "type": "section",
+      "title": "Multi-Monitor",
+      "keys": [
+        "primaryMonitorOnly"
+      ]
+    },
+    "panel-section": {
+      "type": "section",
+      "title": "Panel and System Tray",
+      "keys": [
+        "showWorkspacesInPanel",
+        "showTrayIcon"
+      ]
+    },
+    "overview-gestures-section": {
+      "type": "section",
+      "title": "Window Overview and Touchpad Gestures",
+      "keys": [
+        "enableTwoStageSwipe",
+        "showWorkspaceBarInOverview",
+        "switchToNewWorkspaceOnAdd"
+      ]
+    },
+    "mouse-keyboard-section": {
+      "type": "section",
+      "title": "Mouse and Keyboard Navigation",
+      "keys": [
+        "enableSuperScrollWorkspace",
+        "enableDoubleTapSuper",
+        "doubleTapSuperInterval",
+        "enableOverviewScrollWorkspace",
+        "invertScrollDirection",
+        "wrapAroundWorkspaceScroll",
+        "toggleOverviewStageShortcut"
+      ]
+    },
+    "switcher-section": {
+      "type": "section",
+      "title": "Window Switcher (Alt+Tab)",
+      "keys": [
+        "altTabAllWorkspaces"
+      ]
+    },
+    "blacklist-section": {
+      "type": "section",
+      "title": "Application Blacklist (WM_CLASS)",
+      "keys": [
+        "appBlacklist"
+      ]
+    }
+  },
+  "workspaceStrategy": {
+    "type": "combobox",
+    "default": "reuse-empty",
+    "description": "Target workspace strategy",
+    "tooltip": "Choose whether to reuse an existing empty workspace or always create a new workspace at the end.",
+    "options": {
+      "Reuse existing empty workspace (create new if none)": "reuse-empty",
+      "Always create a new workspace at the end": "always-new"
+    }
+  },
+  "dynamicWorkspaces": {
+    "type": "switch",
+    "default": false,
+    "description": "Enable native Muffin dynamic workspaces",
+    "tooltip": "Synchronized with org.cinnamon.muffin dynamic-workspaces. When enabled, Muffin manages dynamic empty workspaces automatically; when disabled, this extension creates and removes temporary workspaces on demand."
+  },
+  "removeEmptyWorkspace": {
+    "type": "switch",
+    "default": true,
+    "description": "Automatically remove empty workspaces",
+    "tooltip": "Automatically removes any workspace once it becomes empty on window close, unmaximize, or move (always keeps at least 1 workspace)."
+  },
+  "handleFullscreen": {
+    "type": "switch",
+    "default": false,
+    "description": "Also move fullscreen windows",
+    "tooltip": "Apply the same dedicated-workspace behavior when a window enters fullscreen mode."
+  },
+  "returnToOriginalWorkspace": {
+    "type": "switch",
+    "default": true,
+    "description": "Return window to original workspace on unmaximize",
+    "tooltip": "When unmaximizing a window that was moved by this extension, move it back to its original workspace if it still exists."
+  },
+  "countMinimizedWindows": {
+    "type": "switch",
+    "default": false,
+    "description": "Count minimized windows when checking if workspace is occupied",
+    "tooltip": "When disabled, minimized windows are ignored so a maximized window with only minimized siblings stays in the current workspace."
+  },
+  "primaryMonitorOnly": {
+    "type": "switch",
+    "default": true,
+    "description": "Primary monitor only",
+    "tooltip": "Only move maximized windows located on the primary monitor. When disabled, checks for other windows on the same monitor (secondary monitors are still ignored if Muffin workspaces-only-on-primary is enabled)."
+  },
+  "showWorkspacesInPanel": {
+    "type": "switch",
+    "default": false,
+    "description": "Show workspaces in the panel",
+    "tooltip": "Displays a compact workspace switcher (1, 2, 3...) in the panel to switch workspaces with a single click or mouse wheel."
+  },
+  "showTrayIcon": {
+    "type": "switch",
+    "default": false,
+    "description": "Show icon in the system tray",
+    "tooltip": "Places the extension icon in the panel tray with a quick menu for workspaces, Window Overview, All Workspaces, and Settings."
+  },
+  "enableTwoStageSwipe": {
+    "type": "switch",
+    "default": true,
+    "description": "Two-stage 3-finger swipe (Window Overview ↔ All Workspaces)",
+    "tooltip": "Swipe up with 3 fingers once to open Window Overview (Scale), and swipe up a second time to open All Workspaces (Expo). Swipe down with 3 fingers steps back one stage at a time (Expo → Overview → Desktop)."
+  },
+  "showWorkspaceBarInOverview": {
+    "type": "switch",
+    "default": true,
+    "description": "Show workspace bar at the top of Window Overview",
+    "tooltip": "Displays a clickable bar of workspaces (plus '+' and 'All Workspaces' buttons) at the top of the screen when Window Overview is open."
+  },
+  "switchToNewWorkspaceOnAdd": {
+    "type": "switch",
+    "default": false,
+    "description": "Switch to new workspace when clicking '+' in Overview bar",
+    "tooltip": "When disabled, clicking '+' creates a new workspace in the background without leaving the current workspace or closing Window Overview."
+  },
+  "enableSuperScrollWorkspace": {
+    "type": "switch",
+    "default": true,
+    "description": "Switch workspaces with Super + mouse scroll",
+    "tooltip": "Hold the Super key and scroll the mouse wheel anywhere on the screen to switch between workspaces without scrolling the window underneath."
+  },
+  "enableDoubleTapSuper": {
+    "type": "switch",
+    "default": true,
+    "description": "Open Window Overview by double-tapping Super",
+    "tooltip": "Press the Super key twice quickly (under 1 second) to open Window Overview showing active windows."
+  },
+  "doubleTapSuperInterval": {
+    "type": "spinbutton",
+    "default": 450,
+    "min": 200,
+    "max": 950,
+    "step": 50,
+    "units": "ms",
+    "dependency": "enableDoubleTapSuper",
+    "description": "Maximum interval for double-tapping Super",
+    "tooltip": "Maximum time in milliseconds between the two Super key presses to trigger Window Overview (must be under 1000 ms)."
+  },
+  "enableOverviewScrollWorkspace": {
+    "type": "switch",
+    "default": true,
+    "description": "Switch workspaces with mouse scroll in Window Overview",
+    "tooltip": "Scroll the mouse wheel while Window Overview is open to move smoothly between workspaces without leaving Overview."
+  },
+  "invertScrollDirection": {
+    "type": "switch",
+    "default": false,
+    "description": "Invert mouse scroll direction when switching workspaces",
+    "tooltip": "By default, scrolling up moves to the previous workspace and scrolling down moves to the next workspace. Enable this to reverse the direction."
+  },
+  "wrapAroundWorkspaceScroll": {
+    "type": "switch",
+    "default": false,
+    "description": "Wrap around when scrolling past the first or last workspace",
+    "tooltip": "Cycle from the last workspace back to the first (and vice versa) when switching workspaces with the mouse wheel."
+  },
+  "toggleOverviewStageShortcut": {
+    "type": "keybinding",
+    "default": "",
+    "description": "Keyboard shortcut to cycle Desktop → Overview → All Workspaces",
+    "tooltip": "Optional shortcut to step through Window Overview and All Workspaces (Expo) using the keyboard, mirroring the 3-finger touchpad gesture."
+  },
+  "altTabAllWorkspaces": {
+    "type": "switch",
+    "default": false,
+    "description": "Show windows from all workspaces in Alt+Tab",
+    "tooltip": "Synchronized with org.cinnamon alttab-switcher-show-all-workspaces. Useful when maximized windows live in separate dedicated workspaces."
+  },
+  "appBlacklist": {
+    "type": "list",
+    "description": "Ignored applications (WM_CLASS)",
+    "tooltip": "Windows matching any enabled WM_CLASS (case-insensitive) will not be moved when maximized. You can find an app's WM_CLASS using 'xprop WM_CLASS' or Looking Glass.",
+    "columns": [
+      {
+        "id": "enabled",
+        "title": "Enabled",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "id": "wmClass",
+        "title": "Application (WM_CLASS)",
+        "type": "string",
+        "default": ""
+      }
+    ],
+    "default": []
+  }
+}

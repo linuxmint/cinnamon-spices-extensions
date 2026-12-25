@@ -1,0 +1,273 @@
+# Dutch translation for maximize-to-workspace@phenrique-coder.
+# Copyright (C) 2026 phenrique-coder
+# This file is distributed under the same license as the maximize-to-workspace@phenrique-coder package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: maximize-to-workspace@phenrique-coder 1.4.0\n"
+"Report-Msgid-Bugs-To: https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon/issues\n"
+"POT-Creation-Date: 2026-12-21 11:25-0300\n"
+"PO-Revision-Date: 2026-12-21 11:25-0300\n"
+"Last-Translator: phenrique-coder\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. metadata.json->name
+msgid "Maximize to Workspace"
+msgstr "Maximaliseren naar werkblad"
+
+#. metadata.json->description
+msgid "Automatically move maximized (and optionally fullscreen) windows to a dedicated workspace, returning them and cleaning up empty temporary workspaces on restore or close."
+msgstr "Verplaatst gemaximaliseerde (en optioneel volledig scherm) vensters automatisch naar een eigen werkblad, zet ze terug en ruimt lege tijdelijke werkbladen op bij herstellen of sluiten."
+
+#. settings-schema.json->general-page->title
+msgid "General"
+msgstr "Algemeen"
+
+#. settings-schema.json->exclusions-page->title
+msgid "Ignored Apps"
+msgstr "Genegeerde apps"
+
+#. settings-schema.json->workspace-section->title
+msgid "Workspace Allocation"
+msgstr "Werkbladtoewijzing"
+
+#. settings-schema.json->behavior-section->title
+msgid "Window Behavior"
+msgstr "Venstergedrag"
+
+#. settings-schema.json->monitor-section->title
+msgid "Multi-Monitor"
+msgstr "Meerdere beeldschermen"
+
+#. settings-schema.json->blacklist-section->title
+msgid "Application Blacklist (WM_CLASS)"
+msgstr "Uitsluitingslijst voor toepassingen (WM_CLASS)"
+
+#. settings-schema.json->workspaceStrategy->description
+msgid "Target workspace strategy"
+msgstr "Strategie voor doelwerkblad"
+
+#. settings-schema.json->workspaceStrategy->tooltip
+msgid "Choose whether to reuse an existing empty workspace or always create a new workspace at the end."
+msgstr "Kies of een bestaand leeg werkblad moet worden hergebruikt of dat er altijd een nieuw werkblad aan het einde moet worden gemaakt."
+
+#. settings-schema.json->workspaceStrategy->options
+msgid "Reuse existing empty workspace (create new if none)"
+msgstr "Bestaand leeg werkblad hergebruiken (nieuw maken indien geen)"
+
+#. settings-schema.json->workspaceStrategy->options
+msgid "Always create a new workspace at the end"
+msgstr "Altijd een nieuw werkblad aan het einde maken"
+
+#. settings-schema.json->dynamicWorkspaces->description
+msgid "Enable native Muffin dynamic workspaces"
+msgstr "Standaard dynamische werkbladen van Muffin inschakelen"
+
+#. settings-schema.json->dynamicWorkspaces->tooltip
+msgid "Synchronized with org.cinnamon.muffin dynamic-workspaces. When enabled, Muffin manages dynamic empty workspaces automatically; when disabled, this extension creates and removes temporary workspaces on demand."
+msgstr "Gesynchroniseerd met org.cinnamon.muffin dynamic-workspaces. Indien ingeschakeld beheert Muffin dynamische lege werkbladen automatisch; indien uitgeschakeld maakt en verwijdert deze extensie tijdelijke werkbladen op aanvraag."
+
+#. settings-schema.json->removeEmptyWorkspace->description
+msgid "Automatically remove empty workspaces"
+msgstr "Lege werkbladen automatisch verwijderen"
+
+#. settings-schema.json->removeEmptyWorkspace->tooltip
+msgid "Automatically removes any workspace once it becomes empty on window close, unmaximize, or move (always keeps at least 1 workspace)."
+msgstr "Verwijdert automatisch elk werkblad zodra het leeg wordt bij het sluiten, herstellen of verplaatsen van een venster (behoudt altijd minimaal 1 werkblad)."
+
+#. settings-schema.json->handleFullscreen->description
+msgid "Also move fullscreen windows"
+msgstr "Vensters op volledig scherm ook verplaatsen"
+
+#. settings-schema.json->handleFullscreen->tooltip
+msgid "Apply the same dedicated-workspace behavior when a window enters fullscreen mode."
+msgstr "Pas hetzelfde gedrag met een eigen werkblad toe wanneer een venster naar volledig scherm gaat."
+
+#. settings-schema.json->returnToOriginalWorkspace->description
+msgid "Return window to original workspace on unmaximize"
+msgstr "Venster bij herstellen terugzetten naar oorspronkelijk werkblad"
+
+#. settings-schema.json->returnToOriginalWorkspace->tooltip
+msgid "When unmaximizing a window that was moved by this extension, move it back to its original workspace if it still exists."
+msgstr "Verplaatst een venster dat door deze extensie is verplaatst bij het herstellen terug naar het oorspronkelijke werkblad, als dit nog bestaat."
+
+#. settings-schema.json->countMinimizedWindows->description
+msgid "Count minimized windows when checking if workspace is occupied"
+msgstr "Geminimaliseerde vensters meetellen bij controle op bezet werkblad"
+
+#. settings-schema.json->countMinimizedWindows->tooltip
+msgid "When disabled, minimized windows are ignored so a maximized window with only minimized siblings stays in the current workspace."
+msgstr "Indien uitgeschakeld worden geminimaliseerde vensters genegeerd, zodat een gemaximaliseerd venster met alleen geminimaliseerde andere vensters op het huidige werkblad blijft."
+
+#. settings-schema.json->primaryMonitorOnly->description
+msgid "Primary monitor only"
+msgstr "Alleen primair beeldscherm"
+
+#. settings-schema.json->primaryMonitorOnly->tooltip
+msgid "Only move maximized windows located on the primary monitor. When disabled, checks for other windows on the same monitor (secondary monitors are still ignored if Muffin workspaces-only-on-primary is enabled)."
+msgstr "Verplaatst alleen gemaximaliseerde vensters op het primaire beeldscherm. Indien uitgeschakeld worden andere vensters op hetzelfde beeldscherm gecontroleerd (secundaire beeldschermen worden nog steeds genegeerd als workspaces-only-on-primary van Muffin is ingeschakeld)."
+
+#. settings-schema.json->appBlacklist->description
+msgid "Ignored applications (WM_CLASS)"
+msgstr "Genegeerde toepassingen (WM_CLASS)"
+
+#. settings-schema.json->appBlacklist->tooltip
+msgid "Windows matching any enabled WM_CLASS (case-insensitive) will not be moved when maximized. You can find an app's WM_CLASS using 'xprop WM_CLASS' or Looking Glass."
+msgstr "Vensters die overeenkomen met een ingeschakelde WM_CLASS (hoofdletterongevoelig) worden niet verplaatst bij maximaliseren. U kunt de WM_CLASS van een app vinden met 'xprop WM_CLASS' of Looking Glass."
+
+#. settings-schema.json->appBlacklist->columns->title
+msgid "Enabled"
+msgstr "Ingeschakeld"
+
+#. settings-schema.json->appBlacklist->columns->title
+msgid "Application (WM_CLASS)"
+msgstr "Toepassing (WM_CLASS)"
+
+#. settings-schema.json->overview-page->title
+msgid "Overview and Gestures"
+msgstr "Overzicht en gebaren"
+
+#. settings-schema.json->overview-gestures-section->title
+msgid "Window Overview and Touchpad Gestures"
+msgstr "Vensteroverzicht en touchpadgebaren"
+
+#. settings-schema.json->switcher-section->title
+msgid "Window Switcher (Alt+Tab)"
+msgstr "Vensterwisselaar (Alt+Tab)"
+
+#. settings-schema.json->enableTwoStageSwipe->description
+msgid "Two-stage 3-finger swipe (Window Overview ↔ All Workspaces)"
+msgstr "Tweetraps veeggebaar met 3 vingers (Vensteroverzicht ↔ Alle werkbladen)"
+
+#. settings-schema.json->enableTwoStageSwipe->tooltip
+msgid "Swipe up with 3 fingers once to open Window Overview (Scale), and swipe up a second time to open All Workspaces (Expo). Swipe down with 3 fingers steps back one stage at a time (Expo → Overview → Desktop)."
+msgstr "Veeg eenmaal met 3 vingers omhoog om het Vensteroverzicht (Scale) te openen en een tweede keer voor Alle werkbladen (Expo). Met 3 vingers omlaag vegen gaat één stap terug (Expo → Overzicht → Bureaublad)."
+
+#. settings-schema.json->showWorkspaceBarInOverview->description
+msgid "Show workspace bar at the top of Window Overview"
+msgstr "Werkbladbalk bovenaan het Vensteroverzicht tonen"
+
+#. settings-schema.json->showWorkspaceBarInOverview->tooltip
+msgid "Displays a clickable bar of workspaces (plus '+' and 'All Workspaces' buttons) at the top of the screen when Window Overview is open."
+msgstr "Toont een klikbare balk met werkbladen (plus knoppen '+' en 'Alle werkbladen') bovenaan het scherm wanneer het Vensteroverzicht geopend is."
+
+#. settings-schema.json->switchToNewWorkspaceOnAdd->description
+msgid "Switch to new workspace when clicking '+' in Overview bar"
+msgstr "Overschakelen naar nieuw werkblad bij klikken op '+' in overzichtsbalk"
+
+#. settings-schema.json->switchToNewWorkspaceOnAdd->tooltip
+msgid "When disabled, clicking '+' creates a new workspace in the background without leaving the current workspace or closing Window Overview."
+msgstr "Indien uitgeschakeld maakt klikken op '+' een nieuw werkblad aan op de achtergrond zonder het huidige werkblad te verlaten of het Vensteroverzicht te sluiten."
+
+#. settings-schema.json->altTabAllWorkspaces->description
+msgid "Show windows from all workspaces in Alt+Tab"
+msgstr "Vensters van alle werkbladen tonen in Alt+Tab"
+
+#. settings-schema.json->altTabAllWorkspaces->tooltip
+msgid "Synchronized with org.cinnamon alttab-switcher-show-all-workspaces. Useful when maximized windows live in separate dedicated workspaces."
+msgstr "Gesynchroniseerd met org.cinnamon alttab-switcher-show-all-workspaces. Handig wanneer gemaximaliseerde vensters op afzonderlijke eigen werkbladen staan."
+
+#. lib/overviewWorkspaceBar.js
+msgid "All Workspaces"
+msgstr "Alle werkbladen"
+
+#. lib/overviewWorkspaceBar.js
+msgid "Settings"
+msgstr "Instellingen"
+
+#. settings-schema.json->mouse-keyboard-section->title
+msgid "Mouse and Keyboard Navigation"
+msgstr "Muis- en toetsenbordnavigatie"
+
+#. settings-schema.json->enableSuperScrollWorkspace->description
+msgid "Switch workspaces with Super + mouse scroll"
+msgstr "Wissel van werkblad met Super + muiswiel"
+
+#. settings-schema.json->enableSuperScrollWorkspace->tooltip
+msgid "Hold the Super key and scroll the mouse wheel anywhere on the screen to switch between workspaces without scrolling the window underneath."
+msgstr "Houd de Super-toets ingedrukt en scroll met het muiswiel overal op het scherm om tussen werkbladen te wisselen zonder het onderliggende venster te scrollen."
+
+#. settings-schema.json->enableDoubleTapSuper->description
+msgid "Open Window Overview by double-tapping Super"
+msgstr "Vensteroverzicht openen door tweemaal op Super te tikken"
+
+#. settings-schema.json->enableDoubleTapSuper->tooltip
+msgid "Press the Super key twice quickly (under 1 second) to open Window Overview showing active windows."
+msgstr "Druk tweemaal snel (binnen 1 seconde) op de Super-toets om het vensteroverzicht met actieve vensters te openen."
+
+#. settings-schema.json->doubleTapSuperInterval->description
+msgid "Maximum interval for double-tapping Super"
+msgstr "Maximaal interval voor dubbel tikken op Super"
+
+#. settings-schema.json->doubleTapSuperInterval->tooltip
+msgid "Maximum time in milliseconds between the two Super key presses to trigger Window Overview (must be under 1000 ms)."
+msgstr "Maximale tijd in milliseconden tussen de twee drukken op de Super-toets om het vensteroverzicht te openen (moet onder 1000 ms zijn)."
+
+#. settings-schema.json->enableOverviewScrollWorkspace->description
+msgid "Switch workspaces with mouse scroll in Window Overview"
+msgstr "Wissel van werkblad met muiswiel in het vensteroverzicht"
+
+#. settings-schema.json->enableOverviewScrollWorkspace->tooltip
+msgid "Scroll the mouse wheel while Window Overview is open to move smoothly between workspaces without leaving Overview."
+msgstr "Scroll met het muiswiel terwijl het vensteroverzicht geopend is om vloeiend tussen werkbladen te wisselen zonder het overzicht te verlaten."
+
+#. settings-schema.json->invertScrollDirection->description
+msgid "Invert mouse scroll direction when switching workspaces"
+msgstr "Scrollrichting omkeren bij het wisselen van werkblad"
+
+#. settings-schema.json->invertScrollDirection->tooltip
+msgid "By default, scrolling up moves to the previous workspace and scrolling down moves to the next workspace. Enable this to reverse the direction."
+msgstr "Standaard gaat omhoog scrollen naar het vorige werkblad en omlaag scrollen naar het volgende. Schakel dit in om de richting om te keren."
+
+#. settings-schema.json->wrapAroundWorkspaceScroll->description
+msgid "Wrap around when scrolling past the first or last workspace"
+msgstr "Doorlopen na het eerste of laatste werkblad"
+
+#. settings-schema.json->wrapAroundWorkspaceScroll->tooltip
+msgid "Cycle from the last workspace back to the first (and vice versa) when switching workspaces with the mouse wheel."
+msgstr "Spring van het laatste werkblad terug naar het eerste (en omgekeerd) bij het wisselen van werkblad met het muiswiel."
+
+#. settings-schema.json->toggleOverviewStageShortcut->description
+msgid "Keyboard shortcut to cycle Desktop → Overview → All Workspaces"
+msgstr "Sneltoets om te wisselen tussen Bureaublad → Overzicht → Alle werkbladen"
+
+#. settings-schema.json->toggleOverviewStageShortcut->tooltip
+msgid "Optional shortcut to step through Window Overview and All Workspaces (Expo) using the keyboard, mirroring the 3-finger touchpad gesture."
+msgstr "Optionele sneltoets om met het toetsenbord door het vensteroverzicht en Alle werkbladen (Expo) te stappen, vergelijkbaar met het 3-vingergebaar."
+
+#. settings-schema.json->panel-section->title
+msgid "Panel and System Tray"
+msgstr "Paneel en systeemvak"
+
+#. settings-schema.json->showWorkspacesInPanel->description
+msgid "Show workspaces in the panel"
+msgstr "Werkbladen in het paneel tonen"
+
+#. settings-schema.json->showWorkspacesInPanel->tooltip
+msgid "Displays a compact workspace switcher (1, 2, 3...) in the panel to switch workspaces with a single click or mouse wheel."
+msgstr "Toont een compacte werkbladwisselaar (1, 2, 3...) in het paneel om met één klik of het muiswiel van werkblad te wisselen."
+
+#. settings-schema.json->showTrayIcon->description
+msgid "Show icon in the system tray"
+msgstr "Pictogram in het systeemvak tonen"
+
+#. settings-schema.json->showTrayIcon->tooltip
+msgid "Places the extension icon in the panel tray with a quick menu for workspaces, Window Overview, All Workspaces, and Settings."
+msgstr "Plaatst het extensiepictogram in het systeemvak met een snelmenu voor werkbladen, Vensteroverzicht, Alle werkbladen en Instellingen."
+
+#. lib/panelIndicatorManager.js
+msgid "Workspace"
+msgstr "Werkblad"
+
+#. lib/panelIndicatorManager.js
+msgid "Add Workspace"
+msgstr "Werkblad toevoegen"
+
+#. lib/panelIndicatorManager.js
+msgid "Window Overview"
+msgstr "Vensteroverzicht"
