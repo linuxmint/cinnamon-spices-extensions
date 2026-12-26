@@ -4,8 +4,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: xl-powdered-sugar@xlcheese 1.0.1\n"
-"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-extensions/issues\n"
-"POT-Creation-Date: 2026-12-12 03:13+0000\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
+"extensions/issues\n"
+"POT-Creation-Date: 2026-12-25 20:32+0000\n"
 "PO-Revision-Date: 2026-12-12 19:38+0000\n"
 "Last-Translator: xlcheese\n"
 "Language-Team: Spanish\n"
@@ -15,11 +16,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#. extension.js:3095
+#. extension.js:3155
 msgid "Show Desktop"
 msgstr "Mostrar el escritorio"
 
-#. extension.js:3101
+#. extension.js:3161
 msgid "Menu"
 msgstr "Menú"
 
@@ -374,8 +375,8 @@ msgstr "Registrar los tiempos de animación"
 
 #. settings-schema.json->debug-log->tooltip
 msgid ""
-"Writes timing and artwork decisions to the Cinnamon log (Looking Glass > Log,"
-" or ~/.xsession-errors). Lines start with 'xl-Powdered Sugar:'."
+"Writes timing and artwork decisions to the Cinnamon log (Looking Glass > "
+"Log, or ~/.xsession-errors). Lines start with 'xl-Powdered Sugar:'."
 msgstr ""
 "Escribe los tiempos y las decisiones sobre las imágenes en el registro de "
 "Cinnamon (Consola del escritorio > Log, o ~/.xsession-errors). Las líneas "
@@ -396,8 +397,9 @@ msgid ""
 "Only the icons animate; the window titles stay in the panel. Off leaves this "
 "applet exactly as Cinnamon draws it."
 msgstr ""
-"Solo se animan los iconos; los títulos de las ventanas se quedan en el panel."
-" Desactivado, esta miniaplicación queda exactamente como la dibuja Cinnamon."
+"Solo se animan los iconos; los títulos de las ventanas se quedan en el "
+"panel. Desactivado, esta miniaplicación queda exactamente como la dibuja "
+"Cinnamon."
 
 #. settings-schema.json->pl-hide-theme-hover->description
 msgid "Hide the theme's hover highlight in Panel Launchers"
@@ -430,16 +432,16 @@ msgstr "Animar Mostrar el escritorio junto con la miniaplicación de al lado"
 
 #. settings-schema.json->join-show-desktop->tooltip
 msgid ""
-"Show Desktop takes the animations of the Panel Launchers, Grouped Window List"
-" or Window List applet beside it in the same part of the panel. Another "
+"Show Desktop takes the animations of the Panel Launchers, Grouped Window "
+"List or Window List applet beside it in the same part of the panel. Another "
 "joined applet (the menu button) may sit between them. With one on each side, "
 "it joins the one on its left (or above it)."
 msgstr ""
 "Mostrar el escritorio adopta las animaciones de la miniaplicación Lanzadores "
 "del panel, Lista de ventanas agrupadas o Lista de ventanas que tenga al lado "
 "en la misma zona del panel. Otra miniaplicación unida (el botón del menú) "
-"puede quedar entre ambas. Si hay una a cada lado, se une a la de la izquierda"
-" (o la de arriba)."
+"puede quedar entre ambas. Si hay una a cada lado, se une a la de la "
+"izquierda (o la de arriba)."
 
 #. settings-schema.json->join-menu->description
 msgid "Animate the menu button with the applet next to it"

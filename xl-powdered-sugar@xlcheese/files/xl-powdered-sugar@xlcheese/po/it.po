@@ -4,8 +4,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: xl-powdered-sugar@xlcheese 1.0.1\n"
-"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-extensions/issues\n"
-"POT-Creation-Date: 2026-12-12 03:13+0000\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
+"extensions/issues\n"
+"POT-Creation-Date: 2026-12-25 20:32+0000\n"
 "PO-Revision-Date: 2026-12-12 19:38+0000\n"
 "Last-Translator: xlcheese\n"
 "Language-Team: Italian\n"
@@ -15,11 +16,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#. extension.js:3095
+#. extension.js:3155
 msgid "Show Desktop"
 msgstr "Mostra desktop"
 
-#. extension.js:3101
+#. extension.js:3161
 msgid "Menu"
 msgstr "Menù"
 
@@ -138,9 +139,9 @@ msgid ""
 "Show Desktop and menu buttons beside them."
 msgstr ""
 "Icone animate per il pannello di Cinnamon. Aggiunge animazioni "
-"personalizzabili ai Lanciatori del pannello, all'Elenco finestre e all'Elenco"
-" finestre raggruppate di Cinnamon, e ai pulsanti Mostra desktop e Menù "
-"accanto a loro."
+"personalizzabili ai Lanciatori del pannello, all'Elenco finestre e "
+"all'Elenco finestre raggruppate di Cinnamon, e ai pulsanti Mostra desktop e "
+"Menù accanto a loro."
 
 #. settings-schema.json->layout->page-pl
 msgid "Panel Launchers"
@@ -349,8 +350,8 @@ msgstr ""
 "Morbido, Rimbalzo ed Elastico: le icone accanto al puntatore si sollevano di "
 "questa parte dello zoom prima del passaggio del puntatore, così una passata "
 "veloce sul pannello risulta fluida. Pensato per la velocità Normale: le "
-"velocità più lente sollevano un po' di più, quelle più veloci un po' di meno."
-" 0 lo disattiva."
+"velocità più lente sollevano un po' di più, quelle più veloci un po' di "
+"meno. 0 lo disattiva."
 
 #. settings-schema.json->pl-spacing->description
 #. settings-schema.json->gwl-spacing->description
@@ -376,8 +377,8 @@ msgstr "Registra i tempi delle animazioni"
 
 #. settings-schema.json->debug-log->tooltip
 msgid ""
-"Writes timing and artwork decisions to the Cinnamon log (Looking Glass > Log,"
-" or ~/.xsession-errors). Lines start with 'xl-Powdered Sugar:'."
+"Writes timing and artwork decisions to the Cinnamon log (Looking Glass > "
+"Log, or ~/.xsession-errors). Lines start with 'xl-Powdered Sugar:'."
 msgstr ""
 "Scrive i tempi e le scelte sulle immagini nel registro di Cinnamon (Looking "
 "Glass > Log, o ~/.xsession-errors). Le righe iniziano con 'xl-Powdered "
@@ -435,8 +436,8 @@ msgstr "Anima Mostra desktop insieme all'applet accanto"
 
 #. settings-schema.json->join-show-desktop->tooltip
 msgid ""
-"Show Desktop takes the animations of the Panel Launchers, Grouped Window List"
-" or Window List applet beside it in the same part of the panel. Another "
+"Show Desktop takes the animations of the Panel Launchers, Grouped Window "
+"List or Window List applet beside it in the same part of the panel. Another "
 "joined applet (the menu button) may sit between them. With one on each side, "
 "it joins the one on its left (or above it)."
 msgstr ""
@@ -462,8 +463,8 @@ msgstr ""
 "dell'applet Lanciatori del pannello, Elenco finestre raggruppate o Elenco "
 "finestre che si trova accanto, nella stessa zona del pannello. Un'altra "
 "applet unita (Mostra desktop) può trovarsi in mezzo. Se ce n'è una per lato, "
-"si unisce a quella a sinistra (o sopra). Mentre il menu è aperto, il pulsante"
-" resta fermo."
+"si unisce a quella a sinistra (o sopra). Mentre il menu è aperto, il "
+"pulsante resta fermo."
 
 #. settings-schema.json->lift-shadow->description
 msgid "Cast a soft shadow as icons zoom"

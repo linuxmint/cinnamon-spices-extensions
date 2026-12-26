@@ -4,8 +4,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: xl-powdered-sugar@xlcheese 1.0.1\n"
-"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-extensions/issues\n"
-"POT-Creation-Date: 2026-12-12 03:13+0000\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
+"extensions/issues\n"
+"POT-Creation-Date: 2026-12-25 20:32+0000\n"
 "PO-Revision-Date: 2026-12-12 19:38+0000\n"
 "Last-Translator: xlcheese\n"
 "Language-Team: German\n"
@@ -15,11 +16,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#. extension.js:3095
+#. extension.js:3155
 msgid "Show Desktop"
 msgstr "Schreibtisch anzeigen"
 
-#. extension.js:3101
+#. extension.js:3161
 msgid "Menu"
 msgstr "Menü"
 
@@ -273,8 +274,8 @@ msgid ""
 "Only used with the Fisheye style: how many icons on each side of the pointer "
 "grow too."
 msgstr ""
-"Nur für den Stil Fischauge: Wie viele Symbole auf jeder Seite des Mauszeigers"
-" ebenfalls wachsen."
+"Nur für den Stil Fischauge: Wie viele Symbole auf jeder Seite des "
+"Mauszeigers ebenfalls wachsen."
 
 #. settings-schema.json->pl-fisheye-reach->units
 #. settings-schema.json->gwl-fisheye-reach->units
@@ -375,8 +376,8 @@ msgstr "Animationszeiten protokollieren"
 
 #. settings-schema.json->debug-log->tooltip
 msgid ""
-"Writes timing and artwork decisions to the Cinnamon log (Looking Glass > Log,"
-" or ~/.xsession-errors). Lines start with 'xl-Powdered Sugar:'."
+"Writes timing and artwork decisions to the Cinnamon log (Looking Glass > "
+"Log, or ~/.xsession-errors). Lines start with 'xl-Powdered Sugar:'."
 msgstr ""
 "Schreibt Zeiten und Entscheidungen zur Grafik in das Cinnamon-Protokoll "
 "(Looking Glass > Log oder ~/.xsession-errors). Die Zeilen beginnen mit 'xl-"
@@ -429,16 +430,16 @@ msgstr "»Schreibtisch anzeigen« mit dem Applet daneben animieren"
 
 #. settings-schema.json->join-show-desktop->tooltip
 msgid ""
-"Show Desktop takes the animations of the Panel Launchers, Grouped Window List"
-" or Window List applet beside it in the same part of the panel. Another "
+"Show Desktop takes the animations of the Panel Launchers, Grouped Window "
+"List or Window List applet beside it in the same part of the panel. Another "
 "joined applet (the menu button) may sit between them. With one on each side, "
 "it joins the one on its left (or above it)."
 msgstr ""
-"»Schreibtisch anzeigen« übernimmt die Animationen des Applets Leistenstarter,"
-" Gruppierte Fensterliste oder Fensterliste daneben im selben Bereich der "
-"Leiste. Ein weiteres angeschlossenes Applet (der Menüknopf) darf dazwischen "
-"liegen. Gibt es auf beiden Seiten eines, schließt es sich dem linken (oder "
-"oberen) an."
+"»Schreibtisch anzeigen« übernimmt die Animationen des Applets "
+"Leistenstarter, Gruppierte Fensterliste oder Fensterliste daneben im selben "
+"Bereich der Leiste. Ein weiteres angeschlossenes Applet (der Menüknopf) darf "
+"dazwischen liegen. Gibt es auf beiden Seiten eines, schließt es sich dem "
+"linken (oder oberen) an."
 
 #. settings-schema.json->join-menu->description
 msgid "Animate the menu button with the applet next to it"
@@ -452,9 +453,9 @@ msgid ""
 "them. With one on each side, it joins the one on its left (or above it). "
 "While the menu is open, the button stays still."
 msgstr ""
-"Der Knopf des Cinnamon-Menüs oder von Cinnamenu übernimmt die Animationen des"
-" Applets Leistenstarter, Gruppierte Fensterliste oder Fensterliste daneben im"
-" selben Bereich der Leiste. Ein weiteres angeschlossenes Applet "
+"Der Knopf des Cinnamon-Menüs oder von Cinnamenu übernimmt die Animationen "
+"des Applets Leistenstarter, Gruppierte Fensterliste oder Fensterliste "
+"daneben im selben Bereich der Leiste. Ein weiteres angeschlossenes Applet "
 "(»Schreibtisch anzeigen«) darf dazwischen liegen. Gibt es auf beiden Seiten "
 "eines, schließt er sich dem linken (oder oberen) an. Solange das Menü "
 "geöffnet ist, bleibt der Knopf still."

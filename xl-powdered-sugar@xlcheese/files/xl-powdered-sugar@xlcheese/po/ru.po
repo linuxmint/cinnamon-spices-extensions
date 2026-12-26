@@ -4,8 +4,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: xl-powdered-sugar@xlcheese 1.0.1\n"
-"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-extensions/issues\n"
-"POT-Creation-Date: 2026-12-12 03:13+0000\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
+"extensions/issues\n"
+"POT-Creation-Date: 2026-12-25 20:32+0000\n"
 "PO-Revision-Date: 2026-12-12 20:13+0000\n"
 "Last-Translator: xlcheese\n"
 "Language-Team: Russian\n"
@@ -13,13 +14,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#. extension.js:3095
+#. extension.js:3155
 msgid "Show Desktop"
 msgstr "Показать рабочий стол"
 
-#. extension.js:3101
+#. extension.js:3161
 msgid "Menu"
 msgstr "Меню"
 
@@ -76,8 +78,8 @@ msgid ""
 "Follows the pointer: the nearest icon grows the most, its neighbors a little "
 "less"
 msgstr ""
-"Следует за указателем: ближайший значок увеличивается сильнее всего, соседние"
-" — чуть меньше"
+"Следует за указателем: ближайший значок увеличивается сильнее всего, "
+"соседние — чуть меньше"
 
 #. style_picker.py:382
 msgid "Press"
@@ -345,10 +347,10 @@ msgid ""
 "Set for Normal speed: slower speeds lift a little more, faster speeds a "
 "little less. 0 turns it off."
 msgstr ""
-"«Плавно», «Упруго» и «Эластично»: значки рядом с указателем приподнимаются на"
-" эту долю увеличения ещё до наведения, чтобы быстрое движение по панели было "
-"плавным. Рассчитано на обычную скорость: при более медленной подъём чуть "
-"больше, при более быстрой — чуть меньше. 0 отключает."
+"«Плавно», «Упруго» и «Эластично»: значки рядом с указателем приподнимаются "
+"на эту долю увеличения ещё до наведения, чтобы быстрое движение по панели "
+"было плавным. Рассчитано на обычную скорость: при более медленной подъём "
+"чуть больше, при более быстрой — чуть меньше. 0 отключает."
 
 #. settings-schema.json->pl-spacing->description
 #. settings-schema.json->gwl-spacing->description
@@ -374,8 +376,8 @@ msgstr "Записывать время анимации в журнал"
 
 #. settings-schema.json->debug-log->tooltip
 msgid ""
-"Writes timing and artwork decisions to the Cinnamon log (Looking Glass > Log,"
-" or ~/.xsession-errors). Lines start with 'xl-Powdered Sugar:'."
+"Writes timing and artwork decisions to the Cinnamon log (Looking Glass > "
+"Log, or ~/.xsession-errors). Lines start with 'xl-Powdered Sugar:'."
 msgstr ""
 "Записывает время и выбор изображений в журнал Cinnamon (Looking Glass > Log "
 "или ~/.xsession-errors). Строки начинаются с 'xl-Powdered Sugar:'."
@@ -395,8 +397,8 @@ msgid ""
 "Only the icons animate; the window titles stay in the panel. Off leaves this "
 "applet exactly as Cinnamon draws it."
 msgstr ""
-"Анимируются только значки; заголовки окон остаются на панели. Если выключено,"
-" апплет выглядит точно так, как его рисует Cinnamon."
+"Анимируются только значки; заголовки окон остаются на панели. Если "
+"выключено, апплет выглядит точно так, как его рисует Cinnamon."
 
 #. settings-schema.json->pl-hide-theme-hover->description
 msgid "Hide the theme's hover highlight in Panel Launchers"
@@ -426,8 +428,8 @@ msgstr "Анимировать «Показать рабочий стол» вм
 
 #. settings-schema.json->join-show-desktop->tooltip
 msgid ""
-"Show Desktop takes the animations of the Panel Launchers, Grouped Window List"
-" or Window List applet beside it in the same part of the panel. Another "
+"Show Desktop takes the animations of the Panel Launchers, Grouped Window "
+"List or Window List applet beside it in the same part of the panel. Another "
 "joined applet (the menu button) may sit between them. With one on each side, "
 "it joins the one on its left (or above it)."
 msgstr ""
@@ -450,11 +452,11 @@ msgid ""
 "While the menu is open, the button stays still."
 msgstr ""
 "Кнопка меню Cinnamon или Cinnamenu перенимает анимацию соседнего апплета "
-"«Запуск приложений с панели», «Сгруппированный список окон» или «Список окон»"
-" в той же части панели. Между ними может находиться другой присоединённый "
-"апплет («Показать рабочий стол»). Если такие апплеты есть с обеих сторон, "
-"кнопка присоединяется к левому (или верхнему). Пока меню открыто, кнопка не "
-"двигается."
+"«Запуск приложений с панели», «Сгруппированный список окон» или «Список "
+"окон» в той же части панели. Между ними может находиться другой "
+"присоединённый апплет («Показать рабочий стол»). Если такие апплеты есть с "
+"обеих сторон, кнопка присоединяется к левому (или верхнему). Пока меню "
+"открыто, кнопка не двигается."
 
 #. settings-schema.json->lift-shadow->description
 msgid "Cast a soft shadow as icons zoom"
@@ -467,5 +469,5 @@ msgid ""
 "panels and darker on dark ones."
 msgstr ""
 "Пока значок увеличивается навстречу вам, он отбрасывает в сторону панели "
-"мягкую тень, которая растёт вместе с ним. Значки в покое выглядят как обычно."
-" На светлых панелях тень светлее, на тёмных — темнее."
+"мягкую тень, которая растёт вместе с ним. Значки в покое выглядят как "
+"обычно. На светлых панелях тень светлее, на тёмных — темнее."

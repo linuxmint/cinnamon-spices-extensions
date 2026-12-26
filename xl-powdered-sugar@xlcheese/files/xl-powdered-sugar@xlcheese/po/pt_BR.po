@@ -4,8 +4,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: xl-powdered-sugar@xlcheese 1.0.1\n"
-"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-extensions/issues\n"
-"POT-Creation-Date: 2026-12-12 03:13+0000\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
+"extensions/issues\n"
+"POT-Creation-Date: 2026-12-25 20:32+0000\n"
 "PO-Revision-Date: 2026-12-12 19:38+0000\n"
 "Last-Translator: xlcheese\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -15,11 +16,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#. extension.js:3095
+#. extension.js:3155
 msgid "Show Desktop"
 msgstr "Mostrar área de trabalho"
 
-#. extension.js:3101
+#. extension.js:3161
 msgid "Menu"
 msgstr "Menu"
 
@@ -137,9 +138,10 @@ msgid ""
 "Cinnamon's Panel Launchers, Window List and Grouped Window List, and to the "
 "Show Desktop and menu buttons beside them."
 msgstr ""
-"Ícones animados para o painel do Cinnamon. Adiciona animações personalizáveis"
-" aos Lançadores de painel, à Lista de janelas e à Lista de janelas agrupadas "
-"do Cinnamon, e aos botões Mostrar área de trabalho e Menu ao lado deles."
+"Ícones animados para o painel do Cinnamon. Adiciona animações "
+"personalizáveis aos Lançadores de painel, à Lista de janelas e à Lista de "
+"janelas agrupadas do Cinnamon, e aos botões Mostrar área de trabalho e Menu "
+"ao lado deles."
 
 #. settings-schema.json->layout->page-pl
 msgid "Panel Launchers"
@@ -271,8 +273,8 @@ msgid ""
 "Only used with the Fisheye style: how many icons on each side of the pointer "
 "grow too."
 msgstr ""
-"Só com o estilo Olho de peixe: quantos ícones de cada lado do ponteiro também"
-" crescem."
+"Só com o estilo Olho de peixe: quantos ícones de cada lado do ponteiro "
+"também crescem."
 
 #. settings-schema.json->pl-fisheye-reach->units
 #. settings-schema.json->gwl-fisheye-reach->units
@@ -345,8 +347,9 @@ msgid ""
 msgstr ""
 "Suave, Saltitante e Elástico: os ícones ao lado do ponteiro sobem esta parte "
 "do zoom antes de o ponteiro passar sobre eles, para que uma passada rápida "
-"pelo painel fique fluida. Ajustado para a velocidade Normal: velocidades mais"
-" lentas elevam um pouco mais, e as mais rápidas um pouco menos. 0 desativa."
+"pelo painel fique fluida. Ajustado para a velocidade Normal: velocidades "
+"mais lentas elevam um pouco mais, e as mais rápidas um pouco menos. 0 "
+"desativa."
 
 #. settings-schema.json->pl-spacing->description
 #. settings-schema.json->gwl-spacing->description
@@ -372,8 +375,8 @@ msgstr "Registrar os tempos das animações"
 
 #. settings-schema.json->debug-log->tooltip
 msgid ""
-"Writes timing and artwork decisions to the Cinnamon log (Looking Glass > Log,"
-" or ~/.xsession-errors). Lines start with 'xl-Powdered Sugar:'."
+"Writes timing and artwork decisions to the Cinnamon log (Looking Glass > "
+"Log, or ~/.xsession-errors). Lines start with 'xl-Powdered Sugar:'."
 msgstr ""
 "Grava os tempos e as decisões sobre as imagens no log do Cinnamon (Looking "
 "Glass > Log, ou ~/.xsession-errors). As linhas começam com 'xl-Powdered "
@@ -394,8 +397,8 @@ msgid ""
 "Only the icons animate; the window titles stay in the panel. Off leaves this "
 "applet exactly as Cinnamon draws it."
 msgstr ""
-"Só os ícones são animados; os títulos das janelas ficam no painel. Desligado,"
-" este applet fica exatamente como o Cinnamon o desenha."
+"Só os ícones são animados; os títulos das janelas ficam no painel. "
+"Desligado, este applet fica exatamente como o Cinnamon o desenha."
 
 #. settings-schema.json->pl-hide-theme-hover->description
 msgid "Hide the theme's hover highlight in Panel Launchers"
@@ -427,8 +430,8 @@ msgstr "Animar Mostrar área de trabalho junto com o applet ao lado"
 
 #. settings-schema.json->join-show-desktop->tooltip
 msgid ""
-"Show Desktop takes the animations of the Panel Launchers, Grouped Window List"
-" or Window List applet beside it in the same part of the panel. Another "
+"Show Desktop takes the animations of the Panel Launchers, Grouped Window "
+"List or Window List applet beside it in the same part of the panel. Another "
 "joined applet (the menu button) may sit between them. With one on each side, "
 "it joins the one on its left (or above it)."
 msgstr ""
@@ -450,10 +453,10 @@ msgid ""
 "While the menu is open, the button stays still."
 msgstr ""
 "O botão do Menu do Cinnamon ou do Cinnamenu adota as animações do applet "
-"Lançadores de painel, Lista de janelas agrupadas ou Lista de janelas ao lado,"
-" na mesma parte do painel. Outro applet unido (Mostrar área de trabalho) pode"
-" ficar entre os dois. Se houver um de cada lado, ele se une ao da esquerda "
-"(ou de cima). Enquanto o menu está aberto, o botão fica parado."
+"Lançadores de painel, Lista de janelas agrupadas ou Lista de janelas ao "
+"lado, na mesma parte do painel. Outro applet unido (Mostrar área de "
+"trabalho) pode ficar entre os dois. Se houver um de cada lado, ele se une ao "
+"da esquerda (ou de cima). Enquanto o menu está aberto, o botão fica parado."
 
 #. settings-schema.json->lift-shadow->description
 msgid "Cast a soft shadow as icons zoom"

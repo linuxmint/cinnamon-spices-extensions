@@ -4,8 +4,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: xl-powdered-sugar@xlcheese 1.0.1\n"
-"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-extensions/issues\n"
-"POT-Creation-Date: 2026-12-12 03:13+0000\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
+"extensions/issues\n"
+"POT-Creation-Date: 2026-12-25 20:32+0000\n"
 "PO-Revision-Date: 2026-12-12 19:38+0000\n"
 "Last-Translator: xlcheese\n"
 "Language-Team: French\n"
@@ -15,11 +16,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#. extension.js:3095
+#. extension.js:3155
 msgid "Show Desktop"
 msgstr "Afficher le bureau"
 
-#. extension.js:3101
+#. extension.js:3161
 msgid "Menu"
 msgstr "Menu"
 
@@ -56,8 +57,8 @@ msgid ""
 "Spins like a wheel while hovered, the way the pointer swept past it, then "
 "settles upright"
 msgstr ""
-"Tourne comme une roue pendant le survol, dans le sens du passage du pointeur,"
-" puis se remet droit"
+"Tourne comme une roue pendant le survol, dans le sens du passage du "
+"pointeur, puis se remet droit"
 
 #. style_picker.py:27
 msgid "Flip"
@@ -296,8 +297,8 @@ msgid ""
 "same size (useful with Spin or Flip). Each animation style remembers its own "
 "size."
 msgstr ""
-"Taille de l'icône agrandie, en pourcentage de l'icône du panneau. 100 % garde"
-" la même taille (utile avec Rotation ou Retournement). Chaque style "
+"Taille de l'icône agrandie, en pourcentage de l'icône du panneau. 100 % "
+"garde la même taille (utile avec Rotation ou Retournement). Chaque style "
 "d'animation retient sa propre taille."
 
 #. settings-schema.json->pl-zoom-percent->units
@@ -347,8 +348,9 @@ msgid ""
 msgstr ""
 "Doux, Rebond et Élastique : les icônes voisines du pointeur s'élèvent de "
 "cette part du zoom avant d'être survolées, pour qu'un passage rapide sur le "
-"panneau soit fluide. Réglé pour la vitesse Normale : les vitesses plus lentes"
-" élèvent un peu plus, les plus rapides un peu moins. 0 désactive cet effet."
+"panneau soit fluide. Réglé pour la vitesse Normale : les vitesses plus "
+"lentes élèvent un peu plus, les plus rapides un peu moins. 0 désactive cet "
+"effet."
 
 #. settings-schema.json->pl-spacing->description
 #. settings-schema.json->gwl-spacing->description
@@ -373,8 +375,8 @@ msgstr "Journaliser la durée des animations"
 
 #. settings-schema.json->debug-log->tooltip
 msgid ""
-"Writes timing and artwork decisions to the Cinnamon log (Looking Glass > Log,"
-" or ~/.xsession-errors). Lines start with 'xl-Powdered Sugar:'."
+"Writes timing and artwork decisions to the Cinnamon log (Looking Glass > "
+"Log, or ~/.xsession-errors). Lines start with 'xl-Powdered Sugar:'."
 msgstr ""
 "Écrit les durées et les choix d'images dans le journal de Cinnamon (Looking "
 "Glass > Log, ou ~/.xsession-errors). Les lignes commencent par 'xl-Powdered "
@@ -427,15 +429,16 @@ msgstr "Animer Afficher le bureau avec l'applet voisin"
 
 #. settings-schema.json->join-show-desktop->tooltip
 msgid ""
-"Show Desktop takes the animations of the Panel Launchers, Grouped Window List"
-" or Window List applet beside it in the same part of the panel. Another "
+"Show Desktop takes the animations of the Panel Launchers, Grouped Window "
+"List or Window List applet beside it in the same part of the panel. Another "
 "joined applet (the menu button) may sit between them. With one on each side, "
 "it joins the one on its left (or above it)."
 msgstr ""
-"Afficher le bureau reprend les animations de l'applet Lanceurs, Liste groupée"
-" de fenêtres ou Liste de fenêtres placé à côté, dans la même zone du panneau."
-" Un autre applet associé (le bouton du menu) peut se trouver entre les deux. "
-"S'il y en a un de chaque côté, il s'associe à celui de gauche (ou du dessus)."
+"Afficher le bureau reprend les animations de l'applet Lanceurs, Liste "
+"groupée de fenêtres ou Liste de fenêtres placé à côté, dans la même zone du "
+"panneau. Un autre applet associé (le bouton du menu) peut se trouver entre "
+"les deux. S'il y en a un de chaque côté, il s'associe à celui de gauche (ou "
+"du dessus)."
 
 #. settings-schema.json->join-menu->description
 msgid "Animate the menu button with the applet next to it"
@@ -466,7 +469,7 @@ msgid ""
 "grows with it. Icons at rest look as usual. The shadow is lighter on light "
 "panels and darker on dark ones."
 msgstr ""
-"Quand une icône s'agrandit vers vous, elle projette vers le panneau une ombre"
-" douce qui grandit avec elle. Les icônes au repos gardent leur aspect "
+"Quand une icône s'agrandit vers vous, elle projette vers le panneau une "
+"ombre douce qui grandit avec elle. Les icônes au repos gardent leur aspect "
 "habituel. L'ombre est plus claire sur les panneaux clairs et plus sombre sur "
 "les panneaux sombres."
