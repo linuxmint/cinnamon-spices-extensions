@@ -1,0 +1,591 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": [
+            "page-pl",
+            "page-gwl",
+            "page-wl",
+            "page-general"
+        ],
+        "page-pl": {
+            "type": "page",
+            "title": "Panel Launchers",
+            "sections": [
+                "sec-pl-on",
+                "sec-pl-style",
+                "sec-pl-click",
+                "sec-pl-zoom"
+            ]
+        },
+        "sec-pl-on": {
+            "type": "section",
+            "title": "Panel Launchers Applet",
+            "keys": [
+                "pl-enabled"
+            ]
+        },
+        "sec-pl-style": {
+            "type": "section",
+            "title": "Hover Animation",
+            "keys": [
+                "pl-zoom-style"
+            ]
+        },
+        "sec-pl-zoom": {
+            "type": "section",
+            "title": "Behavior",
+            "keys": [
+                "pl-speed",
+                "pl-fisheye-reach",
+                "pl-zoom-percent",
+                "pl-lift",
+                "pl-neighbor-lift",
+                "pl-spacing"
+            ]
+        },
+        "page-gwl": {
+            "type": "page",
+            "title": "Grouped Window List",
+            "sections": [
+                "sec-gwl-on",
+                "sec-gwl-style",
+                "sec-gwl-click",
+                "sec-gwl-zoom"
+            ]
+        },
+        "sec-gwl-on": {
+            "type": "section",
+            "title": "Grouped Window List Applet",
+            "keys": [
+                "gwl-enabled"
+            ]
+        },
+        "sec-gwl-style": {
+            "type": "section",
+            "title": "Hover Animation",
+            "keys": [
+                "gwl-zoom-style"
+            ]
+        },
+        "sec-gwl-zoom": {
+            "type": "section",
+            "title": "Behavior",
+            "keys": [
+                "gwl-speed",
+                "gwl-fisheye-reach",
+                "gwl-zoom-percent",
+                "gwl-lift",
+                "gwl-neighbor-lift",
+                "gwl-spacing"
+            ]
+        },
+        "page-general": {
+            "type": "page",
+            "title": "General",
+            "sections": [
+                "sec-panel",
+                "sec-join",
+                "sec-debug"
+            ]
+        },
+        "sec-panel": {
+            "type": "section",
+            "title": "Panel Icons",
+            "keys": [
+                "lift-shadow",
+                "pl-hide-theme-hover",
+                "gwl-hide-theme-hover",
+                "wl-hide-theme-hover"
+            ]
+        },
+        "sec-join": {
+            "type": "section",
+            "title": "Other Applets",
+            "keys": [
+                "join-show-desktop",
+                "join-menu"
+            ]
+        },
+        "sec-debug": {
+            "type": "section",
+            "title": "Troubleshooting",
+            "keys": [
+                "debug-log"
+            ]
+        },
+        "sec-pl-click": {
+            "type": "section",
+            "title": "Click Animation",
+            "keys": [
+                "pl-click-style"
+            ]
+        },
+        "sec-gwl-click": {
+            "type": "section",
+            "title": "Click Animation",
+            "keys": [
+                "gwl-click-style"
+            ]
+        },
+        "page-wl": {
+            "type": "page",
+            "title": "Window List",
+            "sections": [
+                "sec-wl-on",
+                "sec-wl-style",
+                "sec-wl-click",
+                "sec-wl-zoom"
+            ]
+        },
+        "sec-wl-on": {
+            "type": "section",
+            "title": "Window List Applet",
+            "keys": [
+                "wl-enabled"
+            ]
+        },
+        "sec-wl-style": {
+            "type": "section",
+            "title": "Hover Animation",
+            "keys": [
+                "wl-zoom-style"
+            ]
+        },
+        "sec-wl-click": {
+            "type": "section",
+            "title": "Click Animation",
+            "keys": [
+                "wl-click-style"
+            ]
+        },
+        "sec-wl-zoom": {
+            "type": "section",
+            "title": "Behavior",
+            "keys": [
+                "wl-speed",
+                "wl-fisheye-reach",
+                "wl-zoom-percent",
+                "wl-lift",
+                "wl-neighbor-lift",
+                "wl-spacing"
+            ]
+        }
+    },
+    "pl-enabled": {
+        "type": "switch",
+        "default": true,
+        "description": "Animate the icons of the Panel Launchers applet",
+        "tooltip": "Off leaves this applet exactly as Cinnamon draws it."
+    },
+    "pl-zoom-style": {
+        "type": "custom",
+        "file": "style_picker.py",
+        "widget": "StylePicker",
+        "default": "spin",
+        "description": "Hover animation",
+        "dependency": "pl-enabled"
+    },
+    "pl-speed": {
+        "type": "combobox",
+        "default": "normal",
+        "options": {
+            "Fastest": "fastest",
+            "Faster": "faster",
+            "Normal": "normal",
+            "Slower": "slower",
+            "Slowest": "slowest"
+        },
+        "description": "Animation speed",
+        "tooltip": "The animation time also adapts to how far the icon grows and to the style.",
+        "dependency": "pl-enabled"
+    },
+    "pl-fisheye-reach": {
+        "type": "spinbutton",
+        "default": 2,
+        "min": 1,
+        "max": 3,
+        "step": 1,
+        "units": "icons",
+        "description": "Fisheye reach (neighbors on each side)",
+        "tooltip": "Only used with the Fisheye style: how many icons on each side of the pointer grow too.",
+        "dependency": "pl-enabled"
+    },
+    "pl-zoom-percent": {
+        "type": "spinbutton",
+        "default": 100,
+        "min": 100,
+        "max": 400,
+        "step": 5,
+        "units": "%",
+        "description": "Icon size on hover",
+        "tooltip": "Size of the zoomed icon as a percentage of the panel icon. 100% keeps it the same size (useful with Spin or Flip). Each animation style remembers its own size.",
+        "dependency": "pl-enabled"
+    },
+    "pl-lift": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Extra lift away from the panel when zoomed",
+        "tooltip": "Each animation style remembers its own lift.",
+        "dependency": "pl-enabled"
+    },
+    "pl-neighbor-lift": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 50,
+        "step": 5,
+        "units": "%",
+        "description": "Neighbors rise as the pointer nears",
+        "tooltip": "Smooth, Bouncy and Elastic: icons next to the pointer rise by this share of the zoom before they are hovered, so a quick sweep across the panel flows. Set for Normal speed: slower speeds lift a little more, faster speeds a little less. 0 turns it off.",
+        "dependency": "pl-enabled"
+    },
+    "pl-style-sizes": {
+        "type": "generic",
+        "default": {
+            "smooth": {
+                "zoom": 115,
+                "lift": 2
+            },
+            "bouncy": {
+                "zoom": 125,
+                "lift": 3
+            },
+            "elastic": {
+                "zoom": 130,
+                "lift": 3
+            },
+            "spin": {
+                "zoom": 100,
+                "lift": 0
+            },
+            "flip": {
+                "zoom": 105,
+                "lift": 2
+            },
+            "fisheye": {
+                "zoom": 120,
+                "lift": 7
+            }
+        }
+    },
+    "pl-spacing": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 32,
+        "step": 1,
+        "units": "px",
+        "description": "Extra space between icons",
+        "tooltip": "Added to the theme's own spacing. Gives large zooms some elbow room.",
+        "dependency": "pl-enabled"
+    },
+    "gwl-enabled": {
+        "type": "switch",
+        "default": true,
+        "description": "Animate the icons of the Grouped Window List applet",
+        "tooltip": "Off leaves this applet exactly as Cinnamon draws it."
+    },
+    "gwl-zoom-style": {
+        "type": "custom",
+        "file": "style_picker.py",
+        "widget": "StylePicker",
+        "default": "spin",
+        "description": "Hover animation",
+        "dependency": "gwl-enabled"
+    },
+    "gwl-speed": {
+        "type": "combobox",
+        "default": "normal",
+        "options": {
+            "Fastest": "fastest",
+            "Faster": "faster",
+            "Normal": "normal",
+            "Slower": "slower",
+            "Slowest": "slowest"
+        },
+        "description": "Animation speed",
+        "tooltip": "The animation time also adapts to how far the icon grows and to the style.",
+        "dependency": "gwl-enabled"
+    },
+    "gwl-fisheye-reach": {
+        "type": "spinbutton",
+        "default": 2,
+        "min": 1,
+        "max": 3,
+        "step": 1,
+        "units": "icons",
+        "description": "Fisheye reach (neighbors on each side)",
+        "tooltip": "Only used with the Fisheye style: how many icons on each side of the pointer grow too.",
+        "dependency": "gwl-enabled"
+    },
+    "gwl-zoom-percent": {
+        "type": "spinbutton",
+        "default": 100,
+        "min": 100,
+        "max": 400,
+        "step": 5,
+        "units": "%",
+        "description": "Icon size on hover",
+        "tooltip": "Size of the zoomed icon as a percentage of the panel icon. 100% keeps it the same size (useful with Spin or Flip). Each animation style remembers its own size.",
+        "dependency": "gwl-enabled"
+    },
+    "gwl-lift": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Extra lift away from the panel when zoomed",
+        "tooltip": "Each animation style remembers its own lift.",
+        "dependency": "gwl-enabled"
+    },
+    "gwl-neighbor-lift": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 50,
+        "step": 5,
+        "units": "%",
+        "description": "Neighbors rise as the pointer nears",
+        "tooltip": "Smooth, Bouncy and Elastic: icons next to the pointer rise by this share of the zoom before they are hovered, so a quick sweep across the panel flows. Set for Normal speed: slower speeds lift a little more, faster speeds a little less. 0 turns it off.",
+        "dependency": "gwl-enabled"
+    },
+    "gwl-style-sizes": {
+        "type": "generic",
+        "default": {
+            "smooth": {
+                "zoom": 115,
+                "lift": 2
+            },
+            "bouncy": {
+                "zoom": 125,
+                "lift": 3
+            },
+            "elastic": {
+                "zoom": 130,
+                "lift": 3
+            },
+            "spin": {
+                "zoom": 100,
+                "lift": 0
+            },
+            "flip": {
+                "zoom": 105,
+                "lift": 2
+            },
+            "fisheye": {
+                "zoom": 120,
+                "lift": 7
+            }
+        }
+    },
+    "gwl-spacing": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 32,
+        "step": 1,
+        "units": "px",
+        "description": "Extra space between icons",
+        "tooltip": "Added to the theme's own spacing. Gives large zooms some elbow room.",
+        "dependency": "gwl-enabled"
+    },
+    "debug-log": {
+        "type": "checkbox",
+        "default": false,
+        "description": "Log animation timing",
+        "tooltip": "Writes timing and artwork decisions to the Cinnamon log (Looking Glass > Log, or ~/.xsession-errors). Lines start with 'xl-Powdered Sugar:'."
+    },
+    "artwork-mode": {
+        "type": "generic",
+        "default": "auto"
+    },
+    "grow-ms": {
+        "type": "generic",
+        "default": 0
+    },
+    "shrink-ms": {
+        "type": "generic",
+        "default": 0
+    },
+    "pl-click-style": {
+        "type": "custom",
+        "file": "style_picker.py",
+        "widget": "ClickPicker",
+        "default": "press",
+        "description": "Click animation",
+        "dependency": "pl-enabled"
+    },
+    "gwl-click-style": {
+        "type": "custom",
+        "file": "style_picker.py",
+        "widget": "ClickPicker",
+        "default": "press",
+        "description": "Click animation",
+        "dependency": "gwl-enabled"
+    },
+    "wl-enabled": {
+        "type": "switch",
+        "default": true,
+        "description": "Animate the icons of the Window List applet",
+        "tooltip": "Only the icons animate; the window titles stay in the panel. Off leaves this applet exactly as Cinnamon draws it."
+    },
+    "wl-zoom-style": {
+        "type": "custom",
+        "file": "style_picker.py",
+        "widget": "StylePicker",
+        "default": "spin",
+        "description": "Hover animation",
+        "dependency": "wl-enabled"
+    },
+    "wl-speed": {
+        "type": "combobox",
+        "default": "normal",
+        "options": {
+            "Fastest": "fastest",
+            "Faster": "faster",
+            "Normal": "normal",
+            "Slower": "slower",
+            "Slowest": "slowest"
+        },
+        "description": "Animation speed",
+        "tooltip": "The animation time also adapts to how far the icon grows and to the style.",
+        "dependency": "wl-enabled"
+    },
+    "wl-fisheye-reach": {
+        "type": "spinbutton",
+        "default": 1,
+        "min": 1,
+        "max": 3,
+        "step": 1,
+        "units": "icons",
+        "description": "Fisheye reach (neighbors on each side)",
+        "tooltip": "Only used with the Fisheye style: how many icons on each side of the pointer grow too.",
+        "dependency": "wl-enabled"
+    },
+    "wl-zoom-percent": {
+        "type": "spinbutton",
+        "default": 100,
+        "min": 100,
+        "max": 400,
+        "step": 5,
+        "units": "%",
+        "description": "Icon size on hover",
+        "tooltip": "Size of the zoomed icon as a percentage of the panel icon. 100% keeps it the same size (useful with Spin or Flip). Each animation style remembers its own size.",
+        "dependency": "wl-enabled"
+    },
+    "wl-lift": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Extra lift away from the panel when zoomed",
+        "tooltip": "Each animation style remembers its own lift.",
+        "dependency": "wl-enabled"
+    },
+    "wl-neighbor-lift": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 50,
+        "step": 5,
+        "units": "%",
+        "description": "Neighbors rise as the pointer nears",
+        "tooltip": "Smooth, Bouncy and Elastic: icons next to the pointer rise by this share of the zoom before they are hovered, so a quick sweep across the panel flows. Set for Normal speed: slower speeds lift a little more, faster speeds a little less. 0 turns it off.",
+        "dependency": "wl-enabled"
+    },
+    "wl-style-sizes": {
+        "type": "generic",
+        "default": {
+            "smooth": {
+                "zoom": 115,
+                "lift": 2
+            },
+            "bouncy": {
+                "zoom": 125,
+                "lift": 3
+            },
+            "elastic": {
+                "zoom": 130,
+                "lift": 3
+            },
+            "spin": {
+                "zoom": 100,
+                "lift": 0
+            },
+            "flip": {
+                "zoom": 105,
+                "lift": 2
+            },
+            "fisheye": {
+                "zoom": 120,
+                "lift": 7
+            }
+        }
+    },
+    "wl-spacing": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 32,
+        "step": 1,
+        "units": "px",
+        "description": "Extra space between icons",
+        "tooltip": "Added to the theme's own spacing. Gives large zooms some elbow room.",
+        "dependency": "wl-enabled"
+    },
+    "wl-click-style": {
+        "type": "custom",
+        "file": "style_picker.py",
+        "widget": "ClickPicker",
+        "default": "press",
+        "description": "Click animation",
+        "dependency": "wl-enabled"
+    },
+    "pl-hide-theme-hover": {
+        "type": "switch",
+        "default": true,
+        "description": "Hide the theme's hover highlight in Panel Launchers",
+        "tooltip": "The theme draws a background behind a hovered icon or button. Hiding it lets the animation stand on its own.",
+        "dependency": "pl-enabled"
+    },
+    "gwl-hide-theme-hover": {
+        "type": "switch",
+        "default": true,
+        "description": "Hide the theme's hover highlight in Grouped Window List",
+        "tooltip": "The theme draws a background behind a hovered icon or button. Hiding it lets the animation stand on its own.",
+        "dependency": "gwl-enabled"
+    },
+    "wl-hide-theme-hover": {
+        "type": "switch",
+        "default": false,
+        "description": "Hide the theme's hover highlight in Window List",
+        "tooltip": "The theme draws a background behind a hovered icon or button. Hiding it lets the animation stand on its own.",
+        "dependency": "wl-enabled"
+    },
+    "join-show-desktop": {
+        "type": "switch",
+        "default": false,
+        "description": "Animate Show Desktop with the applet next to it",
+        "tooltip": "Show Desktop takes the animations of the Panel Launchers, Grouped Window List or Window List applet beside it in the same part of the panel. Another joined applet (the menu button) may sit between them. With one on each side, it joins the one on its left (or above it)."
+    },
+    "join-menu": {
+        "type": "switch",
+        "default": false,
+        "description": "Animate the menu button with the applet next to it",
+        "tooltip": "The button of Cinnamon's Menu or of Cinnamenu takes the animations of the Panel Launchers, Grouped Window List or Window List applet beside it in the same part of the panel. Another joined applet (Show Desktop) may sit between them. With one on each side, it joins the one on its left (or above it). While the menu is open, the button stays still."
+    },
+    "lift-shadow": {
+        "type": "switch",
+        "default": true,
+        "description": "Cast a soft shadow as icons zoom",
+        "tooltip": "While an icon zooms toward you, it casts a soft shadow toward the panel that grows with it. Icons at rest look as usual. The shadow is lighter on light panels and darker on dark ones."
+    }
+}

@@ -1,0 +1,473 @@
+# Brazilian Portuguese translation for xl-Powdered Sugar Animated Icons.
+# This file is distributed under the same license as the extension.
+# First pass, not yet reviewed by a native speaker. Corrections welcome.
+msgid ""
+msgstr ""
+"Project-Id-Version: xl-powdered-sugar@xlcheese 1.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
+"extensions/issues\n"
+"POT-Creation-Date: 2026-12-25 20:32+0000\n"
+"PO-Revision-Date: 2026-12-12 19:38+0000\n"
+"Last-Translator: xlcheese\n"
+"Language-Team: Brazilian Portuguese\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. extension.js:3155
+msgid "Show Desktop"
+msgstr "Mostrar área de trabalho"
+
+#. extension.js:3161
+msgid "Menu"
+msgstr "Menu"
+
+#. style_picker.py:23
+msgid "Smooth"
+msgstr "Suave"
+
+#. style_picker.py:23
+msgid "Eases in and out of the zoom"
+msgstr "Entra e sai do zoom com suavidade"
+
+#. style_picker.py:24
+msgid "Bouncy"
+msgstr "Saltitante"
+
+#. style_picker.py:24
+msgid "Overshoots slightly, then settles"
+msgstr "Passa um pouco do ponto e depois se acomoda"
+
+#. style_picker.py:25
+msgid "Elastic"
+msgstr "Elástico"
+
+#. style_picker.py:25
+msgid "Springs past the zoom size and wobbles"
+msgstr "Salta além do tamanho do zoom e balança"
+
+#. style_picker.py:26
+msgid "Spin"
+msgstr "Giro"
+
+#. style_picker.py:26
+msgid ""
+"Spins like a wheel while hovered, the way the pointer swept past it, then "
+"settles upright"
+msgstr ""
+"Gira como uma roda enquanto o ponteiro está sobre ele, no sentido em que o "
+"ponteiro passou, e depois volta a ficar em pé"
+
+#. style_picker.py:27
+msgid "Flip"
+msgstr "Virar"
+
+#. style_picker.py:27
+msgid "Turns once like a coin"
+msgstr "Dá uma volta como uma moeda"
+
+#. style_picker.py:28
+msgid "Fisheye"
+msgstr "Olho de peixe"
+
+#. style_picker.py:28
+msgid ""
+"Follows the pointer: the nearest icon grows the most, its neighbors a little "
+"less"
+msgstr ""
+"Segue o ponteiro: o ícone mais próximo cresce mais, e os vizinhos um pouco "
+"menos"
+
+#. style_picker.py:382
+msgid "Press"
+msgstr "Pressionar"
+
+#. style_picker.py:382
+msgid "Dips in, as if pressed, and springs back"
+msgstr "Afunda como se fosse pressionado e volta"
+
+#. style_picker.py:383
+msgid "Pulse"
+msgstr "Pulsar"
+
+#. style_picker.py:383
+msgid "Swells briefly, then settles"
+msgstr "Incha por um instante e depois se acomoda"
+
+#. style_picker.py:384
+msgid "Hop"
+msgstr "Pulo"
+
+#. style_picker.py:384
+msgid "Hops away from the panel and lands with a little bounce"
+msgstr "Pula para longe do painel e aterrissa com um quiquezinho"
+
+#. style_picker.py:385
+msgid "Ripple"
+msgstr "Ondulação"
+
+#. style_picker.py:385
+msgid "A fading copy ripples out from the icon"
+msgstr "Uma cópia que esmaece se espalha a partir do ícone como uma onda"
+
+#. style_picker.py:386
+msgid "Jello"
+msgstr "Gelatina"
+
+#. style_picker.py:386
+msgid "Squashes and stretches, wobbling to rest"
+msgstr "Achata e estica, balançando até parar"
+
+#. style_picker.py:387
+msgid "Off"
+msgstr "Desligado"
+
+#. style_picker.py:387
+msgid "No click animation"
+msgstr "Sem animação ao clicar"
+
+#. metadata.json->name
+msgid "xl-Powdered Sugar Animated Icons"
+msgstr "xl-Powdered Sugar – ícones animados"
+
+#. metadata.json->description
+msgid ""
+"Animated icons for the Cinnamon panel. Adds customizable animations to "
+"Cinnamon's Panel Launchers, Window List and Grouped Window List, and to the "
+"Show Desktop and menu buttons beside them."
+msgstr ""
+"Ícones animados para o painel do Cinnamon. Adiciona animações "
+"personalizáveis aos Lançadores de painel, à Lista de janelas e à Lista de "
+"janelas agrupadas do Cinnamon, e aos botões Mostrar área de trabalho e Menu "
+"ao lado deles."
+
+#. settings-schema.json->layout->page-pl
+msgid "Panel Launchers"
+msgstr "Lançadores de painel"
+
+#. settings-schema.json->layout->sec-pl-on
+msgid "Panel Launchers Applet"
+msgstr "Applet Lançadores de painel"
+
+#. settings-schema.json->layout->sec-pl-style
+#. settings-schema.json->layout->sec-gwl-style
+#. settings-schema.json->layout->sec-wl-style
+msgid "Hover Animation"
+msgstr "Animação ao passar o ponteiro"
+
+#. settings-schema.json->layout->sec-pl-zoom
+#. settings-schema.json->layout->sec-gwl-zoom
+#. settings-schema.json->layout->sec-wl-zoom
+msgid "Behavior"
+msgstr "Comportamento"
+
+#. settings-schema.json->layout->page-gwl
+msgid "Grouped Window List"
+msgstr "Lista de janelas agrupadas"
+
+#. settings-schema.json->layout->sec-gwl-on
+msgid "Grouped Window List Applet"
+msgstr "Applet Lista de janelas agrupadas"
+
+#. settings-schema.json->layout->page-general
+msgid "General"
+msgstr "Geral"
+
+#. settings-schema.json->layout->sec-panel
+msgid "Panel Icons"
+msgstr "Ícones do painel"
+
+#. settings-schema.json->layout->sec-join
+msgid "Other Applets"
+msgstr "Outros applets"
+
+#. settings-schema.json->layout->sec-debug
+msgid "Troubleshooting"
+msgstr "Solução de problemas"
+
+#. settings-schema.json->layout->sec-pl-click
+#. settings-schema.json->layout->sec-gwl-click
+#. settings-schema.json->layout->sec-wl-click
+msgid "Click Animation"
+msgstr "Animação ao clicar"
+
+#. settings-schema.json->layout->page-wl
+msgid "Window List"
+msgstr "Lista de janelas"
+
+#. settings-schema.json->layout->sec-wl-on
+msgid "Window List Applet"
+msgstr "Applet Lista de janelas"
+
+#. settings-schema.json->pl-enabled->description
+msgid "Animate the icons of the Panel Launchers applet"
+msgstr "Animar os ícones do applet Lançadores de painel"
+
+#. settings-schema.json->pl-enabled->tooltip
+#. settings-schema.json->gwl-enabled->tooltip
+msgid "Off leaves this applet exactly as Cinnamon draws it."
+msgstr "Desligado, este applet fica exatamente como o Cinnamon o desenha."
+
+#. settings-schema.json->pl-zoom-style->description
+#. settings-schema.json->gwl-zoom-style->description
+#. settings-schema.json->wl-zoom-style->description
+msgid "Hover animation"
+msgstr "Animação ao passar o ponteiro"
+
+#. settings-schema.json->pl-speed->description
+#. settings-schema.json->gwl-speed->description
+#. settings-schema.json->wl-speed->description
+msgid "Animation speed"
+msgstr "Velocidade da animação"
+
+#. settings-schema.json->pl-speed->tooltip
+#. settings-schema.json->gwl-speed->tooltip
+#. settings-schema.json->wl-speed->tooltip
+msgid ""
+"The animation time also adapts to how far the icon grows and to the style."
+msgstr ""
+"A duração da animação também se adapta a quanto o ícone cresce e ao estilo."
+
+#. settings-schema.json->pl-speed->options
+#. settings-schema.json->gwl-speed->options
+#. settings-schema.json->wl-speed->options
+msgid "Fastest"
+msgstr "A mais rápida"
+
+#. settings-schema.json->pl-speed->options
+#. settings-schema.json->gwl-speed->options
+#. settings-schema.json->wl-speed->options
+msgid "Faster"
+msgstr "Mais rápida"
+
+#. settings-schema.json->pl-speed->options
+#. settings-schema.json->gwl-speed->options
+#. settings-schema.json->wl-speed->options
+msgid "Normal"
+msgstr "Normal"
+
+#. settings-schema.json->pl-speed->options
+#. settings-schema.json->gwl-speed->options
+#. settings-schema.json->wl-speed->options
+msgid "Slower"
+msgstr "Mais lenta"
+
+#. settings-schema.json->pl-speed->options
+#. settings-schema.json->gwl-speed->options
+#. settings-schema.json->wl-speed->options
+msgid "Slowest"
+msgstr "A mais lenta"
+
+#. settings-schema.json->pl-fisheye-reach->description
+#. settings-schema.json->gwl-fisheye-reach->description
+#. settings-schema.json->wl-fisheye-reach->description
+msgid "Fisheye reach (neighbors on each side)"
+msgstr "Alcance do olho de peixe (vizinhos de cada lado)"
+
+#. settings-schema.json->pl-fisheye-reach->tooltip
+#. settings-schema.json->gwl-fisheye-reach->tooltip
+#. settings-schema.json->wl-fisheye-reach->tooltip
+msgid ""
+"Only used with the Fisheye style: how many icons on each side of the pointer "
+"grow too."
+msgstr ""
+"Só com o estilo Olho de peixe: quantos ícones de cada lado do ponteiro "
+"também crescem."
+
+#. settings-schema.json->pl-fisheye-reach->units
+#. settings-schema.json->gwl-fisheye-reach->units
+#. settings-schema.json->wl-fisheye-reach->units
+msgid "icons"
+msgstr "ícones"
+
+#. settings-schema.json->pl-zoom-percent->description
+#. settings-schema.json->gwl-zoom-percent->description
+#. settings-schema.json->wl-zoom-percent->description
+msgid "Icon size on hover"
+msgstr "Tamanho do ícone ao passar o ponteiro"
+
+#. settings-schema.json->pl-zoom-percent->tooltip
+#. settings-schema.json->gwl-zoom-percent->tooltip
+#. settings-schema.json->wl-zoom-percent->tooltip
+msgid ""
+"Size of the zoomed icon as a percentage of the panel icon. 100% keeps it the "
+"same size (useful with Spin or Flip). Each animation style remembers its own "
+"size."
+msgstr ""
+"Tamanho do ícone ampliado como porcentagem do ícone do painel. 100% mantém o "
+"mesmo tamanho (útil com Giro ou Virar). Cada estilo de animação lembra o "
+"próprio tamanho."
+
+#. settings-schema.json->pl-zoom-percent->units
+#. settings-schema.json->pl-neighbor-lift->units
+#. settings-schema.json->gwl-zoom-percent->units
+#. settings-schema.json->gwl-neighbor-lift->units
+#. settings-schema.json->wl-zoom-percent->units
+#. settings-schema.json->wl-neighbor-lift->units
+msgid "%"
+msgstr "%"
+
+#. settings-schema.json->pl-lift->description
+#. settings-schema.json->gwl-lift->description
+#. settings-schema.json->wl-lift->description
+msgid "Extra lift away from the panel when zoomed"
+msgstr "Elevação extra em relação ao painel ao ampliar"
+
+#. settings-schema.json->pl-lift->tooltip
+#. settings-schema.json->gwl-lift->tooltip
+#. settings-schema.json->wl-lift->tooltip
+msgid "Each animation style remembers its own lift."
+msgstr "Cada estilo de animação lembra a própria elevação."
+
+#. settings-schema.json->pl-lift->units
+#. settings-schema.json->pl-spacing->units
+#. settings-schema.json->gwl-lift->units
+#. settings-schema.json->gwl-spacing->units
+#. settings-schema.json->wl-lift->units
+#. settings-schema.json->wl-spacing->units
+msgid "px"
+msgstr "px"
+
+#. settings-schema.json->pl-neighbor-lift->description
+#. settings-schema.json->gwl-neighbor-lift->description
+#. settings-schema.json->wl-neighbor-lift->description
+msgid "Neighbors rise as the pointer nears"
+msgstr "Os vizinhos sobem quando o ponteiro se aproxima"
+
+#. settings-schema.json->pl-neighbor-lift->tooltip
+#. settings-schema.json->gwl-neighbor-lift->tooltip
+#. settings-schema.json->wl-neighbor-lift->tooltip
+msgid ""
+"Smooth, Bouncy and Elastic: icons next to the pointer rise by this share of "
+"the zoom before they are hovered, so a quick sweep across the panel flows. "
+"Set for Normal speed: slower speeds lift a little more, faster speeds a "
+"little less. 0 turns it off."
+msgstr ""
+"Suave, Saltitante e Elástico: os ícones ao lado do ponteiro sobem esta parte "
+"do zoom antes de o ponteiro passar sobre eles, para que uma passada rápida "
+"pelo painel fique fluida. Ajustado para a velocidade Normal: velocidades "
+"mais lentas elevam um pouco mais, e as mais rápidas um pouco menos. 0 "
+"desativa."
+
+#. settings-schema.json->pl-spacing->description
+#. settings-schema.json->gwl-spacing->description
+#. settings-schema.json->wl-spacing->description
+msgid "Extra space between icons"
+msgstr "Espaço extra entre os ícones"
+
+#. settings-schema.json->pl-spacing->tooltip
+#. settings-schema.json->gwl-spacing->tooltip
+#. settings-schema.json->wl-spacing->tooltip
+msgid "Added to the theme's own spacing. Gives large zooms some elbow room."
+msgstr ""
+"Somado ao espaçamento do próprio tema. Dá um pouco de folga aos zooms "
+"grandes."
+
+#. settings-schema.json->gwl-enabled->description
+msgid "Animate the icons of the Grouped Window List applet"
+msgstr "Animar os ícones do applet Lista de janelas agrupadas"
+
+#. settings-schema.json->debug-log->description
+msgid "Log animation timing"
+msgstr "Registrar os tempos das animações"
+
+#. settings-schema.json->debug-log->tooltip
+msgid ""
+"Writes timing and artwork decisions to the Cinnamon log (Looking Glass > "
+"Log, or ~/.xsession-errors). Lines start with 'xl-Powdered Sugar:'."
+msgstr ""
+"Grava os tempos e as decisões sobre as imagens no log do Cinnamon (Looking "
+"Glass > Log, ou ~/.xsession-errors). As linhas começam com 'xl-Powdered "
+"Sugar:'."
+
+#. settings-schema.json->pl-click-style->description
+#. settings-schema.json->gwl-click-style->description
+#. settings-schema.json->wl-click-style->description
+msgid "Click animation"
+msgstr "Animação ao clicar"
+
+#. settings-schema.json->wl-enabled->description
+msgid "Animate the icons of the Window List applet"
+msgstr "Animar os ícones do applet Lista de janelas"
+
+#. settings-schema.json->wl-enabled->tooltip
+msgid ""
+"Only the icons animate; the window titles stay in the panel. Off leaves this "
+"applet exactly as Cinnamon draws it."
+msgstr ""
+"Só os ícones são animados; os títulos das janelas ficam no painel. "
+"Desligado, este applet fica exatamente como o Cinnamon o desenha."
+
+#. settings-schema.json->pl-hide-theme-hover->description
+msgid "Hide the theme's hover highlight in Panel Launchers"
+msgstr ""
+"Ocultar o destaque do tema ao passar o ponteiro em Lançadores de painel"
+
+#. settings-schema.json->pl-hide-theme-hover->tooltip
+#. settings-schema.json->gwl-hide-theme-hover->tooltip
+#. settings-schema.json->wl-hide-theme-hover->tooltip
+msgid ""
+"The theme draws a background behind a hovered icon or button. Hiding it lets "
+"the animation stand on its own."
+msgstr ""
+"O tema desenha um fundo atrás do ícone ou botão sob o ponteiro. Ocultá-lo "
+"deixa a animação brilhar sozinha."
+
+#. settings-schema.json->gwl-hide-theme-hover->description
+msgid "Hide the theme's hover highlight in Grouped Window List"
+msgstr ""
+"Ocultar o destaque do tema ao passar o ponteiro em Lista de janelas agrupadas"
+
+#. settings-schema.json->wl-hide-theme-hover->description
+msgid "Hide the theme's hover highlight in Window List"
+msgstr "Ocultar o destaque do tema ao passar o ponteiro em Lista de janelas"
+
+#. settings-schema.json->join-show-desktop->description
+msgid "Animate Show Desktop with the applet next to it"
+msgstr "Animar Mostrar área de trabalho junto com o applet ao lado"
+
+#. settings-schema.json->join-show-desktop->tooltip
+msgid ""
+"Show Desktop takes the animations of the Panel Launchers, Grouped Window "
+"List or Window List applet beside it in the same part of the panel. Another "
+"joined applet (the menu button) may sit between them. With one on each side, "
+"it joins the one on its left (or above it)."
+msgstr ""
+"Mostrar área de trabalho adota as animações do applet Lançadores de painel, "
+"Lista de janelas agrupadas ou Lista de janelas ao lado, na mesma parte do "
+"painel. Outro applet unido (o botão do menu) pode ficar entre os dois. Se "
+"houver um de cada lado, ele se une ao da esquerda (ou de cima)."
+
+#. settings-schema.json->join-menu->description
+msgid "Animate the menu button with the applet next to it"
+msgstr "Animar o botão do menu junto com o applet ao lado"
+
+#. settings-schema.json->join-menu->tooltip
+msgid ""
+"The button of Cinnamon's Menu or of Cinnamenu takes the animations of the "
+"Panel Launchers, Grouped Window List or Window List applet beside it in the "
+"same part of the panel. Another joined applet (Show Desktop) may sit between "
+"them. With one on each side, it joins the one on its left (or above it). "
+"While the menu is open, the button stays still."
+msgstr ""
+"O botão do Menu do Cinnamon ou do Cinnamenu adota as animações do applet "
+"Lançadores de painel, Lista de janelas agrupadas ou Lista de janelas ao "
+"lado, na mesma parte do painel. Outro applet unido (Mostrar área de "
+"trabalho) pode ficar entre os dois. Se houver um de cada lado, ele se une ao "
+"da esquerda (ou de cima). Enquanto o menu está aberto, o botão fica parado."
+
+#. settings-schema.json->lift-shadow->description
+msgid "Cast a soft shadow as icons zoom"
+msgstr "Projetar uma sombra suave quando os ícones ampliam"
+
+#. settings-schema.json->lift-shadow->tooltip
+msgid ""
+"While an icon zooms toward you, it casts a soft shadow toward the panel that "
+"grows with it. Icons at rest look as usual. The shadow is lighter on light "
+"panels and darker on dark ones."
+msgstr ""
+"Enquanto um ícone se aproxima de você, ele projeta em direção ao painel uma "
+"sombra suave que cresce junto. Os ícones em repouso ficam com a aparência de "
+"sempre. A sombra é mais clara em painéis claros e mais escura nos escuros."
