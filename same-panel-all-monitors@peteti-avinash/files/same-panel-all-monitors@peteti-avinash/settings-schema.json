@@ -1,0 +1,18 @@
+{
+    "active": {
+        "type": "switch",
+        "default": true,
+        "description": "Keep the panels on all monitors the same",
+        "tooltip": "Set up the panels on your main monitor. The other monitors follow. If one of them already has a panel in the same place, remove that panel first."
+    },
+    "removeCopies": {
+        "type": "button",
+        "description": "Remove the copied panels",
+        "callback": "removeCopies",
+        "tooltip": "Removes the panels that this extension added and turns it off. Your own panels stay."
+    },
+    "state": {
+        "type": "generic",
+        "default": {}
+    }
+}
