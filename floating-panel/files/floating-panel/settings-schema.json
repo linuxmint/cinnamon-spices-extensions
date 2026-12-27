@@ -1,0 +1,108 @@
+{
+    "padding-section": {
+        "type": "section",
+        "description": "Screen padding"
+    },
+    "equal-padding": {
+        "type": "switch",
+        "default": true,
+        "description": "Use equal padding on all edges",
+        "tooltip": "Turn this off to adjust each edge separately. Both sets of values are remembered."
+    },
+    "padding": {
+        "type": "spinbutton",
+        "default": 8,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Padding on all edges",
+        "dependency": "equal-padding"
+    },
+    "padding-top": {
+        "type": "spinbutton",
+        "default": 8,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Top padding",
+        "dependency": "!equal-padding"
+    },
+    "padding-bottom": {
+        "type": "spinbutton",
+        "default": 8,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Bottom padding",
+        "dependency": "!equal-padding"
+    },
+    "padding-left": {
+        "type": "spinbutton",
+        "default": 8,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Left padding",
+        "dependency": "!equal-padding"
+    },
+    "padding-right": {
+        "type": "spinbutton",
+        "default": 8,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Right padding",
+        "dependency": "!equal-padding"
+    },
+    "radius-section": {
+        "type": "section",
+        "description": "Corner radius"
+    },
+    "radius-left": {
+        "type": "spinbutton",
+        "default": 11,
+        "min": 0,
+        "max": 48,
+        "step": 1,
+        "units": "px",
+        "description": "Left corners"
+    },
+    "radius-right": {
+        "type": "spinbutton",
+        "default": 11,
+        "min": 0,
+        "max": 48,
+        "step": 1,
+        "units": "px",
+        "description": "Right corners"
+    },
+    "transparency-section": {
+        "type": "section",
+        "description": "Panel background"
+    },
+    "use-theme-transparency": {
+        "type": "switch",
+        "default": true,
+        "description": "Use theme transparency"
+    },
+    "transparency": {
+        "type": "scale",
+        "default": 0,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "units": "%",
+        "description": "Transparency",
+        "dependency": "!use-theme-transparency",
+        "tooltip": "0 is opaque and 100 is fully transparent. Applets and text keep their theme opacity."
+    },
+    "floating-panels": {
+        "type": "generic",
+        "default": []
+    }
+}
