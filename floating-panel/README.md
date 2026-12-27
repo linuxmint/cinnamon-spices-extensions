@@ -1,21 +1,30 @@
 # Floating Panel
 
-Give one or more Cinnamon panels rounded corners, a shadow and a gap from the screen edge. Each panel keeps its applets and remembers whether it floats.
+Floating Panel allows you to give your Cinnamon panels a floating appearance, with rounded corners, adjustable transparency and a configurable gap between the panel and the edge of the screen.
 
-## Float a panel
+Each panel can be switched independently between floating and standard behaviour.
 
-1. Enable **Floating Panel** in **System Settings → Extensions** on Cinnamon 6.6 or later.
-2. Right-click an empty part of the panel and turn on **Floating panel**. If you see an applet’s menu, try a gap between applets.
-3. Repeat on any top, bottom, left or right panel. Turn off the switch to return just that panel to the screen edge.
+![A floating bottom panel in Cinnamon with the panel menu open](screenshot.png)
 
-## Adjust the appearance
+## Usage
 
-Right-click a panel and choose **Floating Panel Settings**. Changes apply to all floating panels.
+Right-click an empty area of the panel and toggle **Floating panel**.
 
-- **Screen padding** starts at 8 pixels. Turn off **Use equal padding on all edges** to adjust each side independently. On an always-visible bottom panel, bottom padding sets the gap below the panel and top padding sets the gap to maximised windows.
-- **Corner radius** changes the left and right corners separately. Set a radius to zero for square corners.
-- **Panel background** follows your theme by default. Turn off **Use theme transparency** to adjust the background without fading text or applets. Themes with a background image use a colour or gradient when you override transparency.
+Select **Floating Panel Settings** from the same menu to customise the appearance.
 
-An auto-hidden panel still appears when you move the pointer to its screen edge. Disabling the extension restores the original panel positions and removes the extra menu entries.
+## Features
 
-Copyright © 2026 kingbonj and contributors. Licensed under the GNU General Public License, version 3 or later.
+- Adjustable padding on all four sides
+- Configurable corner radius
+- Adjustable background transparency
+- Support for horizontal and vertical panels
+- Compatibility with Cinnamon's existing auto-hide and intelligent hide features
+- Support for multiple panels and monitors
+
+## Requirements
+
+Cinnamon 6.6 or later.
+
+## Licence
+
+GPL-3.0-or-later
