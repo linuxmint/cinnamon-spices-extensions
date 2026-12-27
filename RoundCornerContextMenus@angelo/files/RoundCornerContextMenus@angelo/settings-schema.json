@@ -1,0 +1,22 @@
+{
+    "radius": {
+        "type": "spinbutton",
+        "description": "Menu corner radius",
+        "default": 12,
+        "min": 0,
+        "max": 25,
+        "step": 1,
+        "units": "pixels",
+        "tooltip": "0 leaves the menus untouched."
+    },
+    "shadow": {
+        "type": "spinbutton",
+        "description": "Shadow strength",
+        "default": 28,
+        "min": 0,
+        "max": 60,
+        "step": 1,
+        "units": "%",
+        "tooltip": "0 removes the shadow."
+    }
+}
