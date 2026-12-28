@@ -1,0 +1,10 @@
+{
+    "uuid": "floating-panel",
+    "name": "Floating Panel",
+    "version": "1.3.0",
+    "description": "Switch individual panels between floating and edge-aligned from the panel menu.",
+    "url": "https://github.com/linuxmint/cinnamon-spices-extensions/issues",
+    "cinnamon-version": [
+        "6.6"
+    ]
+}
