@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.4
+
+* Fixed Flipper breaking on Cinnamon 6.8 (cjs 140): the first workspace switch failed and left the windows and panels unresponsive. The deprecated `Meta.BackgroundActor.new_for_screen()` is replaced with `Meta.X11BackgroundActor.new_for_display()`.
+
 ## 2.0.3
 
 * Added the ability to use the Flipper effect when changing the workspace using touchpad gestures
