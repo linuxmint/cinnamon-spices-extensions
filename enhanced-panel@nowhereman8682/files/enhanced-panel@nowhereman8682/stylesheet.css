@@ -1,0 +1,36 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+.enhanced-panel-taskbar {
+    padding: 0 4px;
+}
+.enhanced-panel-window {
+    color: #e5e5e5;
+    background-color: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 3px;
+    padding: 0 5px;
+}
+.enhanced-panel-minimized {
+    color: #a9a9a9;
+}
+.enhanced-panel-window-content {
+    spacing: 5px;
+}
+
+.enhanced-panel-floating {
+    background-color: #353a40;
+}
+.enhanced-panel-raised {
+    background-color: #353a40;
+}
+.enhanced-panel-minimal {
+    background-color: transparent;
+    border-color: transparent;
+}
+.enhanced-panel-active {
+    background-color: #345b5e;
+    border-bottom: 2px solid #62beb7;
+}
+
+.enhanced-panel-shadow {
+    box-shadow: 0 -1px 3px rgba(0,0,0,0.25);
+}

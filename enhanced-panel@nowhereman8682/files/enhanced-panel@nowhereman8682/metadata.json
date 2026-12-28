@@ -1,0 +1,10 @@
+{
+    "uuid": "enhanced-panel@nowhereman8682",
+    "name": "Enhanced Cinnamon Panel",
+    "description": "Customizable raised taskbar for Cinnamon 6.6",
+    "version": "0.2.6",
+    "cinnamon-version": [
+        "6.6"
+    ],
+    "url": "https://github.com/nowhereman8682/enhanced-cinnamon-panel"
+}
