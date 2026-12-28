@@ -1,0 +1,11 @@
+{
+    "uuid": "RoundCornerContextMenus@angelo",
+    "name": "Round Corner Context Menus by Angelo",
+    "description": "Rounds the corners of right-click and drop-down menus",
+    "version": "1.2.0",
+    "author": "Angelo",
+    "cinnamon-version": [
+        "6.8"
+    ],
+    "url": "https://github.com/linuxmint/cinnamon-spices-extensions/tree/master/RoundCornerContextMenus@angelo"
+}

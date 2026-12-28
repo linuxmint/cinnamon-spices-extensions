@@ -1,0 +1,31 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: RoundCornerContextMenus@angelo 1.2.0\n"
+"PO-Revision-Date: 2026-12-27 21:00+0100\n"
+"Last-Translator: Angelo\n"
+"Language-Team: German\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+
+msgid "Round Corner Context Menus by Angelo"
+msgstr "Abgerundete Kontextmenüs von Angelo"
+
+msgid "Rounds the corners of right-click and drop-down menus"
+msgstr "Rundet die Ecken von Kontext- und Aufklappmenüs ab"
+
+msgid "Menu corner radius"
+msgstr "Eckenradius der Menüs"
+
+msgid "pixels"
+msgstr "Pixel"
+
+msgid "0 leaves the menus untouched."
+msgstr "0 lässt die Menüs unverändert."
+
+msgid "Shadow strength"
+msgstr "Schattenstärke"
+
+msgid "0 removes the shadow."
+msgstr "0 entfernt den Schatten."
