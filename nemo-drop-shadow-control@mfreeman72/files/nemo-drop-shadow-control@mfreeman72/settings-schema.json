@@ -1,0 +1,87 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": ["page-shadow", "page-color"],
+        "page-shadow": {
+            "type": "page",
+            "title": "Shadow",
+            "sections": ["section-shadow", "section-application"]
+        },
+        "page-color": {
+            "type": "page",
+            "title": "Color",
+            "sections": ["section-color"]
+        },
+        "section-shadow": {
+            "type": "section",
+            "title": "Drop shadow",
+            "keys": ["enabled", "horizontal-distance", "vertical-distance", "radius"]
+        },
+        "section-color": {
+            "type": "section",
+            "title": "Label colors",
+            "keys": ["text-color", "shadow-color"]
+        },
+        "section-application": {
+            "type": "section",
+            "title": "Application",
+            "keys": ["apply-info"]
+        }
+    },
+    "enabled": {
+        "type": "switch",
+        "default": true,
+        "description": "Enable gradient shadow",
+        "tooltip": "Off restores Nemo's own shadow and hover/selection styling; the label text color still applies."
+    },
+    "horizontal-distance": {
+        "type": "scale",
+        "default": 1,
+        "min": -5,
+        "max": 5,
+        "step": 1,
+        "show-value": true,
+        "description": "Shadow horizontal distance",
+        "dependency": "enabled",
+        "tooltip": "Negative values move the shadow to the left."
+    },
+    "vertical-distance": {
+        "type": "scale",
+        "default": 1,
+        "min": -5,
+        "max": 5,
+        "step": 1,
+        "show-value": true,
+        "description": "Shadow vertical distance",
+        "dependency": "enabled",
+        "tooltip": "Negative values move the shadow upwards."
+    },
+    "radius": {
+        "type": "scale",
+        "default": 3,
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "show-value": true,
+        "description": "Shadow radius",
+        "dependency": "enabled",
+        "tooltip": "Higher values blur the shadow into a softer gradient."
+    },
+    "text-color": {
+        "type": "colorchooser",
+        "default": "rgb(255, 255, 255)",
+        "description": "Label text color",
+        "tooltip": "Color of the icon labels themselves. White is the default. Works whether or not the shadow is enabled."
+    },
+    "shadow-color": {
+        "type": "colorchooser",
+        "default": "rgb(0, 0, 0)",
+        "description": "Shadow color",
+        "dependency": "enabled",
+        "tooltip": "Color of the shadow behind the labels. Black is the default; a color with alpha gives a lighter shadow."
+    },
+    "apply-info": {
+        "type": "label",
+        "description": "Changes apply automatically. Nemo reads its stylesheet only when it starts, so the desktop icons restart (they blink for a moment) shortly after you stop moving a slider."
+    }
+}

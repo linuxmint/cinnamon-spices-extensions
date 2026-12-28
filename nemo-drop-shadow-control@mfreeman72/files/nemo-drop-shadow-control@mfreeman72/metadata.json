@@ -1,0 +1,9 @@
+{
+    "uuid": "nemo-drop-shadow-control@mfreeman72",
+    "name": "Nemo Drop Shadow Control",
+    "description": "Adjust the drop shadow and colors of Nemo desktop icon labels.",
+    "version": "1.2.0",
+    "cinnamon-version": ["5.4", "5.6", "5.8", "6.0", "6.2", "6.4", "6.6", "6.8"],
+    "url": "https://cinnamon-spices.linuxmint.com/extensions",
+    "max-instances": 1
+}
