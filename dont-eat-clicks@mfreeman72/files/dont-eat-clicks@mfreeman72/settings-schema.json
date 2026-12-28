@@ -1,0 +1,18 @@
+{
+    "section1": {
+        "type": "section",
+        "description": "Panel click behaviour"
+    },
+    "click-mode": {
+        "type": "combobox",
+        "default": "dont-eat-clicks",
+        "description": "Click mode",
+        "tooltip": "How an open panel applet menu gives way to another applet's menu.",
+        "options": {
+            "Cinnamon Default": "cinnamon-default",
+            "Single-Click Switch": "single-click",
+            "Don't Eat Clicks": "dont-eat-clicks",
+            "Hover": "hover"
+        }
+    }
+}

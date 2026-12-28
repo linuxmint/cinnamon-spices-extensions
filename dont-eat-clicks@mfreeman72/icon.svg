@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <g transform="translate(134 126) rotate(-35)">
+    <!-- top view of a basic two-button mouse: narrower at the front, wider at the back -->
+    <path d="M 0,-76
+             C 20.4,-76 37,-59.4 37,-39
+             L 44,20
+             C 46,50 34,76 0,76
+             C -34,76 -46,50 -44,20
+             L -37,-39
+             C -37,-59.4 -20.4,-76 0,-76 Z"
+          fill="#f2f5fa" stroke="#2f3746" stroke-width="8.5" stroke-linejoin="round"/>
+    <!-- centre split between the two buttons, and the seam below them -->
+    <line x1="0" y1="-68" x2="0" y2="-17" stroke="#2f3746" stroke-width="6.5" stroke-linecap="round"/>
+    <line x1="-38.5" y1="-17" x2="38.5" y2="-17" stroke="#2f3746" stroke-width="6.5" stroke-linecap="round"/>
+    <!-- click burst: the fan of three lines, shifted up and tilted as one piece -->
+    <g stroke="#ff8a3d" stroke-width="9" stroke-linecap="round">
+      <line x1="-43.1" y1="-81.3" x2="-57.2" y2="-100.9"/>
+      <line x1="-53.1" y1="-72" x2="-75.6" y2="-85"/>
+      <line x1="-56.1" y1="-58.7" x2="-80.2" y2="-61.1"/>
+    </g>
+  </g>
+</svg>
