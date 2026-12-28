@@ -1,0 +1,38 @@
+{
+        "focused-header": {
+                "type": "header",
+                "description": "Focused window"
+        },
+        "focused-width": {
+                "type": "spinbutton",
+                "description": "Border width",
+                "units": "pixels",
+                "min": 0,
+                "max": 50,
+                "step": 1,
+                "default": 15
+        },
+        "focused-color": {
+                "type": "colorchooser",
+                "description": "Border color",
+                "default": "rgba(80, 220, 120, 0.95)"
+        },
+        "unfocused-header": {
+                "type": "header",
+                "description": "Unfocused windows"
+        },
+        "unfocused-width": {
+                "type": "spinbutton",
+                "description": "Border width",
+                "units": "pixels",
+                "min": 0,
+                "max": 50,
+                "step": 1,
+                "default": 15
+        },
+        "unfocused-color": {
+                "type": "colorchooser",
+                "description": "Border color",
+                "default": "rgba(120, 120, 120, 0.95)"
+        }
+}
