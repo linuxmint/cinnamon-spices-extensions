@@ -1,0 +1,49 @@
+# FOCUS WINDOW BORDER
+# This file is put in the public domain.
+# marcelflymark, 2026
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: focus-border@marcelflymark 1.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-extensions/issues\n"
+"POT-Creation-Date: 2026-12-28 00:02-0500\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.10\n"
+
+#. metadata.json->name
+msgid "Focus Window Border"
+msgstr "Borde de la ventana activa"
+
+#. metadata.json->description
+msgid "Adds outer borders with separate colors and widths for focused and unfocused windows."
+msgstr "Añade bordes exteriores con colores y anchos distintos para las ventanas activas y las inactivas."
+
+#. settings-schema.json->focused-header->description
+msgid "Focused window"
+msgstr "Ventana activa"
+
+#. settings-schema.json->focused-width->description
+#. settings-schema.json->unfocused-width->description
+msgid "Border width"
+msgstr "Ancho del borde"
+
+#. settings-schema.json->focused-width->units
+#. settings-schema.json->unfocused-width->units
+msgid "pixels"
+msgstr "pixeles"
+
+#. settings-schema.json->focused-color->description
+#. settings-schema.json->unfocused-color->description
+msgid "Border color"
+msgstr "Color del borde"
+
+#. settings-schema.json->unfocused-header->description
+msgid "Unfocused windows"
+msgstr "Ventanas desenfocadas"
