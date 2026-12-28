@@ -1,0 +1,144 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": ["rabbits", "play", "terminal"],
+        "rabbits": {
+            "type": "page",
+            "title": "Rabbits",
+            "sections": ["who", "sounds", "keyboard"]
+        },
+        "play": {
+            "type": "page",
+            "title": "Play",
+            "sections": ["together", "powers"]
+        },
+        "terminal": {
+            "type": "page",
+            "title": "Terminal",
+            "sections": ["commands"]
+        },
+        "who": {
+            "type": "section",
+            "title": "Who lives on your desktop",
+            "keys": ["yubi", "kaji", "size"]
+        },
+        "sounds": {
+            "type": "section",
+            "title": "Sounds",
+            "keys": ["power-sound", "fight-sound"]
+        },
+        "keyboard": {
+            "type": "section",
+            "title": "Keyboard",
+            "keys": ["hotkey"]
+        },
+        "together": {
+            "type": "section",
+            "title": "Ask them to do something together",
+            "keys": ["ask-fight", "ask-kiss", "ask-hug", "ask-carrot", "ask-dance", "ask-tag", "ask-nap"]
+        },
+        "powers": {
+            "type": "section",
+            "title": "Transformations",
+            "keys": ["yubi-power", "kaji-power"]
+        },
+        "commands": {
+            "type": "section",
+            "title": "Commands for the terminal (optional)",
+            "keys": ["terminal-about", "terminal-copy"]
+        }
+    },
+    "yubi": {
+        "type": "switch",
+        "description": "Yubi",
+        "default": true
+    },
+    "kaji": {
+        "type": "switch",
+        "description": "Kaji",
+        "default": true
+    },
+    "size": {
+        "type": "combobox",
+        "description": "Size",
+        "options": {
+            "Small": 2,
+            "Normal": 3,
+            "Large": 4,
+            "Huge": 6
+        },
+        "default": 3,
+        "tooltip": "They only grow as much as a fight still fits on your screen"
+    },
+    "power-sound": {
+        "type": "switch",
+        "description": "Transformations",
+        "default": true,
+        "tooltip": "When you ask for one, open a terminal, plug in the charger or make a commit"
+    },
+    "fight-sound": {
+        "type": "switch",
+        "description": "Fights that you ask for",
+        "default": true,
+        "tooltip": "The fights that they start by themselves are always silent"
+    },
+    "hotkey": {
+        "type": "keybinding",
+        "description": "Hide both, or call them back",
+        "default": "<Super>y"
+    },
+    "ask-fight": {
+        "type": "button",
+        "description": "Fight!",
+        "callback": "onFight"
+    },
+    "ask-kiss": {
+        "type": "button",
+        "description": "Kiss",
+        "callback": "onKiss"
+    },
+    "ask-hug": {
+        "type": "button",
+        "description": "Hug",
+        "callback": "onHug"
+    },
+    "ask-carrot": {
+        "type": "button",
+        "description": "Share a carrot",
+        "callback": "onCarrot"
+    },
+    "ask-dance": {
+        "type": "button",
+        "description": "Dance",
+        "callback": "onDance"
+    },
+    "ask-tag": {
+        "type": "button",
+        "description": "Play tag",
+        "callback": "onTag"
+    },
+    "ask-nap": {
+        "type": "button",
+        "description": "Take a nap",
+        "callback": "onNap"
+    },
+    "yubi-power": {
+        "type": "button",
+        "description": "Yubi, power up!",
+        "callback": "onYubiPower"
+    },
+    "kaji-power": {
+        "type": "button",
+        "description": "Kaji, power up!",
+        "callback": "onKajiPower"
+    },
+    "terminal-about": {
+        "type": "label",
+        "description": "With one more line in your ~/.bashrc, the rabbits react when a command fails, takes long or makes a commit, and you can talk to them: try 'yubi help'. Only the exit code, the duration and the kind of command are sent to them, never its text. The button copies that line; paste it at the end of the file and open a new terminal."
+    },
+    "terminal-copy": {
+        "type": "button",
+        "description": "Copy the line",
+        "callback": "onCopyLine"
+    }
+}

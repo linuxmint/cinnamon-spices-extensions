@@ -1,0 +1,791 @@
+# YUBI & KAJI
+# This file is put in the public domain.
+# yberudev, 2026
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: yubi-pet@yberudev 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
+"extensions/issues\n"
+"POT-Creation-Date: 2026-12-24 20:50+0000\n"
+"PO-Revision-Date: 2026-12-24 12:00+0000\n"
+"Last-Translator: yberudev\n"
+"Language-Team: \n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. extension.js:195
+msgid "Copied!"
+msgstr "Copiado!"
+
+#. fight.js:14
+msgid "POW!"
+msgstr "POW!"
+
+#. fight.js:14
+msgid "BAM!"
+msgstr "BAM!"
+
+#. fight.js:14
+msgid "WHACK!"
+msgstr "ZÁS!"
+
+#. fight.js:14
+msgid "THUD!"
+msgstr "TUM!"
+
+#. fight.js:14
+msgid "SMACK!"
+msgstr "PAF!"
+
+#. fight.js:15
+msgid "GIANT CARROT!"
+msgstr "CENOURA GIGANTE!"
+
+#. fight.js:15
+msgid "GIANT ORB!"
+msgstr "ESFERA GIGANTE!"
+
+#. fight.js:207
+#, javascript-format
+msgid "%d HITS!"
+msgstr "%d GOLPES!"
+
+#. fight.js:440
+msgid "SLAM!"
+msgstr "PUM!"
+
+#. fight.js:456
+msgid "CRASH!"
+msgstr "TRÁS!"
+
+#. fight.js:559
+msgid "Can you see me?"
+msgstr "Consegues ver-me?"
+
+#. fight.js:559
+msgid "Fast!"
+msgstr "Rápido!"
+
+#. fight.js:668 fight.js:853
+msgid "BOOM!"
+msgstr "BUUM!"
+
+#. fight.js:668 fight.js:1297
+msgid "KABOOM!"
+msgstr "KABUM!"
+
+#. fight.js:744 rabbit.js:1524
+msgid "Ninja Clones!"
+msgstr "Clones Ninja!"
+
+#. fight.js:783
+msgid "Which one is real?"
+msgstr "Qual é o verdadeiro?"
+
+#. fight.js:783
+msgid "So many Kajis!"
+msgstr "Tantos Kajis!"
+
+#. fight.js:805
+msgid "Ear hurricane!"
+msgstr "Furacão de orelhas!"
+
+#. fight.js:915
+msgid "You can't catch me!"
+msgstr "Não me apanhas!"
+
+#. fight.js:915
+msgid "See ya!"
+msgstr "Até já!"
+
+#. fight.js:916
+msgid "Come back here!"
+msgstr "Volta aqui!"
+
+#. fight.js:979
+msgid "Missed!"
+msgstr "Falhaste!"
+
+#. fight.js:979 rabbit.js:1930
+msgid "Too slow!"
+msgstr "Muito lento!"
+
+#. fight.js:1007
+msgid "BONK!"
+msgstr "TOC!"
+
+#. fight.js:1030
+msgid "A log?!"
+msgstr "Um tronco?!"
+
+#. fight.js:1034
+msgid "Substitution!"
+msgstr "Substituição!"
+
+#. fight.js:1038
+msgid "Instinct!"
+msgstr "Instinto!"
+
+#. fight.js:1075
+msgid "Done."
+msgstr "Já está."
+
+#. fight.js:1075
+msgid "The end."
+msgstr "Fim."
+
+#. fight.js:1125
+msgid "Carrot rain!"
+msgstr "Chuva de cenouras!"
+
+#. fight.js:1125
+msgid "Shuriken rain!"
+msgstr "Chuva de shurikens!"
+
+#. fight.js:1152 rabbit.js:960 rabbit.js:1046
+msgid "Phew..."
+msgstr "Ufa..."
+
+#. fight.js:1169
+msgid "Vroooom!"
+msgstr "Vuuum!"
+
+#. fight.js:1260
+msgid "Oh no..."
+msgstr "Oh não..."
+
+#. fight.js:1260
+msgid "That's huge!"
+msgstr "Isso é enorme!"
+
+#. fight.js:1307
+msgid "It's not over yet!"
+msgstr "Ainda não acabou!"
+
+#. fight.js:1307
+msgid "Now I mean it!"
+msgstr "Agora é a sério!"
+
+#. fight.js:1332
+msgid "Wanna spar?"
+msgstr "Vamos treinar?"
+
+#. fight.js:1336
+msgid "I won't go easy on you!"
+msgstr "Não te vou poupar!"
+
+#. fight.js:1348
+msgid "FIGHT!"
+msgstr "LUTA!"
+
+#. fight.js:1411
+#, javascript-format
+msgid "%s wins!"
+msgstr "%s venceu!"
+
+#. fight.js:1442
+msgid "You okay? Here!"
+msgstr "Estás bem? Toma!"
+
+#. fight.js:1455
+msgid "You fight well!"
+msgstr "Lutas bem!"
+
+#. fight.js:1455
+msgid "I'll win next time!"
+msgstr "Para a próxima ganho eu!"
+
+#. rabbit.js:51
+msgid "Hacker mode!"
+msgstr "Modo hacker!"
+
+#. rabbit.js:51
+msgid "sudo carrot!"
+msgstr "sudo cenoura!"
+
+#. rabbit.js:54
+msgid "Let's surf!"
+msgstr "Vamos navegar!"
+
+#. rabbit.js:54
+msgid "Search for bunnies!"
+msgstr "Procura coelhos!"
+
+#. rabbit.js:56
+msgid "Time to tidy up!"
+msgstr "Arrumar as gavetas!"
+
+#. rabbit.js:56
+msgid "Where's the carrot?"
+msgstr "Onde está a cenoura?"
+
+#. rabbit.js:57
+msgid "Let's code!"
+msgstr "Bora programar!"
+
+#. rabbit.js:57
+msgid "No bugs today!"
+msgstr "Sem bugs hoje!"
+
+#. rabbit.js:58
+msgid "Lots of work?"
+msgstr "Muito trabalho?"
+
+#. rabbit.js:58
+msgid "I'll read with you!"
+msgstr "Eu leio contigo!"
+
+#. rabbit.js:59
+msgid "What an artist!"
+msgstr "Que artista!"
+
+#. rabbit.js:59
+msgid "Draw me!"
+msgstr "Desenha-me!"
+
+#. rabbit.js:60
+msgid "Bring popcorn!"
+msgstr "Traz pipocas!"
+
+#. rabbit.js:61
+msgid "Music!"
+msgstr "Música!"
+
+#. rabbit.js:62
+msgid "I want to play too!"
+msgstr "Também quero jogar!"
+
+#. rabbit.js:64
+msgid "What are we changing?"
+msgstr "Vais mudar o quê?"
+
+#. rabbit.js:64
+msgid "Take your pick!"
+msgstr "Escolhe à vontade!"
+
+#. rabbit.js:88
+msgid "Super Yubi!"
+msgstr "Super Yubi!"
+
+#. rabbit.js:89
+msgid "Super Yubi 2!"
+msgstr "Super Yubi 2!"
+
+#. rabbit.js:90
+msgid "Super Yubi 3!"
+msgstr "Super Yubi 3!"
+
+#. rabbit.js:91
+msgid "Goddess Yubi!"
+msgstr "Yubi Deusa!"
+
+#. rabbit.js:92
+msgid "Blue Yubi!"
+msgstr "Yubi Azul!"
+
+#. rabbit.js:93
+msgid "Instinct awakening..."
+msgstr "Instinto a despertar..."
+
+#. rabbit.js:94
+msgid "Supreme Instinct!"
+msgstr "Instinto Supremo!"
+
+#. rabbit.js:96
+msgid "Hi! I'm Yubi!"
+msgstr "Olá! Sou a Yubi!"
+
+#. rabbit.js:100
+msgid "Carrot blast!"
+msgstr "Cenourada!"
+
+#. rabbit.js:101 rabbit.js:1930 scenes.js:322 scenes.js:417
+msgid "Hehe!"
+msgstr "Hihi!"
+
+#. rabbit.js:101
+msgid "More pets!"
+msgstr "Mais festas!"
+
+#. rabbit.js:101 scenes.js:322
+msgid "I like you!"
+msgstr "Gosto de ti!"
+
+#. rabbit.js:101 rabbit.js:122
+msgid "Boing!"
+msgstr "Boing!"
+
+#. rabbit.js:103
+msgid "Got any carrots?"
+msgstr "Tens cenouras?"
+
+#. rabbit.js:104
+msgid "Let's get things done!"
+msgstr "Hoje rende!"
+
+#. rabbit.js:105
+msgid "Drink some water!"
+msgstr "Bebe água!"
+
+#. rabbit.js:106
+msgid "What a cute window!"
+msgstr "Que janela gira!"
+
+#. rabbit.js:107
+msgid "Time for a break?"
+msgstr "Uma pausa?"
+
+#. rabbit.js:108
+msgid "Kaji is so cute..."
+msgstr "O Kaji é fofo..."
+
+#. rabbit.js:116
+msgid "Hermit Mode!"
+msgstr "Modo Eremita!"
+
+#. rabbit.js:116
+msgid "Fox Cloak!"
+msgstr "Manto da Raposa!"
+
+#. rabbit.js:116
+msgid "Golden Fox!"
+msgstr "Raposa Dourada!"
+
+#. rabbit.js:116
+msgid "Six Orbs Mode!"
+msgstr "Modo Seis Esferas!"
+
+#. rabbit.js:117
+msgid "And I'm Kaji!"
+msgstr "E eu sou o Kaji!"
+
+#. rabbit.js:121
+msgid "Spiral Orb!"
+msgstr "Esfera Espiral!"
+
+#. rabbit.js:122
+msgid "Heh heh!"
+msgstr "Eh eh!"
+
+#. rabbit.js:122
+msgid "I'm a ninja!"
+msgstr "Sou um ninja!"
+
+#. rabbit.js:122 rabbit.js:2390
+msgid "Again!"
+msgstr "Outra vez!"
+
+#. rabbit.js:124
+msgid "Time to train!"
+msgstr "Vou treinar!"
+
+#. rabbit.js:125
+msgid "I never give up!"
+msgstr "Nunca desisto!"
+
+#. rabbit.js:126
+msgid "Where's Yubi?"
+msgstr "Onde está a Yubi?"
+
+#. rabbit.js:127
+msgid "I'm so hungry!"
+msgstr "Que fome!"
+
+#. rabbit.js:128
+msgid "Silent like a ninja..."
+msgstr "Silêncio de ninja..."
+
+#. rabbit.js:220
+msgid "Hello!"
+msgstr "Olá!"
+
+#. rabbit.js:220
+msgid "Hi!"
+msgstr "Oi!"
+
+#. rabbit.js:220
+msgid "Are you there?"
+msgstr "Estás aí?"
+
+#. rabbit.js:220
+msgid "How are you?"
+msgstr "Tudo bem?"
+
+#. rabbit.js:237
+msgid "Beep beep boop..."
+msgstr "Bip bip bop..."
+
+#. rabbit.js:237
+msgid "Just one more line!"
+msgstr "Só mais uma linha!"
+
+#. rabbit.js:237
+msgid "Compiling..."
+msgstr "A compilar..."
+
+#. rabbit.js:270
+msgid "A carrot!"
+msgstr "Uma cenoura!"
+
+#. rabbit.js:278 scenes.js:313
+msgid "Smells so good!"
+msgstr "Que cheirosa!"
+
+#. rabbit.js:278
+msgid "For me?"
+msgstr "Para mim?"
+
+#. rabbit.js:286 rabbit.js:1930
+msgid "Almost!"
+msgstr "Quase!"
+
+#. rabbit.js:286
+msgid "Hmm..."
+msgstr "Hum..."
+
+#. rabbit.js:286
+msgid "I need more practice!"
+msgstr "Falta treino!"
+
+#. rabbit.js:297
+msgid "Hah!"
+msgstr "Hah!"
+
+#. rabbit.js:297
+msgid "One, two!"
+msgstr "Um, dois!"
+
+#. rabbit.js:522
+msgid "Energy!"
+msgstr "Energia!"
+
+#. rabbit.js:818
+#, javascript-format
+msgid "Ooh, %s!"
+msgstr "Olha: %s!"
+
+#. rabbit.js:884
+msgid "Fight sounds on!"
+msgstr "Lutas com som!"
+
+#. rabbit.js:884
+msgid "Shhh... silent fights."
+msgstr "Shhh... lutas sem som."
+
+#. rabbit.js:925
+msgid "Can't do that here!"
+msgstr "Aqui não dá!"
+
+#. rabbit.js:933
+msgid "What command is that?"
+msgstr "Que comando é esse?"
+
+#. rabbit.js:934
+msgid "Ouch! An error..."
+msgstr "Ui! Deu erro..."
+
+#. rabbit.js:934
+msgid "Try again!"
+msgstr "Tenta outra vez!"
+
+#. rabbit.js:934
+#, javascript-format
+msgid "Error %s... you got this!"
+msgstr "Erro %s... força!"
+
+#. rabbit.js:938
+#, javascript-format
+msgid "Done! (%s)"
+msgstr "Terminou! (%s)"
+
+#. rabbit.js:942
+msgid "Pushed!"
+msgstr "Enviado!"
+
+#. rabbit.js:942
+msgid "Nice commit!"
+msgstr "Bom commit!"
+
+#. rabbit.js:957
+msgid "Only while flying!"
+msgstr "Só a voar!"
+
+#. rabbit.js:1042
+msgid "I'm already maxed out!"
+msgstr "Já estou no máximo!"
+
+#. rabbit.js:1059
+msgid "No energy... carrot?"
+msgstr "Sem energia... cenoura?"
+
+#. rabbit.js:1059
+msgid "I need a rest!"
+msgstr "Preciso de descansar!"
+
+#. rabbit.js:1151
+msgid "Running out of energy..."
+msgstr "Estou a ficar sem energia..."
+
+#. rabbit.js:1175
+msgid "Out of energy..."
+msgstr "Fiquei sem energia..."
+
+#. rabbit.js:1524
+msgid "Clone!"
+msgstr "Clone!"
+
+#. rabbit.js:1554
+msgid "That's Kaji's thing!"
+msgstr "Isso é com o Kaji!"
+
+#. rabbit.js:1558
+msgid "No energy..."
+msgstr "Sem energia..."
+
+#. rabbit.js:2192
+#, javascript-format
+msgid "Battery: %d%%!"
+msgstr "Bateria: %d%%!"
+
+#. rabbit.js:2262
+msgid "I'll get you!"
+msgstr "Apanho-te!"
+
+#. rabbit.js:2262
+msgid "Wait for me!"
+msgstr "Espera por mim!"
+
+#. rabbit.js:2390
+msgid "I'm so dizzy..."
+msgstr "Que tontura..."
+
+#. rabbit.js:2390
+msgid "Whoa whoa whoa..."
+msgstr "Ui ui ui..."
+
+#. rabbit.js:2482
+msgid "Heeey!"
+msgstr "Eiii!"
+
+#. rabbit.js:2688
+msgid "Yum!"
+msgstr "Nham!"
+
+#. rabbit.js:2720
+msgid "Good to see you!"
+msgstr "Bom ver-te!"
+
+#. scenes.js:95
+msgid "It'll be okay!"
+msgstr "Vai correr bem!"
+
+#. scenes.js:102
+msgid "Just a sec!"
+msgstr "Já vai!"
+
+#. scenes.js:107
+#, javascript-format
+msgid "Not without %s!"
+msgstr "Sem %s, não!"
+
+#. scenes.js:272
+msgid "Mwah!"
+msgstr "Chuac!"
+
+#. scenes.js:307
+msgid "For you!"
+msgstr "Para ti!"
+
+#. scenes.js:317
+msgid "Hey, beautiful!"
+msgstr "Olá, linda!"
+
+#. scenes.js:317
+msgid "I missed you!"
+msgstr "Tinha saudades!"
+
+#. scenes.js:317
+msgid "Yubi..."
+msgstr "Yubi..."
+
+#. scenes.js:322
+msgid "My ninja!"
+msgstr "Meu ninja!"
+
+#. scenes.js:350
+msgid "I brought you a carrot!"
+msgstr "Trouxe-te uma cenoura!"
+
+#. scenes.js:353
+msgid "So sweet!"
+msgstr "Que querido!"
+
+#. scenes.js:361
+msgid "I'm so sleepy..."
+msgstr "Que soninho..."
+
+#. scenes.js:403
+msgid "Catch me!"
+msgstr "Apanha-me!"
+
+#. scenes.js:430
+msgid "Got you!"
+msgstr "Apanhei-te!"
+
+#. metadata.json->name
+msgid "Yubi & Kaji"
+msgstr "Yubi & Kaji"
+
+#. metadata.json->description
+msgid ""
+"Two pixel-art rabbits that live on your desktop: they hop onto your windows, "
+"react to what you do, power up, fly, fall in love and have anime fights"
+msgstr ""
+"Dois coelhos em pixel art que vivem no teu ambiente de trabalho: saltam para "
+"as janelas, reagem ao que fazes, transformam-se, voam, apaixonam-se e têm "
+"lutas de anime"
+
+#. settings-schema.json->rabbits->title
+msgid "Rabbits"
+msgstr "Coelhos"
+
+#. settings-schema.json->play->title
+msgid "Play"
+msgstr "Brincar"
+
+#. settings-schema.json->terminal->title
+msgid "Terminal"
+msgstr "Terminal"
+
+#. settings-schema.json->who->title
+msgid "Who lives on your desktop"
+msgstr "Quem vive no teu ambiente de trabalho"
+
+#. settings-schema.json->sounds->title
+msgid "Sounds"
+msgstr "Sons"
+
+#. settings-schema.json->keyboard->title
+msgid "Keyboard"
+msgstr "Teclado"
+
+#. settings-schema.json->together->title
+msgid "Ask them to do something together"
+msgstr "Pede-lhes que façam algo juntos"
+
+#. settings-schema.json->powers->title
+#. settings-schema.json->power-sound->description
+msgid "Transformations"
+msgstr "Transformações"
+
+#. settings-schema.json->commands->title
+msgid "Commands for the terminal (optional)"
+msgstr "Comandos para o terminal (opcional)"
+
+#. settings-schema.json->yubi->description
+msgid "Yubi"
+msgstr "Yubi"
+
+#. settings-schema.json->kaji->description
+msgid "Kaji"
+msgstr "Kaji"
+
+#. settings-schema.json->size->description
+msgid "Size"
+msgstr "Tamanho"
+
+#. settings-schema.json->size->options
+msgid "Small"
+msgstr "Pequeno"
+
+#. settings-schema.json->size->options
+msgid "Normal"
+msgstr "Normal"
+
+#. settings-schema.json->size->options
+msgid "Large"
+msgstr "Grande"
+
+#. settings-schema.json->size->options
+msgid "Huge"
+msgstr "Enorme"
+
+#. settings-schema.json->size->tooltip
+msgid "They only grow as much as a fight still fits on your screen"
+msgstr "Só crescem enquanto uma luta ainda couber no teu ecrã"
+
+#. settings-schema.json->power-sound->tooltip
+msgid ""
+"When you ask for one, open a terminal, plug in the charger or make a commit"
+msgstr ""
+"Quando pedes uma, abres um terminal, ligas o carregador ou fazes um commit"
+
+#. settings-schema.json->fight-sound->description
+msgid "Fights that you ask for"
+msgstr "Lutas que pedes"
+
+#. settings-schema.json->fight-sound->tooltip
+msgid "The fights that they start by themselves are always silent"
+msgstr "As lutas que eles começam sozinhos são sempre silenciosas"
+
+#. settings-schema.json->hotkey->description
+msgid "Hide both, or call them back"
+msgstr "Esconder os dois, ou chamá-los de volta"
+
+#. settings-schema.json->ask-fight->description
+msgid "Fight!"
+msgstr "Lutar!"
+
+#. settings-schema.json->ask-kiss->description
+msgid "Kiss"
+msgstr "Beijo"
+
+#. settings-schema.json->ask-hug->description
+msgid "Hug"
+msgstr "Abraço"
+
+#. settings-schema.json->ask-carrot->description
+msgid "Share a carrot"
+msgstr "Partilhar uma cenoura"
+
+#. settings-schema.json->ask-dance->description
+msgid "Dance"
+msgstr "Dançar"
+
+#. settings-schema.json->ask-tag->description
+msgid "Play tag"
+msgstr "Jogar à apanhada"
+
+#. settings-schema.json->ask-nap->description
+msgid "Take a nap"
+msgstr "Fazer uma sesta"
+
+#. settings-schema.json->yubi-power->description
+msgid "Yubi, power up!"
+msgstr "Yubi, transforma-te!"
+
+#. settings-schema.json->kaji-power->description
+msgid "Kaji, power up!"
+msgstr "Kaji, transforma-te!"
+
+#. settings-schema.json->terminal-about->description
+msgid ""
+"With one more line in your ~/.bashrc, the rabbits react when a command "
+"fails, takes long or makes a commit, and you can talk to them: try 'yubi "
+"help'. Only the exit code, the duration and the kind of command are sent to "
+"them, never its text. The button copies that line; paste it at the end of "
+"the file and open a new terminal."
+msgstr ""
+"Com mais uma linha no teu ~/.bashrc, os coelhos reagem quando um comando "
+"falha, demora ou faz um commit, e podes falar com eles: experimenta «yubi "
+"help». Só lhes chega o código de saída, a duração e o tipo do comando, nunca "
+"o texto. O botão copia essa linha; cola-a no fim do ficheiro e abre um "
+"terminal novo."
+
+#. settings-schema.json->terminal-copy->description
+msgid "Copy the line"
+msgstr "Copiar a linha"
