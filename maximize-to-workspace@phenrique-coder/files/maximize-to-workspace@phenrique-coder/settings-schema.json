@@ -79,11 +79,14 @@
       "title": "Mouse and Keyboard Navigation",
       "keys": [
         "enableSuperScrollWorkspace",
+        "showWorkspaceSwitchOsd",
         "enableDoubleTapSuper",
         "doubleTapSuperInterval",
         "enableOverviewScrollWorkspace",
         "invertScrollDirection",
         "wrapAroundWorkspaceScroll",
+        "switchWorkspaceShortcut",
+        "switchWorkspacePrevShortcut",
         "toggleOverviewStageShortcut"
       ]
     },
@@ -184,6 +187,12 @@
     "description": "Switch workspaces with Super + mouse scroll",
     "tooltip": "Hold the Super key and scroll the mouse wheel anywhere on the screen to switch between workspaces without scrolling the window underneath."
   },
+  "showWorkspaceSwitchOsd": {
+    "type": "switch",
+    "default": true,
+    "description": "Show workspace indicator when switching via Super + scroll or shortcut",
+    "tooltip": "Displays a temporary on-screen message showing the active workspace name and position when switching workspaces with Super + mouse scroll or the workspace switch shortcut."
+  },
   "enableDoubleTapSuper": {
     "type": "switch",
     "default": true,
@@ -218,6 +227,18 @@
     "default": false,
     "description": "Wrap around when scrolling past the first or last workspace",
     "tooltip": "Cycle from the last workspace back to the first (and vice versa) when switching workspaces with the mouse wheel."
+  },
+  "switchWorkspaceShortcut": {
+    "type": "keybinding",
+    "default": "<Super>Tab",
+    "description": "Keyboard shortcut to switch to the next workspace",
+    "tooltip": "Cycles to the next workspace (default: Super+Tab). You can customize this shortcut or clear it to disable."
+  },
+  "switchWorkspacePrevShortcut": {
+    "type": "keybinding",
+    "default": "<Shift><Super>Tab",
+    "description": "Keyboard shortcut to switch to the previous workspace",
+    "tooltip": "Cycles to the previous workspace (default: Shift+Super+Tab). You can customize this shortcut or clear it to disable."
   },
   "toggleOverviewStageShortcut": {
     "type": "keybinding",

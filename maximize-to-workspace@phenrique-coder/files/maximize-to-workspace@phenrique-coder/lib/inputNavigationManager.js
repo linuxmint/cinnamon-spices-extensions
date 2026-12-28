@@ -11,6 +11,8 @@ const OVERLAY_CLOSE_GRACE_US = 320000; // 320ms grace after closing Overview/Exp
 const MIN_SUPER_TAP_DEDUP_US = 45000; // 45ms dedup guard across multiple Wayland Super tap hooks
 const WAYLAND_SUPER_POLL_MS = 30; // Active only while Super is physically held on Wayland
 const STAGE_HOTKEY_NAME = 'mtw-toggle-overview-stage';
+const SWITCH_WS_NEXT_HOTKEY_NAME = 'mtw-switch-workspace-next';
+const SWITCH_WS_PREV_HOTKEY_NAME = 'mtw-switch-workspace-prev';
 const WAYLAND_SUPER_FALLBACK_HOTKEY = 'mtw-wayland-super-tap';
 
 const SUPER_MODIFIER_MASK =
@@ -18,11 +20,12 @@ const SUPER_MODIFIER_MASK =
     (Clutter.ModifierType.SUPER_MASK || 0);
 
 var InputNavigationManager = class InputNavigationManager {
-    constructor(uuid, extensionPath, settingsManager, gestureManager) {
+    constructor(uuid, extensionPath, settingsManager, gestureManager, workspaceSwitchOsd) {
         this._uuid = uuid;
         this._extensionPath = extensionPath;
         this._settingsManager = settingsManager;
         this._gestureManager = gestureManager;
+        this._workspaceSwitchOsd = workspaceSwitchOsd || null;
         this._isWayland = this._detectWaylandCompositor();
 
         this._subprocess = null;
@@ -49,6 +52,8 @@ var InputNavigationManager = class InputNavigationManager {
         this._overviewOpenIdleId = null;
 
         this._registeredHotkey = '';
+        this._registeredSwitchNextHotkey = '';
+        this._registeredSwitchPrevHotkey = '';
 
         // Wayland native Super double-tap state
         this._kbmPatched = false;
@@ -88,6 +93,15 @@ var InputNavigationManager = class InputNavigationManager {
 
     _getWorkspaceManager() {
         return global.workspace_manager || global.screen;
+    }
+
+    _isInternalHotkeyName(name) {
+        return (
+            name === WAYLAND_SUPER_FALLBACK_HOTKEY ||
+            name === STAGE_HOTKEY_NAME ||
+            name === SWITCH_WS_NEXT_HOTKEY_NAME ||
+            name === SWITCH_WS_PREV_HOTKEY_NAME
+        );
     }
 
     _isSuperKeySymbol(symbol) {
@@ -194,22 +208,25 @@ var InputNavigationManager = class InputNavigationManager {
 
         this._syncStageCapture();
         this._syncStageHotkey();
+        this._syncWorkspaceSwitchHotkeys();
+
+        if (!this._settingsManager.showWorkspaceSwitchOsd && this._workspaceSwitchOsd) {
+            this._workspaceSwitchOsd.hideImmediate();
+        }
     }
 
-    _syncStageHotkey() {
-        const desired = (this._settingsManager && this._settingsManager.toggleOverviewStageShortcut)
-            ? String(this._settingsManager.toggleOverviewStageShortcut).trim()
-            : '';
+    _syncSingleHotkey(hotkeyName, desiredValue, propName, callback, allowedModes) {
+        const desired = desiredValue ? String(desiredValue).trim() : '';
 
-        if (desired === this._registeredHotkey) {
+        if (desired === this[propName]) {
             return;
         }
 
-        if (this._registeredHotkey) {
+        if (this[propName]) {
             try {
-                Main.keybindingManager.removeHotKey(STAGE_HOTKEY_NAME);
+                Main.keybindingManager.removeHotKey(hotkeyName);
             } catch (e) {}
-            this._registeredHotkey = '';
+            this[propName] = '';
         }
 
         if (!desired) {
@@ -217,22 +234,58 @@ var InputNavigationManager = class InputNavigationManager {
         }
 
         try {
-            const allowedModes =
-                Cinnamon.ActionMode.NORMAL |
-                Cinnamon.ActionMode.OVERVIEW |
-                Cinnamon.ActionMode.EXPO;
-
             Main.keybindingManager.addHotKey(
-                STAGE_HOTKEY_NAME,
+                hotkeyName,
                 desired,
-                this._cycleOverviewStage.bind(this),
+                callback,
                 Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
                 allowedModes
             );
-            this._registeredHotkey = desired;
+            this[propName] = desired;
         } catch (e) {
-            global.logError(`${this._uuid}: Failed to register stage shortcut '${desired}': ${e}`);
+            global.logError(`${this._uuid}: Failed to register shortcut '${desired}' for ${hotkeyName}: ${e}`);
         }
+    }
+
+    _syncStageHotkey() {
+        const desired = this._settingsManager ? this._settingsManager.toggleOverviewStageShortcut : '';
+        const allowedModes =
+            Cinnamon.ActionMode.NORMAL |
+            Cinnamon.ActionMode.OVERVIEW |
+            Cinnamon.ActionMode.EXPO;
+
+        this._syncSingleHotkey(
+            STAGE_HOTKEY_NAME,
+            desired,
+            '_registeredHotkey',
+            this._cycleOverviewStage.bind(this),
+            allowedModes
+        );
+    }
+
+    _syncWorkspaceSwitchHotkeys() {
+        const allowedModes =
+            Cinnamon.ActionMode.NORMAL |
+            Cinnamon.ActionMode.OVERVIEW |
+            Cinnamon.ActionMode.POPUP;
+
+        const nextShortcut = this._settingsManager ? this._settingsManager.switchWorkspaceShortcut : '';
+        this._syncSingleHotkey(
+            SWITCH_WS_NEXT_HOTKEY_NAME,
+            nextShortcut,
+            '_registeredSwitchNextHotkey',
+            () => this._switchWorkspaceByShortcut(1),
+            allowedModes
+        );
+
+        const prevShortcut = this._settingsManager ? this._settingsManager.switchWorkspacePrevShortcut : '';
+        this._syncSingleHotkey(
+            SWITCH_WS_PREV_HOTKEY_NAME,
+            prevShortcut,
+            '_registeredSwitchPrevHotkey',
+            () => this._switchWorkspaceByShortcut(-1),
+            allowedModes
+        );
     }
 
     _cycleOverviewStage() {
@@ -424,7 +477,7 @@ var InputNavigationManager = class InputNavigationManager {
         }
 
         if (parsed.delta !== 0) {
-            this._switchWorkspaceByDelta(parsed.delta);
+            this._switchWorkspaceByDelta(parsed.delta, handleViaSuperScroll);
         }
 
         return Clutter.EVENT_STOP;
@@ -511,10 +564,7 @@ var InputNavigationManager = class InputNavigationManager {
         const self = this;
 
         kbm.addHotKeyArray = function(name, bindings, callback, flags, allowedModes) {
-            const isInternalHotkey = (
-                name === WAYLAND_SUPER_FALLBACK_HOTKEY ||
-                name === STAGE_HOTKEY_NAME
-            );
+            const isInternalHotkey = self._isInternalHotkeyName(name);
             const hasBareSuper = !isInternalHotkey && self._bindingsIncludeBareSuper(bindings);
 
             if (hasBareSuper && self._fallbackSuperBindings) {
@@ -554,7 +604,7 @@ var InputNavigationManager = class InputNavigationManager {
 
         kbm.removeHotKey = function(name) {
             const result = self._origRemoveHotKey.call(this, name);
-            if (name !== WAYLAND_SUPER_FALLBACK_HOTKEY && name !== STAGE_HOTKEY_NAME) {
+            if (!self._isInternalHotkeyName(name)) {
                 self._scheduleWaylandFallbackSuperSync();
             }
             return result;
@@ -575,8 +625,7 @@ var InputNavigationManager = class InputNavigationManager {
             if (
                 !entry ||
                 !entry.name ||
-                entry.name === WAYLAND_SUPER_FALLBACK_HOTKEY ||
-                entry.name === STAGE_HOTKEY_NAME
+                this._isInternalHotkeyName(entry.name)
             ) {
                 continue;
             }
@@ -676,8 +725,7 @@ var InputNavigationManager = class InputNavigationManager {
             if (
                 !entry ||
                 !entry.name ||
-                entry.name === WAYLAND_SUPER_FALLBACK_HOTKEY ||
-                entry.name === STAGE_HOTKEY_NAME ||
+                this._isInternalHotkeyName(entry.name) ||
                 !Array.isArray(entry.bindings)
             ) {
                 continue;
@@ -1037,7 +1085,7 @@ var InputNavigationManager = class InputNavigationManager {
         this._lastSuperTapUs = 0;
 
         if (parsed.delta !== 0) {
-            this._switchWorkspaceByDelta(parsed.delta);
+            this._switchWorkspaceByDelta(parsed.delta, true);
         }
 
         return Clutter.EVENT_STOP;
@@ -1205,14 +1253,14 @@ var InputNavigationManager = class InputNavigationManager {
 
         if (message === 'SCROLL_UP') {
             if (this._settingsManager.enableSuperScrollWorkspace) {
-                this._switchWorkspaceByDelta(-1);
+                this._switchWorkspaceByDelta(-1, true);
             }
             return;
         }
 
         if (message === 'SCROLL_DOWN') {
             if (this._settingsManager.enableSuperScrollWorkspace) {
-                this._switchWorkspaceByDelta(1);
+                this._switchWorkspaceByDelta(1, true);
             }
             return;
         }
@@ -1231,7 +1279,43 @@ var InputNavigationManager = class InputNavigationManager {
 
     // --- Workspace Switching & Overview Trigger ----------------------------
 
-    _switchWorkspaceByDelta(rawDelta) {
+    _showWorkspaceOsd(workspaceIndex, totalWorkspaces) {
+        if (this._workspaceSwitchOsd) {
+            this._workspaceSwitchOsd.show(workspaceIndex, totalWorkspaces);
+        }
+    }
+
+    _switchWorkspaceByShortcut(delta) {
+        this._hideWaylandScrollShield();
+        this._lastSuperTapUs = 0;
+
+        const wsManager = this._getWorkspaceManager();
+        if (!wsManager) {
+            return;
+        }
+
+        const count = wsManager.n_workspaces;
+        if (count <= 0) {
+            return;
+        }
+
+        const activeIndex = wsManager.get_active_workspace_index();
+        if (count === 1) {
+            this._showWorkspaceOsd(activeIndex, count);
+            return;
+        }
+
+        const targetIndex = (((activeIndex + delta) % count) + count) % count;
+        const targetWs = wsManager.get_workspace_by_index(targetIndex);
+        if (!targetWs) {
+            return;
+        }
+
+        targetWs.activate(global.get_current_time());
+        this._showWorkspaceOsd(targetIndex, count);
+    }
+
+    _switchWorkspaceByDelta(rawDelta, showOsd) {
         const nowUs = GLib.get_monotonic_time();
         if (nowUs - this._lastScrollSwitchUs < SCROLL_COOLDOWN_US) {
             return;
@@ -1243,7 +1327,12 @@ var InputNavigationManager = class InputNavigationManager {
         }
 
         const count = wsManager.n_workspaces;
+        const activeIndex = wsManager.get_active_workspace_index();
         if (count <= 1) {
+            if (showOsd && count === 1) {
+                this._lastScrollSwitchUs = nowUs;
+                this._showWorkspaceOsd(activeIndex, count);
+            }
             return;
         }
 
@@ -1252,7 +1341,6 @@ var InputNavigationManager = class InputNavigationManager {
             delta = -delta;
         }
 
-        const activeIndex = wsManager.get_active_workspace_index();
         let targetIndex = activeIndex + delta;
 
         const wrapAround = Boolean(this._settingsManager && this._settingsManager.wrapAroundWorkspaceScroll);
@@ -1260,6 +1348,10 @@ var InputNavigationManager = class InputNavigationManager {
             targetIndex = ((targetIndex % count) + count) % count;
         } else {
             if (targetIndex < 0 || targetIndex >= count) {
+                if (showOsd) {
+                    this._lastScrollSwitchUs = nowUs;
+                    this._showWorkspaceOsd(activeIndex, count);
+                }
                 return;
             }
         }
@@ -1275,6 +1367,10 @@ var InputNavigationManager = class InputNavigationManager {
 
         this._lastScrollSwitchUs = nowUs;
         targetWs.activate(global.get_current_time());
+
+        if (showOsd) {
+            this._showWorkspaceOsd(targetIndex, count);
+        }
     }
 
     _closeActivePanelMenus() {
@@ -1416,6 +1512,20 @@ var InputNavigationManager = class InputNavigationManager {
             this._registeredHotkey = '';
         }
 
+        if (this._registeredSwitchNextHotkey) {
+            try {
+                Main.keybindingManager.removeHotKey(SWITCH_WS_NEXT_HOTKEY_NAME);
+            } catch (e) {}
+            this._registeredSwitchNextHotkey = '';
+        }
+
+        if (this._registeredSwitchPrevHotkey) {
+            try {
+                Main.keybindingManager.removeHotKey(SWITCH_WS_PREV_HOTKEY_NAME);
+            } catch (e) {}
+            this._registeredSwitchPrevHotkey = '';
+        }
+
         if (this._stageCaptureId) {
             try {
                 global.stage.disconnect(this._stageCaptureId);
@@ -1462,6 +1572,7 @@ var InputNavigationManager = class InputNavigationManager {
 
         this._settingsManager = null;
         this._gestureManager = null;
+        this._workspaceSwitchOsd = null;
         this._extensionPath = null;
     }
 };

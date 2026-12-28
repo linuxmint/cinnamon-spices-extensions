@@ -15,6 +15,7 @@ const LIB_MODULES = [
     'windowTracker',
     'gestureManager',
     'overviewWorkspaceBar',
+    'workspaceSwitchOsd',
     'inputNavigationManager',
     'panelIndicatorManager'
 ];
@@ -30,6 +31,7 @@ const { WorkspaceManager } = LocalLib.workspaceManager;
 const { WindowTracker } = LocalLib.windowTracker;
 const { TwoStageGestureManager } = LocalLib.gestureManager;
 const { OverviewWorkspaceBar } = LocalLib.overviewWorkspaceBar;
+const { WorkspaceSwitchOsd } = LocalLib.workspaceSwitchOsd;
 const { InputNavigationManager } = LocalLib.inputNavigationManager;
 const { PanelIndicatorManager } = LocalLib.panelIndicatorManager;
 
@@ -52,6 +54,7 @@ class MaximizeToWorkspaceExtension {
         this._windowTracker = null;
         this._gestureManager = null;
         this._overviewWorkspaceBar = null;
+        this._workspaceSwitchOsd = null;
         this._inputNavigationManager = null;
         this._panelIndicatorManager = null;
     }
@@ -83,11 +86,17 @@ class MaximizeToWorkspaceExtension {
             this._gestureManager,
             _
         );
+        this._workspaceSwitchOsd = new WorkspaceSwitchOsd(
+            this._uuid,
+            this._settingsManager,
+            _
+        );
         this._inputNavigationManager = new InputNavigationManager(
             this._uuid,
             this._path,
             this._settingsManager,
-            this._gestureManager
+            this._gestureManager,
+            this._workspaceSwitchOsd
         );
         this._panelIndicatorManager = new PanelIndicatorManager(
             this._uuid,
@@ -108,6 +117,11 @@ class MaximizeToWorkspaceExtension {
         if (this._inputNavigationManager) {
             this._inputNavigationManager.destroy();
             this._inputNavigationManager = null;
+        }
+
+        if (this._workspaceSwitchOsd) {
+            this._workspaceSwitchOsd.destroy();
+            this._workspaceSwitchOsd = null;
         }
 
         if (this._overviewWorkspaceBar) {

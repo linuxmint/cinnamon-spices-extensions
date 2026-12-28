@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: maximize-to-workspace@phenrique-coder 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon/issues\n"
-"POT-Creation-Date: 2026-12-21 11:25-0300\n"
-"PO-Revision-Date: 2026-12-21 11:25-0300\n"
+"POT-Creation-Date: 2026-12-28 11:45-0300\n"
+"PO-Revision-Date: 2026-12-28 11:45-0300\n"
 "Last-Translator: phenrique-coder\n"
 "Language-Team: Spanish\n"
 "Language: es\n"
@@ -231,6 +231,30 @@ msgstr "Ciclo continuo al pasar de la primera o última área"
 #. settings-schema.json->wrapAroundWorkspaceScroll->tooltip
 msgid "Cycle from the last workspace back to the first (and vice versa) when switching workspaces with the mouse wheel."
 msgstr "Vuelve de la última área de trabajo a la primera (y viceversa) al cambiar de área con la rueda del ratón."
+
+#. settings-schema.json->showWorkspaceSwitchOsd->description
+msgid "Show workspace indicator when switching via Super + scroll or shortcut"
+msgstr "Mostrar indicador del área de trabajo al cambiar con Super + desplazamiento o atajo"
+
+#. settings-schema.json->showWorkspaceSwitchOsd->tooltip
+msgid "Displays a temporary on-screen message showing the active workspace name and position when switching workspaces with Super + mouse scroll or the workspace switch shortcut."
+msgstr "Muestra un mensaje temporal en pantalla con el nombre y la posición del área de trabajo activa al cambiar con Super + rueda del ratón o el atajo de teclado."
+
+#. settings-schema.json->switchWorkspaceShortcut->description
+msgid "Keyboard shortcut to switch to the next workspace"
+msgstr "Atajo de teclado para cambiar al siguiente espacio de trabajo"
+
+#. settings-schema.json->switchWorkspaceShortcut->tooltip
+msgid "Cycles to the next workspace (default: Super+Tab). You can customize this shortcut or clear it to disable."
+msgstr "Avanza cíclicamente al siguiente espacio de trabajo (predeterminado: Super+Tab). Puedes personalizar este atajo o borrarlo para desactivarlo."
+
+#. settings-schema.json->switchWorkspacePrevShortcut->description
+msgid "Keyboard shortcut to switch to the previous workspace"
+msgstr "Atajo de teclado para cambiar al espacio de trabajo anterior"
+
+#. settings-schema.json->switchWorkspacePrevShortcut->tooltip
+msgid "Cycles to the previous workspace (default: Shift+Super+Tab). You can customize this shortcut or clear it to disable."
+msgstr "Retrocede cíclicamente al espacio de trabajo anterior (predeterminado: Shift+Super+Tab). Puedes personalizar este atajo o borrarlo para desactivarlo."
 
 #. settings-schema.json->toggleOverviewStageShortcut->description
 msgid "Keyboard shortcut to cycle Desktop → Overview → All Workspaces"

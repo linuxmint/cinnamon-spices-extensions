@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: maximize-to-workspace@phenrique-coder 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon/issues\n"
-"POT-Creation-Date: 2026-12-21 11:25-0300\n"
-"PO-Revision-Date: 2026-12-21 11:25-0300\n"
+"POT-Creation-Date: 2026-12-28 11:45-0300\n"
+"PO-Revision-Date: 2026-12-28 11:45-0300\n"
 "Last-Translator: phenrique-coder\n"
 "Language-Team: Ukrainian\n"
 "Language: uk\n"
@@ -231,6 +231,30 @@ msgstr "Циклічний перехід за першим або останн�
 #. settings-schema.json->wrapAroundWorkspaceScroll->tooltip
 msgid "Cycle from the last workspace back to the first (and vice versa) when switching workspaces with the mouse wheel."
 msgstr "Переходити з останнього робочого простору назад на перший (і навпаки) під час перемикання колесом миші."
+
+#. settings-schema.json->showWorkspaceSwitchOsd->description
+msgid "Show workspace indicator when switching via Super + scroll or shortcut"
+msgstr "Показувати індикатор робочого простору під час перемикання через Super + прокручування або комбінацію клавіш"
+
+#. settings-schema.json->showWorkspaceSwitchOsd->tooltip
+msgid "Displays a temporary on-screen message showing the active workspace name and position when switching workspaces with Super + mouse scroll or the workspace switch shortcut."
+msgstr "Відображає тимчасове повідомлення на екрані з назвою та позицією активного робочого простору під час перемикання за допомогою Super + коліщатка миші або комбінації клавіш."
+
+#. settings-schema.json->switchWorkspaceShortcut->description
+msgid "Keyboard shortcut to switch to the next workspace"
+msgstr "Комбінація клавіш для переходу до наступного робочого простору"
+
+#. settings-schema.json->switchWorkspaceShortcut->tooltip
+msgid "Cycles to the next workspace (default: Super+Tab). You can customize this shortcut or clear it to disable."
+msgstr "Циклічно перемикає на наступний робочий простір (типово: Super+Tab). Ви можете змінити цю комбінацію або очистити її для вимкнення."
+
+#. settings-schema.json->switchWorkspacePrevShortcut->description
+msgid "Keyboard shortcut to switch to the previous workspace"
+msgstr "Комбінація клавіш для переходу до попереднього робочого простору"
+
+#. settings-schema.json->switchWorkspacePrevShortcut->tooltip
+msgid "Cycles to the previous workspace (default: Shift+Super+Tab). You can customize this shortcut or clear it to disable."
+msgstr "Циклічно перемикає на попередній робочий простір (типово: Shift+Super+Tab). Ви можете змінити цю комбінацію або очистити її для вимкнення."
 
 #. settings-schema.json->toggleOverviewStageShortcut->description
 msgid "Keyboard shortcut to cycle Desktop → Overview → All Workspaces"

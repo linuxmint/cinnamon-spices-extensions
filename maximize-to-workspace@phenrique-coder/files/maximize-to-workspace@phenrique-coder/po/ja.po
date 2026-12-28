@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: maximize-to-workspace@phenrique-coder 1.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/phenrique-coder/Maximize-To-Workspace-Cinnamon/issues\n"
-"POT-Creation-Date: 2026-12-21 11:25-0300\n"
-"PO-Revision-Date: 2026-12-21 11:25-0300\n"
+"POT-Creation-Date: 2026-12-28 11:45-0300\n"
+"PO-Revision-Date: 2026-12-28 11:45-0300\n"
 "Last-Translator: phenrique-coder\n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
@@ -231,6 +231,30 @@ msgstr "最初または最後のワークスペースを超えて循環する"
 #. settings-schema.json->wrapAroundWorkspaceScroll->tooltip
 msgid "Cycle from the last workspace back to the first (and vice versa) when switching workspaces with the mouse wheel."
 msgstr "マウスホイールでワークスペースを切り替える際、最後のワークスペースから最初へ（またその逆へ）循環します。"
+
+#. settings-schema.json->showWorkspaceSwitchOsd->description
+msgid "Show workspace indicator when switching via Super + scroll or shortcut"
+msgstr "Super + スクロールまたはショートカットでの切り替え時にワークスペース表示を表示"
+
+#. settings-schema.json->showWorkspaceSwitchOsd->tooltip
+msgid "Displays a temporary on-screen message showing the active workspace name and position when switching workspaces with Super + mouse scroll or the workspace switch shortcut."
+msgstr "Super + マウスホイールまたはワークスペース切り替えショートカットで切り替える際、現在のワークスペース名と位置を画面上に一時表示します。"
+
+#. settings-schema.json->switchWorkspaceShortcut->description
+msgid "Keyboard shortcut to switch to the next workspace"
+msgstr "次のワークスペースに切り替えるキーボードショートカット"
+
+#. settings-schema.json->switchWorkspaceShortcut->tooltip
+msgid "Cycles to the next workspace (default: Super+Tab). You can customize this shortcut or clear it to disable."
+msgstr "次のワークスペースへ循環して切り替えます（既定: Super+Tab）。ショートカットを変更するか、クリアして無効化できます。"
+
+#. settings-schema.json->switchWorkspacePrevShortcut->description
+msgid "Keyboard shortcut to switch to the previous workspace"
+msgstr "前のワークスペースに切り替えるキーボードショートカット"
+
+#. settings-schema.json->switchWorkspacePrevShortcut->tooltip
+msgid "Cycles to the previous workspace (default: Shift+Super+Tab). You can customize this shortcut or clear it to disable."
+msgstr "前のワークスペースへ循環して切り替えます（既定: Shift+Super+Tab）。ショートカットを変更するか、クリアして無効化できます。"
 
 #. settings-schema.json->toggleOverviewStageShortcut->description
 msgid "Keyboard shortcut to cycle Desktop → Overview → All Workspaces"
