@@ -1,0 +1,387 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/appContextMenu.ts:372
+msgid "%d more windows"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Advanced animation timing"
+msgstr ""
+
+#: src/appContextMenu.ts:279
+msgid "Application"
+msgstr ""
+
+#: src/overview.ts:1822 src/panelLauncher.ts:167 src/searchResults.ts:921 src/searchResults.ts:1049 src/searchResults.ts:1099
+msgid "Applications"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Applications you open often appear first among similar matches. The history stays on this computer and is deleted when you turn this off."
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Blur intensity"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Blur window previews for privacy"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Blurs window contents in Overview. Window titles and the desktop remain visible."
+msgstr ""
+
+#: src/searchResults.ts:567 src/searchResults.ts:722 src/searchResults.ts:788
+msgid "Calculator"
+msgstr ""
+
+#: src/windowContextMenu.ts:118
+msgid "Close"
+msgstr ""
+
+#: src/appContextMenu.ts:446
+msgid "Close all windows"
+msgstr ""
+
+#: src/appContextMenu.ts:447 src/windowOverlay.ts:163
+msgid "Close window"
+msgstr ""
+
+#: src/searchPlaces.ts:94
+msgid "Computer"
+msgstr ""
+
+#: src/panelLauncher.ts:141
+msgid "Configure..."
+msgstr ""
+
+#: src/searchResults.ts:1892
+msgid "Copy address"
+msgstr ""
+
+#: src/searchActions.ts:165
+msgid "Copy path"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Delay before opening Overview"
+msgstr ""
+
+#: src/searchPlaces.ts:93
+msgid "Deleted files"
+msgstr ""
+
+#: src/searchPlaces.ts:25
+msgid "Desktop"
+msgstr ""
+
+#: assets/settings-schema.json assets/settings-schema.json assets/settings-schema.json
+msgid "Diagnostics"
+msgstr ""
+
+#: src/searchPlaces.ts:26
+msgid "Documents"
+msgstr ""
+
+#: src/searchPlaces.ts:27
+msgid "Downloads"
+msgstr ""
+
+#: src/searchPlaces.ts:94
+msgid "Drives and volumes"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Empty desktop closing animation duration"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Empty desktop opening animation duration"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Enable Overview animations"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Enable debug logging"
+msgstr ""
+
+#: src/searchResults.ts:567 src/searchResults.ts:1702
+msgid "Files"
+msgstr ""
+
+#: src/searchPlaces.ts:84
+msgid "Home Folder"
+msgstr ""
+
+#: assets/settings-schema.json assets/settings-schema.json
+msgid "Icon"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Icon size"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Lightweight mode for older hardware"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Looks for matching file and folder names in your home folder while you type. Turn off to save processing and keep file names out of search results."
+msgstr ""
+
+#: src/windowContextMenu.ts:65 src/windowContextMenu.ts:124
+msgid "Maximize"
+msgstr ""
+
+#: src/windowContextMenu.ts:63 src/windowContextMenu.ts:121
+msgid "Minimize"
+msgstr ""
+
+#: assets/metadata.json
+msgid "Modern Overview"
+msgstr ""
+
+#: assets/metadata.json
+msgid "Modern overview of windows, applications and search for Cinnamon."
+msgstr ""
+
+#: src/windowContextMenu.ts:136
+msgid "Move to a new workspace"
+msgstr ""
+
+#: src/windowContextMenu.ts:127
+msgid "Move to left workspace"
+msgstr ""
+
+#: src/windowContextMenu.ts:146
+msgid "Move to monitor %d"
+msgstr ""
+
+#: src/windowContextMenu.ts:130
+msgid "Move to right workspace"
+msgstr ""
+
+#: src/searchPlaces.ts:28
+msgid "Music"
+msgstr ""
+
+#: src/searchPlaces.ts:95
+msgid "Network"
+msgstr ""
+
+#: src/searchPlaces.ts:95
+msgid "Network locations"
+msgstr ""
+
+#: src/appGrid.ts:359
+msgid "No applications found"
+msgstr ""
+
+#: src/searchResults.ts:872
+msgid "No compatible calculator was found."
+msgstr ""
+
+#: src/searchResults.ts:868
+msgid "No compatible calculator was found; the result was copied."
+msgstr ""
+
+#: src/workspace.ts:1308
+msgid "No open windows"
+msgstr ""
+
+#: src/searchResults.ts:607
+msgid "No results found"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Offer a web search result"
+msgstr ""
+
+#: src/windowContextMenu.ts:180
+msgid "Only on this workspace"
+msgstr ""
+
+#: src/appContextMenu.ts:247 src/appContextMenu.ts:290 src/searchResults.ts:1890 src/searchResults.ts:1948
+msgid "Open"
+msgstr ""
+
+#: src/searchResults.ts:1975
+msgid "Open %s"
+msgstr ""
+
+#: src/appContextMenu.ts:307
+msgid "Open a new window"
+msgstr ""
+
+#: src/searchActions.ts:163
+msgid "Open in terminal"
+msgstr ""
+
+#: src/searchResults.ts:744
+msgid "Open this calculation in the calculator"
+msgstr ""
+
+#: src/appContextMenu.ts:329
+msgid "Open windows (%d)"
+msgstr ""
+
+#: src/searchResults.ts:1953
+msgid "Open with"
+msgstr ""
+
+#: src/searchResults.ts:2001
+msgid "Opens in your default browser"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Overview"
+msgstr ""
+
+#: assets/settings-schema.json assets/settings-schema.json
+msgid "Overview animations"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Overview animations also follow Cinnamon's global animation setting (System Settings › Effects)."
+msgstr ""
+
+#: assets/settings-schema.json assets/settings-schema.json assets/settings-schema.json
+msgid "Panel shortcut"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Performance"
+msgstr ""
+
+#: src/searchPlaces.ts:29
+msgid "Pictures"
+msgstr ""
+
+#: src/searchResults.ts:1047 src/searchResults.ts:1049 src/searchResults.ts:1843
+msgid "Places"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Privacy"
+msgstr ""
+
+#: src/searchActions.ts:167
+msgid "Properties"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Rank applications by how often you use them"
+msgstr ""
+
+#: src/windowContextMenu.ts:63
+msgid "Restore"
+msgstr ""
+
+#: src/searchResults.ts:844 src/searchResults.ts:859
+msgid "Result copied. Paste it into the calculator with Ctrl+V."
+msgstr ""
+
+#: src/appContextMenu.ts:431
+msgid "Run with dedicated GPU"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Search"
+msgstr ""
+
+#: src/overview.ts:264 src/overview.ts:265 src/overview.ts:274
+msgid "Search applications, files or enter a URL…"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Search files in the home folder"
+msgstr ""
+
+#: src/searchResults.ts:1975
+msgid "Search for “%s” on %s"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Show Applications button on the panel"
+msgstr ""
+
+#: src/searchActions.ts:159
+msgid "Show in folder"
+msgstr ""
+
+#: src/appContextMenu.ts:320
+msgid "Show the open window"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Show window previews during animations"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Shows a result that searches the web for what you typed. Nothing is sent until you choose that result. Typed web addresses can still be opened."
+msgstr ""
+
+#: src/searchPlaces.ts:93
+msgid "Trash"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Turn off to use solid rectangles while Overview opens and closes. Window contents appear once Overview is open."
+msgstr ""
+
+#: src/windowContextMenu.ts:65
+msgid "Unmaximize"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Use a custom icon and size"
+msgstr ""
+
+#: assets/settings-schema.json assets/settings-schema.json
+msgid "Used instead of the window durations when the workspace has no windows."
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Uses a solid backdrop instead of the wallpaper, removes gradients and interface shadows, turns off the hover zoom on window previews and simplifies how covered windows move."
+msgstr ""
+
+#: src/searchPlaces.ts:30
+msgid "Videos"
+msgstr ""
+
+#: src/windowContextMenu.ts:133 src/windowContextMenu.ts:182
+msgid "Visible on all workspaces"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Waits before opening when Overview is activated with the pointer, such as a hot corner or the panel button. Keyboard shortcuts always open immediately."
+msgstr ""
+
+#: src/searchResults.ts:1050 src/searchResults.ts:1052 src/searchResults.ts:1099 src/searchResults.ts:1971
+msgid "Web"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Web search engine"
+msgstr ""
+
+#: src/appContextMenu.ts:353
+msgid "Window %d"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Window closing animation duration"
+msgstr ""
+
+#: assets/settings-schema.json
+msgid "Window opening animation duration"
+msgstr ""
+
+#: src/overview.ts:1821
+msgid "Windows"
+msgstr ""

@@ -1,0 +1,315 @@
+{
+    "settings-layout": {
+        "type": "layout",
+        "pages": [
+            "overview-page",
+            "panel-page",
+            "diagnostics-page"
+        ],
+        "overview-page": {
+            "type": "page",
+            "title": "Overview",
+            "sections": [
+                "animations-section",
+                "privacy-section",
+                "search-section",
+                "performance-section",
+                "advanced-section"
+            ]
+        },
+        "panel-page": {
+            "type": "page",
+            "title": "Panel shortcut",
+            "sections": [
+                "panel-section",
+                "panel-appearance-section"
+            ]
+        },
+        "diagnostics-page": {
+            "type": "page",
+            "title": "Diagnostics",
+            "sections": [
+                "diagnostics-section"
+            ]
+        },
+        "animations-section": {
+            "type": "section",
+            "title": "Overview animations",
+            "keys": [
+                "overview-animations",
+                "overview-opening-time",
+                "overview-closing-time",
+                "overview-opening-delay"
+            ]
+        },
+        "privacy-section": {
+            "type": "section",
+            "title": "Privacy",
+            "keys": [
+                "overview-privacy",
+                "overview-blur-level"
+            ]
+        },
+        "performance-section": {
+            "type": "section",
+            "title": "Performance",
+            "keys": [
+                "overview-lightweight",
+                "overview-live-previews"
+            ]
+        },
+        "panel-section": {
+            "type": "section",
+            "title": "Panel shortcut",
+            "keys": [
+                "show-panel-apps-launcher"
+            ]
+        },
+        "panel-appearance-section": {
+            "type": "section",
+            "title": "Icon",
+            "dependency": "show-panel-apps-launcher",
+            "keys": [
+                "panel-launcher-custom-icon",
+                "panel-launcher-icon",
+                "panel-launcher-icon-size"
+            ]
+        },
+        "diagnostics-section": {
+            "type": "section",
+            "title": "Diagnostics",
+            "keys": [
+                "debug-logging"
+            ]
+        },
+        "search-section": {
+            "type": "section",
+            "title": "Search",
+            "keys": [
+                "search-files",
+                "search-app-usage",
+                "search-web",
+                "search-engine"
+            ]
+        },
+        "advanced-section": {
+            "type": "section",
+            "title": "Advanced animation timing",
+            "dependency": "overview-animations",
+            "keys": [
+                "overview-empty-opening-time",
+                "overview-empty-closing-time"
+            ]
+        }
+    },
+    "panel-shortcut-header": {
+        "type": "header",
+        "description": "Panel shortcut"
+    },
+    "show-panel-apps-launcher": {
+        "type": "custom",
+        "default": false,
+        "description": "Show Applications button on the panel",
+        "file": "settingsWidgets.py",
+        "widget": "ScrollableSwitch"
+    },
+    "panel-launcher-custom-icon": {
+        "type": "custom",
+        "default": false,
+        "description": "Use a custom icon and size",
+        "file": "settingsWidgets.py",
+        "widget": "ScrollableSwitch"
+    },
+    "panel-launcher-icon": {
+        "type": "custom",
+        "default": "view-app-grid-symbolic",
+        "default_icon": "view-app-grid-symbolic",
+        "description": "Icon",
+        "dependency": "panel-launcher-custom-icon",
+        "file": "settingsWidgets.py",
+        "widget": "ValidatedIconChooser"
+    },
+    "panel-launcher-icon-size": {
+        "type": "custom",
+        "default": 32,
+        "min": 16,
+        "max": 96,
+        "step": 1,
+        "units": "px",
+        "description": "Icon size",
+        "dependency": "panel-launcher-custom-icon",
+        "file": "settingsWidgets.py",
+        "widget": "InclusiveSpinButton"
+    },
+    "panel-launcher-panel-id": {
+        "type": "generic",
+        "default": 0
+    },
+    "panel-launcher-zone": {
+        "type": "generic",
+        "default": "left"
+    },
+    "panel-launcher-order": {
+        "type": "generic",
+        "default": -1
+    },
+    "diagnostics-header": {
+        "type": "header",
+        "description": "Diagnostics"
+    },
+    "debug-logging": {
+        "type": "custom",
+        "default": false,
+        "description": "Enable debug logging",
+        "file": "settingsWidgets.py",
+        "widget": "ScrollableSwitch"
+    },
+    "overview-animation-header": {
+        "type": "header",
+        "description": "Overview animations"
+    },
+    "overview-animations": {
+        "type": "custom",
+        "default": true,
+        "description": "Enable Overview animations",
+        "file": "settingsWidgets.py",
+        "widget": "ScrollableSwitch",
+        "tooltip": "Overview animations also follow Cinnamon's global animation setting (System Settings › Effects)."
+    },
+    "overview-opening-time": {
+        "type": "custom",
+        "default": 260,
+        "min": 100,
+        "max": 600,
+        "step": 10,
+        "units": "ms",
+        "description": "Window opening animation duration",
+        "dependency": "overview-animations",
+        "file": "settingsWidgets.py",
+        "widget": "InclusiveSpinButton"
+    },
+    "overview-closing-time": {
+        "type": "custom",
+        "default": 240,
+        "min": 100,
+        "max": 600,
+        "step": 10,
+        "units": "ms",
+        "description": "Window closing animation duration",
+        "dependency": "overview-animations",
+        "file": "settingsWidgets.py",
+        "widget": "InclusiveSpinButton"
+    },
+    "overview-opening-delay": {
+        "type": "custom",
+        "default": 0,
+        "min": 0,
+        "max": 1000,
+        "step": 10,
+        "units": "ms",
+        "description": "Delay before opening Overview",
+        "file": "settingsWidgets.py",
+        "widget": "InclusiveSpinButton",
+        "tooltip": "Waits before opening when Overview is activated with the pointer, such as a hot corner or the panel button. Keyboard shortcuts always open immediately."
+    },
+    "overview-privacy": {
+        "type": "custom",
+        "default": false,
+        "description": "Blur window previews for privacy",
+        "tooltip": "Blurs window contents in Overview. Window titles and the desktop remain visible.",
+        "file": "settingsWidgets.py",
+        "widget": "ScrollableSwitch"
+    },
+    "overview-lightweight": {
+        "type": "custom",
+        "default": false,
+        "description": "Lightweight mode for older hardware",
+        "tooltip": "Uses a solid backdrop instead of the wallpaper, removes gradients and interface shadows, turns off the hover zoom on window previews and simplifies how covered windows move.",
+        "file": "settingsWidgets.py",
+        "widget": "ScrollableSwitch"
+    },
+    "overview-live-previews": {
+        "type": "custom",
+        "default": true,
+        "description": "Show window previews during animations",
+        "tooltip": "Turn off to use solid rectangles while Overview opens and closes. Window contents appear once Overview is open.",
+        "dependency": "overview-lightweight",
+        "file": "settingsWidgets.py",
+        "widget": "ScrollableSwitch"
+    },
+    "overview-blur-level": {
+        "type": "custom",
+        "default": 4,
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "description": "Blur intensity",
+        "dependency": "overview-privacy",
+        "file": "settingsWidgets.py",
+        "widget": "InclusiveSpinButton"
+    },
+    "search-files": {
+        "type": "custom",
+        "default": true,
+        "description": "Search files in the home folder",
+        "tooltip": "Looks for matching file and folder names in your home folder while you type. Turn off to save processing and keep file names out of search results.",
+        "file": "settingsWidgets.py",
+        "widget": "ScrollableSwitch"
+    },
+    "search-app-usage": {
+        "type": "custom",
+        "default": true,
+        "description": "Rank applications by how often you use them",
+        "tooltip": "Applications you open often appear first among similar matches. The history stays on this computer and is deleted when you turn this off.",
+        "file": "settingsWidgets.py",
+        "widget": "ScrollableSwitch"
+    },
+    "search-web": {
+        "type": "custom",
+        "default": true,
+        "description": "Offer a web search result",
+        "tooltip": "Shows a result that searches the web for what you typed. Nothing is sent until you choose that result. Typed web addresses can still be opened.",
+        "file": "settingsWidgets.py",
+        "widget": "ScrollableSwitch"
+    },
+    "search-engine": {
+        "type": "combobox",
+        "default": "google",
+        "description": "Web search engine",
+        "dependency": "search-web",
+        "options": {
+            "Google": "google",
+            "DuckDuckGo": "duckduckgo",
+            "Bing": "bing",
+            "Startpage": "startpage",
+            "Ecosia": "ecosia",
+            "Brave Search": "brave"
+        }
+    },
+    "overview-empty-opening-time": {
+        "type": "custom",
+        "default": 260,
+        "min": 100,
+        "max": 600,
+        "step": 10,
+        "units": "ms",
+        "description": "Empty desktop opening animation duration",
+        "dependency": "overview-animations",
+        "file": "settingsWidgets.py",
+        "widget": "InclusiveSpinButton",
+        "tooltip": "Used instead of the window durations when the workspace has no windows."
+    },
+    "overview-empty-closing-time": {
+        "type": "custom",
+        "default": 210,
+        "min": 100,
+        "max": 600,
+        "step": 10,
+        "units": "ms",
+        "description": "Empty desktop closing animation duration",
+        "dependency": "overview-animations",
+        "file": "settingsWidgets.py",
+        "widget": "InclusiveSpinButton",
+        "tooltip": "Used instead of the window durations when the workspace has no windows."
+    }
+}
