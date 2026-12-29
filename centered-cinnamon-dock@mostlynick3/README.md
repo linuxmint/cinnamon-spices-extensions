@@ -2,6 +2,8 @@
 
 ## Description
 
+> **Caution: flickering icons** may occur on some themes/setups. If dock icons flicker, disable the zoom effect in the dock settings (right-click panel → Centered Dock Settings).
+
 A Cinnamon extension that transforms the system panel into a centered, floating dock with macOS-style aesthetics. The panel dynamically sizes itself based on content, features customizable transparency and positioning, and includes an optional auto-hide mode that reveals the dock when hovering near the bottom of the screen.
 
 Key features:
@@ -16,7 +18,7 @@ Key features:
 
 ## Compatibility
 
-This extension has been tested to be compatible with Cinnamon 6.4.
+Compatible with Cinnamon 6.4, 6.6 and 6.8, including Linux Mint 27 (X11 and Wayland sessions).
 
 ## Settings
 
@@ -26,3 +28,5 @@ This extension has been tested to be compatible with Cinnamon 6.4.
 - **Hover trigger zone**: Height of bottom screen area that triggers dock reveal
 - **Don't shift windows**: Prevent windows from being pushed up by the dock
 - **Fade animation duration**: Speed of show/hide animations
+- **Auto-hide modes**: hide when focusing apps, optionally show when nothing is focused, or show unless a window covers the full screen
+- **Minimum dock width**, **zoom on hover**, and **auto-hide indicator** (with color)

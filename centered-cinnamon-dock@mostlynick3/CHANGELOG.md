@@ -1,3 +1,13 @@
+### 1.7
+ * Remove grouped-apps/dropdown additions, back to original feature set
+ * Fix dock icon flickering: cache panel style to break the style-changed re-apply loop, coalesce style updates, zoom only direct panel children without duplicate tweens
+
+### 1.4
+ * Linux Mint 27 / Cinnamon 6.8 support (X11 and Wayland): guard removed 'panel-added' signal, discover new panels via size monitor, avoid panel width/height getters that flood the log on 6.8
+ * Fix hidden dock blocking clicks, non-auto-hide panels freezing, workspace-switch invisibility
+ * Fix settings defaults flipping on Apply, dead settings migration, unstable panel settings key
+ * Track maximized windows, clean up window/menu signal leaks, scale-aware margins
+
 
 ### 1.0
  * Initial release
