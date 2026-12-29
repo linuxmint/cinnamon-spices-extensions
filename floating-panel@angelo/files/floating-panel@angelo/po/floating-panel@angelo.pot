@@ -1,0 +1,102 @@
+# Translations template for floating-panel@angelo.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the
+# floating-panel@angelo project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: floating-panel@angelo 1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-29 00:00+0000\n"
+"PO-Revision-Date: 2026-12-29 00:00+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid ""
+"Detaches the panel from the screen edges, with rounded corners and "
+"adjustable transparency."
+msgstr ""
+
+msgid "Shape and size"
+msgstr ""
+
+msgid "Panel shape"
+msgstr ""
+
+msgid "Full width"
+msgstr ""
+
+msgid "Centered like a dock"
+msgstr ""
+
+msgid "Distance from the screen edge"
+msgstr ""
+
+msgid "px"
+msgstr ""
+
+msgid "Side margin (in dock mode it only matters on a very long panel)"
+msgstr ""
+
+msgid "Corner rounding"
+msgstr ""
+
+msgid "Inner space at both ends"
+msgstr ""
+
+msgid "Appearance"
+msgstr ""
+
+msgid "Background colour"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "From the theme panel"
+msgstr ""
+
+msgid "From the theme menus"
+msgstr ""
+
+msgid "Background transparency (0 = solid, 100 = invisible)"
+msgstr ""
+
+msgid "Shadow"
+msgstr ""
+
+msgid "Thin border"
+msgstr ""
+
+msgid "Panel width, as a percentage (full width shape only)"
+msgstr ""
+
+msgid "Panel thickness (negative = thinner, 0 = normal, positive = thicker)"
+msgstr ""
+
+msgid "Floating Panel by Angelo"
+msgstr ""
+
+
+msgid "Behaviour"
+msgstr ""
+
+msgid "Auto-hide"
+msgstr ""
+
+msgid "Use Cinnamon's panel setting"
+msgstr ""
+
+msgid "Always visible"
+msgstr ""
+
+msgid "Automatically hide"
+msgstr ""
+
+msgid "Intelligently hide"
+msgstr ""

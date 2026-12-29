@@ -1,0 +1,106 @@
+# German translations for floating-panel@angelo.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the
+# floating-panel@angelo project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: floating-panel@angelo 1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-29 00:00+0000\n"
+"PO-Revision-Date: 2026-12-29 00:00+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid ""
+"Detaches the panel from the screen edges, with rounded corners and "
+"adjustable transparency."
+msgstr ""
+"Löst die Leiste vom Bildschirmrand, mit runden Ecken und einstellbarer "
+"Transparenz."
+
+msgid "Shape and size"
+msgstr "Form und Größe"
+
+msgid "Panel shape"
+msgstr "Form der Leiste"
+
+msgid "Full width"
+msgstr "Volle Breite"
+
+msgid "Centered like a dock"
+msgstr "Zentriert wie ein Dock"
+
+msgid "Distance from the screen edge"
+msgstr "Abstand zum Bildschirmrand"
+
+msgid "px"
+msgstr "px"
+
+msgid "Side margin (in dock mode it only matters on a very long panel)"
+msgstr "Seitenabstand (im Dock-Modus nur bei sehr langer Leiste wirksam)"
+
+msgid "Corner rounding"
+msgstr "Eckenrundung"
+
+msgid "Inner space at both ends"
+msgstr "Innenabstand an beiden Enden"
+
+msgid "Appearance"
+msgstr "Aussehen"
+
+msgid "Background colour"
+msgstr "Hintergrundfarbe"
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "From the theme panel"
+msgstr "Aus der Leiste des Themas"
+
+msgid "From the theme menus"
+msgstr "Aus den Menüs des Themas"
+
+msgid "Background transparency (0 = solid, 100 = invisible)"
+msgstr "Transparenz des Hintergrunds (0 = deckend, 100 = unsichtbar)"
+
+msgid "Shadow"
+msgstr "Schatten"
+
+msgid "Thin border"
+msgstr "Dünner Rahmen"
+
+msgid "Panel width, as a percentage (full width shape only)"
+msgstr "Breite der Leiste in Prozent (nur bei voller Breite)"
+
+msgid "Panel thickness (negative = thinner, 0 = normal, positive = thicker)"
+msgstr "Dicke der Leiste (negativ = dünner, 0 = normal, positiv = dicker)"
+
+msgid "Floating Panel by Angelo"
+msgstr "Schwebende Leiste by Angelo"
+
+
+msgid "Behaviour"
+msgstr "Verhalten"
+
+msgid "Auto-hide"
+msgstr "Automatisch ausblenden"
+
+msgid "Use Cinnamon's panel setting"
+msgstr "Leisteneinstellung von Cinnamon verwenden"
+
+msgid "Always visible"
+msgstr "Immer sichtbar"
+
+msgid "Automatically hide"
+msgstr "Automatisch ausblenden"
+
+msgid "Intelligently hide"
+msgstr "Intelligent ausblenden"

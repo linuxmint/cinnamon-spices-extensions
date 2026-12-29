@@ -1,0 +1,110 @@
+# French translations for floating-panel@angelo.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the
+# floating-panel@angelo project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: floating-panel@angelo 1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-29 00:00+0000\n"
+"PO-Revision-Date: 2026-12-29 00:00+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid ""
+"Detaches the panel from the screen edges, with rounded corners and "
+"adjustable transparency."
+msgstr ""
+"Détache le tableau de bord des bords de l'écran, avec coins arrondis et "
+"transparence réglable."
+
+msgid "Shape and size"
+msgstr "Forme et taille"
+
+msgid "Panel shape"
+msgstr "Forme du tableau de bord"
+
+msgid "Full width"
+msgstr "Toute la largeur"
+
+msgid "Centered like a dock"
+msgstr "Centré comme un dock"
+
+msgid "Distance from the screen edge"
+msgstr "Distance du bord de l'écran"
+
+msgid "px"
+msgstr "px"
+
+msgid "Side margin (in dock mode it only matters on a very long panel)"
+msgstr ""
+"Marge latérale (en mode dock, utile seulement avec un tableau de bord "
+"très long)"
+
+msgid "Corner rounding"
+msgstr "Arrondi des coins"
+
+msgid "Inner space at both ends"
+msgstr "Espace intérieur aux extrémités"
+
+msgid "Appearance"
+msgstr "Apparence"
+
+msgid "Background colour"
+msgstr "Couleur de fond"
+
+msgid "Automatic"
+msgstr "Automatique"
+
+msgid "From the theme panel"
+msgstr "Celle du tableau de bord du thème"
+
+msgid "From the theme menus"
+msgstr "Celle des menus du thème"
+
+msgid "Background transparency (0 = solid, 100 = invisible)"
+msgstr "Transparence du fond (0 = opaque, 100 = invisible)"
+
+msgid "Shadow"
+msgstr "Ombre"
+
+msgid "Thin border"
+msgstr "Bordure fine"
+
+msgid "Panel width, as a percentage (full width shape only)"
+msgstr "Largeur du tableau de bord en pourcentage (forme pleine largeur seulement)"
+
+msgid "Panel thickness (negative = thinner, 0 = normal, positive = thicker)"
+msgstr ""
+"Épaisseur du tableau de bord (négatif = plus fin, 0 = normale, positif = "
+"plus épais)"
+
+msgid "Floating Panel by Angelo"
+msgstr "Tableau de bord flottant by Angelo"
+
+
+msgid "Behaviour"
+msgstr "Comportement"
+
+msgid "Auto-hide"
+msgstr "Masquage automatique"
+
+msgid "Use Cinnamon's panel setting"
+msgstr "Utiliser le réglage du tableau de bord de Cinnamon"
+
+msgid "Always visible"
+msgstr "Toujours visible"
+
+msgid "Automatically hide"
+msgstr "Masquer automatiquement"
+
+msgid "Intelligently hide"
+msgstr "Masquer intelligemment"

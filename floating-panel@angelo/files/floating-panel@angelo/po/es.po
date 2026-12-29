@@ -1,0 +1,106 @@
+# Spanish translations for floating-panel@angelo.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the
+# floating-panel@angelo project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: floating-panel@angelo 1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-29 00:00+0000\n"
+"PO-Revision-Date: 2026-12-29 00:00+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid ""
+"Detaches the panel from the screen edges, with rounded corners and "
+"adjustable transparency."
+msgstr ""
+"Separa el panel de los bordes de la pantalla, con esquinas redondeadas y "
+"transparencia ajustable."
+
+msgid "Shape and size"
+msgstr "Forma y tamaño"
+
+msgid "Panel shape"
+msgstr "Forma del panel"
+
+msgid "Full width"
+msgstr "Ancho completo"
+
+msgid "Centered like a dock"
+msgstr "Centrado como un dock"
+
+msgid "Distance from the screen edge"
+msgstr "Distancia al borde de la pantalla"
+
+msgid "px"
+msgstr "px"
+
+msgid "Side margin (in dock mode it only matters on a very long panel)"
+msgstr "Margen lateral (en modo dock solo influye en un panel muy largo)"
+
+msgid "Corner rounding"
+msgstr "Redondeo de las esquinas"
+
+msgid "Inner space at both ends"
+msgstr "Espacio interior en los extremos"
+
+msgid "Appearance"
+msgstr "Apariencia"
+
+msgid "Background colour"
+msgstr "Color de fondo"
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "From the theme panel"
+msgstr "El del panel del tema"
+
+msgid "From the theme menus"
+msgstr "El de los menús del tema"
+
+msgid "Background transparency (0 = solid, 100 = invisible)"
+msgstr "Transparencia del fondo (0 = opaco, 100 = invisible)"
+
+msgid "Shadow"
+msgstr "Sombra"
+
+msgid "Thin border"
+msgstr "Borde fino"
+
+msgid "Panel width, as a percentage (full width shape only)"
+msgstr "Ancho del panel en porcentaje (solo con forma de ancho completo)"
+
+msgid "Panel thickness (negative = thinner, 0 = normal, positive = thicker)"
+msgstr "Grosor del panel (negativo = más fino, 0 = normal, positivo = más grueso)"
+
+msgid "Floating Panel by Angelo"
+msgstr "Panel Flotante by Angelo"
+
+
+msgid "Behaviour"
+msgstr "Comportamiento"
+
+msgid "Auto-hide"
+msgstr "Ocultación automática"
+
+msgid "Use Cinnamon's panel setting"
+msgstr "Usar el ajuste del panel de Cinnamon"
+
+msgid "Always visible"
+msgstr "Siempre visible"
+
+msgid "Automatically hide"
+msgstr "Ocultar automáticamente"
+
+msgid "Intelligently hide"
+msgstr "Ocultar de forma inteligente"

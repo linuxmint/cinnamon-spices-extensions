@@ -1,0 +1,11 @@
+{
+    "uuid": "floating-panel@angelo",
+    "name": "Floating Panel by Angelo",
+    "description": "Detaches the panel from the screen edges, with rounded corners and adjustable transparency.",
+    "version": "1.6",
+    "cinnamon-version": [
+        "6.8"
+    ],
+    "author": "Angelo",
+    "url": "https://github.com/linuxmint/cinnamon-spices-extensions/tree/master/floating-panel@angelo"
+}

@@ -1,0 +1,118 @@
+{
+  "title": {
+    "type": "header",
+    "description": "Floating Panel by Angelo"
+  },
+  "h-shape": {
+    "type": "header",
+    "description": "Shape and size"
+  },
+  "mode": {
+    "type": "combobox",
+    "default": "full",
+    "description": "Panel shape",
+    "options": {
+      "Full width": "full",
+      "Centered like a dock": "dock"
+    }
+  },
+  "width": {
+    "type": "scale",
+    "default": 100,
+    "min": 20,
+    "max": 100,
+    "step": 1,
+    "description": "Panel width, as a percentage (full width shape only)"
+  },
+  "thickness-offset": {
+    "type": "scale",
+    "default": 0,
+    "min": -30,
+    "max": 30,
+    "step": 1,
+    "description": "Panel thickness (negative = thinner, 0 = normal, positive = thicker)"
+  },
+  "gap-edge": {
+    "type": "spinbutton",
+    "default": 4,
+    "min": 2,
+    "max": 60,
+    "step": 1,
+    "units": "px",
+    "description": "Distance from the screen edge"
+  },
+  "gap-sides": {
+    "type": "spinbutton",
+    "default": 10,
+    "min": 0,
+    "max": 400,
+    "step": 1,
+    "units": "px",
+    "description": "Side margin (in dock mode it only matters on a very long panel)"
+  },
+  "radius": {
+    "type": "spinbutton",
+    "default": 16,
+    "min": 0,
+    "max": 40,
+    "step": 1,
+    "units": "px",
+    "description": "Corner rounding"
+  },
+  "padding": {
+    "type": "spinbutton",
+    "default": 0,
+    "min": 0,
+    "max": 40,
+    "step": 1,
+    "units": "px",
+    "description": "Inner space at both ends"
+  },
+  "h-behaviour": {
+    "type": "header",
+    "description": "Behaviour"
+  },
+  "autohide": {
+    "type": "combobox",
+    "default": "system",
+    "description": "Auto-hide",
+    "options": {
+      "Use Cinnamon's panel setting": "system",
+      "Always visible": "false",
+      "Automatically hide": "true",
+      "Intelligently hide": "intel"
+    }
+  },
+  "h-look": {
+    "type": "header",
+    "description": "Appearance"
+  },
+  "color-source": {
+    "type": "combobox",
+    "default": "auto",
+    "description": "Background colour",
+    "options": {
+      "Automatic": "auto",
+      "From the theme panel": "panel",
+      "From the theme menus": "menu"
+    }
+  },
+  "transparency": {
+    "type": "scale",
+    "default": 25,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "description": "Background transparency (0 = solid, 100 = invisible)"
+  },
+  "shadow": {
+    "type": "switch",
+    "default": true,
+    "description": "Shadow"
+  },
+  "border": {
+    "type": "switch",
+    "default": false,
+    "description": "Thin border"
+  }
+}
