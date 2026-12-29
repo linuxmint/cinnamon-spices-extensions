@@ -64,28 +64,17 @@ let localeBound = false;
 // translation is final even when it equals the English text ("Downloads" in
 // pt_BR); falling back to Cinnamon's catalog there showed "Transferências".
 let ownCatalog = false;
-var initTranslations = function initTranslations(metadata) {
-    const GLib = imports.gi.GLib;
-    const userData = GLib.get_home_dir() + '/.local/share';
-    const path = metadata && typeof metadata === 'object' && 'path' in metadata &&
-        typeof metadata.path === 'string' ? metadata.path :
-        userData + '/cinnamon/extensions/' + DOMAIN;
-    const bundledLocale = path + '/locale';
-    // Spices compiles the source catalogs into the user's shared locale tree.
-    const localeDir = GLib.file_test(bundledLocale, GLib.FileTest.EXISTS)
-        ? bundledLocale : userData + '/locale';
-    imports.gettext.bindtextdomain(DOMAIN, localeDir);
-    ownCatalog = false;
-    try {
-        ownCatalog = (GLib.get_language_names?.() ?? []).some(name => name !== 'C' && name !== 'POSIX' &&
-            GLib.file_test(`${localeDir}/${name}/LC_MESSAGES/${DOMAIN}.mo`, GLib.FileTest.EXISTS));
-    }
-    catch (e) { }
+var initTranslations = function initTranslations() {
+    // Cinnamon compiles the catalogs of a spice into this folder, whatever
+    // XDG_DATA_HOME says, and install.sh copies them there too.
+    imports.gettext.bindtextdomain(DOMAIN, imports.gi.GLib.get_home_dir() + '/.local/share/locale');
+    // The empty message stands for the header, which every catalog has.
+    ownCatalog = imports.gettext.dgettext(DOMAIN, '') !== '';
     localeBound = true;
 };
 var translate = function translate(message) {
     if (!localeBound)
-        initTranslations(null);
+        initTranslations();
     const translated = imports.gettext.dgettext(DOMAIN, message);
     // Reuse Cinnamon's translations of shared window/menu vocabulary when a
     // language has no extension catalog. Never change the shell's textdomain.

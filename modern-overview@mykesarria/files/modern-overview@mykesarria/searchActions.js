@@ -47,8 +47,8 @@ function _getWebUri(query) {
 // Finding the default application reads the file's type; on a slow disk or a
 // network folder that must not hold the compositor.
 function _launchUri(uri) {
-    // A URI never starts with "-", which xdg-open would take for an option.
-    const fallback = () => { imports.misc.util.spawn(['xdg-open', uri]); };
+    const failed = (error) => global.logWarning('Modern Overview: could not open ' +
+        uri.split(':')[0] + ' address: ' + String(error));
     try {
         const context = global.create_app_launch_context();
         if (Gio.AppInfo?.launch_default_for_uri_async && Gio.AppInfo.launch_default_for_uri_finish) {
@@ -57,7 +57,7 @@ function _launchUri(uri) {
                     Gio.AppInfo?.launch_default_for_uri_finish?.(result);
                 }
                 catch (e) {
-                    fallback();
+                    failed(e);
                 }
             });
         }
@@ -66,7 +66,7 @@ function _launchUri(uri) {
         }
     }
     catch (e) {
-        fallback();
+        failed(e);
     }
 }
 function _copyText(text) {

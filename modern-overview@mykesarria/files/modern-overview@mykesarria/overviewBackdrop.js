@@ -155,7 +155,7 @@ var OverviewBackdrop = class OverviewBackdrop {
         this.dimLevel = 0;
         return container;
     }
-    // Cinnamon 6.6 shades Meta.BackgroundActor in its own shader. Muffin 6.8
+    // Cinnamon 6.6 shades its background actor in its own shader. Muffin 6.8
     // dropped Meta.Background; its per-monitor background (a layer-shell
     // clone on Wayland, the root pixmap on X11) has a dim-factor property
     // that paints nothing. Drawn over opaque black, the actor's own opacity

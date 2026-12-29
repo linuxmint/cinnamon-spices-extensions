@@ -144,7 +144,7 @@ var IntegratedAppsLauncher = class IntegratedAppsLauncher extends Applet.IconApp
             }
             if (icon) {
                 const theme = Gtk.IconTheme.get_default();
-                if (!theme || theme.has_icon(icon)) {
+                if (!theme || theme.lookup_icon(icon, 24, 0)) {
                     if (icon.indexOf('-symbolic') >= 0)
                         this.set_applet_icon_symbolic_name(icon);
                     else

@@ -42,8 +42,7 @@ let _usageWrite = null;
 let _usageLastFocusApp = null;
 let _usageSignals = [];
 function _usagePath() {
-    const cache = GLib.get_user_cache_dir?.() || GLib.get_home_dir() + '/.cache';
-    return cache + '/modern-overview@mykesarria/app-usage.json';
+    return GLib.get_user_cache_dir() + '/modern-overview@mykesarria/app-usage.json';
 }
 function _usageNow() {
     return Math.floor((GLib.get_real_time?.() ?? Date.now() * 1000) / 1e6);

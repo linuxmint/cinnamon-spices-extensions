@@ -64,7 +64,7 @@ function _getWindowFocusIconName() {
         let theme = _getTrackedIconTheme();
         if (theme) {
             for (let i = 0; i < candidates.length; i++) {
-                if (theme.has_icon(candidates[i])) {
+                if (_themeIconExists(theme, candidates[i], 24)) {
                     _windowFocusIconName = candidates[i];
                     return _windowFocusIconName;
                 }

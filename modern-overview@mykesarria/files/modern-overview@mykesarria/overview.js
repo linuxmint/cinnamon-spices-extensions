@@ -1234,7 +1234,7 @@ var Overview = class Overview {
         };
     }
     _createDesktopBackground() {
-        // Per-monitor Meta.BackgroundActor shares Muffin's wallpaper texture
+        // The background actor of a monitor shares Muffin's wallpaper texture
         // and can dim itself in its shader, like GNOME Shell's Overview. On
         // Cinnamon 6.8 the per-monitor compositor background is dimmed
         // through its opacity over black instead (see overviewBackdrop.js).

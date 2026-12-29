@@ -33,7 +33,7 @@ var init = function init(_metadata) {
         throw new Error('Modern Overview loaded incompatible or cached modules. Reinstall the complete package, then log out and log in before enabling it.');
     }
     // Binding our own gettext domain does not change shell state or install hooks.
-    Extension.constants.initTranslations(_metadata);
+    Extension.constants.initTranslations();
 };
 var enable = function enable() {
     if (_enabled)

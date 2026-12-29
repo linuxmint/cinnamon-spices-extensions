@@ -5,7 +5,6 @@
 // the shared context menu (appContextMenu.js) live in their own modules.
 const Clutter = imports.gi.Clutter;
 const GLib = imports.gi.GLib;
-const Gtk = imports.gi.Gtk;
 const Pango = imports.gi.Pango;
 const St = imports.gi.St;
 const Cinnamon = imports.gi.Cinnamon;
@@ -108,7 +107,7 @@ var AppGrid = class AppGrid {
             x_expand: true,
             y_expand: true
         });
-        this._scrollView.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC);
+        this._scrollView.set_policy(St.PolicyType.NEVER, St.PolicyType.AUTOMATIC);
         this.actor.add_actor(this._scrollView);
         Theme.bindScrollBar(this._scrollView, 'gridScroll');
         this._rowsBox = new St.BoxLayout({
