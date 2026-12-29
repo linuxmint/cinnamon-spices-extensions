@@ -1,0 +1,301 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: modern-overview@mykesarria\n"
+"PO-Revision-Date: 2026-12-21 20:30-0300\n"
+"Last-Translator: Modern Overview contributors\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "%d more windows"
+msgstr "%d نوافذ أخرى"
+
+msgid "Application"
+msgstr "تطبيق"
+
+msgid "Applications"
+msgstr "التطبيقات"
+
+msgid "Calculator"
+msgstr "الآلة الحاسبة"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Close all windows"
+msgstr "إغلاق جميع النوافذ"
+
+msgid "Close window"
+msgstr "إغلاق النافذة"
+
+msgid "Files"
+msgstr "الملفات"
+
+msgid "Maximize"
+msgstr "تكبير"
+
+msgid "Minimize"
+msgstr "تصغير"
+
+msgid "Modern Overview"
+msgstr "نظرة عامة حديثة"
+
+msgid "Modern overview of windows, applications and search for Cinnamon."
+msgstr "نظرة عامة حديثة على النوافذ والتطبيقات والبحث في Cinnamon."
+
+msgid "Move to a new workspace"
+msgstr "نقل إلى مساحة عمل جديدة"
+
+msgid "Move to left workspace"
+msgstr "نقل إلى مساحة العمل اليسرى"
+
+msgid "Move to monitor %d"
+msgstr "نقل إلى الشاشة %d"
+
+msgid "Move to right workspace"
+msgstr "نقل إلى مساحة العمل اليمنى"
+
+msgid "No applications found"
+msgstr "لم يُعثر على تطبيقات"
+
+#: src/searchResults.ts
+msgid "No results found"
+msgstr "لم يتم العثور على نتائج"
+
+msgid "No compatible calculator was found."
+msgstr "لم يُعثر على آلة حاسبة متوافقة."
+
+msgid "No compatible calculator was found; the result was copied."
+msgstr "لم يُعثر على آلة حاسبة متوافقة؛ نُسخت النتيجة."
+
+msgid "No open windows"
+msgstr "لا توجد نوافذ مفتوحة"
+
+msgid "Only on this workspace"
+msgstr "في مساحة العمل هذه فقط"
+
+msgid "Open"
+msgstr "فتح"
+
+msgid "Open %s"
+msgstr "فتح %s"
+
+msgid "Open a new window"
+msgstr "فتح نافذة جديدة"
+
+msgid "Open this calculation in the calculator"
+msgstr "فتح هذه العملية في الآلة الحاسبة"
+
+msgid "Open windows (%d)"
+msgstr "النوافذ المفتوحة (%d)"
+
+msgid "Opens in your default browser"
+msgstr "يفتح في متصفحك الافتراضي"
+
+msgid "Restore"
+msgstr "استعادة"
+
+msgid "Result copied. Paste it into the calculator with Ctrl+V."
+msgstr "نُسخت النتيجة. ألصقها في الآلة الحاسبة باستخدام Ctrl+V."
+
+msgid "Search applications, files or enter a URL…"
+msgstr "ابحث عن تطبيقات أو ملفات أو أدخل عنوان URL…"
+
+msgid "Show the open window"
+msgstr "إظهار النافذة المفتوحة"
+
+msgid "Unmaximize"
+msgstr "إلغاء التكبير"
+
+msgid "Visible on all workspaces"
+msgstr "ظاهر في جميع مساحات العمل"
+
+msgid "Web"
+msgstr "الويب"
+
+msgid "Window %d"
+msgstr "نافذة %d"
+
+msgid "Windows"
+msgstr "النوافذ"
+
+msgid "Panel shortcut"
+msgstr "اختصار اللوحة"
+
+msgid "Show Applications button on the panel"
+msgstr "إظهار زر التطبيقات على اللوحة"
+
+msgid "Icon"
+msgstr "الرمز"
+
+msgid "Icon size"
+msgstr "حجم الرمز"
+
+msgid "Use a custom icon and size"
+msgstr "استخدام رمز وحجم مخصصين"
+
+msgid "Configure..."
+msgstr "إعداد..."
+
+msgid "Diagnostics"
+msgstr "التشخيص"
+
+msgid "Enable debug logging"
+msgstr "تفعيل سجلات التصحيح"
+
+msgid "Run with dedicated GPU"
+msgstr "التشغيل باستخدام وحدة معالجة الرسومات المخصصة"
+
+msgid "Window closing animation duration"
+msgstr "مدة حركة إغلاق النوافذ"
+
+msgid "Blur window previews for privacy"
+msgstr "تمويه معاينات النوافذ للخصوصية"
+
+msgid "Overview animations"
+msgstr "حركات النظرة العامة"
+
+msgid "Delay before opening Overview"
+msgstr "التأخير قبل فتح النظرة العامة"
+
+msgid "Window opening animation duration"
+msgstr "مدة حركة فتح النوافذ"
+
+msgid "Enable Overview animations"
+msgstr "تفعيل حركات النظرة العامة"
+
+msgid "Blur intensity"
+msgstr "شدة التمويه"
+
+msgid "Overview"
+msgstr "نظرة عامة"
+
+msgid "Privacy"
+msgstr "الخصوصية"
+
+msgid "Blurs window contents in Overview. Window titles and the desktop remain visible."
+msgstr "يموّه محتوى النوافذ في النظرة العامة. تظل عناوين النوافذ وسطح المكتب مرئية."
+
+msgid "Empty desktop opening animation duration"
+msgstr "مدة الفتح دون نوافذ"
+
+msgid "Empty desktop closing animation duration"
+msgstr "مدة الإغلاق دون نوافذ"
+
+msgid "Performance"
+msgstr "الأداء"
+
+msgid "Lightweight mode for older hardware"
+msgstr "الوضع الخفيف للأجهزة الأقدم"
+
+#: assets/settings-schema.json
+msgid "Show window previews during animations"
+msgstr "عرض معاينات النوافذ أثناء الحركات"
+
+#: assets/settings-schema.json
+msgid "Turn off to use solid rectangles while Overview opens and closes. Window contents appear once Overview is open."
+msgstr "أوقف هذا الخيار لاستخدام مستطيلات مصمتة عند فتح النظرة العامة وإغلاقها. يظهر محتوى النوافذ بعد اكتمال فتح النظرة العامة."
+
+msgid "Search for “%s” on %s"
+msgstr "البحث عن “%s” في %s"
+
+msgid "Search"
+msgstr "البحث"
+
+msgid "Advanced animation timing"
+msgstr "توقيتات الحركة المتقدمة"
+
+msgid "Overview animations also follow Cinnamon's global animation setting (System Settings › Effects)."
+msgstr "تتبع حركات النظرة العامة أيضًا إعداد الحركات العام في Cinnamon (إعدادات النظام › التأثيرات)."
+
+msgid "Waits before opening when Overview is activated with the pointer, such as a hot corner or the panel button. Keyboard shortcuts always open immediately."
+msgstr "ينتظر قبل الفتح عند تفعيل النظرة العامة بالمؤشر، مثل الزاوية النشطة أو زر اللوحة. اختصارات لوحة المفاتيح تفتح فورًا دائمًا."
+
+msgid "Uses a solid backdrop instead of the wallpaper, removes gradients and interface shadows, turns off the hover zoom on window previews and simplifies how covered windows move."
+msgstr "يستخدم خلفية صلبة بدل صورة سطح المكتب، ويزيل التدرجات وظلال الواجهة، ويوقف التكبير عند مرور المؤشر فوق النوافذ، ويبسّط حركة النوافذ المغطاة."
+
+msgid "Search files in the home folder"
+msgstr "البحث عن الملفات في المجلد الشخصي"
+
+msgid "Looks for matching file and folder names in your home folder while you type. Turn off to save processing and keep file names out of search results."
+msgstr "يبحث عن أسماء الملفات والمجلدات المطابقة في مجلدك الشخصي أثناء الكتابة. أوقفه لتوفير المعالجة وإبقاء أسماء الملفات خارج النتائج."
+
+msgid "Offer a web search result"
+msgstr "عرض نتيجة بحث على الويب"
+
+msgid "Shows a result that searches the web for what you typed. Nothing is sent until you choose that result. Typed web addresses can still be opened."
+msgstr "يعرض نتيجة تبحث على الويب عمّا كتبته. لا يُرسل شيء حتى تختار تلك النتيجة. يظل بالإمكان فتح عناوين الويب المكتوبة."
+
+msgid "Web search engine"
+msgstr "محرك البحث على الويب"
+
+msgid "Used instead of the window durations when the workspace has no windows."
+msgstr "يُستخدم بدل مدد النوافذ عندما لا تحتوي مساحة العمل على نوافذ."
+
+msgid "Desktop"
+msgstr "سطح المكتب"
+
+msgid "Documents"
+msgstr "المستندات"
+
+msgid "Downloads"
+msgstr "التنزيلات"
+
+msgid "Music"
+msgstr "الموسيقى"
+
+msgid "Pictures"
+msgstr "الصور"
+
+msgid "Videos"
+msgstr "الفيديو"
+
+msgid "Home Folder"
+msgstr "المجلد الشخصي"
+
+msgid "Trash"
+msgstr "المهملات"
+
+msgid "Deleted files"
+msgstr "الملفات المحذوفة"
+
+msgid "Computer"
+msgstr "الحاسوب"
+
+msgid "Drives and volumes"
+msgstr "الأقراص ووحدات التخزين"
+
+msgid "Network"
+msgstr "الشبكة"
+
+msgid "Network locations"
+msgstr "مواقع الشبكة"
+
+msgid "Places"
+msgstr "الأماكن"
+
+msgid "Rank applications by how often you use them"
+msgstr "ترتيب التطبيقات حسب الاستخدام"
+
+msgid "Applications you open often appear first among similar matches. The history stays on this computer and is deleted when you turn this off."
+msgstr "تظهر التطبيقات التي تفتحها كثيرًا أولًا بين النتائج المتشابهة. يبقى السجل على هذا الحاسوب ويُحذف عند إيقاف هذا الخيار."
+
+msgid "Show in folder"
+msgstr "إظهار في المجلد"
+
+msgid "Open in terminal"
+msgstr "فتح في الطرفية"
+
+msgid "Copy path"
+msgstr "نسخ المسار"
+
+msgid "Properties"
+msgstr "الخصائص"
+
+msgid "Copy address"
+msgstr "نسخ العنوان"
+
+msgid "Open with"
+msgstr "فتح باستخدام"

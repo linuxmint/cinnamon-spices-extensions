@@ -1,0 +1,301 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: modern-overview@mykesarria\n"
+"PO-Revision-Date: 2026-12-21 20:30-0300\n"
+"Last-Translator: Modern Overview contributors\n"
+"Language-Team: Brazilian Portuguese\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "%d more windows"
+msgstr "Mais %d janelas"
+
+msgid "Application"
+msgstr "Aplicativo"
+
+msgid "Applications"
+msgstr "Aplicativos"
+
+msgid "Calculator"
+msgstr "Calculadora"
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "Close all windows"
+msgstr "Fechar todas as janelas"
+
+msgid "Close window"
+msgstr "Fechar janela"
+
+msgid "Files"
+msgstr "Arquivos"
+
+msgid "Maximize"
+msgstr "Maximizar"
+
+msgid "Minimize"
+msgstr "Minimizar"
+
+msgid "Modern Overview"
+msgstr "Visão geral moderna"
+
+msgid "Modern overview of windows, applications and search for Cinnamon."
+msgstr "Visão geral moderna de janelas, aplicativos e pesquisa para o Cinnamon."
+
+msgid "Move to a new workspace"
+msgstr "Mover para um novo espaço de trabalho"
+
+msgid "Move to left workspace"
+msgstr "Mover para o espaço de trabalho à esquerda"
+
+msgid "Move to monitor %d"
+msgstr "Mover para o monitor %d"
+
+msgid "Move to right workspace"
+msgstr "Mover para o espaço de trabalho à direita"
+
+msgid "No applications found"
+msgstr "Nenhum aplicativo encontrado"
+
+#: src/searchResults.ts
+msgid "No results found"
+msgstr "Nenhum resultado encontrado"
+
+msgid "No compatible calculator was found."
+msgstr "Nenhuma calculadora compatível foi encontrada."
+
+msgid "No compatible calculator was found; the result was copied."
+msgstr "Nenhuma calculadora compatível foi encontrada; o resultado foi copiado."
+
+msgid "No open windows"
+msgstr "Nenhuma janela aberta"
+
+msgid "Only on this workspace"
+msgstr "Somente neste espaço de trabalho"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Open %s"
+msgstr "Abrir %s"
+
+msgid "Open a new window"
+msgstr "Abrir nova janela"
+
+msgid "Open this calculation in the calculator"
+msgstr "Abrir este cálculo na calculadora"
+
+msgid "Open windows (%d)"
+msgstr "Janelas abertas (%d)"
+
+msgid "Opens in your default browser"
+msgstr "Abre no navegador padrão"
+
+msgid "Restore"
+msgstr "Restaurar"
+
+msgid "Result copied. Paste it into the calculator with Ctrl+V."
+msgstr "Resultado copiado. Cole na calculadora com Ctrl+V."
+
+msgid "Search applications, files or enter a URL…"
+msgstr "Pesquisar aplicativos, arquivos ou digitar uma URL…"
+
+msgid "Show the open window"
+msgstr "Mostrar janela aberta"
+
+msgid "Unmaximize"
+msgstr "Desmaximizar"
+
+msgid "Visible on all workspaces"
+msgstr "Visível em todos os espaços de trabalho"
+
+msgid "Web"
+msgstr "Web"
+
+msgid "Window %d"
+msgstr "Janela %d"
+
+msgid "Windows"
+msgstr "Janelas"
+
+msgid "Panel shortcut"
+msgstr "Atalho no painel"
+
+msgid "Show Applications button on the panel"
+msgstr "Mostrar botão de Aplicativos no painel"
+
+msgid "Icon"
+msgstr "Ícone"
+
+msgid "Icon size"
+msgstr "Tamanho do ícone"
+
+msgid "Use a custom icon and size"
+msgstr "Usar ícone e tamanho personalizados"
+
+msgid "Configure..."
+msgstr "Configurar..."
+
+msgid "Diagnostics"
+msgstr "Diagnóstico"
+
+msgid "Enable debug logging"
+msgstr "Ativar registros de depuração"
+
+msgid "Run with dedicated GPU"
+msgstr "Executar com GPU dedicada"
+
+msgid "Window closing animation duration"
+msgstr "Duração da animação de fechamento das janelas"
+
+msgid "Blur window previews for privacy"
+msgstr "Desfocar miniaturas das janelas para privacidade"
+
+msgid "Overview animations"
+msgstr "Animações da visão geral"
+
+msgid "Delay before opening Overview"
+msgstr "Espera antes de abrir a visão geral"
+
+msgid "Window opening animation duration"
+msgstr "Duração da animação de abertura das janelas"
+
+msgid "Enable Overview animations"
+msgstr "Ativar animações da visão geral"
+
+msgid "Blur intensity"
+msgstr "Intensidade do desfoque"
+
+msgid "Overview"
+msgstr "Visão geral"
+
+msgid "Privacy"
+msgstr "Privacidade"
+
+msgid "Blurs window contents in Overview. Window titles and the desktop remain visible."
+msgstr "Desfoca o conteúdo das janelas na visão geral. Os títulos das janelas e a área de trabalho permanecem visíveis."
+
+msgid "Empty desktop opening animation duration"
+msgstr "Duração da abertura sem janelas"
+
+msgid "Empty desktop closing animation duration"
+msgstr "Duração do fechamento sem janelas"
+
+msgid "Performance"
+msgstr "Desempenho"
+
+msgid "Lightweight mode for older hardware"
+msgstr "Modo leve para computadores mais antigos"
+
+#: assets/settings-schema.json
+msgid "Show window previews during animations"
+msgstr "Mostrar miniaturas das janelas durante as animações"
+
+#: assets/settings-schema.json
+msgid "Turn off to use solid rectangles while Overview opens and closes. Window contents appear once Overview is open."
+msgstr "Desative para usar retângulos sólidos ao abrir e fechar a visão geral. O conteúdo das janelas aparece quando a visão geral está aberta."
+
+msgid "Search for “%s” on %s"
+msgstr "Pesquisar “%s” no %s"
+
+msgid "Search"
+msgstr "Pesquisa"
+
+msgid "Advanced animation timing"
+msgstr "Tempos avançados de animação"
+
+msgid "Overview animations also follow Cinnamon's global animation setting (System Settings › Effects)."
+msgstr "As animações da visão geral também seguem a opção global de animações do Cinnamon (Configurações do Sistema › Efeitos)."
+
+msgid "Waits before opening when Overview is activated with the pointer, such as a hot corner or the panel button. Keyboard shortcuts always open immediately."
+msgstr "Espera antes de abrir quando a visão geral é ativada pelo mouse, como no canto ativo ou no botão do painel. Os atalhos de teclado sempre abrem na hora."
+
+msgid "Uses a solid backdrop instead of the wallpaper, removes gradients and interface shadows, turns off the hover zoom on window previews and simplifies how covered windows move."
+msgstr "Usa um fundo sólido no lugar do papel de parede, remove gradientes e sombras da interface, desliga o zoom ao passar o mouse sobre as janelas e simplifica o movimento das janelas cobertas."
+
+msgid "Search files in the home folder"
+msgstr "Pesquisar arquivos na pasta pessoal"
+
+msgid "Looks for matching file and folder names in your home folder while you type. Turn off to save processing and keep file names out of search results."
+msgstr "Procura nomes de arquivos e pastas da sua pasta pessoal enquanto você digita. Desligue para economizar processamento e manter nomes de arquivos fora dos resultados."
+
+msgid "Offer a web search result"
+msgstr "Oferecer resultado de pesquisa na web"
+
+msgid "Shows a result that searches the web for what you typed. Nothing is sent until you choose that result. Typed web addresses can still be opened."
+msgstr "Mostra um resultado que pesquisa na web o que você digitou. Nada é enviado até você escolher esse resultado. Endereços web digitados continuam podendo ser abertos."
+
+msgid "Web search engine"
+msgstr "Mecanismo de pesquisa na web"
+
+msgid "Used instead of the window durations when the workspace has no windows."
+msgstr "Usado no lugar das durações com janelas quando o espaço de trabalho não tem janelas."
+
+msgid "Desktop"
+msgstr "Área de trabalho"
+
+msgid "Documents"
+msgstr "Documentos"
+
+msgid "Downloads"
+msgstr "Downloads"
+
+msgid "Music"
+msgstr "Músicas"
+
+msgid "Pictures"
+msgstr "Imagens"
+
+msgid "Videos"
+msgstr "Vídeos"
+
+msgid "Home Folder"
+msgstr "Pasta pessoal"
+
+msgid "Trash"
+msgstr "Lixeira"
+
+msgid "Deleted files"
+msgstr "Arquivos excluídos"
+
+msgid "Computer"
+msgstr "Computador"
+
+msgid "Drives and volumes"
+msgstr "Unidades e volumes"
+
+msgid "Network"
+msgstr "Rede"
+
+msgid "Network locations"
+msgstr "Locais de rede"
+
+msgid "Places"
+msgstr "Locais"
+
+msgid "Rank applications by how often you use them"
+msgstr "Ordenar aplicativos pelo uso"
+
+msgid "Applications you open often appear first among similar matches. The history stays on this computer and is deleted when you turn this off."
+msgstr "Os aplicativos que você abre com frequência aparecem primeiro entre resultados parecidos. O histórico fica só neste computador e é apagado quando você desliga esta opção."
+
+msgid "Show in folder"
+msgstr "Mostrar na pasta"
+
+msgid "Open in terminal"
+msgstr "Abrir no terminal"
+
+msgid "Copy path"
+msgstr "Copiar caminho"
+
+msgid "Properties"
+msgstr "Propriedades"
+
+msgid "Copy address"
+msgstr "Copiar endereço"
+
+msgid "Open with"
+msgstr "Abrir com"

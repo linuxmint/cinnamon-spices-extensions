@@ -1,0 +1,11 @@
+{
+  "uuid": "modern-overview@mykesarria",
+  "name": "Modern Overview",
+  "description": "Modern overview of windows, applications and search for Cinnamon.",
+  "version": "1.0.0",
+  "cinnamon-version": [
+    "6.6",
+    "6.8"
+  ],
+  "author": "mykesarria"
+}

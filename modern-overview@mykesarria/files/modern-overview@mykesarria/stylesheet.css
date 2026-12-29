@@ -1,0 +1,66 @@
+/* Font sizes are in pt: St multiplies pt, not px, by the system's text size
+   (Accessibility, large text). 0.75pt is 1px at the normal size. */
+/* Modern Overview — adaptive structural CSS.
+ * Runtime colors come from theme.js/GTK. Keep this file focused on geometry,
+ * spacing, typography hierarchy, soft outlines and inexpensive shadows. */
+.cmo-overview { padding: 0; margin: 0; min-width: 0; border: 0; background: transparent; font-size: 10.5pt; font-weight: normal; }
+.cmo-search-entry { border-radius: 22px; padding: 0 22px; margin: 0; min-width: 0; min-height: 0; font-size: 12pt; font-weight: normal; caret-size: 1px; border: 1px solid transparent; background-image: none; }
+.cmo-search-hint { padding: 0; margin: 0; border: 0; background: transparent; font-size: 12pt; font-weight: normal; }
+.cmo-switcher { padding: 3px; spacing: 4px; border-radius: 17px; border: 1px solid transparent; }
+.cmo-view-button { min-width: 0; min-height: 0; padding: 5px 14px; border-radius: 13px; border: 1px solid transparent; font-size: 9.75pt; background-image: none; outline: none; box-shadow: none; }
+.cmo-view-label { padding: 0; margin: 0; min-width: 0; text-align: center; font-size: 9.75pt; font-weight: 500; }
+.cmo-grid-rows { spacing: 12px; padding: 18px 24px 28px; }
+.cmo-app-button, .cmo-app-button:hover, .cmo-app-button:focus, .cmo-app-button:active { padding: 0; border-radius: 16px; border: 1px solid transparent; min-width: 0; min-height: 0; background-image: none; outline: none; box-shadow: none; }
+.cmo-app-content { spacing: 8px; padding: 10px 4px 6px; }
+.cmo-app-label { text-align: center; min-width: 0; height: 2.8em; font-size: 9.75pt; font-weight: normal; text-shadow: none; }
+.cmo-search-card { padding: 0; border-radius: 20px; border: 1px solid transparent; box-shadow: none; }
+.cmo-search-content { padding: 10px 0; }
+.cmo-section-heading { padding: 10px 18px 6px; min-width: 0; }
+.cmo-heading { font-size: 9pt; font-weight: 500; }
+.cmo-result-rows { padding: 0 10px 8px; }
+.cmo-result, .cmo-result:hover, .cmo-result:focus, .cmo-result:active { padding: 10px 12px; border-radius: 12px; border: 1px solid transparent; min-height: 0; min-width: 0; background-image: none; outline: none; box-shadow: none; }
+.cmo-result-content { spacing: 12px; }
+.cmo-result-label { font-size: 9.75pt; font-weight: 500; text-shadow: none; }
+.cmo-result-description { font-size: 9pt; font-weight: normal; text-shadow: none; }
+.cmo-separator { height: 1px; padding: 0; border: 0; }
+.cmo-empty { padding: 16px; spacing: 12px; }
+.cmo-window-border { border: 2px solid transparent; border-radius: 6px; background: transparent; box-shadow: none; }
+.cmo-window-caption { spacing: 4px; padding: 0; border: 0; border-radius: 0; -cinnamon-caption-spacing: 7px; -cinnamon-caption-row-clearance: 5px; background: transparent; box-shadow: none; }
+.cmo-window-title { font-size: 9pt; font-weight: 500; text-align: center; min-width: 0; padding: 4px 9px; border: 1px solid transparent; border-radius: 9px; text-shadow: none; box-shadow: none; }
+.cmo-window-close { width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 16px; -cinnamon-close-overlap: 16px; background-image: none; box-shadow: none; }
+.cmo-empty-workspace { padding: 12px; font-size: 12pt; font-weight: normal; }
+.cmo-app-button:focus, .cmo-app-button:active { outline: none; box-shadow: none; border-color: transparent; -cinnamon-focus-ring: none; }
+.overview-app-context-menu { padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent; border-image: none; box-shadow: none; }
+/* A desktop theme's own menu rules win ties, so these name one class more than
+   themes do (".popup-sub-menu .popup-menu-item:active"). Otherwise the box
+   padding, the row shape and Mint-X's row image came from the theme. */
+.overview-app-context-menu .popup-menu-content.overview-app-context-surface { border-radius: 16px; padding: 6px; min-width: 19em; max-width: 19em; border: 1px solid transparent; box-shadow: none; background-image: none; border-image: none; background-gradient-direction: none; }
+/* A window's menu has no icons or cut titles: it is as wide as its actions. */
+.popup-combo-menu.cmo-menu.overview-app-context-surface { border-radius: 16px; padding: 6px; border: 1px solid transparent; box-shadow: none; background-image: none; border-image: none; background-gradient-direction: none; min-width: 14em; }
+.cmo-menu.overview-app-context-surface .popup-menu-item, .cmo-menu.overview-app-context-surface .popup-menu-item:active, .cmo-menu.overview-app-context-surface .popup-menu-item:hover, .cmo-menu.overview-app-context-surface .popup-menu-item:insensitive { border-radius: 10px; padding: 6px 12px; margin: 2px 0; border: 1px solid transparent; outline: none; box-shadow: none; background-image: none; border-image: none; background-gradient-direction: none; }
+.cmo-menu.overview-app-context-surface .popup-subtitle-menu-item, .cmo-menu.overview-app-context-surface .popup-subtitle-menu-item:insensitive { font-size: 0.82em; font-weight: 500; padding: 6px 12px 2px; }
+/* The menu has one width (19em). Cinnamon gives every row the natural width
+   of its longest label, so long titles, window titles and app names are capped
+   here and end in an ellipsis instead of widening the rows past the menu.
+   Budgets: 19em less box and row padding, borders, icon and the spacing of
+   the native trailing column; the title has no icon and a
+   0.82em font. 14.5em holds the longest fixed action of the Latin
+   translations (German "Run with dedicated GPU", 14.3em, two-GPU PCs only). */
+.overview-app-context-menu .popup-menu-item StLabel { max-width: 14.5em; }
+.overview-app-context-menu .popup-subtitle-menu-item StLabel { max-width: 19.9em; }
+.cmo-menu.overview-app-context-surface .overview-app-context-separator-row, .cmo-menu.overview-app-context-surface .overview-app-context-separator-row:active, .cmo-menu.overview-app-context-surface .overview-app-context-separator-row:hover, .cmo-menu.overview-app-context-surface .overview-app-context-separator-row:insensitive { min-height: 9px; padding: 0; margin: 0; border: 0; background: transparent; border-image: none; box-shadow: none; }
+.cmo-menu.overview-app-context-surface .popup-separator-menu-item { height: 1px; margin: 4px 10px; padding: 0; border: 0; background: transparent; border-image: none; box-shadow: none; }
+.cmo-menu.overview-app-context-surface .popup-sub-menu { padding: 0; margin: 0; border: 0; background: transparent; border-image: none; box-shadow: none; }
+/* Nine-part shadows, see addShadow() in theme.js. St blurs a box-shadow again whenever its actor appears. It scales the slices with the interface, not the image. */
+.cmo-shadow-entry { border-image: url("shadows/entry.png") 48 48 48 48; }
+.cmo-shadow-entry-2x { border-image: url("shadows/entry-2x.png") 48 48 48 48; }
+.cmo-shadow-entry:focus { border-image: url("shadows/entry-focus.png") 48 48 48 48; }
+.cmo-shadow-entry-2x:focus { border-image: url("shadows/entry-focus-2x.png") 48 48 48 48; }
+.cmo-shadow-switcher { border-image: url("shadows/switcher.png") 27 27 27 27; }
+.cmo-shadow-switcher-2x { border-image: url("shadows/switcher-2x.png") 27 27 27 27; }
+.cmo-shadow-menu { border-image: url("shadows/menu.png") 67 67 67 67; }
+.cmo-shadow-menu-2x { border-image: url("shadows/menu-2x.png") 67 67 67 67; }
+.cmo-shadow-title { border-image: url("shadows/title.png") 20 20 20 20; }
+.cmo-shadow-title-2x { border-image: url("shadows/title-2x.png") 20 20 20 20; }
+.cmo-shadow-close { border-image: url("shadows/close.png") 24 24 24 24; }
+.cmo-shadow-close-2x { border-image: url("shadows/close-2x.png") 24 24 24 24; }
