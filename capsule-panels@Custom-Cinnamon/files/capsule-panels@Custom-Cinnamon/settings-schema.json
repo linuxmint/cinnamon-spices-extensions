@@ -1,0 +1,260 @@
+{
+  "header-panels": {
+    "type": "header",
+    "description": "Выбор панелей"
+  },
+  "apply-top": {
+    "type": "switch",
+    "default": true,
+    "description": "Верхняя панель",
+    "tooltip": "Включает оформление капсул для верхней панели экрана."
+  },
+  "apply-bottom": {
+    "type": "switch",
+    "default": false,
+    "description": "Нижняя панель",
+    "tooltip": "Включает оформление капсул для нижней панели экрана."
+  },
+  "apply-left": {
+    "type": "switch",
+    "default": false,
+    "description": "Левая панель",
+    "tooltip": "Включает оформление капсул для левой вертикальной панели экрана."
+  },
+  "apply-right": {
+    "type": "switch",
+    "default": false,
+    "description": "Правая панель",
+    "tooltip": "Включает оформление капсул для правой вертикальной панели экрана."
+  },
+  "header-color": {
+    "type": "header",
+    "description": "Цвет, прозрачность и обои"
+  },
+  "capsule-bg-color": {
+    "type": "colorchooser",
+    "default": "rgb(28, 34, 42)",
+    "description": "Базовый цвет фона капсул",
+    "tooltip": "Задаёт основной оттенок фона капсул до коррекции яркости, контраста и подмешивания обоев."
+  },
+  "capsule-bg-opacity": {
+    "type": "spinbutton",
+    "default": 76,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Непрозрачность фона капсул",
+    "tooltip": "Регулирует плотность заливки капсул от полностью прозрачной до сплошной."
+  },
+  "capsule-brightness": {
+    "type": "spinbutton",
+    "default": 0,
+    "min": -100,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Яркость фона",
+    "tooltip": "Сдвигает яркость итогового цвета фона капсул в тёмную или светлую сторону."
+  },
+  "capsule-contrast": {
+    "type": "spinbutton",
+    "default": 100,
+    "min": 50,
+    "max": 200,
+    "step": 1,
+    "units": "%",
+    "description": "Контрастность фона",
+    "tooltip": "Усиливает или ослабляет отклонение каналов цвета фона от среднего серого."
+  },
+  "capsule-saturation": {
+    "type": "spinbutton",
+    "default": 100,
+    "min": 0,
+    "max": 200,
+    "step": 1,
+    "units": "%",
+    "description": "Насыщенность фона",
+    "tooltip": "Управляет насыщенностью цвета фона от оттенков серого до усиленного цвета."
+  },
+  "auto-wallpaper-tint": {
+    "type": "switch",
+    "default": false,
+    "description": "Подмешивать оттенок обоев (GdkPixbuf)",
+    "tooltip": "Вычисляет средний цвет текущих обоев с кэшированием и подмешивает его в фон капсул."
+  },
+  "wallpaper-tint-strength": {
+    "type": "spinbutton",
+    "default": 30,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "dependency": "auto-wallpaper-tint",
+    "description": "Сила оттенка обоев",
+    "tooltip": "Определяет долю среднего цвета обоев при смешивании с базовым цветом фона."
+  },
+  "header-geometry": {
+    "type": "header",
+    "description": "Форма и отступы капсул"
+  },
+  "capsule-radius": {
+    "type": "spinbutton",
+    "default": 14,
+    "min": 0,
+    "max": 32,
+    "step": 1,
+    "units": "px",
+    "description": "Скругление капсул",
+    "tooltip": "Задаёт радиус скругления свободных углов капсул без отрыва боковых зон от края экрана."
+  },
+  "capsule-outer-gap": {
+    "type": "spinbutton",
+    "default": 8,
+    "min": 0,
+    "max": 32,
+    "step": 1,
+    "units": "px",
+    "description": "Зазор между капсулами зон",
+    "tooltip": "Регулирует внешний промежуток между левой, центральной и правой зонами панели."
+  },
+  "capsule-inner-padding": {
+    "type": "spinbutton",
+    "default": 10,
+    "min": 0,
+    "max": 32,
+    "step": 1,
+    "units": "px",
+    "description": "Внутренний отступ вдоль панели",
+    "tooltip": "Задаёт внутренний отступ содержимого капсулы по основной оси панели."
+  },
+  "capsule-cross-padding": {
+    "type": "spinbutton",
+    "default": 2,
+    "min": 0,
+    "max": 16,
+    "step": 1,
+    "units": "px",
+    "description": "Внутренний отступ поперёк панели",
+    "tooltip": "Задаёт безопасный внутренний отступ поперёк панели, не выходя за её габариты."
+  },
+  "capsule-extra-width": {
+    "type": "spinbutton",
+    "default": 0,
+    "min": 0,
+    "max": 64,
+    "step": 1,
+    "units": "px",
+    "description": "Дополнительное расширение капсул",
+    "tooltip": "Добавляет дополнительный запас ширины или высоты с каждой стороны вдоль основной оси."
+  },
+  "applet-spacing": {
+    "type": "spinbutton",
+    "default": 4,
+    "min": 0,
+    "max": 24,
+    "step": 1,
+    "units": "px",
+    "description": "Интервал между апплетами",
+    "tooltip": "Задаёт свойство spacing внутри контейнеров St.BoxLayout каждой зоны."
+  },
+  "hide-applet-hover": {
+    "type": "switch",
+    "default": true,
+    "description": "Скрывать фон наведения на апплеты",
+    "tooltip": "Убирает стандартную прямоугольную подсветку апплетов при наведении и нажатии."
+  },
+  "header-fonts": {
+    "type": "header",
+    "description": "Шрифт по зонам панели"
+  },
+  "zone-font-enabled": {
+    "type": "switch",
+    "default": true,
+    "description": "Управлять размером шрифта по зонам",
+    "tooltip": "Включает независимую настройку кегля текстовых подписей в левой, центральной и правой зонах."
+  },
+  "left-zone-font-size": {
+    "type": "spinbutton",
+    "default": 10.0,
+    "min": 6,
+    "max": 24,
+    "step": 0.5,
+    "units": "pt",
+    "dependency": "zone-font-enabled",
+    "description": "Размер шрифта левой зоны",
+    "tooltip": "Задаёт размер шрифта подписей апплетов внутри _leftBox с сохранением прочих стилей."
+  },
+  "center-zone-font-size": {
+    "type": "spinbutton",
+    "default": 10.0,
+    "min": 6,
+    "max": 24,
+    "step": 0.5,
+    "units": "pt",
+    "dependency": "zone-font-enabled",
+    "description": "Размер шрифта центральной зоны",
+    "tooltip": "Задаёт размер шрифта подписей апплетов внутри _centerBox с сохранением прочих стилей."
+  },
+  "right-zone-font-size": {
+    "type": "spinbutton",
+    "default": 10.0,
+    "min": 6,
+    "max": 24,
+    "step": 0.5,
+    "units": "pt",
+    "dependency": "zone-font-enabled",
+    "description": "Размер шрифта правой зоны",
+    "tooltip": "Задаёт размер шрифта подписей апплетов внутри _rightBox с сохранением прочих стилей."
+  },
+  "header-border": {
+    "type": "header",
+    "description": "Сплошная рамка капсул"
+  },
+  "border-width": {
+    "type": "spinbutton",
+    "default": 2,
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "units": "px",
+    "description": "Толщина рамки",
+    "tooltip": "Устанавливает одинаковую толщину сплошной рамки на всех четырёх гранях каждой непустой капсулы."
+  },
+  "border-color-primary": {
+    "type": "colorchooser",
+    "default": "rgb(110, 210, 255)",
+    "description": "Цвет рамки",
+    "tooltip": "Задаёт цвет сплошной рамки капсул."
+  },
+  "border-opacity": {
+    "type": "spinbutton",
+    "default": 85,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Непрозрачность рамки",
+    "tooltip": "Управляет прозрачностью сплошной рамки вплоть до полного скрытия при нуле."
+  },
+  "header-stability": {
+    "type": "header",
+    "description": "Стабильность и отладка"
+  },
+  "watchdog-interval": {
+    "type": "spinbutton",
+    "default": 2,
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "units": "с",
+    "description": "Интервал проверки стилей",
+    "tooltip": "Периодически возвращает классы и inline-стили, если их перезаписала тема или другое расширение; 0 отключает таймер."
+  },
+  "debug-logging": {
+    "type": "switch",
+    "default": false,
+    "description": "Журнал [capsule-panels] в Looking Glass",
+    "tooltip": "Выводит отладочные сообщения о применении, восстановлении и откате стилей."
+  }
+}
