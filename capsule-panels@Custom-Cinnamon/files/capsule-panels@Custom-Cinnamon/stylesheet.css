@@ -1,0 +1,82 @@
+/*
+ * capsule-panels@Custom-Cinnamon (v0.1.8) — базовые стили для Cinnamon 6.x (St CSS).
+ * Динамические значения (цвет, радиус, сплошная рамка, отступы, шрифт)
+ * применяются поверх этих классов из extension.js через set_style().
+ */
+
+.capsule-panels-ext-root {
+    background-color: transparent;
+    background-gradient-direction: none;
+    background-image: none;
+    border-width: 0px;
+    border-color: transparent;
+    box-shadow: none;
+    margin: 0px;
+    padding: 0px;
+    border-radius: 0px;
+}
+
+.capsule-panels-ext-zone {
+    background-clip: padding-box;
+    background-gradient-direction: none;
+    background-image: none;
+    box-shadow: none;
+    transition-duration: 140ms;
+}
+
+.capsule-panels-ext-zone.capsule-panels-ext-horizontal {
+    /* Горизонтальные панели: _leftBox, _centerBox, _rightBox */
+}
+
+.capsule-panels-ext-zone.capsule-panels-ext-vertical {
+    /* Вертикальные панели: компактная толщина без изменения strut */
+}
+
+.capsule-panels-ext-zone.capsule-panels-ext-border-solid {
+    border-style: solid;
+}
+
+.capsule-panels-ext-zone.capsule-panels-ext-empty {
+    background-color: transparent;
+    background-gradient-direction: none;
+    background-image: none;
+    border-style: solid;
+    border-top-width: 0px;
+    border-right-width: 0px;
+    border-bottom-width: 0px;
+    border-left-width: 0px;
+    border-top-color: transparent;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    box-shadow: none;
+    padding: 0px;
+    margin: 0px;
+}
+
+.capsule-panels-ext-font-active .capsule-panels-ext-font-target {
+    /* Размер шрифта назначается индивидуально через inline-слияние. */
+}
+
+/* Подавление стандартных hover / active / checked / focus подсветок апплетов */
+.capsule-panels-ext-root.capsule-panels-ext-hide-hover .applet-box,
+.capsule-panels-ext-root.capsule-panels-ext-hide-hover .applet-box:hover,
+.capsule-panels-ext-root.capsule-panels-ext-hide-hover .applet-box:active,
+.capsule-panels-ext-root.capsule-panels-ext-hide-hover .applet-box:checked,
+.capsule-panels-ext-root.capsule-panels-ext-hide-hover .applet-box:focus,
+.capsule-panels-ext-root.capsule-panels-ext-hide-hover .applet-box.vertical,
+.capsule-panels-ext-root.capsule-panels-ext-hide-hover .applet-box.vertical:hover,
+.capsule-panels-ext-root.capsule-panels-ext-hide-hover .applet-box.vertical:active,
+.capsule-panels-ext-root.capsule-panels-ext-hide-hover .applet-box.vertical:checked,
+.capsule-panels-ext-root.capsule-panels-ext-hide-hover .applet-box.vertical:focus {
+    background-color: transparent;
+    background-gradient-direction: none;
+    background-image: none;
+    box-shadow: none;
+    border-color: transparent;
+}
+
+.capsule-panels-ext-root.capsule-panels-ext-hide-hover .applet-box:hover .applet-label,
+.capsule-panels-ext-root.capsule-panels-ext-hide-hover .applet-box:hover .applet-icon {
+    opacity: 1;
+}
