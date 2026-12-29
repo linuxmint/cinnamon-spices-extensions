@@ -5,10 +5,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: mint-dock@hilyxx 1.0\n"
+"Project-Id-Version: mint-dock@hilyxx 1.0.2\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
 "extensions/issues\n"
-"POT-Creation-Date: 2026-10-25 21:46+0100\n"
+"POT-Creation-Date: 2026-12-21 18:23+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -18,35 +18,35 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.6\n"
 
-#. extension.js:594
+#. extension.js:789
 msgid "System Settings"
 msgstr "Paramètres du système"
 
-#. extension.js:598
+#. extension.js:793
 msgid "Application"
 msgstr "Application"
 
-#. extension.js:951
+#. extension.js:1133
 msgid "Unpin from dock"
 msgstr "Désépingler du dock"
 
-#. extension.js:951
+#. extension.js:1133
 msgid "Pin to dock"
 msgstr "Épingler au dock"
 
-#. extension.js:971
+#. extension.js:1153
 msgid "Quit"
 msgstr "Fermer"
 
-#. extension.js:1650
+#. extension.js:1855
 msgid "Trash"
 msgstr "Corbeille"
 
-#. extension.js:1733
+#. extension.js:1920
 msgid "Empty Trash"
 msgstr "Vider la corbeille"
 
-#. extension.js:2058
+#. extension.js:2231
 msgid "Dock settings"
 msgstr "Paramètres du dock"
 
@@ -142,6 +142,8 @@ msgstr "Couleur d'arrière-plan"
 
 #. settings-schema.json->border-radius->units
 #. settings-schema.json->icon-size->units
+#. settings-schema.json->dock-margin->units
+#. settings-schema.json->icon-spacing->units
 msgid "px"
 msgstr "en pixel"
 
@@ -227,6 +229,7 @@ msgid "Auto hide"
 msgstr "Masquage automatique"
 
 #. settings-schema.json->show-delay->units
+#. settings-schema.json->hide-delay->units
 msgid "ms"
 msgstr "ms"
 
@@ -253,3 +256,19 @@ msgstr "Passer d'une fenêtre ouverte à l'autre"
 #. settings-schema.json->scroll-action->options
 msgid "Minimize / Restore window"
 msgstr "Réduire / Restaurer la fenêtre"
+
+#. settings-schema.json->dock-margin->description
+msgid "Distance from screen edge"
+msgstr "Distance par rapport au bord de l'écran"
+
+#. settings-schema.json->icon-spacing->description
+msgid "Spacing between icons"
+msgstr "Espacement entre les icônes"
+
+#. settings-schema.json->hide-delay->description
+msgid "Hide delay"
+msgstr "Délais avant disparition"
+
+#. settings-schema.json->hide-delay->tooltip
+msgid "Time to wait before hiding the dock (default: 350ms)."
+msgstr "Durée d'attente avant de masquer le dock (par défaut : 350 ms)."

@@ -5,58 +5,59 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: mint-dock@hilyxx 1.0.1\n"
+"Project-Id-Version: mint-dock@hilyxx 1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
 "extensions/issues\n"
-"POT-Creation-Date: 2026-10-25 21:46+0100\n"
+"POT-Creation-Date: 2026-12-21 18:23+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: hu\n"
+"Language: hu_HU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.4.2\n"
+"X-Generator: Poedit 3.6\n"
 
-#. extension.js:594
+#. extension.js:789
 msgid "System Settings"
 msgstr "Rendszerbeállítások"
 
-#. extension.js:598
+#. extension.js:793
 msgid "Application"
 msgstr "Alkalmazás"
 
-#. extension.js:951
+#. extension.js:1133
 msgid "Unpin from dock"
-msgstr "Eltávolítás a dokkból"
+msgstr "Levétel a dokkról"
 
-#. extension.js:951
+#. extension.js:1133
 msgid "Pin to dock"
-msgstr "Rögzítés a dokkra"
+msgstr "Rögzítés a dokkon"
 
-#. extension.js:971
+#. extension.js:1153
 msgid "Quit"
 msgstr "Kilépés"
 
-#. extension.js:1650
+#. extension.js:1855
 msgid "Trash"
 msgstr "Kuka"
 
-#. extension.js:1733
+#. extension.js:1920
 msgid "Empty Trash"
-msgstr "Kuka kiürítése"
+msgstr "Kuka ürítése"
 
-#. extension.js:2058
+#. extension.js:2231
 msgid "Dock settings"
-msgstr "Dokk beállítások"
+msgstr "Dokkoló beállításai"
 
+# Do not translate
 #. metadata.json->name
 msgid "Mint-Dock"
-msgstr "Mint-Dokk"
+msgstr "Mint-Dock"
 
 #. metadata.json->description
 msgid "A native and customizable dock for Cinnamon."
-msgstr "Natív és testreszabható dokk a Cinnamonhoz."
+msgstr "Natív és testreszabható dokkoló a Cinnamonhoz."
 
 #. settings-schema.json->page_appearance->title
 msgid "Appearance"
@@ -65,11 +66,11 @@ msgstr "Megjelenés"
 #. settings-schema.json->page_behavior->title
 #. settings-schema.json->section_dock_behavior->title
 msgid "Behavior"
-msgstr "Viselkedés"
+msgstr "Működés"
 
 #. settings-schema.json->section_dock_appearance->title
 msgid "Dock Appearance"
-msgstr "Dokk Megjelenése"
+msgstr "Dokkoló megjelenése"
 
 #. settings-schema.json->section_dock_display->title
 msgid "Display"
@@ -85,55 +86,55 @@ msgstr "Ablakok"
 
 #. settings-schema.json->use-primary-monitor->description
 msgid "On primary display"
-msgstr "Az elsődleges képernyőn"
+msgstr "Elsődleges kijelzőn"
 
 #. settings-schema.json->monitor-index->description
 msgid "Show the dock on screen:"
-msgstr "A dokk megjelenítése a képernyőn:"
+msgstr "A dock megjelenítése a képernyőn:"
 
 #. settings-schema.json->monitor-index->tooltip
 msgid "Choose which screen to display the dock on."
-msgstr "Válaszd ki, melyik képernyőn jelenjen meg a dokk."
+msgstr "Válassza ki, melyik képernyőn jelenjen meg a dokkoló."
 
 #. settings-schema.json->dock-position->description
 msgid "Dock position on screen"
-msgstr "Dokk pozíciója a képernyőn"
+msgstr "Dokkoló helye a képernyőn"
 
 #. settings-schema.json->dock-position->options
 msgid "Top"
-msgstr "Fent"
+msgstr "Felül"
 
 #. settings-schema.json->dock-position->options
 msgid "Bottom"
-msgstr "Lent"
+msgstr "Alul"
 
 #. settings-schema.json->dock-position->options
 msgid "Left"
-msgstr "Bal"
+msgstr "Balra"
 
 #. settings-schema.json->dock-position->options
 msgid "Right"
-msgstr "Jobb"
+msgstr "Jobbra"
 
 #. settings-schema.json->dock-alignment->description
 msgid "Dock Alignment"
-msgstr "Dokk Igazítása"
+msgstr "Dokkoló igazítása"
 
 #. settings-schema.json->dock-alignment->options
 msgid "Start"
-msgstr "Elején"
+msgstr "Kezdés"
 
 #. settings-schema.json->dock-alignment->options
 msgid "Center"
-msgstr "Közepén"
+msgstr "Középre"
 
 #. settings-schema.json->dock-alignment->options
 msgid "End"
-msgstr "Végén"
+msgstr "Vég"
 
 #. settings-schema.json->full-width->description
 msgid "Extend dock"
-msgstr "Dokk kiterjesztése"
+msgstr "Dokkoló kiterjesztése"
 
 #. settings-schema.json->bg-color->description
 msgid "Background color"
@@ -141,16 +142,18 @@ msgstr "Háttérszín"
 
 #. settings-schema.json->border-radius->units
 #. settings-schema.json->icon-size->units
+#. settings-schema.json->dock-margin->units
+#. settings-schema.json->icon-spacing->units
 msgid "px"
-msgstr "px"
+msgstr "Képpont"
 
 #. settings-schema.json->border-radius->description
 msgid "Corner radius"
-msgstr "Sarok sugara"
+msgstr "Saroklekerekítés"
 
 #. settings-schema.json->icon-size->description
 msgid "Icons size"
-msgstr "Ikon mérete"
+msgstr "Ikonok mérete"
 
 #. settings-schema.json->bg-opacity->description
 msgid "Background opacity (%)"
@@ -158,32 +161,32 @@ msgstr "Háttér átlátszatlansága (%)"
 
 #. settings-schema.json->enable-animations->description
 msgid "Enable dock animations"
-msgstr "Dokk-animációk engedélyezése"
+msgstr "Dokkolóanimációk engedélyezése"
 
 #. settings-schema.json->spawn-animation-type->description
 msgid "Spawn animation style"
-msgstr "Megjelenési animációs stílus"
+msgstr "Megjelenési animáció stílusa"
 
 #. settings-schema.json->spawn-animation-type->options
 #. settings-schema.json->click-animation-type->options
 msgid "Bounce"
-msgstr "Ruganyos"
+msgstr "Pattanás"
 
 #. settings-schema.json->spawn-animation-type->options
 msgid "Slide"
-msgstr "Csúszó"
+msgstr "Csúsztatás"
 
 #. settings-schema.json->click-animation-type->description
 msgid "Click animation style"
-msgstr "Kattintási animációs stílus"
+msgstr "Kattintási animáció stílusa"
 
 #. settings-schema.json->click-animation-type->options
 msgid "None"
-msgstr "Semmi"
+msgstr "Nincs"
 
 #. settings-schema.json->show-tooltips->description
 msgid "Show tooltips"
-msgstr "Eszköztippek megjelenítése"
+msgstr "Buboréksúgók megjelenítése"
 
 #. settings-schema.json->show-separators->description
 msgid "Show separators"
@@ -198,20 +201,20 @@ msgid ""
 "If disabled, you can still access the settings by right-clicking on the "
 "edges of the dock."
 msgstr ""
-"Ha le van tiltva, a beállításokat továbbra is elérheted, ha a dokk "
-"szélein jobb egérgombbal kattintasz."
+"Ha le van tiltva, a beállítások továbbra is elérhetők a dokkoló szélein "
+"történő jobb kattintással."
 
 #. settings-schema.json->show-settings-icon->description
 msgid "Show dock settings icon"
-msgstr "Dokkbeállítások ikon megjelenítése"
+msgstr "Dokkolóbeállítások ikonjának megjelenítése"
 
 #. settings-schema.json->hide-unpinned->description
 msgid "Hide unpinned applications"
-msgstr "Nem rögzített alkalmazások elrejtése"
+msgstr "Rögzítetlen alkalmazások elrejtése"
 
 #. settings-schema.json->hide-enabled->description
 msgid "Hide dock"
-msgstr "Dokk elrejtése"
+msgstr "Dokkoló elrejtése"
 
 #. settings-schema.json->hide-mode->description
 msgid "Autohide mode"
@@ -219,13 +222,14 @@ msgstr "Automatikus elrejtés módja"
 
 #. settings-schema.json->hide-mode->options
 msgid "Intelligent hide (dodges windows)"
-msgstr "Intelligens elrejtés (kikerüli az ablakokat)"
+msgstr "Intelligens elrejtés (az ablakokat kikerülve)"
 
 #. settings-schema.json->hide-mode->options
 msgid "Auto hide"
 msgstr "Automatikus elrejtés"
 
 #. settings-schema.json->show-delay->units
+#. settings-schema.json->hide-delay->units
 msgid "ms"
 msgstr "ms"
 
@@ -238,17 +242,37 @@ msgid ""
 "Time to wait before showing the dock. A higher value prevents accidental "
 "triggers (default: 500ms)."
 msgstr ""
-"A dokk megjelenítése előtti várakozási idő. A magasabb érték "
-"megakadályozza a véletlen aktiválást (alapértelmezett: 500 ms)."
+"A dokkoló megjelenítése előtti várakozási idő. A magasabb érték "
+"megakadályozza a véletlen aktiválást (alapértelmezés: 500 ms)."
 
 #. settings-schema.json->scroll-action->description
 msgid "Mouse scroll action on icons"
-msgstr "Egérgörgő-művelet az ikonokon"
+msgstr "Egér görgő művelete az ikonokon"
 
 #. settings-schema.json->scroll-action->options
 msgid "Cycle through open windows"
-msgstr "Váltás a megnyitott ablakok között"
+msgstr "Nyitott ablakok közötti váltás"
 
 #. settings-schema.json->scroll-action->options
 msgid "Minimize / Restore window"
-msgstr "Ablak kicsinyítése / visszaállítása"
+msgstr "Ablak minimalizálása / visszaállítása"
+
+#. settings-schema.json->dock-margin->description
+msgid "Distance from screen edge"
+msgstr ""
+
+#. settings-schema.json->icon-spacing->description
+msgid "Spacing between icons"
+msgstr ""
+
+#. settings-schema.json->hide-delay->description
+#, fuzzy
+msgid "Hide delay"
+msgstr "Dokkoló elrejtése"
+
+#. settings-schema.json->hide-delay->tooltip
+#, fuzzy
+msgid "Time to wait before hiding the dock (default: 350ms)."
+msgstr ""
+"A dokkoló megjelenítése előtti várakozási idő. A magasabb érték "
+"megakadályozza a véletlen aktiválást (alapértelmezés: 500 ms)."

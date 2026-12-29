@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: mint-dock@hilyxx 1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
 "extensions/issues\n"
-"POT-Creation-Date: 2026-10-25 21:46+0100\n"
-"PO-Revision-Date: 2026-10-27 18:22+0100\n"
+"POT-Creation-Date: 2026-12-21 18:23+0100\n"
+"PO-Revision-Date: 2026-10-25 21:49+0100\n"
 "Last-Translator: Gökhan Gökkaya <wirelessanten@gmail.com>\n"
 "Language-Team: \n"
 "Language: tr\n"
@@ -18,35 +18,35 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.6\n"
 
-#. extension.js:594
+#. extension.js:789
 msgid "System Settings"
 msgstr "Sistem Ayarları"
 
-#. extension.js:598
+#. extension.js:793
 msgid "Application"
-msgstr ""
+msgstr "Uygulama"
 
-#. extension.js:951
+#. extension.js:1133
 msgid "Unpin from dock"
 msgstr "Rıhtımdan ayır"
 
-#. extension.js:951
+#. extension.js:1133
 msgid "Pin to dock"
 msgstr "Rıhtıma ekle"
 
-#. extension.js:971
+#. extension.js:1153
 msgid "Quit"
 msgstr "Kapat"
 
-#. extension.js:1650
+#. extension.js:1855
 msgid "Trash"
 msgstr "Çöp"
 
-#. extension.js:1733
+#. extension.js:1920
 msgid "Empty Trash"
 msgstr "Çöpü boşalt"
 
-#. extension.js:2058
+#. extension.js:2231
 msgid "Dock settings"
 msgstr "Rıhtım ayarları"
 
@@ -141,6 +141,8 @@ msgstr "Arkaplan rengi"
 
 #. settings-schema.json->border-radius->units
 #. settings-schema.json->icon-size->units
+#. settings-schema.json->dock-margin->units
+#. settings-schema.json->icon-spacing->units
 msgid "px"
 msgstr "px"
 
@@ -207,7 +209,7 @@ msgstr "Rıhtım ayarları simgesini göster"
 
 #. settings-schema.json->hide-unpinned->description
 msgid "Hide unpinned applications"
-msgstr ""
+msgstr "Sabitlenmemiş uygulamaları gizle"
 
 #. settings-schema.json->hide-enabled->description
 msgid "Hide dock"
@@ -226,6 +228,7 @@ msgid "Auto hide"
 msgstr "Otomatik gizle"
 
 #. settings-schema.json->show-delay->units
+#. settings-schema.json->hide-delay->units
 msgid "ms"
 msgstr "ms"
 
@@ -252,3 +255,23 @@ msgstr "Açık pencereler arasında geçiş"
 #. settings-schema.json->scroll-action->options
 msgid "Minimize / Restore window"
 msgstr "Pencere küçült/büyüt"
+
+#. settings-schema.json->dock-margin->description
+msgid "Distance from screen edge"
+msgstr ""
+
+#. settings-schema.json->icon-spacing->description
+msgid "Spacing between icons"
+msgstr ""
+
+#. settings-schema.json->hide-delay->description
+#, fuzzy
+msgid "Hide delay"
+msgstr "Limanı gizle"
+
+#. settings-schema.json->hide-delay->tooltip
+#, fuzzy
+msgid "Time to wait before hiding the dock (default: 350ms)."
+msgstr ""
+"Liman gösterilmeden önce beklenecek süre. Daha yüksek bir değer hatalı "
+"tetiklemeleri önleyebilir (varsayılan: 500 ms)."
