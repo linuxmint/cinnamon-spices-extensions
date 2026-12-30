@@ -1,43 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
   <defs>
-    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#353535"/>
-      <stop offset="100%" stop-color="#1e1e1e"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a3a3a"/>
+      <stop offset="1" stop-color="#171717"/>
     </linearGradient>
-    <linearGradient id="flameOuter" x1="20%" y1="100%" x2="80%" y2="0%">
-      <stop offset="0%" stop-color="#d50000"/>
-      <stop offset="45%" stop-color="#ff6d00"/>
-      <stop offset="100%" stop-color="#ffd600"/>
+    <linearGradient id="flameOuter" x1="0.3" y1="1" x2="0.7" y2="0">
+      <stop offset="0" stop-color="#d50000"/>
+      <stop offset="0.5" stop-color="#ff6d00"/>
+      <stop offset="1" stop-color="#ffd600"/>
     </linearGradient>
-    <linearGradient id="flameCore" x1="20%" y1="100%" x2="80%" y2="0%">
-      <stop offset="0%" stop-color="#ffab00"/>
-      <stop offset="100%" stop-color="#ffff8d"/>
+    <linearGradient id="flameCore" x1="0.3" y1="1" x2="0.7" y2="0">
+      <stop offset="0" stop-color="#ffab00"/>
+      <stop offset="1" stop-color="#ffff8d"/>
     </linearGradient>
+    <clipPath id="frame">
+      <rect x="8" y="8" width="112" height="112" rx="27"/>
+    </clipPath>
   </defs>
 
-  <!-- Desktop Screen Frame -->
-  <rect x="6" y="10" width="52" height="48" rx="10" fill="url(#screenGrad)" stroke="#555555" stroke-width="2.5"/>
+  <!-- Everything is clipped to the frame, so nothing can spill past its corners -->
+  <g clip-path="url(#frame)">
+    <rect x="8" y="8" width="112" height="112" fill="url(#bg)"/>
 
-  <!-- Classic Mint Hot-Corner Quarter-Circle & Ripples in Top-Left -->
-  <path d="M 7.5 28 A 20 20 0 0 0 28 11.5 L 16 11.5 Q 7.5 11.5 7.5 20 Z" fill="#69b53f"/>
-  <path d="M 7.5 36 A 28 28 0 0 0 36 11.5" fill="none" stroke="#69b53f" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
-  <path d="M 7.5 44 A 36 36 0 0 0 44 11.5" fill="none" stroke="#69b53f" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+    <!-- Hot corner and its ripples, all centred on the top-left corner -->
+    <g fill="none" stroke="#69b53f" stroke-width="5">
+      <circle cx="8" cy="8" r="42" fill="#69b53f" stroke="none"/>
+      <circle cx="8" cy="8" r="60" opacity="0.75"/>
+      <circle cx="8" cy="8" r="78" opacity="0.4"/>
+      <circle cx="8" cy="8" r="96" opacity="0.18"/>
+    </g>
 
-  <!-- Bold Classic Teardrop/Tongue Flame Enveloping the Top-Left Corner -->
-  <path d="M 18 33
-           C 10 33, 7 25, 11 17
-           C 13 13, 15 10, 14 5
-           C 19 8, 22 12, 22 16
-           C 24 13, 26 9, 25 4
-           C 32 9, 36 17, 34 25
-           C 32 31, 25 33, 18 33 Z"
-        fill="url(#flameOuter)" stroke="#1a1a1a" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Flame -->
+    <path d="M 66 108
+             C 44 108, 32 94, 34 76
+             C 35 63, 45 55, 46 38
+             C 55 43, 60 51, 61 60
+             C 68 51, 71 38, 67 23
+             C 86 33, 100 54, 99 76
+             C 98 95, 86 108, 66 108 Z"
+          fill="url(#flameOuter)" stroke="#171717" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>
+    <path d="M 66 101
+             C 54 101, 48 93, 50 83
+             C 52 74, 64 70, 67 58
+             C 77 66, 84 75, 83 84
+             C 82 94, 76 101, 66 101 Z"
+          fill="url(#flameCore)"/>
+  </g>
 
-  <!-- Bright Inner Flame Tongue -->
-  <path d="M 19 30
-           C 14 30, 13 25, 16 20
-           C 18 17, 19 14, 19 11
-           C 23 14, 26 19, 25 24
-           C 24 28, 22 30, 19 30 Z"
-        fill="url(#flameCore)"/>
+  <!-- Edge highlight -->
+  <rect x="9" y="9" width="110" height="110" rx="26" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
 </svg>
