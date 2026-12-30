@@ -1,0 +1,106 @@
+{
+    "layout-section": {
+        "type": "section",
+        "description": "Layout"
+    },
+    "layout": {
+        "type": "combobox",
+        "default": "priority-grid",
+        "options": {
+            "Priority grid (25 / 50 / 25)": "priority-grid"
+        },
+        "description": "Layout",
+        "tooltip": "Used on the primary monitor, and on other monitors until you give them their own: press the switch hotkey or open the editor with the mouse on that monitor."
+    },
+    "monitor-layouts": {
+        "type": "generic",
+        "default": {}
+    },
+    "cycle-hotkey": {
+        "type": "keybinding",
+        "default": "<Super><Shift>z",
+        "description": "Switch to the next layout"
+    },
+    "editor-hotkey": {
+        "type": "keybinding",
+        "default": "<Super><Shift>e",
+        "description": "Open the layout editor"
+    },
+    "edit-current": {
+        "type": "button",
+        "description": "Edit current layout",
+        "callback": "editCurrentLayout",
+        "tooltip": "Opens the visual editor on the monitor under your mouse. Editing a built-in template saves a copy to your layouts."
+    },
+    "create-new": {
+        "type": "button",
+        "description": "Create a new layout",
+        "callback": "createNewLayout",
+        "tooltip": "Opens the visual editor with a single zone to split up."
+    },
+    "open-layouts-folder": {
+        "type": "button",
+        "description": "Open my layouts file",
+        "callback": "openLayoutsFile",
+        "tooltip": "Your own layouts live in ~/.config/plotter/layouts.json. Plotter reloads it as soon as you save."
+    },
+    "behaviour-section": {
+        "type": "section",
+        "description": "Behaviour"
+    },
+    "edge-span": {
+        "type": "spinbutton",
+        "default": 30,
+        "min": 0,
+        "max": 150,
+        "step": 5,
+        "units": "pixels",
+        "description": "Span zones when this close to the line between them",
+        "tooltip": "While Shift-dragging, bringing the mouse this close to the line between zones highlights all of them, and dropping stretches the window across them. 0 turns it off. Shift+Ctrl spanning always works."
+    },
+    "restore-size": {
+        "type": "switch",
+        "default": true,
+        "description": "Restore a window's original size when dragging it out of a zone",
+        "tooltip": "Only for windows Plotter snapped and that you haven't resized since."
+    },
+    "appearance-section": {
+        "type": "section",
+        "description": "Appearance"
+    },
+    "zone-color": {
+        "type": "colorchooser",
+        "default": "rgba(40,44,52,0.35)",
+        "description": "Zone colour"
+    },
+    "highlight-color": {
+        "type": "colorchooser",
+        "default": "rgba(53,132,228,0.40)",
+        "description": "Highlighted zone colour"
+    },
+    "gap": {
+        "type": "spinbutton",
+        "default": 8,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "pixels",
+        "description": "Horizontal gap",
+        "tooltip": "Space at the left and right screen edges and between zones that sit side by side."
+    },
+    "vertical-gap": {
+        "type": "spinbutton",
+        "default": 8,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "pixels",
+        "description": "Vertical gap",
+        "tooltip": "Space above and below snapped windows: at the top and bottom screen edges and between stacked zones. Set it to 0 to use the full height."
+    },
+    "show-numbers": {
+        "type": "switch",
+        "default": true,
+        "description": "Show zone numbers while dragging"
+    }
+}
