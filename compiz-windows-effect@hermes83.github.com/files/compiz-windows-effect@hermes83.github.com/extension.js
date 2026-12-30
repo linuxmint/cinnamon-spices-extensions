@@ -32,7 +32,9 @@ const Cinnamon = imports.gi.Cinnamon;
 const MessageTray = imports.ui.messageTray;
 const St = imports.gi.St;
 const Main = imports.ui.main;
-const UPowerGlib = imports.gi.UPowerGlib;
+const Gio = imports.gi.Gio;
+
+const POWER_SUPPLY_PATH = '/sys/class/power_supply';
 
 const IS_VERSION_BEFORE_5_4 = parseFloat(Config.PACKAGE_VERSION.split('.')[0] + '.' + Config.PACKAGE_VERSION.split('.')[1]) < 5.4;
 
@@ -86,6 +88,43 @@ function getAppForWindow(window) {
     }
     if (app)
         return app;
+    return null;
+}
+
+function readSysFile(path) {
+    try {
+        let [ok, bytes] = Gio.File.new_for_path(path).load_contents(null);
+        if (ok) {
+            let text = (typeof TextDecoder !== 'undefined') ? new TextDecoder().decode(bytes) : imports.byteArray.toString(bytes);
+            return text.trim();
+        }
+    } catch (e) {}
+    return null;
+}
+
+// Devuelve {discharging, percentage} de la primera batería del sistema, o null si no hay (p. ej. PC de escritorio)
+function getBatteryState() {
+    let enumerator = null;
+    try {
+        enumerator = Gio.File.new_for_path(POWER_SUPPLY_PATH).enumerate_children('standard::name', Gio.FileQueryInfoFlags.NONE, null);
+        let info;
+        while ((info = enumerator.next_file(null)) !== null) {
+            let base = POWER_SUPPLY_PATH + '/' + info.get_name();
+            if (readSysFile(base + '/type') !== 'Battery' || readSysFile(base + '/scope') === 'Device') {
+                continue;
+            }
+            let percentage = parseInt(readSysFile(base + '/capacity'));
+            if (isNaN(percentage)) {
+                continue;
+            }
+            return { discharging: readSysFile(base + '/status') === 'Discharging', percentage: percentage };
+        }
+    } catch (e) {
+    } finally {
+        if (enumerator) {
+            enumerator.close(null);
+        }
+    }
     return null;
 }
 
@@ -238,9 +277,6 @@ class CompizWindowsEffectExtension {
     }
 
     enable() {
-        this._upClient = new UPowerGlib.Client();
-        this._upDisplayDevice = this._upClient.get_display_device();
-
         this.beginGrabOpId = global.display.connect('grab-op-begin', this.onBeginGrabOp.bind(this));
         this.endGrabOpId = global.display.connect('grab-op-end', this.onEndGrabOp.bind(this));
         if (settings.maxUnmaxFactor) {
@@ -291,9 +327,10 @@ class CompizWindowsEffectExtension {
         let excludeList = settings.settings.getValue("excludeList");
         let entry = excludeList.find( (element) => {if (element.application == appId || element.application == wmclass) {return true;}} );
         if (!entry) {
-            let power = ( settings.settings.getValue("power-onbattery") === true &&
-                  this._upDisplayDevice.state === UPowerGlib.DeviceState.DISCHARGING &&
-                  this._upDisplayDevice.percentage < settings.settings.getValue("power-percent") );
+            let battery = settings.settings.getValue("power-onbattery") === true ? getBatteryState() : null;
+            let power = ( battery !== null &&
+                  battery.discharging &&
+                  battery.percentage < settings.settings.getValue("power-percent") );
             if (power && settings.settings.getValue("powerPresetList") === Preset.None) {
                return(false);
             }
@@ -418,6 +455,7 @@ const WobblyEffect = new Lang.Class({
 
         this.paintEvent = null;
         this.moveEvent = null;
+        this.moveEventY = null;
         this.resizedEvent = null;
         this.newFrameEvent = null;
         this.completedEvent = null;
@@ -509,7 +547,8 @@ const WobblyEffect = new Lang.Class({
                 this.ended = true;
             } else {
                 this.wobblyModel.grab(this.mouseX - this.newX, this.mouseY - this.newY);
-                this.moveEvent = actor.connect('allocation-changed', Lang.bind(this, this.on_move_event));
+                this.moveEvent = actor.connect('notify::x', Lang.bind(this, this.on_move_event));
+                this.moveEventY = actor.connect('notify::y', Lang.bind(this, this.on_move_event));
                 this.resizedEvent = actor.connect('notify::size', Lang.bind(this, this.on_resized_event));
             }
 
@@ -552,6 +591,11 @@ const WobblyEffect = new Lang.Class({
             if (this.moveEvent) {
                 actor.disconnect(this.moveEvent);
                 this.moveEvent = null;
+            }
+
+            if (this.moveEventY) {
+                actor.disconnect(this.moveEventY);
+                this.moveEventY = null;
             }
 
             if (this.resizedEvent) {
