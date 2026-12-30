@@ -15,7 +15,33 @@ A Cinnamon extension that prevents accidental Hot Corner activations by requirin
   7. Ember Sparks (Dense Particle Burst)
 * **Full Color & Opacity Controls:** Pick any custom color, adjust opacity (`10%–100%`), expansion size, and duration—or toggle custom animations off to keep Cinnamon's default ripples.
 
-## Manual Installation
-1. Copy the `ScaldingCorners@legit` folder to `~/.local/share/cinnamon/extensions/`.
-2. Reload Cinnamon (`Ctrl + Alt + Esc`).
-3. Enable **ScaldingCorners** in **System Settings > Extensions** and click the gear icon to customize.
+
+## Installation
+
+### Automatic installation (recommended)
+
+Open a terminal and run:
+
+```bash
+git clone https://github.com/legitimate-g/ScaldingCorners.git
+cd ScaldingCorners
+bash install.sh
+```
+
+The installer places the extension in:
+
+`~/.local/share/cinnamon/extensions/ScaldingCorners@legit/`
+
+Then open **System Settings > Extensions**, enable **Scalding Corners**, and use its settings button to configure the corners.
+
+### Manual installation
+
+From the cloned or extracted repository directory, run:
+
+```bash
+mkdir -p ~/.local/share/cinnamon/extensions/ScaldingCorners@legit
+cp -a extension.js metadata.json settings-schema.json icon.png icon.svg \
+  ~/.local/share/cinnamon/extensions/ScaldingCorners@legit/
+```
+
+Then enable **Scalding Corners** in **System Settings > Extensions**. If it does not appear, log out and back in.

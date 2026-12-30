@@ -6,6 +6,7 @@
 
 const Clutter = imports.gi.Clutter;
 const GLib = imports.gi.GLib;
+const Meta = imports.gi.Meta;
 const St = imports.gi.St;
 const Main = imports.ui.main;
 const Settings = imports.ui.settings;
@@ -13,11 +14,22 @@ const Settings = imports.ui.settings;
 const UUID = "ScaldingCorners@legit";
 const CORNER_PREFIXES = ["tl", "tr", "bl", "br"];
 const MAX_SAMPLES = 8;
-const SAMPLE_INTERVAL_MS = 10;
+
+// Sample quickly only while the pointer is moving near an enabled corner, slowly
+// otherwise, and not at all once the user is idle.
+const FAST_INTERVAL_MS = 10;
+const SLOW_INTERVAL_MS = 40;
+const NEAR_CORNER_PX = 900;
+const IDLE_AFTER_MS = 1000;
+const SPEED_WINDOW_US = 25000;
 
 let settings = null;
 let enabled = false;
 let pointerTimerId = 0;
+let pointerInterval = 0;
+let idleMonitor = null;
+let idleWatchId = 0;
+let activeWatchId = 0;
 let managerRetryId = 0;
 let managerRetryCount = 0;
 let managerPatch = null;
@@ -113,11 +125,18 @@ function getCornerCenter(corner) {
 function getApproachSpeed(corner) {
     recordPointerSample();
 
-    if (pointerHistory.length < 3)
+    if (pointerHistory.length < 2)
         return 0;
 
+    // Measure from the newest sample that is at least SPEED_WINDOW_US old.
     const end = pointerHistory[pointerHistory.length - 1];
-    const start = pointerHistory[Math.max(0, pointerHistory.length - 4)];
+    let start = pointerHistory[0];
+    for (let i = pointerHistory.length - 2; i >= 0; i--) {
+        if (end.time - pointerHistory[i].time >= SPEED_WINDOW_US) {
+            start = pointerHistory[i];
+            break;
+        }
+    }
     const elapsedMs = (end.time - start.time) / 1000;
     if (elapsedMs <= 0)
         return 0;
@@ -460,6 +479,10 @@ function scheduleEffect(delay, callback) {
 }
 
 function playCustomAnimation(corner, prefix, config) {
+    // Follow Cinnamon's own "animations off" setting.
+    if (!Main.animations_enabled)
+        return;
+
     const now = GLib.get_monotonic_time() / 1000;
     if (now - lastAnimationTime[prefix] < 120)
         return;
@@ -606,18 +629,83 @@ function playCustomAnimation(corner, prefix, config) {
     }
 }
 
-function startPointerSampler() {
+function chooseInterval() {
+    const last = pointerHistory[pointerHistory.length - 1];
+    const previous = pointerHistory[pointerHistory.length - 2];
+    if (!last || !previous || (last.x === previous.x && last.y === previous.y))
+        return SLOW_INTERVAL_MS;
+
+    const near = patchedCorners.some(patch => {
+        const center = getCornerCenter(patch.corner);
+        return center &&
+            Math.hypot(center.x - last.x, center.y - last.y) < NEAR_CORNER_PX;
+    });
+    return near ? FAST_INTERVAL_MS : SLOW_INTERVAL_MS;
+}
+
+function setSampleInterval(interval) {
     if (pointerTimerId !== 0)
         GLib.source_remove(pointerTimerId);
 
+    pointerInterval = interval;
+    pointerTimerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, interval, () => {
+        recordPointerSample();
+
+        const next = chooseInterval();
+        if (next === pointerInterval)
+            return GLib.SOURCE_CONTINUE;
+
+        pointerTimerId = 0;
+        setSampleInterval(next);
+        return GLib.SOURCE_REMOVE;
+    });
+}
+
+function pausePointerSampler() {
+    if (pointerTimerId !== 0) {
+        GLib.source_remove(pointerTimerId);
+        pointerTimerId = 0;
+    }
+}
+
+function resumePointerSampler() {
+    if (!enabled || pointerTimerId !== 0)
+        return;
+
     pointerHistory = [];
     recordPointerSample();
-    pointerTimerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, SAMPLE_INTERVAL_MS, () => {
-        if (!enabled)
-            return GLib.SOURCE_REMOVE;
-        recordPointerSample();
-        return GLib.SOURCE_CONTINUE;
+    setSampleInterval(SLOW_INTERVAL_MS);
+}
+
+function startPointerSampler() {
+    resumePointerSampler();
+
+    idleMonitor = Meta.IdleMonitor.get_core();
+    idleWatchId = idleMonitor.add_idle_watch(IDLE_AFTER_MS, () => {
+        pausePointerSampler();
+
+        // User-active watches fire once, so add one for each idle period.
+        if (activeWatchId === 0) {
+            activeWatchId = idleMonitor.add_user_active_watch(() => {
+                activeWatchId = 0;
+                resumePointerSampler();
+            });
+        }
     });
+}
+
+function stopPointerSampler() {
+    pausePointerSampler();
+
+    if (idleWatchId !== 0) {
+        idleMonitor.remove_watch(idleWatchId);
+        idleWatchId = 0;
+    }
+    if (activeWatchId !== 0) {
+        idleMonitor.remove_watch(activeWatchId);
+        activeWatchId = 0;
+    }
+    idleMonitor = null;
 }
 
 function init(metadata) {
@@ -652,10 +740,7 @@ function disable() {
 
     enabled = false;
 
-    if (pointerTimerId > 0) {
-        GLib.source_remove(pointerTimerId);
-        pointerTimerId = 0;
-    }
+    stopPointerSampler();
 
     if (managerRetryId > 0) {
         GLib.source_remove(managerRetryId);
