@@ -867,13 +867,23 @@ function enable() {
         } catch(e) {}
     });
     
-    panelAddedSignal = Main.panelManager.connect('panel-added', function(manager, panel) {
-        try {
-            addPanelMenuItem(panel);
-            if (shouldApplyToPanel(panel)) {
-                initPanel(panel);
-            }
-        } catch(e) {}
+    // PanelManager has no 'panel-added' signal (GObject since Cinnamon 6.x, connect throws).
+    // Watch panels-enabled instead and handle panels not seen before.
+    let knownPanels = new Set(Main.panelManager.panels.filter(p => p));
+    panelAddedSignal = global.settings.connect('changed::panels-enabled', function() {
+        Mainloop.idle_add(() => {
+            Main.panelManager.panels.forEach(panel => {
+                if (!panel || knownPanels.has(panel)) return;
+                knownPanels.add(panel);
+                try {
+                    addPanelMenuItem(panel);
+                    if (shouldApplyToPanel(panel)) {
+                        initPanel(panel);
+                    }
+                } catch(e) {}
+            });
+            return false;
+        });
     });
     
     addPanelMenuItems();
@@ -1530,7 +1540,7 @@ function cleanupAllPanels() {
     
     if (panelAddedSignal) {
         try {
-            Main.panelManager.disconnect(panelAddedSignal);
+            global.settings.disconnect(panelAddedSignal);
         } catch(e) {}
         panelAddedSignal = null;
     }
