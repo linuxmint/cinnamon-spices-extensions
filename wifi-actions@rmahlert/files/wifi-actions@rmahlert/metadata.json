@@ -1,0 +1,7 @@
+{
+    "uuid": "wifi-actions@rmahlert",
+    "name": "Wi-Fi Actions",
+    "description": "Connect, disconnect and open a Wi-Fi sign-in page from the Cinnamon network list.",
+    "cinnamon-version": ["6.4", "6.6", "6.8"],
+    "version": "1.0.0"
+}
