@@ -1,0 +1,7 @@
+{
+    "uuid": "RoundedExpo@legit",
+    "name": "Rounded Expo",
+    "description": "Rounds the workspace thumbnails in Expo so they follow the theme's rounded frame instead of poking out past its corners.",
+    "url": "https://github.com/legitimate-g/RoundedExpo",
+    "cinnamon-version": ["6.6"]
+}
