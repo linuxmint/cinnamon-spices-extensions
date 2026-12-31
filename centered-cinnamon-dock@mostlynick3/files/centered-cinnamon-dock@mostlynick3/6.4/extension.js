@@ -33,6 +33,8 @@ let panelMenuItems = {};
 let panelAddedSignal;
 let windowStateChangedSignals = [];
 let startupReapplyId = 0;
+let reapplyId = 0;
+let settleId = 0;
 
 const SCHEMA_VERSION = 2;
 
@@ -153,11 +155,7 @@ class FirstRunDialog {
         } catch(e) {}
         
         this.dialog.close();
-        Mainloop.timeout_add(100, () => { 
-            initializePanels(); 
-            addPanelMenuItems(); 
-            return false; 
-        });
+        reapplyDock();
     }
     
     _close() {
@@ -779,12 +777,7 @@ class PanelSettingsDialog {
         let newSettings = this._gatherSettings();
         savePanelSettings(this.panelId, newSettings);
         
-        cleanupAllPanels();
-        Mainloop.timeout_add(100, function() {
-            initializePanels();
-            addPanelMenuItems();
-            return false;
-        });
+        reapplyDock();
     }
     
     _onOK() {
@@ -838,33 +831,15 @@ function enable() {
         if (isInEditMode) return;
         
         try {
+            // Cinnamon has just moved the panels to fit the new monitors. Keep
+            // those positions, cleanupAllPanels() would restore the old ones.
             Main.panelManager.panels.forEach(panel => {
-                if (!shouldApplyToPanel(panel)) return;
-                if (!panel || !panel.actor) return;
-                
-                let state = panelStates[panel.panelId];
-                if (state) {
-                    state.isHidden = false;
-                    state.isHiding = false;
-                    state.isShowing = false;
-                }
-                panel.actor.show();
-                panel.actor.opacity = 255;
-                panel.actor.set_scale(1.0, 1.0);
+                let state = panel && panelStates[panel.panelId];
+                if (!state) return;
+                state.originalX = panel.actor.x;
+                state.originalY = panel.actor.y;
             });
-            
-            disableAutoHide();
-            
-            Mainloop.timeout_add(200, function() {
-                Main.panelManager.panels.forEach(panel => {
-                    if (!shouldApplyToPanel(panel)) return;
-                    if (!panel || !panel.actor) return;
-                    
-                    checkAndApplyStyle(panel, true);
-                });
-                toggleAutoHide();
-                return false;
-            });
+            reapplyDock();
         } catch(e) {}
     });
     
@@ -909,15 +884,26 @@ function enable() {
         startupReapplyId = 0;
         if (isInEditMode) return false;
         try {
-            cleanupAllPanels();
-            Mainloop.timeout_add(100, () => {
-                initializePanels();
-                addPanelMenuItems();
-                return false;
-            });
+            reapplyDock();
         } catch (e) {
             global.logError(e);
         }
+        return false;
+    });
+}
+
+// Take the dock off all panels, and set it up again once they have settled.
+// Calling this again before that (monitors-changed often comes several times in
+// a row) restarts the wait, so the signals are never connected twice.
+function reapplyDock() {
+    cleanupAllPanels();
+
+    if (reapplyId) Mainloop.source_remove(reapplyId);
+    reapplyId = Mainloop.timeout_add(200, function() {
+        if (isInEditMode) return true; // Wait until edit mode is over.
+        reapplyId = 0;
+        initializePanels();
+        addPanelMenuItems();
         return false;
     });
 }
@@ -1343,7 +1329,8 @@ function initializePanels() {
         });
     } catch(e) {}
     
-    Mainloop.timeout_add(100, function() {
+    settleId = Mainloop.timeout_add(100, function() {
+        settleId = 0;
         if (!isInEditMode) {
             Main.panelManager.panels.forEach(panel => {
                 if (!shouldApplyToPanel(panel)) return;
@@ -1507,6 +1494,11 @@ function initPanel(panel) {
 }
 
 function cleanupAllPanels() {
+    if (settleId) {
+        Mainloop.source_remove(settleId);
+        settleId = 0;
+    }
+
     disableAutoHide();
 
     Main.panelManager.panels.forEach(panel => {
@@ -3183,6 +3175,10 @@ function disable() {
     if (startupReapplyId) {
         Mainloop.source_remove(startupReapplyId);
         startupReapplyId = 0;
+    }
+    if (reapplyId) {
+        Mainloop.source_remove(reapplyId);
+        reapplyId = 0;
     }
     cleanupAllPanels();
 
