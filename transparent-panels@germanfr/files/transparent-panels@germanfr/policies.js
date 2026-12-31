@@ -56,6 +56,9 @@ MaximizedPolicy.prototype = {
 		let n_monitors = global.screen.get_n_monitors();
 		this.transparent = new Array(n_monitors);
 		while(n_monitors--) this.transparent[n_monitors] = true;
+
+		// Handler ids on global.display by monitor, see _on_desktop_focused
+		this._focus_lost_ids = new Map();
 	},
 
 	enable: function () {
@@ -81,6 +84,9 @@ MaximizedPolicy.prototype = {
 	disable: function () {
 		this._signals.disconnectAllSignals();
 		this._signals = null;
+
+		this._focus_lost_ids.forEach(id => global.display.disconnect(id));
+		this._focus_lost_ids.clear();
 
 		if(this._startup_signals) {
 			this._startup_signals.disconnectAllSignals();
@@ -168,14 +174,24 @@ MaximizedPolicy.prototype = {
 
 		// Listen to focus on other windows since desktop is focused until another
 		// window gains focus, to avoid innecesary overhead each time focus changes.
-		const focus_lost = (display) => {
+		// Each monitor has its own listener on the same signal. SignalManager can't
+		// handle that: disconnecting one makes it forget the others, which then stay
+		// connected forever.
+		this._disconnect_focus_lost(monitor);
+		this._focus_lost_ids.set(monitor, global.display.connect("notify::focus-window", (display) => {
 			let focused = display.get_focus_window();
 			if(!focused || desktop === focused || focused.get_monitor() !== monitor)
 				return;
-			this._signals.disconnect("notify::focus-window", display, focus_lost);
+			this._disconnect_focus_lost(monitor);
 			this.lookup_all_monitors();
-		};
-		this._signals.connect(global.display, "notify::focus-window", focus_lost);
+		}));
+	},
+
+	_disconnect_focus_lost: function (monitor) {
+		if(this._focus_lost_ids.has(monitor)) {
+			global.display.disconnect(this._focus_lost_ids.get(monitor));
+			this._focus_lost_ids.delete(monitor);
+		}
 	},
 
 	_any_maximized_window: function (monitor) {
