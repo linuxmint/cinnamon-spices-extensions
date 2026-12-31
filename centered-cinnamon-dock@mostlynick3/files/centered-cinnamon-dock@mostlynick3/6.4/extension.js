@@ -32,6 +32,7 @@ let isTransitioningWorkspace = false;
 let panelMenuItems = {};
 let panelAddedSignal;
 let windowStateChangedSignals = [];
+let startupReapplyId = 0;
 
 const SCHEMA_VERSION = 2;
 
@@ -896,6 +897,25 @@ function enable() {
     }
     
     initializePanels();
+
+    // Cinnamon 6.8: extensions load in parallel with applets and during the
+    // startup cover, so the first geometry/width pass is unreliable.
+    // Re-run the same sequence as the "Apply" button once the desktop has settled.
+    startupReapplyId = Mainloop.timeout_add(3000, () => {
+        startupReapplyId = 0;
+        if (isInEditMode) return false;
+        try {
+            cleanupAllPanels();
+            Mainloop.timeout_add(100, () => {
+                initializePanels();
+                addPanelMenuItems();
+                return false;
+            });
+        } catch (e) {
+            global.logError(e);
+        }
+        return false;
+    });
 }
 
 function migrateSettings() {
@@ -3173,6 +3193,10 @@ function applyStyleToAll() {
 }
 
 function disable() {
+    if (startupReapplyId) {
+        Mainloop.source_remove(startupReapplyId);
+        startupReapplyId = 0;
+    }
     cleanupAllPanels();
     if (globalSettings) {
         globalSettings.finalize();
