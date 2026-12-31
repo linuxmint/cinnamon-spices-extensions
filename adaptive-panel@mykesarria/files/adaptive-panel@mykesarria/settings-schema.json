@@ -1,0 +1,956 @@
+{
+  "layout": {
+    "type": "layout",
+    "pages": [
+      "opacity-page",
+      "geometry-page",
+      "style-page",
+      "behavior-page",
+      "windows-page"
+    ],
+    "opacity-page": {
+      "type": "custom",
+      "title": "Opacity",
+      "sections": [
+        "opacity-section",
+        "adaptive-section"
+      ],
+      "file": "settingsPage.py",
+      "widget": "ScrollableSettingsPage",
+      "profile-aware": true
+    },
+    "geometry-page": {
+      "type": "custom",
+      "title": "Geometry",
+      "sections": [
+        "height-section",
+        "icon-size-section",
+        "width-section",
+        "offset-section",
+        "adaptive-panel-section"
+      ],
+      "file": "settingsPage.py",
+      "widget": "ScrollableSettingsPage",
+      "profile-aware": true
+    },
+    "style-page": {
+      "type": "custom",
+      "title": "Style",
+      "sections": [
+        "color-section",
+        "border-section",
+        "corners-section",
+        "shadow-section",
+        "desktop-applet-section",
+        "window-indicators-section",
+        "window-indicator-focused-section",
+        "window-indicator-open-section",
+        "window-indicator-geometry-section",
+        "app-icon-hover-section",
+        "app-hover-highlight-section",
+        "item-backgrounds-section"
+      ],
+      "file": "settingsPage.py",
+      "widget": "ScrollableSettingsPage",
+      "profile-aware": true
+    },
+    "behavior-page": {
+      "type": "custom",
+      "title": "Behavior",
+      "sections": [
+        "overlap-section",
+        "panel-menu-section",
+        "notes-section"
+      ],
+      "file": "settingsPage.py",
+      "widget": "ScrollableSettingsPage",
+      "profile-aware": true
+    },
+    "opacity-section": {
+      "type": "section",
+      "title": "Panel opacity",
+      "keys": [
+        "normal-opacity",
+        "adaptive-enabled",
+        "window-opacity",
+        "transition-duration",
+        "info-opacity"
+      ]
+    },
+    "adaptive-section": {
+      "type": "section",
+      "title": "Adaptive detection",
+      "keys": [
+        "adaptive-trigger",
+        "touch-tolerance"
+      ]
+    },
+    "target-section": {
+      "type": "section",
+      "title": "Target panel",
+      "keys": [
+        "target-mode"
+      ]
+    },
+    "height-section": {
+      "type": "section",
+      "title": "Thickness",
+      "keys": [
+        "custom-height-enabled",
+        "panel-height"
+      ]
+    },
+    "icon-size-section": {
+      "type": "section",
+      "title": "Panel icon size",
+      "native": "panel-zone-icon-sizes",
+      "keys": []
+    },
+    "width-section": {
+      "type": "section",
+      "title": "Length and alignment",
+      "keys": [
+        "custom-width-enabled",
+        "width-mode",
+        "width-percent",
+        "width-pixels",
+        "content-padding",
+        "alignment",
+        "side-margin"
+      ]
+    },
+    "offset-section": {
+      "type": "section",
+      "title": "Floating panel",
+      "keys": [
+        "edge-offset-enabled",
+        "edge-margin"
+      ]
+    },
+    "color-section": {
+      "type": "section",
+      "title": "Background color",
+      "keys": [
+        "use-custom-color",
+        "custom-color",
+        "gradient-enabled",
+        "gradient-color",
+        "gradient-direction"
+      ]
+    },
+    "border-section": {
+      "type": "section",
+      "title": "Border",
+      "keys": [
+        "border-enabled",
+        "border-color",
+        "border-opacity",
+        "border-width",
+        "border-sides"
+      ]
+    },
+    "corners-section": {
+      "type": "section",
+      "title": "Corners",
+      "keys": [
+        "rounded-corners-enabled",
+        "corner-radius"
+      ]
+    },
+    "shadow-section": {
+      "type": "section",
+      "title": "Shadow",
+      "keys": [
+        "style-shadow-enabled",
+        "shadow-blur",
+        "shadow-opacity"
+      ]
+    },
+    "desktop-applet-section": {
+      "type": "section",
+      "title": "Show desktop applet",
+      "keys": [
+        "desktop-applet-color",
+        "desktop-applet-opacity",
+        "desktop-applet-hover-enabled",
+        "desktop-applet-hover-color",
+        "desktop-applet-hover-opacity"
+      ]
+    },
+    "window-indicators-section": {
+      "type": "section",
+      "title": "Window indicators",
+      "keys": [
+        "window-indicators-enabled"
+      ]
+    },
+    "window-indicator-focused-section": {
+      "type": "section",
+      "title": "Focused window",
+      "dependency": "window-indicators-enabled",
+      "keys": [
+        "window-indicator-style",
+        "window-indicator-focused-color-source",
+        "window-indicator-focused-color",
+        "window-indicator-focused-opacity",
+        "window-indicator-focused-background-opacity"
+      ]
+    },
+    "window-indicator-open-section": {
+      "type": "section",
+      "title": "Open windows",
+      "dependency": "window-indicators-enabled",
+      "keys": [
+        "window-indicator-open-style",
+        "window-indicator-open-color-source",
+        "window-indicator-open-color",
+        "window-indicator-open-opacity",
+        "window-indicator-open-background-opacity"
+      ]
+    },
+    "window-indicator-geometry-section": {
+      "type": "section",
+      "title": "Indicator geometry",
+      "dependency": "window-indicators-enabled",
+      "keys": [
+        "window-indicator-size",
+        "window-indicator-length",
+        "window-indicator-position",
+        "window-indicator-offset"
+      ]
+    },
+    "app-hover-highlight-section": {
+      "type": "section",
+      "title": "Application hover highlight",
+      "keys": [
+        "app-icon-hover-highlight-enabled",
+        "app-icon-hover-color-source",
+        "app-icon-hover-color",
+        "app-icon-hover-opacity"
+      ]
+    },
+    "app-icon-hover-section": {
+      "type": "section",
+      "title": "Application icon hover effects",
+      "keys": [
+        "app-icon-hover-animation-enabled",
+        "app-icon-hover-animation-type",
+        "app-icon-hover-animation-travel",
+        "app-icon-hover-animation-background-enabled"
+      ]
+    },
+    "overlap-section": {
+      "type": "section",
+      "title": "Window overlap",
+      "keys": [
+        "overlap-control-enabled",
+        "allow-window-overlap"
+      ]
+    },
+    "notes-section": {
+      "type": "section",
+      "title": "Notes",
+      "keys": [
+        "info-native",
+        "info-optional"
+      ]
+    },
+    "windows-page": {
+      "type": "custom",
+      "title": "Windows",
+      "sections": [
+        "window-corners-section"
+      ],
+      "file": "settingsPage.py",
+      "widget": "ScrollableSettingsPage",
+      "profile-aware": false
+    },
+    "window-corners-section": {
+      "type": "section",
+      "title": "Window corners",
+      "keys": [
+        "window-corners-info",
+        "window-corners-enabled",
+        "window-corner-radius",
+        "window-corners-skip-maximized",
+        "window-corners-skip-tiled",
+        "window-corners-exclude"
+      ]
+    },
+    "adaptive-panel-section": {
+      "type": "section",
+      "title": "Maximized or fullscreen windows",
+      "keys": [
+        "adaptive-attach-enabled",
+        "adaptive-full-panel-enabled",
+        "adaptive-attach-info"
+      ]
+    },
+    "panel-menu-section": {
+      "type": "section",
+      "title": "Panel menu (global)",
+      "keys": [
+        "process-manager-shortcut-enabled"
+      ]
+    },
+    "item-backgrounds-section": {
+      "type": "section",
+      "title": "Item backgrounds",
+      "keys": [
+        "window-indicator-background-radius",
+        "panel-item-background-radius"
+      ]
+    }
+  },
+  "normal-opacity": {
+    "type": "scale",
+    "default": 75,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Normal opacity"
+  },
+  "adaptive-enabled": {
+    "type": "switch",
+    "default": true,
+    "description": "Adaptive opacity"
+  },
+  "window-opacity": {
+    "type": "scale",
+    "default": 95,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Opacity with window",
+    "dependency": "adaptive-enabled"
+  },
+  "transition-duration": {
+    "type": "spinbutton",
+    "default": 180,
+    "min": 0,
+    "max": 2000,
+    "step": 10,
+    "units": "ms",
+    "description": "Transition duration"
+  },
+  "adaptive-trigger": {
+    "type": "combobox",
+    "default": "touching",
+    "description": "Use window opacity when",
+    "options": {
+      "Any window touches the panel": "touching",
+      "A window is maximized on this screen": "maximized",
+      "The focused window touches the panel": "focused"
+    },
+    "dependency": "adaptive-enabled",
+    "tooltip": "Fullscreen windows always use the window opacity."
+  },
+  "touch-tolerance": {
+    "type": "spinbutton",
+    "default": 2,
+    "min": 0,
+    "max": 20,
+    "step": 1,
+    "units": "px",
+    "description": "Contact tolerance",
+    "dependency": "adaptive-enabled"
+  },
+  "target-mode": {
+    "type": "combobox",
+    "default": "main",
+    "description": "Panels",
+    "options": {
+      "Main panel": "main",
+      "All horizontal panels": "all"
+    }
+  },
+  "custom-height-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Use custom thickness"
+  },
+  "panel-height": {
+    "type": "spinbutton",
+    "default": 48,
+    "min": 20,
+    "max": 120,
+    "step": 1,
+    "units": "px",
+    "description": "Panel thickness",
+    "dependency": "custom-height-enabled"
+  },
+  "custom-width-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Use custom length"
+  },
+  "width-mode": {
+    "type": "combobox",
+    "default": "percent",
+    "description": "Length mode",
+    "options": {
+      "Percentage of monitor": "percent",
+      "Fixed length": "fixed",
+      "Fit to content": "content",
+      "Almost full length": "full"
+    },
+    "dependency": "custom-width-enabled"
+  },
+  "width-percent": {
+    "type": "scale",
+    "default": 72,
+    "min": 20,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Proportional length",
+    "dependency": "custom-width-enabled"
+  },
+  "width-pixels": {
+    "type": "spinbutton",
+    "default": 900,
+    "min": 200,
+    "max": 4000,
+    "step": 10,
+    "units": "px",
+    "description": "Fixed length",
+    "dependency": "custom-width-enabled"
+  },
+  "content-padding": {
+    "type": "spinbutton",
+    "default": 24,
+    "min": 0,
+    "max": 200,
+    "step": 2,
+    "units": "px",
+    "description": "Content padding",
+    "dependency": "custom-width-enabled"
+  },
+  "alignment": {
+    "type": "combobox",
+    "default": "center",
+    "description": "Axis alignment",
+    "options": {
+      "Start (left/top)": "left",
+      "Center": "center",
+      "End (right/bottom)": "right"
+    },
+    "dependency": "custom-width-enabled"
+  },
+  "side-margin": {
+    "type": "spinbutton",
+    "default": 12,
+    "min": 0,
+    "max": 300,
+    "step": 1,
+    "units": "px",
+    "description": "End margins",
+    "dependency": "custom-width-enabled"
+  },
+  "edge-offset-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Floating panel"
+  },
+  "edge-margin": {
+    "type": "spinbutton",
+    "default": 8,
+    "min": 0,
+    "max": 120,
+    "step": 1,
+    "units": "px",
+    "description": "Distance from edge",
+    "dependency": "edge-offset-enabled"
+  },
+  "use-custom-color": {
+    "type": "switch",
+    "default": false,
+    "description": "Use custom color"
+  },
+  "custom-color": {
+    "type": "colorchooser",
+    "default": "rgb(30,30,30)",
+    "description": "Background color",
+    "dependency": "use-custom-color"
+  },
+  "gradient-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Use gradient",
+    "tooltip": "Blends the background color into a second color. The panel opacity, including adaptive opacity, applies to both colors."
+  },
+  "gradient-color": {
+    "type": "colorchooser",
+    "default": "rgb(0,0,0)",
+    "description": "Gradient color",
+    "dependency": "gradient-enabled"
+  },
+  "gradient-direction": {
+    "type": "combobox",
+    "default": "thickness",
+    "description": "Gradient direction",
+    "options": {
+      "From the screen edge inward": "thickness",
+      "From the inner side to the screen edge": "thickness-reversed",
+      "Along the panel, from start to end": "length",
+      "Along the panel, from end to start": "length-reversed"
+    },
+    "dependency": "gradient-enabled"
+  },
+  "border-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Add border"
+  },
+  "border-color": {
+    "type": "colorchooser",
+    "default": "rgb(255,255,255)",
+    "description": "Border color",
+    "dependency": "border-enabled"
+  },
+  "border-opacity": {
+    "type": "scale",
+    "default": 20,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Border opacity",
+    "dependency": "border-enabled"
+  },
+  "border-width": {
+    "type": "spinbutton",
+    "default": 1,
+    "min": 1,
+    "max": 4,
+    "step": 1,
+    "units": "px",
+    "description": "Border thickness",
+    "dependency": "border-enabled"
+  },
+  "border-sides": {
+    "type": "combobox",
+    "default": "all",
+    "description": "Border sides",
+    "options": {
+      "All sides": "all",
+      "Inner side only (facing the screen)": "inner"
+    },
+    "dependency": "border-enabled",
+    "tooltip": "The inner side is the one facing the rest of the screen, like the line many themes draw between the panel and windows."
+  },
+  "rounded-corners-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Round corners"
+  },
+  "corner-radius": {
+    "type": "spinbutton",
+    "default": 14,
+    "min": 0,
+    "max": 64,
+    "step": 1,
+    "units": "px",
+    "description": "Corner radius",
+    "dependency": "rounded-corners-enabled"
+  },
+  "style-shadow-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Add shadow"
+  },
+  "shadow-blur": {
+    "type": "spinbutton",
+    "default": 16,
+    "min": 0,
+    "max": 64,
+    "step": 1,
+    "units": "px",
+    "description": "Shadow blur",
+    "dependency": "style-shadow-enabled"
+  },
+  "shadow-opacity": {
+    "type": "scale",
+    "default": 30,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Shadow opacity",
+    "dependency": "style-shadow-enabled"
+  },
+  "desktop-applet-color": {
+    "type": "colorchooser",
+    "default": "rgb(255,255,255)",
+    "description": "Applet bar color"
+  },
+  "desktop-applet-opacity": {
+    "type": "scale",
+    "default": 75,
+    "min": 10,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Applet bar opacity",
+    "tooltip": "Hover uses the current Cinnamon theme; outside hover, this opacity is applied."
+  },
+  "window-indicator-position": {
+    "type": "combobox",
+    "default": "auto",
+    "description": "Indicator position",
+    "options": {
+      "Automatic (panel edge)": "auto",
+      "Top": "top",
+      "Bottom": "bottom",
+      "Left": "left",
+      "Right": "right"
+    },
+    "dependency": "window-indicators-enabled"
+  },
+  "window-indicator-offset": {
+    "type": "scale",
+    "default": 0,
+    "description": "Indicator distance from edge",
+    "min": 0,
+    "max": 24,
+    "step": 1,
+    "units": "px",
+    "dependency": "window-indicators-enabled"
+  },
+  "window-indicator-background-radius": {
+    "type": "scale",
+    "default": 0,
+    "description": "Application background radius",
+    "min": 0,
+    "max": 64,
+    "step": 1,
+    "units": "px",
+    "tooltip": "Rounds the whole application background, including hover. Zero keeps the theme radius when custom indicators are disabled."
+  },
+  "app-icon-hover-highlight-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Customize application hover"
+  },
+  "app-icon-hover-color": {
+    "type": "colorchooser",
+    "default": "rgb(82,148,226)",
+    "description": "Application hover color",
+    "dependency": "app-icon-hover-highlight-enabled"
+  },
+  "app-icon-hover-color-source": {
+    "type": "combobox",
+    "default": "custom",
+    "description": "Application hover color source",
+    "options": {
+      "Follow indicator / application icon": "indicator",
+      "Custom color": "custom"
+    },
+    "tooltip": "Follows the focused or open indicator color. Without custom indicators, follows the application icon.",
+    "dependency": "app-icon-hover-highlight-enabled"
+  },
+  "app-icon-hover-opacity": {
+    "type": "scale",
+    "default": 50,
+    "description": "Application hover opacity",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "dependency": "app-icon-hover-highlight-enabled"
+  },
+  "desktop-applet-hover-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Customize show desktop hover"
+  },
+  "desktop-applet-hover-color": {
+    "type": "colorchooser",
+    "default": "rgb(82,148,226)",
+    "description": "Show desktop hover color",
+    "dependency": "desktop-applet-hover-enabled"
+  },
+  "desktop-applet-hover-opacity": {
+    "type": "scale",
+    "default": 100,
+    "description": "Show desktop hover opacity",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "dependency": "desktop-applet-hover-enabled"
+  },
+  "window-indicators-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Customize window indicators",
+    "tooltip": "Disabled uses the indicators supplied by the current Cinnamon theme."
+  },
+  "window-indicator-style": {
+    "type": "combobox",
+    "default": "dots",
+    "description": "Focused indicator style",
+    "options": {
+      "Dots": "dots",
+      "Squares": "squares",
+      "Dashes": "dashes",
+      "Segmented": "segmented",
+      "Solid": "solid",
+      "Ciliora": "ciliora",
+      "Metro": "metro"
+    },
+    "dependency": "window-indicators-enabled"
+  },
+  "window-indicator-open-style": {
+    "type": "combobox",
+    "default": "dots",
+    "description": "Open window indicator style",
+    "options": {
+      "Dots": "dots",
+      "Squares": "squares",
+      "Dashes": "dashes",
+      "Segmented": "segmented",
+      "Solid": "solid",
+      "Ciliora": "ciliora",
+      "Metro": "metro"
+    },
+    "dependency": "window-indicators-enabled"
+  },
+  "window-indicator-focused-color-source": {
+    "type": "combobox",
+    "default": "custom",
+    "description": "Focused indicator color",
+    "options": {
+      "Custom color": "custom",
+      "Follow application icon": "icon"
+    },
+    "dependency": "window-indicators-enabled"
+  },
+  "window-indicator-focused-color": {
+    "type": "colorchooser",
+    "default": "rgb(82,148,226)",
+    "description": "Focused custom color",
+    "dependency": "window-indicators-enabled"
+  },
+  "window-indicator-open-color": {
+    "type": "colorchooser",
+    "default": "rgb(160,160,160)",
+    "description": "Open custom color",
+    "dependency": "window-indicators-enabled"
+  },
+  "window-indicator-open-color-source": {
+    "type": "combobox",
+    "default": "custom",
+    "description": "Open window indicator color",
+    "options": {
+      "Custom color": "custom",
+      "Follow application icon": "icon"
+    },
+    "dependency": "window-indicators-enabled"
+  },
+  "window-indicator-size": {
+    "type": "spinbutton",
+    "default": 4,
+    "min": 1,
+    "max": 12,
+    "step": 1,
+    "units": "px",
+    "description": "Indicator thickness",
+    "dependency": "window-indicators-enabled"
+  },
+  "window-indicator-length": {
+    "type": "scale",
+    "default": 70,
+    "min": 10,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Maximum indicator length",
+    "dependency": "window-indicators-enabled"
+  },
+  "window-indicator-focused-opacity": {
+    "type": "scale",
+    "default": 100,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Focused indicator opacity",
+    "dependency": "window-indicators-enabled"
+  },
+  "window-indicator-open-opacity": {
+    "type": "scale",
+    "default": 70,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Open indicator opacity",
+    "dependency": "window-indicators-enabled"
+  },
+  "window-indicator-focused-background-opacity": {
+    "type": "scale",
+    "default": 34,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Focused window background opacity",
+    "dependency": "window-indicators-enabled"
+  },
+  "window-indicator-open-background-opacity": {
+    "type": "scale",
+    "default": 14,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Open window background opacity",
+    "dependency": "window-indicators-enabled"
+  },
+  "app-icon-hover-animation-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Animate application icons on hover"
+  },
+  "app-icon-hover-animation-type": {
+    "type": "combobox",
+    "default": "simple",
+    "description": "Hover animation",
+    "options": {
+      "Simple jump": "simple",
+      "Ripple": "ripple",
+      "Plank spread": "plank"
+    },
+    "dependency": "app-icon-hover-animation-enabled"
+  },
+  "app-icon-hover-animation-travel": {
+    "type": "scale",
+    "default": 30,
+    "min": -100,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "Animation movement",
+    "tooltip": "Positive values move away from the panel edge; negative values move toward it.",
+    "dependency": "app-icon-hover-animation-enabled"
+  },
+  "app-icon-hover-animation-background-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Animate hover highlight with the icon",
+    "tooltip": "When disabled, the hover background stays in place while the icon moves.",
+    "dependency": "app-icon-hover-animation-enabled"
+  },
+  "overlap-control-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Control overlap"
+  },
+  "allow-window-overlap": {
+    "type": "switch",
+    "default": true,
+    "description": "Allow windows behind the panel",
+    "dependency": "overlap-control-enabled"
+  },
+  "process-manager-shortcut-enabled": {
+    "type": "switch",
+    "default": true,
+    "description": "Show “Open Process Manager” shortcut",
+    "tooltip": "Shows a shortcut to the system's process manager (Superlight or GNOME System Monitor) in the context menu of all panels when it is installed."
+  },
+  "info-opacity": {
+    "type": "label",
+    "description": "0% = transparent; 100% = opaque. Adaptive opacity uses the value above when a window touches the panel. In fullscreen, panel visibility remains under native Cinnamon control."
+  },
+  "info-native": {
+    "type": "label",
+    "description": "The extension does not replace Cinnamon’s native auto-hide or fullscreen policy. It only controls explicitly enabled customizations."
+  },
+  "info-optional": {
+    "type": "label",
+    "description": "Geometry options work on all four sides. On vertical panels, length corresponds to height and thickness corresponds to width."
+  },
+  "adaptive-attach-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Attach to edge",
+    "dependency": "edge-offset-enabled",
+    "tooltip": "With a maximized or fullscreen window, removes only the edge offset. Length, margins, corners and shadow are preserved."
+  },
+  "window-corners-info": {
+    "type": "label",
+    "description": "Compositor effect on X11 and Wayland. A rounded window that keeps changing, such as a video, can double the work of the graphics card; a still window, or one hidden behind a maximized or fullscreen one, costs almost nothing. Wayland apps may already draw their own rounded corners; increasing the radius can clip further, while reducing it cannot restore transparent pixels the app did not draw. Does not change the GTK theme or click area."
+  },
+  "window-corners-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Round windows"
+  },
+  "window-corner-radius": {
+    "type": "spinbutton",
+    "default": 12,
+    "min": 0,
+    "max": 48,
+    "step": 1,
+    "units": "px",
+    "description": "Corner radius",
+    "dependency": "window-corners-enabled"
+  },
+  "window-corners-skip-maximized": {
+    "type": "switch",
+    "default": true,
+    "description": "Skip maximized windows",
+    "dependency": "window-corners-enabled"
+  },
+  "window-corners-skip-tiled": {
+    "type": "switch",
+    "default": true,
+    "description": "Skip tiled windows",
+    "dependency": "window-corners-enabled"
+  },
+  "window-corners-exclude": {
+    "type": "entry",
+    "default": "",
+    "description": "Excluded applications (WM_CLASS)",
+    "dependency": "window-corners-enabled",
+    "tooltip": "Separate names with commas. Example: Firefox, Google-chrome. Fullscreen windows, menus and the desktop are always ignored."
+  },
+  "adaptive-attach-info": {
+    "type": "label",
+    "description": "The options are independent. “Attach to edge” removes only the offset. “Use full length” also removes margins, corners and shadow. The custom style returns when the window is restored."
+  },
+  "adaptive-full-panel-enabled": {
+    "type": "switch",
+    "default": false,
+    "description": "Use full length",
+    "tooltip": "With a maximized or fullscreen window, the panel occupies the full length of its side, clears margins and offset, and temporarily removes corners and shadow."
+  },
+  "panel-profiles-json": {
+    "type": "entry",
+    "default": "",
+    "description": "Panel profiles (internal)"
+  },
+  "selected-panel-id": {
+    "type": "entry",
+    "default": "",
+    "description": "Selected panel (internal)"
+  },
+  "native-panel-heights-json": {
+    "type": "entry",
+    "default": "{}",
+    "description": "Native panel thickness references (internal)"
+  },
+  "panel-item-background-radius": {
+    "type": "scale",
+    "default": 0,
+    "description": "Panel item background radius",
+    "tooltip": "Rounds menu, calendar, applet and tray backgrounds. Zero keeps the Cinnamon theme radius.",
+    "min": 0,
+    "max": 64,
+    "step": 1,
+    "units": "px"
+  }
+}

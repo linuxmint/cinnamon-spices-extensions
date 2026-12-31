@@ -1,0 +1,682 @@
+# Adaptive Panel translation template.
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: Adaptive Panel\n"
+"Report-Msgid-Bugs-To: https://github.com/mykesarria/adaptive-panel/issues\n"
+"POT-Creation-Date: 2026-09-18 00:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Adaptive Panel"
+msgstr ""
+
+msgid "Give each Cinnamon panel its own look and size: adaptive transparency, floating docks, rounded corners, window indicators and more."
+msgstr ""
+
+msgid "Opacity"
+msgstr ""
+
+msgid "Geometry"
+msgstr ""
+
+msgid "Style"
+msgstr ""
+
+msgid "Behavior"
+msgstr ""
+
+msgid "Panel opacity"
+msgstr ""
+
+msgid "Adaptive detection"
+msgstr ""
+
+msgid "Target panel"
+msgstr ""
+
+msgid "Thickness"
+msgstr ""
+
+msgid "Panel icon size"
+msgstr ""
+
+msgid "Length and alignment"
+msgstr ""
+
+msgid "Floating panel"
+msgstr ""
+
+msgid "Background color"
+msgstr ""
+
+msgid "Border"
+msgstr ""
+
+msgid "Corners"
+msgstr ""
+
+msgid "Shadow"
+msgstr ""
+
+msgid "Show desktop applet"
+msgstr ""
+
+msgid "Window indicators"
+msgstr ""
+
+msgid "Focused window"
+msgstr ""
+
+msgid "Open windows"
+msgstr ""
+
+msgid "Indicator geometry"
+msgstr ""
+
+msgid "Application hover highlight"
+msgstr ""
+
+msgid "Application icon hover effects"
+msgstr ""
+
+msgid "Window overlap"
+msgstr ""
+
+msgid "Notes"
+msgstr ""
+
+msgid "Windows"
+msgstr ""
+
+msgid "Window corners"
+msgstr ""
+
+msgid "Maximized or fullscreen windows"
+msgstr ""
+
+msgid "Panel menu (global)"
+msgstr ""
+
+msgid "Item backgrounds"
+msgstr ""
+
+msgid "Normal opacity"
+msgstr ""
+
+msgid "Adaptive opacity"
+msgstr ""
+
+msgid "Opacity with window"
+msgstr ""
+
+msgid "Transition duration"
+msgstr ""
+
+msgid "Use window opacity when"
+msgstr ""
+
+msgid "Fullscreen windows always use the window opacity."
+msgstr ""
+
+msgid "Any window touches the panel"
+msgstr ""
+
+msgid "A window is maximized on this screen"
+msgstr ""
+
+msgid "The focused window touches the panel"
+msgstr ""
+
+msgid "Contact tolerance"
+msgstr ""
+
+msgid "Panels"
+msgstr ""
+
+msgid "Main panel"
+msgstr ""
+
+msgid "All horizontal panels"
+msgstr ""
+
+msgid "Use custom thickness"
+msgstr ""
+
+msgid "Panel thickness"
+msgstr ""
+
+msgid "Use custom length"
+msgstr ""
+
+msgid "Length mode"
+msgstr ""
+
+msgid "Percentage of monitor"
+msgstr ""
+
+msgid "Fixed length"
+msgstr ""
+
+msgid "Fit to content"
+msgstr ""
+
+msgid "Almost full length"
+msgstr ""
+
+msgid "Proportional length"
+msgstr ""
+
+msgid "Content padding"
+msgstr ""
+
+msgid "Axis alignment"
+msgstr ""
+
+msgid "Start (left/top)"
+msgstr ""
+
+msgid "Center"
+msgstr ""
+
+msgid "End (right/bottom)"
+msgstr ""
+
+msgid "End margins"
+msgstr ""
+
+msgid "Distance from edge"
+msgstr ""
+
+msgid "Use custom color"
+msgstr ""
+
+msgid "Use gradient"
+msgstr ""
+
+msgid "Blends the background color into a second color. The panel opacity, including adaptive opacity, applies to both colors."
+msgstr ""
+
+msgid "Gradient color"
+msgstr ""
+
+msgid "Gradient direction"
+msgstr ""
+
+msgid "From the screen edge inward"
+msgstr ""
+
+msgid "From the inner side to the screen edge"
+msgstr ""
+
+msgid "Along the panel, from start to end"
+msgstr ""
+
+msgid "Along the panel, from end to start"
+msgstr ""
+
+msgid "Add border"
+msgstr ""
+
+msgid "Border color"
+msgstr ""
+
+msgid "Border opacity"
+msgstr ""
+
+msgid "Border thickness"
+msgstr ""
+
+msgid "Border sides"
+msgstr ""
+
+msgid "The inner side is the one facing the rest of the screen, like the line many themes draw between the panel and windows."
+msgstr ""
+
+msgid "All sides"
+msgstr ""
+
+msgid "Inner side only (facing the screen)"
+msgstr ""
+
+msgid "Round corners"
+msgstr ""
+
+msgid "Corner radius"
+msgstr ""
+
+msgid "Add shadow"
+msgstr ""
+
+msgid "Shadow blur"
+msgstr ""
+
+msgid "Shadow opacity"
+msgstr ""
+
+msgid "Applet bar color"
+msgstr ""
+
+msgid "Applet bar opacity"
+msgstr ""
+
+msgid "Hover uses the current Cinnamon theme; outside hover, this opacity is applied."
+msgstr ""
+
+msgid "Indicator position"
+msgstr ""
+
+msgid "Automatic (panel edge)"
+msgstr ""
+
+msgid "Top"
+msgstr ""
+
+msgid "Bottom"
+msgstr ""
+
+msgid "Left"
+msgstr ""
+
+msgid "Right"
+msgstr ""
+
+msgid "Indicator distance from edge"
+msgstr ""
+
+msgid "Application background radius"
+msgstr ""
+
+msgid "Rounds the whole application background, including hover. Zero keeps the theme radius when custom indicators are disabled."
+msgstr ""
+
+msgid "Customize application hover"
+msgstr ""
+
+msgid "Application hover color"
+msgstr ""
+
+msgid "Application hover color source"
+msgstr ""
+
+msgid "Follows the focused or open indicator color. Without custom indicators, follows the application icon."
+msgstr ""
+
+msgid "Follow indicator / application icon"
+msgstr ""
+
+msgid "Custom color"
+msgstr ""
+
+msgid "Application hover opacity"
+msgstr ""
+
+msgid "Customize show desktop hover"
+msgstr ""
+
+msgid "Show desktop hover color"
+msgstr ""
+
+msgid "Show desktop hover opacity"
+msgstr ""
+
+msgid "Customize window indicators"
+msgstr ""
+
+msgid "Disabled uses the indicators supplied by the current Cinnamon theme."
+msgstr ""
+
+msgid "Focused indicator style"
+msgstr ""
+
+msgid "Dots"
+msgstr ""
+
+msgid "Squares"
+msgstr ""
+
+msgid "Dashes"
+msgstr ""
+
+msgid "Segmented"
+msgstr ""
+
+msgid "Solid"
+msgstr ""
+
+msgid "Ciliora"
+msgstr ""
+
+msgid "Metro"
+msgstr ""
+
+msgid "Open window indicator style"
+msgstr ""
+
+msgid "Focused indicator color"
+msgstr ""
+
+msgid "Follow application icon"
+msgstr ""
+
+msgid "Focused custom color"
+msgstr ""
+
+msgid "Open custom color"
+msgstr ""
+
+msgid "Open window indicator color"
+msgstr ""
+
+msgid "Indicator thickness"
+msgstr ""
+
+msgid "Maximum indicator length"
+msgstr ""
+
+msgid "Focused indicator opacity"
+msgstr ""
+
+msgid "Open indicator opacity"
+msgstr ""
+
+msgid "Focused window background opacity"
+msgstr ""
+
+msgid "Open window background opacity"
+msgstr ""
+
+msgid "Animate application icons on hover"
+msgstr ""
+
+msgid "Hover animation"
+msgstr ""
+
+msgid "Simple jump"
+msgstr ""
+
+msgid "Ripple"
+msgstr ""
+
+msgid "Plank spread"
+msgstr ""
+
+msgid "Animation movement"
+msgstr ""
+
+msgid "Positive values move away from the panel edge; negative values move toward it."
+msgstr ""
+
+msgid "Animate hover highlight with the icon"
+msgstr ""
+
+msgid "When disabled, the hover background stays in place while the icon moves."
+msgstr ""
+
+msgid "Control overlap"
+msgstr ""
+
+msgid "Allow windows behind the panel"
+msgstr ""
+
+msgid "Show “Open Process Manager” shortcut"
+msgstr ""
+
+msgid "Shows a shortcut to the system's process manager (Superlight or GNOME System Monitor) in the context menu of all panels when it is installed."
+msgstr ""
+
+msgid "0% = transparent; 100% = opaque. Adaptive opacity uses the value above when a window touches the panel. In fullscreen, panel visibility remains under native Cinnamon control."
+msgstr ""
+
+msgid "The extension does not replace Cinnamon’s native auto-hide or fullscreen policy. It only controls explicitly enabled customizations."
+msgstr ""
+
+msgid "Geometry options work on all four sides. On vertical panels, length corresponds to height and thickness corresponds to width."
+msgstr ""
+
+msgid "Attach to edge"
+msgstr ""
+
+msgid "With a maximized or fullscreen window, removes only the edge offset. Length, margins, corners and shadow are preserved."
+msgstr ""
+
+msgid "Compositor effect on X11 and Wayland. A rounded window that keeps changing, such as a video, can double the work of the graphics card; a still window, or one hidden behind a maximized or fullscreen one, costs almost nothing. Wayland apps may already draw their own rounded corners; increasing the radius can clip further, while reducing it cannot restore transparent pixels the app did not draw. Does not change the GTK theme or click area."
+msgstr ""
+
+msgid "Round windows"
+msgstr ""
+
+msgid "Skip maximized windows"
+msgstr ""
+
+msgid "Skip tiled windows"
+msgstr ""
+
+msgid "Excluded applications (WM_CLASS)"
+msgstr ""
+
+msgid "Separate names with commas. Example: Firefox, Google-chrome. Fullscreen windows, menus and the desktop are always ignored."
+msgstr ""
+
+msgid "The options are independent. “Attach to edge” removes only the offset. “Use full length” also removes margins, corners and shadow. The custom style returns when the window is restored."
+msgstr ""
+
+msgid "Use full length"
+msgstr ""
+
+msgid "With a maximized or fullscreen window, the panel occupies the full length of its side, clears margins and offset, and temporarily removes corners and shadow."
+msgstr ""
+
+msgid "Panel profiles (internal)"
+msgstr ""
+
+msgid "Selected panel (internal)"
+msgstr ""
+
+msgid "Native panel thickness references (internal)"
+msgstr ""
+
+msgid "Panel item background radius"
+msgstr ""
+
+msgid "Rounds menu, calendar, applet and tray backgrounds. Zero keeps the Cinnamon theme radius."
+msgstr ""
+
+msgid "Only this panel is edited on the Opacity, Geometry, Style and Behavior tabs. Each panel keeps its own profile. Windows is a global setting."
+msgstr ""
+
+msgid "Saved profile"
+msgstr ""
+
+msgid "Center zone"
+msgstr ""
+
+msgid "The file contains invalid or unsupported settings. No preferences were changed."
+msgstr ""
+
+msgid "The operation did not finish. Close and reopen this window to reload the current settings."
+msgstr ""
+
+msgid "Choose a writable destination and try exporting again."
+msgstr ""
+
+msgid "Cinnamon’s panel setting could not be changed. Try again."
+msgstr ""
+
+msgid "Selected panel"
+msgstr ""
+
+msgid "Reset this panel?"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Reset all panels?"
+msgstr ""
+
+msgid "All panel profiles will return to default values and be disabled. The global window configuration will be kept."
+msgstr ""
+
+msgid "Invalid panel profiles"
+msgstr ""
+
+msgid "Import a valid settings file to recover your panel profiles."
+msgstr ""
+
+msgid "Settings need to be reloaded"
+msgstr ""
+
+msgid "Close and reopen this window to reload the current settings."
+msgstr ""
+
+msgid "No panel selected"
+msgstr ""
+
+msgid "Select or create a panel in Cinnamon."
+msgstr ""
+
+msgid "Editing Panel %s"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Custom"
+msgstr ""
+
+msgid "Top zone"
+msgstr ""
+
+msgid "Left zone"
+msgstr ""
+
+msgid "Bottom zone"
+msgstr ""
+
+msgid "Right zone"
+msgstr ""
+
+msgid "This panel is not available, or Cinnamon’s icon size setting could not be read."
+msgstr ""
+
+msgid "This is Cinnamon’s own panel icon setting: changes here also appear in Cinnamon’s Panel settings, and vice versa. Sizes up to the panel thickness are available here; a larger size makes Cinnamon fall back to Automatic."
+msgstr ""
+
+msgid "Could not import settings"
+msgstr ""
+
+msgid "Could not complete the operation"
+msgstr ""
+
+msgid "Panel"
+msgstr ""
+
+msgid "Choose which panel will be edited on this tab."
+msgstr ""
+
+msgid "Customization"
+msgstr ""
+
+msgid "Disabled: this panel returns to Cinnamon’s native behavior and appearance."
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Copy from"
+msgstr ""
+
+msgid "Copies appearance and behavior; this panel’s enabled state is not changed."
+msgstr ""
+
+msgid "Reset this panel"
+msgstr ""
+
+msgid "Reset all"
+msgstr ""
+
+msgid "Restores default values and disables customization. The global window configuration is not changed."
+msgstr ""
+
+msgid "Options in the Panel menu (global) section affect all panels."
+msgstr ""
+
+msgid "Replace your appearance settings?"
+msgstr ""
+
+msgid "The preset replaces the appearance you edited on this panel. This cannot be undone."
+msgstr ""
+
+msgid "Replace"
+msgstr ""
+
+msgid "%s will return to default values and customization will be disabled. The global window configuration will be kept."
+msgstr ""
+
+msgid "Panel %s · %s · Monitor %d"
+msgstr ""
+
+msgid "Customization enabled"
+msgstr ""
+
+msgid "Native Cinnamon control"
+msgstr ""
+
+msgid "px"
+msgstr ""
+
+msgid "System"
+msgstr ""
+
+msgid "Discreet"
+msgstr ""
+
+msgid "Floating dock"
+msgstr ""
+
+msgid "Colorful"
+msgstr ""
+
+msgid "Apply preset"
+msgstr ""
+
+msgid "Visual preset"
+msgstr ""
+
+msgid "Applies immediately to this panel. System disables customization without deleting your values. Use Cinnamon’s settings menu to export or import."
+msgstr ""
+
+msgid "Vertical panel: some Cinnamon applets may not provide a vertical layout. Adaptive Panel does not modify the internal layout or applet menus."
+msgstr ""
+
+msgid "Replace this panel’s settings?"
+msgstr ""
+
+msgid "The copied settings replace all the values you edited on this panel. This cannot be undone."
+msgstr ""
+
+msgid "%s · panel not found"
+msgstr ""
+
+msgid "Editing %s"
+msgstr ""
+
+msgid "Monitor %d"
+msgstr ""
+
+msgid "Panel %s%s · not found"
+msgstr ""
+
+msgid "Adaptive Panel could not read its settings"
+msgstr ""
+
+msgid "Panels keep the native Cinnamon look. The settings file was not changed. Restore a valid copy, then turn the extension off and on."
+msgstr ""
+
+msgid "Customize panel"
+msgstr ""
+
+msgid "Open Process Manager"
+msgstr ""
