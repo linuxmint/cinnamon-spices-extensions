@@ -1,0 +1,11 @@
+{
+  "uuid": "adaptive-panel@mykesarria",
+  "name": "Adaptive Panel",
+  "description": "Give each Cinnamon panel its own look and size: adaptive transparency, floating docks, rounded corners, window indicators and more.",
+  "version": "3.6.1",
+  "url": "https://github.com/mykesarria/adaptive-panel",
+  "cinnamon-version": [
+    "6.6",
+    "6.8"
+  ]
+}

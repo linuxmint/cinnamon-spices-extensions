@@ -1,0 +1,713 @@
+# pt_BR translation for Adaptive Panel.
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: Adaptive Panel 3.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/mykesarria/adaptive-panel/issues\n"
+"PO-Revision-Date: 2026-09-18 00:00+0000\n"
+"Last-Translator: Adaptive Panel contributors\n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Adaptive Panel"
+msgstr "Adaptive Panel"
+
+msgid "Give each Cinnamon panel its own look and size: adaptive transparency, floating docks, rounded corners, window indicators and more."
+msgstr "Dê a cada painel do Cinnamon sua própria aparência e tamanho: transparência adaptativa, docks flutuantes, cantos arredondados, indicadores de janelas e mais."
+
+msgid "Opacity"
+msgstr "Opacidade"
+
+msgid "Geometry"
+msgstr "Geometria"
+
+msgid "Style"
+msgstr "Estilo"
+
+msgid "Behavior"
+msgstr "Comportamento"
+
+msgid "Panel opacity"
+msgstr "Opacidade do painel"
+
+msgid "Adaptive detection"
+msgstr "Detecção adaptativa"
+
+msgid "Target panel"
+msgstr "Painel alvo"
+
+msgid "Thickness"
+msgstr "Espessura"
+
+msgid "Length and alignment"
+msgstr "Comprimento e alinhamento"
+
+msgid "Floating panel"
+msgstr "Painel flutuante"
+
+msgid "Background color"
+msgstr "Cor de fundo"
+
+msgid "Corners"
+msgstr "Cantos"
+
+msgid "Shadow"
+msgstr "Sombra"
+
+msgid "Show desktop applet"
+msgstr "Applet Mostrar área de trabalho"
+
+msgid "Window overlap"
+msgstr "Sobreposição de janelas"
+
+msgid "Notes"
+msgstr "Observações"
+
+msgid "Windows"
+msgstr "Janelas"
+
+msgid "Window corners"
+msgstr "Cantos das janelas"
+
+msgid "Maximized or fullscreen windows"
+msgstr "Janelas maximizadas ou em tela cheia"
+
+msgid "Panel menu (global)"
+msgstr "Menu do painel (global)"
+
+msgid "Normal opacity"
+msgstr "Opacidade normal"
+
+msgid "Adaptive opacity"
+msgstr "Opacidade adaptativa"
+
+msgid "Opacity with window"
+msgstr "Opacidade com janela"
+
+msgid "Transition duration"
+msgstr "Duração da transição"
+
+msgid "Contact tolerance"
+msgstr "Tolerância de contato"
+
+msgid "Panels"
+msgstr "Painéis"
+
+msgid "Main panel"
+msgstr "Painel principal"
+
+msgid "All horizontal panels"
+msgstr "Todos os painéis horizontais"
+
+msgid "Use custom thickness"
+msgstr "Usar espessura personalizada"
+
+msgid "Panel thickness"
+msgstr "Espessura do painel"
+
+msgid "Use custom length"
+msgstr "Usar comprimento personalizado"
+
+msgid "Length mode"
+msgstr "Tipo de comprimento"
+
+msgid "Percentage of monitor"
+msgstr "Percentual do monitor"
+
+msgid "Fixed length"
+msgstr "Comprimento fixo"
+
+msgid "Fit to content"
+msgstr "Ajustar ao conteúdo"
+
+msgid "Almost full length"
+msgstr "Quase comprimento total"
+
+msgid "Proportional length"
+msgstr "Comprimento proporcional"
+
+msgid "Content padding"
+msgstr "Folga do conteúdo"
+
+msgid "Axis alignment"
+msgstr "Alinhamento no eixo"
+
+msgid "Start (left/top)"
+msgstr "Início (esquerda/superior)"
+
+msgid "Center"
+msgstr "Centro"
+
+msgid "End (right/bottom)"
+msgstr "Fim (direita/inferior)"
+
+msgid "End margins"
+msgstr "Margem nas extremidades"
+
+msgid "Distance from edge"
+msgstr "Distância da borda"
+
+msgid "Use custom color"
+msgstr "Usar cor personalizada"
+
+msgid "Round corners"
+msgstr "Arredondar cantos"
+
+msgid "Corner radius"
+msgstr "Raio dos cantos"
+
+msgid "Add shadow"
+msgstr "Adicionar sombra"
+
+msgid "Shadow blur"
+msgstr "Desfoque da sombra"
+
+msgid "Shadow opacity"
+msgstr "Opacidade da sombra"
+
+msgid "Applet bar color"
+msgstr "Cor da barra do applet"
+
+msgid "Applet bar opacity"
+msgstr "Opacidade da barra do applet"
+
+msgid "Hover uses the current Cinnamon theme; outside hover, this opacity is applied."
+msgstr "Ao passar o mouse, usa o tema atual do Cinnamon; fora do destaque, esta opacidade é aplicada."
+
+msgid "Control overlap"
+msgstr "Controlar sobreposição"
+
+msgid "Allow windows behind the panel"
+msgstr "Permitir janelas atrás do painel"
+
+msgid "Show “Open Process Manager” shortcut"
+msgstr "Mostrar atalho “Abrir gerenciador de Processos”"
+
+msgid "Shows a shortcut to the system's process manager (Superlight or GNOME System Monitor) in the context menu of all panels when it is installed."
+msgstr "Mostra no menu de contexto de todos os painéis um atalho para o gerenciador de processos do sistema (Superlight ou Monitor do Sistema do GNOME), quando ele está instalado."
+
+msgid "0% = transparent; 100% = opaque. Adaptive opacity uses the value above when a window touches the panel. In fullscreen, panel visibility remains under native Cinnamon control."
+msgstr "0% = transparente; 100% = opaco. A opacidade adaptativa usa o valor acima quando uma janela toca o painel. Em tela cheia, a visibilidade do painel permanece sob controle nativo do Cinnamon."
+
+msgid "The extension does not replace Cinnamon’s native auto-hide or fullscreen policy. It only controls explicitly enabled customizations."
+msgstr "A extensão não substitui o auto-ocultar nem a política nativa de tela cheia do Cinnamon. Ela controla apenas as personalizações explicitamente ativadas."
+
+msgid "Geometry options work on all four sides. On vertical panels, length corresponds to height and thickness corresponds to width."
+msgstr "As opções de geometria funcionam nos quatro lados. Em painéis verticais, comprimento corresponde à altura e espessura corresponde à largura."
+
+msgid "Attach to edge"
+msgstr "Encostar na borda"
+
+msgid "With a maximized or fullscreen window, removes only the edge offset. Length, margins, corners and shadow are preserved."
+msgstr "Com janela maximizada ou em tela cheia, remove apenas o afastamento da borda. Comprimento, margens, cantos e sombra são mantidos."
+
+msgid "Compositor effect on X11 and Wayland. A rounded window that keeps changing, such as a video, can double the work of the graphics card; a still window, or one hidden behind a maximized or fullscreen one, costs almost nothing. Wayland apps may already draw their own rounded corners; increasing the radius can clip further, while reducing it cannot restore transparent pixels the app did not draw. Does not change the GTK theme or click area."
+msgstr "Efeito do compositor no X11 e Wayland. Uma janela arredondada que muda o tempo todo, como um vídeo, pode dobrar o trabalho da placa de vídeo; uma janela parada, ou escondida atrás de uma maximizada ou em tela cheia, quase não custa nada. Aplicativos Wayland podem já desenhar seus próprios cantos arredondados; aumentar o raio pode recortar ainda mais, enquanto reduzi-lo não pode restaurar pixels transparentes que o aplicativo não desenhou. Não altera o tema GTK nem a área de clique."
+
+msgid "Round windows"
+msgstr "Arredondar janelas"
+
+msgid "Skip maximized windows"
+msgstr "Ignorar janelas maximizadas"
+
+msgid "Skip tiled windows"
+msgstr "Ignorar janelas encaixadas"
+
+msgid "Excluded applications (WM_CLASS)"
+msgstr "Aplicativos excluídos (WM_CLASS)"
+
+msgid "Separate names with commas. Example: Firefox, Google-chrome. Fullscreen windows, menus and the desktop are always ignored."
+msgstr "Separe os nomes por vírgulas. Ex.: Firefox, Google-chrome. Tela cheia, menus e área de trabalho são sempre ignorados."
+
+msgid "The options are independent. “Attach to edge” removes only the offset. “Use full length” also removes margins, corners and shadow. The custom style returns when the window is restored."
+msgstr "As opções são independentes. “Encostar na borda” remove apenas o afastamento. “Usar comprimento total” também remove margens, cantos e sombra. O estilo personalizado volta ao restaurar a janela."
+
+msgid "Use full length"
+msgstr "Usar comprimento total"
+
+msgid "With a maximized or fullscreen window, the panel occupies the full length of its side, clears margins and offset, and temporarily removes corners and shadow."
+msgstr "Com janela maximizada ou em tela cheia, o painel ocupa todo o comprimento do lado em que está, zera margens e afastamento e remove cantos e sombra temporariamente."
+
+msgid "Panel profiles (internal)"
+msgstr "Perfis de painel (interno)"
+
+msgid "Selected panel (internal)"
+msgstr "Painel selecionado (interno)"
+
+msgid "Native panel thickness references (internal)"
+msgstr "Referências nativas de espessura dos painéis (interno)"
+
+msgid "Only this panel is edited on the Opacity, Geometry, Style and Behavior tabs. Each panel keeps its own profile. Windows is a global setting."
+msgstr "Somente este painel é editado nas abas Opacidade, Geometria, Estilo e Comportamento. Cada painel mantém seu próprio perfil. Janelas é uma configuração global."
+
+msgid "Saved profile"
+msgstr "Perfil salvo"
+
+msgid "Selected panel"
+msgstr "Painel selecionado"
+
+msgid "Reset"
+msgstr "Restaurar"
+
+msgid "Reset this panel?"
+msgstr "Restaurar este painel?"
+
+msgid "Reset all panels?"
+msgstr "Restaurar todos os painéis?"
+
+msgid "All panel profiles will return to default values and be disabled. The global window configuration will be kept."
+msgstr "Todos os perfis de painel voltarão aos valores padrão e serão desativados. A configuração global de janelas será mantida."
+
+msgid "No panel selected"
+msgstr "Nenhum painel selecionado"
+
+msgid "Select or create a panel in Cinnamon."
+msgstr "Selecione ou crie um painel no Cinnamon."
+
+msgid "Editing Panel %s"
+msgstr "Editando Painel %s"
+
+msgid "Panel"
+msgstr "Painel"
+
+msgid "Choose which panel will be edited on this tab."
+msgstr "Escolha qual painel será editado nesta aba."
+
+msgid "Customization"
+msgstr "Personalização"
+
+msgid "Disabled: this panel returns to Cinnamon’s native behavior and appearance."
+msgstr "Desativada: este painel volta ao comportamento e à aparência nativos do Cinnamon."
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Copy from"
+msgstr "Copiar de"
+
+msgid "Copies appearance and behavior; this panel’s enabled state is not changed."
+msgstr "Copia aparência e comportamento; a ativação deste painel não é alterada."
+
+msgid "Reset this panel"
+msgstr "Restaurar este painel"
+
+msgid "Reset all"
+msgstr "Restaurar todos"
+
+msgid "Restores default values and disables customization. The global window configuration is not changed."
+msgstr "Restaura os valores padrão e desativa a personalização. A configuração global de janelas não é alterada."
+
+msgid "Options in the Panel menu (global) section affect all panels."
+msgstr "As opções da seção Menu do painel (global) afetam todos os painéis."
+
+msgid "%s will return to default values and customization will be disabled. The global window configuration will be kept."
+msgstr "%s voltará aos valores padrão e a personalização será desativada. A configuração global de janelas será mantida."
+
+msgid "Panel %s · %s · Monitor %d"
+msgstr "Painel %s · %s · Monitor %d"
+
+msgid "Customization enabled"
+msgstr "Personalização habilitada"
+
+msgid "Native Cinnamon control"
+msgstr "Controle nativo do Cinnamon"
+
+msgid "Vertical panel: some Cinnamon applets may not provide a vertical layout. Adaptive Panel does not modify the internal layout or applet menus."
+msgstr "Painel vertical: alguns applets do Cinnamon podem não oferecer um layout vertical. O Adaptive Panel não altera o layout interno nem os menus dos applets."
+
+msgid "%s · panel not found"
+msgstr "%s · painel não encontrado"
+
+msgid "Editing %s"
+msgstr "Editando %s"
+
+msgid "Top"
+msgstr "Superior"
+
+msgid "Bottom"
+msgstr "Inferior"
+
+msgid "Left"
+msgstr "Esquerdo"
+
+msgid "Right"
+msgstr "Direito"
+
+msgid "Monitor %d"
+msgstr "Monitor %d"
+
+msgid "Panel %s%s · not found"
+msgstr "Painel %s%s · não encontrado"
+
+msgid "Customize panel"
+msgstr "Personalizar painel"
+
+msgid "Open Process Manager"
+msgstr "Abrir gerenciador de Processos"
+
+msgid "Window indicators"
+msgstr "Indicadores de janelas"
+
+msgid "Customize window indicators"
+msgstr "Personalizar indicadores de janelas"
+
+msgid "Disabled uses the indicators supplied by the current Cinnamon theme."
+msgstr "Desativado usa os indicadores fornecidos pelo tema atual do Cinnamon."
+
+msgid "Indicator style"
+msgstr "Estilo do indicador"
+
+msgid "Dots"
+msgstr "Bolinhas"
+
+msgid "Squares"
+msgstr "Quadrados"
+
+msgid "Dashes"
+msgstr "Traços"
+
+msgid "Segmented"
+msgstr "Segmentado"
+
+msgid "Solid"
+msgstr "Sólido"
+
+msgid "Ciliora"
+msgstr "Ciliora"
+
+msgid "Metro"
+msgstr "Metro"
+
+msgid "Focused window color"
+msgstr "Cor da janela em foco"
+
+msgid "Open window color"
+msgstr "Cor da janela aberta"
+
+msgid "Indicator thickness"
+msgstr "Espessura do indicador"
+
+msgid "Maximum indicator length"
+msgstr "Comprimento máximo do indicador"
+
+msgid "Focused window opacity"
+msgstr "Opacidade da janela em foco"
+
+msgid "Open window opacity"
+msgstr "Opacidade da janela aberta"
+
+msgid "Focused window background opacity"
+msgstr "Opacidade do fundo da janela em foco"
+
+msgid "Open window background opacity"
+msgstr "Opacidade do fundo da janela aberta"
+
+msgid "Focused indicator style"
+msgstr "Estilo do indicador em foco"
+
+msgid "Open window indicator style"
+msgstr "Estilo do indicador de janela aberta"
+
+msgid "Focused indicator color"
+msgstr "Cor do indicador em foco"
+
+msgid "Open window indicator color"
+msgstr "Cor do indicador de janela aberta"
+
+msgid "Custom color"
+msgstr "Cor personalizada"
+
+msgid "Follow application icon"
+msgstr "Seguir o ícone do aplicativo"
+
+msgid "Application hover animation"
+msgstr "Animação ao passar sobre o aplicativo"
+
+msgid "None"
+msgstr "Nenhuma"
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "Bounce"
+msgstr "Salto"
+
+msgid "Application icon hover effects"
+msgstr "Efeitos ao passar sobre os ícones de aplicativos"
+
+msgid "Animate application icons on hover"
+msgstr "Animar ícones de aplicativos ao passar o mouse"
+
+msgid "Hover animation"
+msgstr "Animação ao passar o mouse"
+
+msgid "Simple jump"
+msgstr "Salto simples"
+
+msgid "Ripple"
+msgstr "Onda"
+
+msgid "Plank spread"
+msgstr "Dispersão Plank"
+
+msgid "Animation movement"
+msgstr "Deslocamento da animação"
+
+msgid "Positive values move away from the panel edge; negative values move toward it."
+msgstr "Valores positivos afastam da borda do painel; valores negativos movem em direção a ela."
+
+msgid "Focused window"
+msgstr "Janela em foco"
+
+msgid "Open windows"
+msgstr "Janelas abertas"
+
+msgid "Indicator geometry"
+msgstr "Geometria do indicador"
+
+msgid "Focused custom color"
+msgstr "Cor personalizada em foco"
+
+msgid "Open custom color"
+msgstr "Cor personalizada de janela aberta"
+
+msgid "Focused indicator opacity"
+msgstr "Opacidade do indicador em foco"
+
+msgid "Open indicator opacity"
+msgstr "Opacidade do indicador de janela aberta"
+
+msgid "Application hover highlight"
+msgstr "Destaque dos aplicativos ao passar o mouse"
+
+msgid "Indicator position"
+msgstr "Posição do indicador"
+
+msgid "Automatic (panel edge)"
+msgstr "Automática (borda do painel)"
+
+msgid "Indicator distance from edge"
+msgstr "Distância do indicador até a borda"
+
+msgid "Application background radius"
+msgstr "Arredondamento do fundo dos aplicativos"
+
+msgid "Customize application hover"
+msgstr "Personalizar destaque dos aplicativos"
+
+msgid "Application hover color"
+msgstr "Cor dos aplicativos ao passar o mouse"
+
+msgid "Application hover opacity"
+msgstr "Opacidade dos aplicativos ao passar o mouse"
+
+msgid "Customize show desktop hover"
+msgstr "Personalizar destaque de mostrar a área de trabalho"
+
+msgid "Show desktop hover color"
+msgstr "Cor de mostrar a área de trabalho ao passar o mouse"
+
+msgid "Show desktop hover opacity"
+msgstr "Opacidade de mostrar a área de trabalho ao passar o mouse"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Discreet"
+msgstr "Discreto"
+
+msgid "Floating dock"
+msgstr "Dock flutuante"
+
+msgid "Colorful"
+msgstr "Colorido"
+
+msgid "Apply preset"
+msgstr "Aplicar preset"
+
+msgid "Visual preset"
+msgstr "Preset visual"
+
+msgid "Applies immediately to this panel. System disables customization without deleting your values. Use Cinnamon’s settings menu to export or import."
+msgstr "Aplica imediatamente a este painel. Sistema desativa a personalização sem apagar seus valores. Use o menu de configurações do Cinnamon para exportar ou importar."
+
+msgid "Application hover color source"
+msgstr "Origem da cor dos aplicativos ao passar o mouse"
+
+msgid "Follow indicator / application icon"
+msgstr "Seguir o indicador / ícone do aplicativo"
+
+msgid "Follows the focused or open indicator color. Without custom indicators, follows the application icon."
+msgstr "Segue a cor do indicador em foco ou de janela aberta. Sem indicadores personalizados, segue o ícone do aplicativo."
+
+msgid "Item backgrounds"
+msgstr "Fundos dos elementos"
+
+msgid "Panel item background radius"
+msgstr "Raio do fundo dos elementos do painel"
+
+msgid "Rounds menu, calendar, applet and tray backgrounds. Zero keeps the Cinnamon theme radius."
+msgstr "Arredonda os fundos de menus, calendários, applets e ícones da bandeja. Zero mantém o raio do tema do Cinnamon."
+
+msgid "Rounds the whole application background, including hover. Zero keeps the theme radius when custom indicators are disabled."
+msgstr "Arredonda todo o fundo da aplicação, inclusive ao passar o mouse. Zero mantém o raio do tema quando os indicadores personalizados estão desativados."
+
+msgid "Could not import settings"
+msgstr "Não foi possível importar as configurações"
+
+msgid "The file contains invalid or unsupported settings. No preferences were changed."
+msgstr "O arquivo contém configurações inválidas ou não compatíveis. Nenhuma preferência foi alterada."
+
+msgid "Animate hover highlight with the icon"
+msgstr "Animar o efeito de hover junto com o ícone"
+
+msgid "When disabled, the hover background stays in place while the icon moves."
+msgstr "Quando desativado, o fundo do hover fica parado enquanto o ícone se move."
+
+msgid "Invalid panel profiles"
+msgstr "Perfis de painel inválidos"
+
+msgid "Import a valid settings file to recover your panel profiles."
+msgstr "Importe um arquivo de configurações válido para recuperar os perfis dos painéis."
+
+msgid "Settings need to be reloaded"
+msgstr "É necessário recarregar as configurações"
+
+msgid "Close and reopen this window to reload the current settings."
+msgstr "Feche e reabra esta janela para recarregar as configurações atuais."
+
+msgid "Could not complete the operation"
+msgstr "Não foi possível concluir a operação"
+
+msgid "The operation did not finish. Close and reopen this window to reload the current settings."
+msgstr "A operação não foi concluída. Feche e reabra esta janela para recarregar as configurações atuais."
+
+msgid "Choose a writable destination and try exporting again."
+msgstr "Escolha um destino com permissão de escrita e tente exportar novamente."
+
+msgid "Panel icon size"
+msgstr "Tamanho dos ícones do painel"
+
+msgid "Center zone"
+msgstr "Zona central"
+
+msgid "Cinnamon’s panel setting could not be changed. Try again."
+msgstr "Não foi possível alterar a configuração do painel do Cinnamon. Tente novamente."
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "Custom"
+msgstr "Personalizado"
+
+msgid "Top zone"
+msgstr "Zona superior"
+
+msgid "Left zone"
+msgstr "Zona esquerda"
+
+msgid "Bottom zone"
+msgstr "Zona inferior"
+
+msgid "Right zone"
+msgstr "Zona direita"
+
+msgid "This panel is not available, or Cinnamon’s icon size setting could not be read."
+msgstr "Este painel não está disponível, ou não foi possível ler a configuração de tamanho dos ícones do Cinnamon."
+
+msgid "This is Cinnamon’s own panel icon setting: changes here also appear in Cinnamon’s Panel settings, and vice versa. Sizes up to the panel thickness are available here; a larger size makes Cinnamon fall back to Automatic."
+msgstr "Esta é a própria configuração de ícones do painel do Cinnamon: o que for alterado aqui também aparece nas configurações de Painel do Cinnamon, e vice-versa. Aqui é possível usar tamanhos até a espessura do painel; um tamanho maior faz o Cinnamon voltar ao Automático."
+
+msgid "px"
+msgstr "px"
+
+msgid "Use gradient"
+msgstr "Usar gradiente"
+
+msgid "Gradient color"
+msgstr "Cor do gradiente"
+
+msgid "Gradient direction"
+msgstr "Direção do gradiente"
+
+msgid "From the screen edge inward"
+msgstr "Da borda da tela para dentro"
+
+msgid "From the inner side to the screen edge"
+msgstr "Do lado interno para a borda da tela"
+
+msgid "Along the panel, from start to end"
+msgstr "Ao longo do painel, do início ao fim"
+
+msgid "Along the panel, from end to start"
+msgstr "Ao longo do painel, do fim ao início"
+
+msgid "Blends the background color into a second color. The panel opacity, including adaptive opacity, applies to both colors."
+msgstr "Mistura a cor de fundo com uma segunda cor. A opacidade do painel, incluindo a opacidade adaptativa, vale para as duas cores."
+
+msgid "Border"
+msgstr "Borda"
+
+msgid "Add border"
+msgstr "Adicionar borda"
+
+msgid "Border color"
+msgstr "Cor da borda"
+
+msgid "Border opacity"
+msgstr "Opacidade da borda"
+
+msgid "Border thickness"
+msgstr "Espessura da borda"
+
+msgid "Border sides"
+msgstr "Lados da borda"
+
+msgid "All sides"
+msgstr "Todos os lados"
+
+msgid "Inner side only (facing the screen)"
+msgstr "Só o lado interno (voltado para a tela)"
+
+msgid "The inner side is the one facing the rest of the screen, like the line many themes draw between the panel and windows."
+msgstr "O lado interno é o voltado para o resto da tela, como a linha que muitos temas desenham entre o painel e as janelas."
+
+msgid "Use window opacity when"
+msgstr "Usar a opacidade com janela quando"
+
+msgid "Any window touches the panel"
+msgstr "Qualquer janela encosta no painel"
+
+msgid "A window is maximized on this screen"
+msgstr "Uma janela está maximizada nesta tela"
+
+msgid "The focused window touches the panel"
+msgstr "A janela em foco encosta no painel"
+
+msgid "Fullscreen windows always use the window opacity."
+msgstr "Janelas em tela cheia sempre usam a opacidade com janela."
+
+msgid "Adaptive Panel could not read its settings"
+msgstr "O Adaptive Panel não conseguiu ler as configurações"
+
+msgid "Panels keep the native Cinnamon look. The settings file was not changed. Restore a valid copy, then turn the extension off and on."
+msgstr "Os painéis continuam com a aparência nativa do Cinnamon. O arquivo de configurações não foi alterado. Restaure uma cópia válida e depois desative e ative a extensão."
+
+msgid "Replace your appearance settings?"
+msgstr "Substituir sua aparência personalizada?"
+
+msgid "The preset replaces the appearance you edited on this panel. This cannot be undone."
+msgstr "O preset substitui a aparência que você editou neste painel. Isso não pode ser desfeito."
+
+msgid "Replace"
+msgstr "Substituir"
+
+msgid "Replace this panel’s settings?"
+msgstr "Substituir as configurações deste painel?"
+
+msgid "The copied settings replace all the values you edited on this panel. This cannot be undone."
+msgstr "As configurações copiadas substituem todos os valores que você editou neste painel. Isso não pode ser desfeito."
