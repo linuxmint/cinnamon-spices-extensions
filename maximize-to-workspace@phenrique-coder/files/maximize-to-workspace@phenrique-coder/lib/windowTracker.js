@@ -3,7 +3,10 @@ const Main = imports.ui.main;
 
 const INITIAL_WINDOW_DELAY_MS = 90;
 const STATE_CHANGE_DEBOUNCE_MS = 60;
-const WORKSPACE_CLEANUP_DELAY_MS = 80;
+const WORKSPACE_CLEANUP_DELAY_MS = 90;
+const WAYLAND_WORKSPACE_CLEANUP_DELAY_MS = 250;
+const UNMANAGED_RETURN_DELAY_MS = 60;
+const WAYLAND_UNMANAGED_RETURN_DELAY_MS = 80;
 
 var WindowTracker = class WindowTracker {
     constructor(uuid, settingsManager, workspaceManager) {
@@ -12,7 +15,11 @@ var WindowTracker = class WindowTracker {
         this._workspaceManager = workspaceManager;
 
         this._trackedWindows = new Map();
-        this._cleanupTimers = new Set();
+        this._cleanupTimerId = null;
+        this._unmanagedTimerId = null;
+        this._pendingUnmanagedTargets = [];
+        this._pendingCleanupTarget = null;
+        this._pendingProtectedWorkspace = null;
         this._windowCreatedSignalId = null;
         this._activeWsChangedSignalId = null;
         this._overviewHiddenSignalId = null;
@@ -20,7 +27,6 @@ var WindowTracker = class WindowTracker {
 
         this._lastActiveWorkspace = this._workspaceManager.getActiveWorkspace();
         this._pendingDeferredSweep = false;
-        this._pendingIncludeActiveOnSweep = false;
 
         this._connectGlobalSignals();
         this._trackExistingWindows();
@@ -28,6 +34,20 @@ var WindowTracker = class WindowTracker {
 
     _getWorkspaceManager() {
         return global.workspace_manager || global.screen;
+    }
+
+    _getCleanupDelayMs() {
+        if (this._workspaceManager && this._workspaceManager.isWaylandCompositor()) {
+            return WAYLAND_WORKSPACE_CLEANUP_DELAY_MS;
+        }
+        return WORKSPACE_CLEANUP_DELAY_MS;
+    }
+
+    _getUnmanagedReturnDelayMs() {
+        if (this._workspaceManager && this._workspaceManager.isWaylandCompositor()) {
+            return WAYLAND_UNMANAGED_RETURN_DELAY_MS;
+        }
+        return UNMANAGED_RETURN_DELAY_MS;
     }
 
     _connectGlobalSignals() {
@@ -70,11 +90,13 @@ var WindowTracker = class WindowTracker {
             return;
         }
 
-        const includeActive = this._pendingIncludeActiveOnSweep;
+        const targetWorkspace = this._pendingCleanupTarget;
+        const protectedWorkspace = this._pendingProtectedWorkspace;
         this._pendingDeferredSweep = false;
-        this._pendingIncludeActiveOnSweep = false;
+        this._pendingCleanupTarget = null;
+        this._pendingProtectedWorkspace = null;
 
-        this._scheduleWorkspaceCleanup(null, null, includeActive);
+        this._scheduleWorkspaceCleanup(targetWorkspace, protectedWorkspace);
     }
 
     _onActiveWorkspaceChanged() {
@@ -87,7 +109,7 @@ var WindowTracker = class WindowTracker {
         this._lastActiveWorkspace = currentWorkspace;
 
         if (previousWorkspace && previousWorkspace !== currentWorkspace) {
-            this._scheduleWorkspaceCleanup(previousWorkspace, null, false);
+            this._scheduleWorkspaceCleanup(previousWorkspace, currentWorkspace);
         }
     }
 
@@ -162,68 +184,81 @@ var WindowTracker = class WindowTracker {
         entry.lastWorkspace = currentWorkspace;
 
         if (!entry.processing && previousWorkspace && previousWorkspace !== currentWorkspace) {
-            const activeWs = this._workspaceManager.getActiveWorkspace();
-            this._scheduleWorkspaceCleanup(
-                previousWorkspace,
-                null,
-                previousWorkspace === activeWs,
-                currentWorkspace
-            );
+            this._scheduleWorkspaceCleanup(previousWorkspace, currentWorkspace);
         }
     }
 
-    _scheduleWorkspaceCleanup(targetWorkspace, excludeWindow, includeActive, protectedWorkspace) {
+    _scheduleWorkspaceCleanup(targetWorkspace, protectedWorkspace) {
         if (!this._workspaceManager || !this._settingsManager || !this._settingsManager.removeEmptyWorkspace) {
             return;
         }
 
-        if (this._isOverlayOpen()) {
-            this._pendingDeferredSweep = true;
-            if (includeActive) {
-                this._pendingIncludeActiveOnSweep = true;
-            }
+        if (this._settingsManager.isDynamicWorkspacesEnabled()) {
             return;
         }
 
-        let timerId = null;
-        timerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, WORKSPACE_CLEANUP_DELAY_MS, () => {
-            if (this._cleanupTimers) {
-                this._cleanupTimers.delete(timerId);
-            }
+        if (targetWorkspace) {
+            this._pendingCleanupTarget = targetWorkspace;
+        }
+        if (protectedWorkspace !== undefined) {
+            this._pendingProtectedWorkspace = protectedWorkspace;
+        }
+
+        if (this._cleanupTimerId) {
+            GLib.source_remove(this._cleanupTimerId);
+            this._cleanupTimerId = null;
+        }
+
+        if (this._isOverlayOpen()) {
+            this._pendingDeferredSweep = true;
+            return;
+        }
+
+        const delayMs = this._getCleanupDelayMs();
+        this._cleanupTimerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, delayMs, () => {
+            this._cleanupTimerId = null;
+
+            const scheduledTarget = this._pendingCleanupTarget;
+            const scheduledProtected = this._pendingProtectedWorkspace;
+            this._pendingCleanupTarget = null;
+            this._pendingProtectedWorkspace = null;
 
             if (!this._workspaceManager || !this._settingsManager) {
                 return GLib.SOURCE_REMOVE;
             }
 
             if (this._isOverlayOpen()) {
+                this._pendingCleanupTarget = scheduledTarget;
+                this._pendingProtectedWorkspace = scheduledProtected;
                 this._pendingDeferredSweep = true;
-                if (includeActive) {
-                    this._pendingIncludeActiveOnSweep = true;
-                }
                 return GLib.SOURCE_REMOVE;
             }
 
             try {
-                if (targetWorkspace && targetWorkspace !== protectedWorkspace) {
-                    const activeWs = this._workspaceManager.getActiveWorkspace();
-                    if (includeActive || targetWorkspace !== activeWs) {
-                        this._workspaceManager.removeWorkspaceIfEmpty(targetWorkspace, excludeWindow);
-                    }
+                let removed = false;
+                if (scheduledTarget && scheduledTarget !== scheduledProtected) {
+                    removed = this._workspaceManager.removeWorkspaceIfEmpty(
+                        scheduledTarget,
+                        null,
+                        scheduledProtected
+                    );
                 }
 
-                this._workspaceManager.sweepEmptyWorkspaces({
-                    includeActive: Boolean(includeActive),
-                    excludeWindow: excludeWindow || null,
-                    protectedWorkspace: protectedWorkspace || null
-                });
+                if (!removed) {
+                    removed = this._workspaceManager.sweepEmptyWorkspaces({
+                        protectedWorkspace: scheduledProtected || null
+                    });
+                }
+
+                if (removed && this._workspaceManager.hasCreatedWorkspaces()) {
+                    this._scheduleWorkspaceCleanup(null, scheduledProtected || null);
+                }
             } catch (e) {
                 global.logError(`${this._uuid}: Error cleaning up empty workspaces: ${e}`);
             }
 
             return GLib.SOURCE_REMOVE;
         });
-
-        this._cleanupTimers.add(timerId);
     }
 
     _scheduleEvaluation(metaWindow, delayMs) {
@@ -351,7 +386,7 @@ var WindowTracker = class WindowTracker {
                 }
 
                 const cleanupWs = currentWorkspace || dedicatedWorkspace;
-                this._scheduleWorkspaceCleanup(cleanupWs, metaWindow, false, destinationWorkspace);
+                this._scheduleWorkspaceCleanup(cleanupWs, destinationWorkspace);
             }
         } catch (e) {
             global.logError(`${this._uuid}: Error evaluating window state: ${e}`);
@@ -383,37 +418,86 @@ var WindowTracker = class WindowTracker {
             return;
         }
 
-        let timerId = null;
-        timerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, WORKSPACE_CLEANUP_DELAY_MS, () => {
-            if (this._cleanupTimers) {
-                this._cleanupTimers.delete(timerId);
-            }
+        if (this._pendingUnmanagedTargets) {
+            this._pendingUnmanagedTargets.push({
+                targetWorkspace: targetWorkspace,
+                originalWorkspace: originalWorkspace
+            });
+        }
 
-            if (!this._workspaceManager) {
+        if (this._unmanagedTimerId) {
+            GLib.source_remove(this._unmanagedTimerId);
+            this._unmanagedTimerId = null;
+        }
+
+        const delayMs = this._getUnmanagedReturnDelayMs();
+        this._unmanagedTimerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, delayMs, () => {
+            this._unmanagedTimerId = null;
+
+            const pending = this._pendingUnmanagedTargets
+                ? this._pendingUnmanagedTargets.splice(0)
+                : [];
+
+            if (!this._workspaceManager || pending.length === 0) {
                 return GLib.SOURCE_REMOVE;
             }
 
             try {
                 const activeWorkspace = this._workspaceManager.getActiveWorkspace();
-                const becameEmpty = this._workspaceManager.isWorkspaceEmpty(targetWorkspace, metaWindow);
+                let cleanupTarget = null;
+                let protectedWorkspace = activeWorkspace;
+                let activeCandidate = null;
 
-                if (
-                    becameEmpty &&
-                    originalWorkspace &&
-                    originalWorkspace !== targetWorkspace &&
-                    activeWorkspace === targetWorkspace &&
-                    !this._isOverlayOpen()
-                ) {
-                    this._workspaceManager.activateWorkspace(originalWorkspace);
-                    this._lastActiveWorkspace = originalWorkspace;
+                for (let i = 0; i < pending.length; i++) {
+                    const item = pending[i];
+                    const ws = item.targetWorkspace;
+                    if (!ws || !this._workspaceManager.isWorkspaceValid(ws)) {
+                        continue;
+                    }
+
+                    if (!this._workspaceManager.isWorkspaceEmpty(ws, null)) {
+                        continue;
+                    }
+
+                    if (ws === activeWorkspace) {
+                        if (!activeCandidate || (item.originalWorkspace && !activeCandidate.originalWorkspace)) {
+                            activeCandidate = item;
+                        }
+                    } else if (!cleanupTarget) {
+                        cleanupTarget = ws;
+                    }
                 }
 
-                if (becameEmpty) {
-                    this._scheduleWorkspaceCleanup(
-                        targetWorkspace,
-                        metaWindow,
-                        activeWorkspace === targetWorkspace
-                    );
+                if (activeCandidate && !this._isOverlayOpen()) {
+                    const ws = activeCandidate.targetWorkspace;
+                    let returnWs = null;
+                    if (
+                        activeCandidate.originalWorkspace &&
+                        activeCandidate.originalWorkspace !== ws &&
+                        this._workspaceManager.isWorkspaceValid(activeCandidate.originalWorkspace)
+                    ) {
+                        returnWs = activeCandidate.originalWorkspace;
+                    } else if (
+                        this._workspaceManager.isExtensionWorkspace(ws) &&
+                        this._settingsManager &&
+                        this._settingsManager.removeEmptyWorkspace &&
+                        !this._settingsManager.isDynamicWorkspacesEnabled()
+                    ) {
+                        returnWs = this._workspaceManager.getFallbackWorkspace(ws, activeCandidate.originalWorkspace);
+                    }
+
+                    if (returnWs) {
+                        this._workspaceManager.activateWorkspace(returnWs);
+                        this._lastActiveWorkspace = returnWs;
+                        cleanupTarget = ws;
+                        protectedWorkspace = returnWs;
+                    }
+                } else if (activeCandidate && !cleanupTarget) {
+                    cleanupTarget = activeCandidate.targetWorkspace;
+                }
+
+                if (cleanupTarget) {
+                    this._scheduleWorkspaceCleanup(cleanupTarget, protectedWorkspace);
                 }
             } catch (e) {
                 global.logError(`${this._uuid}: Error cleaning up workspace on window close: ${e}`);
@@ -421,8 +505,6 @@ var WindowTracker = class WindowTracker {
 
             return GLib.SOURCE_REMOVE;
         });
-
-        this._cleanupTimers.add(timerId);
     }
 
     _detachWindowEntry(metaWindow, entry) {
@@ -477,13 +559,21 @@ var WindowTracker = class WindowTracker {
             this._expoHiddenSignalId = null;
         }
 
-        if (this._cleanupTimers) {
-            for (const timerId of this._cleanupTimers) {
-                GLib.source_remove(timerId);
-            }
-            this._cleanupTimers.clear();
-            this._cleanupTimers = null;
+        if (this._cleanupTimerId) {
+            GLib.source_remove(this._cleanupTimerId);
+            this._cleanupTimerId = null;
         }
+
+        if (this._unmanagedTimerId) {
+            GLib.source_remove(this._unmanagedTimerId);
+            this._unmanagedTimerId = null;
+        }
+
+        if (this._pendingUnmanagedTargets) {
+            this._pendingUnmanagedTargets = [];
+        }
+        this._pendingCleanupTarget = null;
+        this._pendingProtectedWorkspace = null;
 
         if (this._trackedWindows) {
             for (const [metaWindow, entry] of this._trackedWindows.entries()) {

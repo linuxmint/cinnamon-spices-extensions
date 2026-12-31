@@ -22,6 +22,7 @@ var OverviewWorkspaceBar = class OverviewWorkspaceBar {
         this._bar = null;
         this._activeDropReset = null;
         this._dragRefreshTimerId = null;
+        this._removeWorkspaceTimerId = null;
         this._overviewShowingId = null;
         this._overviewShownId = null;
         this._overviewHidingId = null;
@@ -206,6 +207,10 @@ var OverviewWorkspaceBar = class OverviewWorkspaceBar {
         metaWindow.change_workspace(targetWorkspace);
 
         GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            if (!this._settingsManager) {
+                return GLib.SOURCE_REMOVE;
+            }
+
             if (Main.overview && Main.overview.visible && Main.overview.workspacesView) {
                 const workspaces = Main.overview.workspacesView._workspaces;
                 if (Array.isArray(workspaces)) {
@@ -274,6 +279,74 @@ var OverviewWorkspaceBar = class OverviewWorkspaceBar {
         return true;
     }
 
+    _removeWorkspaceSafely(ws) {
+        const wsManager = this._getWorkspaceManager();
+        if (!ws || !wsManager || wsManager.n_workspaces <= 1) {
+            return;
+        }
+
+        if (this._workspaceManager && !this._workspaceManager.isWorkspaceValid(ws)) {
+            return;
+        }
+
+        const wsIndex = ws.index();
+        if (!this._canRemoveWorkspace(wsIndex, wsManager.n_workspaces)) {
+            return;
+        }
+
+        if (this._removeWorkspaceTimerId) {
+            GLib.source_remove(this._removeWorkspaceTimerId);
+            this._removeWorkspaceTimerId = null;
+        }
+
+        const isWayland = Boolean(this._workspaceManager && this._workspaceManager.isWaylandCompositor());
+        const isActive = (ws === wsManager.get_active_workspace());
+
+        if (isActive) {
+            const fallbackWs = this._workspaceManager
+                ? this._workspaceManager.getFallbackWorkspace(ws)
+                : wsManager.get_workspace_by_index(wsIndex > 0 ? wsIndex - 1 : wsIndex + 1);
+            if (!fallbackWs || fallbackWs === ws) {
+                return;
+            }
+            fallbackWs.activate(global.get_current_time());
+        }
+
+        const delayMs = isActive ? (isWayland ? 150 : 50) : (isWayland ? 80 : 20);
+        this._removeWorkspaceTimerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, delayMs, () => {
+            this._removeWorkspaceTimerId = null;
+
+            const currentWsManager = this._getWorkspaceManager();
+            if (!currentWsManager || currentWsManager.n_workspaces <= 1) {
+                return GLib.SOURCE_REMOVE;
+            }
+
+            if (this._workspaceManager && !this._workspaceManager.isWorkspaceValid(ws)) {
+                return GLib.SOURCE_REMOVE;
+            }
+
+            if (ws === currentWsManager.get_active_workspace()) {
+                return GLib.SOURCE_REMOVE;
+            }
+
+            const currentIndex = ws.index();
+            if (!this._canRemoveWorkspace(currentIndex, currentWsManager.n_workspaces)) {
+                return GLib.SOURCE_REMOVE;
+            }
+
+            try {
+                if (this._workspaceManager) {
+                    this._workspaceManager.untrackWorkspace(ws);
+                }
+                Main._removeWorkspace(ws);
+            } catch (e) {
+                global.logError(`${this._uuid}: Error removing workspace from overview: ${e}`);
+            }
+
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
     _createWorkspacePreview(ws, monitor, thumbWidth, thumbHeight) {
         const previewContainer = new Clutter.Actor({
             width: thumbWidth,
@@ -313,7 +386,13 @@ var OverviewWorkspaceBar = class OverviewWorkspaceBar {
                     continue;
                 }
 
-                const winType = win.get_window_type();
+                let winType;
+                try {
+                    winType = win.get_window_type();
+                } catch (e) {
+                    continue;
+                }
+
                 if (
                     winType === Meta.WindowType.DESKTOP ||
                     winType === Meta.WindowType.DOCK ||
@@ -322,17 +401,27 @@ var OverviewWorkspaceBar = class OverviewWorkspaceBar {
                     continue;
                 }
 
-                const compositorActor = win.get_compositor_private();
+                let compositorActor = null;
+                try {
+                    compositorActor = win.get_compositor_private();
+                } catch (e) {
+                    continue;
+                }
+
                 if (!compositorActor) {
                     continue;
                 }
 
-                const clone = new Clutter.Clone({
-                    source: compositorActor,
-                    x: compositorActor.x,
-                    y: compositorActor.y
-                });
-                scene.add_child(clone);
+                try {
+                    const clone = new Clutter.Clone({
+                        source: compositorActor,
+                        x: compositorActor.x,
+                        y: compositorActor.y
+                    });
+                    scene.add_child(clone);
+                } catch (e) {
+                    // Window actor may be disposing during workspace transition
+                }
             }
         }
 
@@ -452,9 +541,7 @@ var OverviewWorkspaceBar = class OverviewWorkspaceBar {
             selectOverlay.connect('button-press-event', (_actor, event) => {
                 const btn = event.get_button();
                 if (btn === 2 && this._canRemoveWorkspace(i, count)) {
-                    if (ws && wsManager.n_workspaces > 1) {
-                        Main._removeWorkspace(ws);
-                    }
+                    this._removeWorkspaceSafely(ws);
                     return Clutter.EVENT_STOP;
                 }
                 if (btn === 3) {
@@ -511,9 +598,7 @@ var OverviewWorkspaceBar = class OverviewWorkspaceBar {
                 });
 
                 closeBtn.connect('clicked', () => {
-                    if (ws && wsManager.n_workspaces > 1) {
-                        Main._removeWorkspace(ws);
-                    }
+                    this._removeWorkspaceSafely(ws);
                 });
 
                 previewStack.add_child(closeBtn);
@@ -716,6 +801,11 @@ var OverviewWorkspaceBar = class OverviewWorkspaceBar {
         if (this._dragRefreshTimerId) {
             GLib.source_remove(this._dragRefreshTimerId);
             this._dragRefreshTimerId = null;
+        }
+
+        if (this._removeWorkspaceTimerId) {
+            GLib.source_remove(this._removeWorkspaceTimerId);
+            this._removeWorkspaceTimerId = null;
         }
 
         this._destroyBarActor();

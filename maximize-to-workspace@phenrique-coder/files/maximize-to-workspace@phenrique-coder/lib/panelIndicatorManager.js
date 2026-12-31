@@ -33,6 +33,7 @@ var PanelIndicatorManager = class PanelIndicatorManager {
 
         this._nWorkspacesChangedId = null;
         this._activeWorkspaceChangedId = null;
+        this._removeWorkspaceTimerId = null;
         this._smoothScrollAccum = 0;
         this._lastScrollSwitchUs = 0;
 
@@ -161,6 +162,96 @@ var PanelIndicatorManager = class PanelIndicatorManager {
             } catch (e) {}
         }
         this._workspaceTooltips = [];
+    }
+
+    _hideActiveTooltipsAndMenu() {
+        if (this._menu && this._menu.isOpen) {
+            try {
+                this._menu.close(false);
+            } catch (e) {}
+        }
+
+        if (this._trayTooltip) {
+            try {
+                this._trayTooltip.hide();
+            } catch (e) {}
+        }
+
+        for (let i = 0; i < this._workspaceTooltips.length; i++) {
+            try {
+                this._workspaceTooltips[i].hide();
+            } catch (e) {}
+        }
+    }
+
+    _removeWorkspaceSafely(ws) {
+        this._hideActiveTooltipsAndMenu();
+
+        const wsManager = this._getWorkspaceManager();
+        if (!ws || !wsManager || wsManager.n_workspaces <= 1) {
+            return;
+        }
+
+        if (this._workspaceManager && !this._workspaceManager.isWorkspaceValid(ws)) {
+            return;
+        }
+
+        const wsIndex = ws.index();
+        if (!this._canRemoveWorkspace(wsIndex, wsManager.n_workspaces)) {
+            return;
+        }
+
+        if (this._removeWorkspaceTimerId) {
+            GLib.source_remove(this._removeWorkspaceTimerId);
+            this._removeWorkspaceTimerId = null;
+        }
+
+        const isWayland = Boolean(this._workspaceManager && this._workspaceManager.isWaylandCompositor());
+        const isActive = (ws === wsManager.get_active_workspace());
+
+        if (isActive) {
+            const fallbackWs = this._workspaceManager
+                ? this._workspaceManager.getFallbackWorkspace(ws)
+                : wsManager.get_workspace_by_index(wsIndex > 0 ? wsIndex - 1 : wsIndex + 1);
+            if (!fallbackWs || fallbackWs === ws) {
+                return;
+            }
+            fallbackWs.activate(global.get_current_time());
+        }
+
+        const delayMs = isActive ? (isWayland ? 150 : 50) : (isWayland ? 80 : 20);
+        this._removeWorkspaceTimerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, delayMs, () => {
+            this._removeWorkspaceTimerId = null;
+
+            const currentWsManager = this._getWorkspaceManager();
+            if (!currentWsManager || currentWsManager.n_workspaces <= 1) {
+                return GLib.SOURCE_REMOVE;
+            }
+
+            if (this._workspaceManager && !this._workspaceManager.isWorkspaceValid(ws)) {
+                return GLib.SOURCE_REMOVE;
+            }
+
+            if (ws === currentWsManager.get_active_workspace()) {
+                return GLib.SOURCE_REMOVE;
+            }
+
+            const currentIndex = ws.index();
+            if (!this._canRemoveWorkspace(currentIndex, currentWsManager.n_workspaces)) {
+                return GLib.SOURCE_REMOVE;
+            }
+
+            try {
+                if (this._workspaceManager) {
+                    this._workspaceManager.untrackWorkspace(ws);
+                }
+                Main._removeWorkspace(ws);
+            } catch (e) {
+                global.logError(`${this._uuid}: Error removing workspace from panel: ${e}`);
+            }
+
+            return GLib.SOURCE_REMOVE;
+        });
     }
 
     _destroyUI() {
@@ -412,9 +503,7 @@ var PanelIndicatorManager = class PanelIndicatorManager {
 
             btn.connect('button-press-event', (_actor, event) => {
                 if (event.get_button() === 2 && this._canRemoveWorkspace(i, count)) {
-                    if (ws && wsManager.n_workspaces > 1) {
-                        Main._removeWorkspace(ws);
-                    }
+                    this._removeWorkspaceSafely(ws);
                     return Clutter.EVENT_STOP;
                 }
                 return Clutter.EVENT_PROPAGATE;
@@ -596,6 +685,11 @@ var PanelIndicatorManager = class PanelIndicatorManager {
     }
 
     destroy() {
+        if (this._removeWorkspaceTimerId) {
+            GLib.source_remove(this._removeWorkspaceTimerId);
+            this._removeWorkspaceTimerId = null;
+        }
+
         this._destroyUI();
 
         const wsManager = this._getWorkspaceManager();
