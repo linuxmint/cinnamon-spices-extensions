@@ -32,6 +32,7 @@ let isTransitioningWorkspace = false;
 let panelMenuItems = {};
 let panelAddedSignal;
 let windowStateChangedSignals = [];
+let startupReapplyId = 0;
 
 const SCHEMA_VERSION = 2;
 
@@ -867,13 +868,23 @@ function enable() {
         } catch(e) {}
     });
     
-    panelAddedSignal = Main.panelManager.connect('panel-added', function(manager, panel) {
-        try {
-            addPanelMenuItem(panel);
-            if (shouldApplyToPanel(panel)) {
-                initPanel(panel);
-            }
-        } catch(e) {}
+    // PanelManager has no 'panel-added' signal (GObject since Cinnamon 6.x, connect throws).
+    // Watch panels-enabled instead and handle panels not seen before.
+    let knownPanels = new Set(Main.panelManager.panels.filter(p => p));
+    panelAddedSignal = global.settings.connect('changed::panels-enabled', function() {
+        Mainloop.idle_add(() => {
+            Main.panelManager.panels.forEach(panel => {
+                if (!panel || knownPanels.has(panel)) return;
+                knownPanels.add(panel);
+                try {
+                    addPanelMenuItem(panel);
+                    if (shouldApplyToPanel(panel)) {
+                        initPanel(panel);
+                    }
+                } catch(e) {}
+            });
+            return false;
+        });
     });
     
     addPanelMenuItems();
@@ -886,6 +897,29 @@ function enable() {
     }
     
     initializePanels();
+
+    // Cinnamon 6.8: extensions load in parallel with applets and during the
+    // startup cover, so the first geometry/width pass is unreliable.
+    // Re-run the same sequence as the "Apply" button once Cinnamon reports
+    // RunState.RUNNING (startup cover gone), checking every 100 ms, max 10 s.
+    let startupChecks = 0;
+    startupReapplyId = Mainloop.timeout_add(100, () => {
+        let running = Main.RunState && Main.runState === Main.RunState.RUNNING;
+        if (!running && ++startupChecks < 100) return true;
+        startupReapplyId = 0;
+        if (isInEditMode) return false;
+        try {
+            cleanupAllPanels();
+            Mainloop.timeout_add(100, () => {
+                initializePanels();
+                addPanelMenuItems();
+                return false;
+            });
+        } catch (e) {
+            global.logError(e);
+        }
+        return false;
+    });
 }
 
 function migrateSettings() {
@@ -1095,6 +1129,8 @@ function exitEditMode() {
     });
     
     Mainloop.timeout_add(150, function() {
+        // Edit mode may have been re-entered within these 150 ms.
+        if (isInEditMode) return false;
         Main.panelManager.panels.forEach(panel => {
             if (!shouldApplyToPanel(panel)) return;
             if (!panel || !panel.actor) return;
@@ -1414,6 +1450,7 @@ function initPanel(panel) {
     } catch(e) {}
     
     state.allocationId = panel.actor.connect('notify::allocation', function() {
+        if (isInEditMode) return;
         if (!panel || !panel.actor) return;
         
         let state = panelStates[panel.panelId];
@@ -1479,12 +1516,6 @@ function cleanupAllPanels() {
         }
     });
 
-    if (displayStateSignal) {
-        try {
-            Main.layoutManager.disconnect(displayStateSignal);
-        } catch(e) {}
-        displayStateSignal = null;
-    }
 
     if (sizeCheckTimeout) {
         Mainloop.source_remove(sizeCheckTimeout);
@@ -1505,12 +1536,6 @@ function cleanupAllPanels() {
         actorAddedSignal = null;
     }
     
-    if (editModeSignal) {
-        try {
-            global.settings.disconnect(editModeSignal);
-        } catch(e) {}
-        editModeSignal = null;
-    }
     
     if (windowCreatedSignal) {
         try {
@@ -1528,12 +1553,6 @@ function cleanupAllPanels() {
     });
     windowStateChangedSignals = [];
     
-    if (panelAddedSignal) {
-        try {
-            Main.panelManager.disconnect(panelAddedSignal);
-        } catch(e) {}
-        panelAddedSignal = null;
-    }
     
     Main.panelManager.panels.forEach(panel => {
         if (!panel || !panel.actor) return;
@@ -2755,8 +2774,6 @@ function disableAutoHide(indicatorStatus) {
     Main.panelManager.panels.forEach(panel => {
         let state = panelStates[panel.panelId];
         if (state) {
-            state.isEnabled = false;
-            
             if (state.hideDelayTimeout) {
                 Mainloop.source_remove(state.hideDelayTimeout);
                 state.hideDelayTimeout = null;
@@ -3163,7 +3180,32 @@ function applyStyleToAll() {
 }
 
 function disable() {
+    if (startupReapplyId) {
+        Mainloop.source_remove(startupReapplyId);
+        startupReapplyId = 0;
+    }
     cleanupAllPanels();
+
+    // Signals connected in enable() must survive re-apply (Apply button, startup re-apply).
+    if (displayStateSignal) {
+        try {
+            Main.layoutManager.disconnect(displayStateSignal);
+        } catch(e) {}
+        displayStateSignal = null;
+    }
+    if (editModeSignal) {
+        try {
+            global.settings.disconnect(editModeSignal);
+        } catch(e) {}
+        editModeSignal = null;
+    }
+    if (panelAddedSignal) {
+        try {
+            global.settings.disconnect(panelAddedSignal);
+        } catch(e) {}
+        panelAddedSignal = null;
+    }
+
     if (globalSettings) {
         globalSettings.finalize();
         globalSettings = null;
