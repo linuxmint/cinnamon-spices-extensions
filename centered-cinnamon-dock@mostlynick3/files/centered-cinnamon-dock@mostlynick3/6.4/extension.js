@@ -1129,6 +1129,8 @@ function exitEditMode() {
     });
     
     Mainloop.timeout_add(150, function() {
+        // Edit mode may have been re-entered within these 150 ms.
+        if (isInEditMode) return false;
         Main.panelManager.panels.forEach(panel => {
             if (!shouldApplyToPanel(panel)) return;
             if (!panel || !panel.actor) return;
@@ -1448,6 +1450,7 @@ function initPanel(panel) {
     } catch(e) {}
     
     state.allocationId = panel.actor.connect('notify::allocation', function() {
+        if (isInEditMode) return;
         if (!panel || !panel.actor) return;
         
         let state = panelStates[panel.panelId];
@@ -1513,12 +1516,6 @@ function cleanupAllPanels() {
         }
     });
 
-    if (displayStateSignal) {
-        try {
-            Main.layoutManager.disconnect(displayStateSignal);
-        } catch(e) {}
-        displayStateSignal = null;
-    }
 
     if (sizeCheckTimeout) {
         Mainloop.source_remove(sizeCheckTimeout);
@@ -1539,12 +1536,6 @@ function cleanupAllPanels() {
         actorAddedSignal = null;
     }
     
-    if (editModeSignal) {
-        try {
-            global.settings.disconnect(editModeSignal);
-        } catch(e) {}
-        editModeSignal = null;
-    }
     
     if (windowCreatedSignal) {
         try {
@@ -1562,12 +1553,6 @@ function cleanupAllPanels() {
     });
     windowStateChangedSignals = [];
     
-    if (panelAddedSignal) {
-        try {
-            global.settings.disconnect(panelAddedSignal);
-        } catch(e) {}
-        panelAddedSignal = null;
-    }
     
     Main.panelManager.panels.forEach(panel => {
         if (!panel || !panel.actor) return;
@@ -2789,8 +2774,6 @@ function disableAutoHide(indicatorStatus) {
     Main.panelManager.panels.forEach(panel => {
         let state = panelStates[panel.panelId];
         if (state) {
-            state.isEnabled = false;
-            
             if (state.hideDelayTimeout) {
                 Mainloop.source_remove(state.hideDelayTimeout);
                 state.hideDelayTimeout = null;
@@ -3202,6 +3185,27 @@ function disable() {
         startupReapplyId = 0;
     }
     cleanupAllPanels();
+
+    // Signals connected in enable() must survive re-apply (Apply button, startup re-apply).
+    if (displayStateSignal) {
+        try {
+            Main.layoutManager.disconnect(displayStateSignal);
+        } catch(e) {}
+        displayStateSignal = null;
+    }
+    if (editModeSignal) {
+        try {
+            global.settings.disconnect(editModeSignal);
+        } catch(e) {}
+        editModeSignal = null;
+    }
+    if (panelAddedSignal) {
+        try {
+            global.settings.disconnect(panelAddedSignal);
+        } catch(e) {}
+        panelAddedSignal = null;
+    }
+
     if (globalSettings) {
         globalSettings.finalize();
         globalSettings = null;
