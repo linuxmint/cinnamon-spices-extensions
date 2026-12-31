@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: pill@acrascov-svg 1.0.0\n"
+"Project-Id-Version: pill@acrascov-svg 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
 "extensions/issues\n"
-"POT-Creation-Date: 2026-12-31 13:11+0100\n"
+"POT-Creation-Date: 2026-12-31 13:22+0100\n"
 "PO-Revision-Date: 2026-12-31 13:00+0100\n"
 "Last-Translator: acrascov-svg\n"
 "Language-Team: \n"
@@ -77,42 +77,42 @@ msgstr "%s: работает %d мин"
 msgid "%s: working"
 msgstr "%s: работает"
 
-#: extension.js:397
+#: extension.js:399
 #, javascript-format
 msgid "Rain in about %d min"
 msgstr "Дождь примерно через %d мин"
 
-#: extension.js:565
+#: extension.js:568
 msgid "%A, %-d %B"
 msgstr "%A, %-d %B"
 
-#: extension.js:570
+#: extension.js:573
 #, javascript-format
 msgid "%d m/s"
 msgstr "%d м/с"
 
-#: extension.js:599
+#: extension.js:604
 msgid "+5 min"
 msgstr "+5 мин"
 
-#: extension.js:599
+#: extension.js:604
 msgid "Stop"
 msgstr "Стоп"
 
-#: extension.js:601
+#: extension.js:606
 msgid "Timer"
 msgstr "Таймер"
 
-#: extension.js:602
+#: extension.js:607
 #, javascript-format
 msgid "%d min"
 msgstr "%d мин"
 
-#: extension.js:606
+#: extension.js:611
 msgid "Show"
 msgstr "Показать"
 
-#: extension.js:719
+#: extension.js:757
 msgid "Time is up"
 msgstr "Время вышло"
 
@@ -151,6 +151,10 @@ msgstr "Предупреждать о дожде в ближайший час"
 #. settings-schema.json->head-show->description
 msgid "What the pill shows"
 msgstr "Что показывать"
+
+#. settings-schema.json->show-calendar->description
+msgid "Month calendar in the open pill"
+msgstr "Календарь на месяц в раскрытой капсуле"
 
 #. settings-schema.json->show-music->description
 msgid "Music and video"

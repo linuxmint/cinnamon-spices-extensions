@@ -4,6 +4,7 @@
     "place2": {"type": "entry", "default": "", "description": "Second place (optional)", "tooltip": "Same format. Click the place name in the open pill to switch."},
     "rain-alert": {"type": "switch", "default": true, "description": "Tell me when rain is expected within an hour"},
     "head-show": {"type": "header", "description": "What the pill shows"},
+    "show-calendar": {"type": "switch", "default": true, "description": "Month calendar in the open pill"},
     "show-music": {"type": "switch", "default": true, "description": "Music and video"},
     "show-notifications": {"type": "switch", "default": true, "description": "Notifications (urgent ones and ones with buttons stay in the normal place)"},
     "show-volume": {"type": "switch", "default": true, "description": "Volume and brightness"},

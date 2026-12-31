@@ -18,3 +18,8 @@
 .pill-working { color: #7cb7ff; }
 .pill-needs { color: #ffa63d; font-weight: bold; }
 .pill-done { color: #6fdc8c; }
+.pill-calendar { spacing: 4px; }
+.pill-week { spacing: 2px; }
+.pill-day { width: 30px; padding: 4px 0; border-radius: 13px; text-align: center; }
+.pill-other { color: #5d5d66; }
+.pill-today { background-color: #f4f4f5; color: #0b0b0d; font-weight: bold; }

@@ -366,6 +366,7 @@ class Pill {
         this._timeouts = new Map();
         this._queue = [];
         this._mode = 'compact';
+        this._month = 0;
         this._timerEnd = 0;
         this._peek = null;
 
@@ -375,6 +376,7 @@ class Pill {
         bind('place2', 'place2', () => this._later('places', 1500, () => this._setPlaces()));
         bind('rain-alert', 'rainAlert', null);
         bind('show-music', 'showMusic', () => this._render());
+        bind('show-calendar', 'showCalendar', () => this._render());
         bind('show-notifications', 'showNotifications', null);
         bind('show-volume', 'showVolume', null);
         bind('show-agents', 'showAgents', () => this._toggleAgents());
@@ -514,6 +516,7 @@ class Pill {
 
     _setMode(mode) {
         this._mode = mode;
+        this._month = 0;
         this._render(true);
     }
 
@@ -583,6 +586,8 @@ class Pill {
             rows.push(box('pill-row', [place, spacer(), label('Open-Meteo.com', 'pill-dim')]));
         }
 
+        if (this.showCalendar) rows.push(this._drawCalendar(date));
+
         const track = this.showMusic && this.music.current();
         if (track) {
             const call = method => () => track.proxy[`${method}Remote`]();
@@ -605,6 +610,40 @@ class Pill {
         (this.agents ? this.agents.list : []).forEach(a => rows.push(box('pill-row', [
             label(`● ${agentText(a)}`, `pill-${a.state}`), spacer(), a.wm_class ? button(_('Show'), () => focusWindow(a.wm_class)) : null])));
         return box('pill-panel', rows, true);
+    }
+
+    // One month, weeks as rows. The arrows change the month, a click on its name goes back to today.
+    _drawCalendar(today) {
+        const go = step => () => {
+            this._month = step ? this._month + step : 0;
+            this._render(true);
+        };
+        const first = GLib.DateTime.new_local(today.get_year(), today.get_month(), 1, 0, 0, 0).add_months(this._month);
+        const title = first.format('%OB %Y');
+        const spacer = () => new St.Widget({ x_expand: true });
+        const rows = [box('pill-row', [button(icon('go-previous'), go(-1)), spacer(),
+            button(label(title.charAt(0).toUpperCase() + title.slice(1), 'pill-bold'), go(0)), spacer(), button(icon('go-next'), go(1))])];
+
+        // GLib counts Monday = 1 to Sunday = 7, the week start setting counts Sunday = 0.
+        const lead = (first.get_day_of_week() - Cinnamon.util_get_week_start() + 7) % 7;
+        const start = first.add_days(-lead);
+        const week = i => [0, 1, 2, 3, 4, 5, 6].map(d => start.add_days(i * 7 + d));
+        const cell = (text, style) => {
+            const l = label(text, `pill-day ${style}`);
+            l.x_expand = true;
+            l.x_align = Clutter.ActorAlign.CENTER;
+            return l;
+        };
+        rows.push(box('pill-week', week(0).map(d => cell(d.format('%a').slice(0, 2), 'pill-dim'))));
+        const weeks = Math.ceil((lead + first.add_months(1).add_days(-1).get_day_of_month()) / 7);
+        for (let i = 0; i < weeks; i++) {
+            rows.push(box('pill-week', week(i).map(d => {
+                const isToday = d.format('%F') === today.format('%F');
+                const other = d.get_month() !== first.get_month();
+                return cell(d.get_day_of_month(), isToday ? 'pill-today' : other ? 'pill-other' : d.get_day_of_week() > 5 ? 'pill-dim' : '');
+            })));
+        }
+        return box('pill-calendar', rows, true);
     }
 
     // ---- opening, closing and short messages

@@ -6,10 +6,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: pill@acrascov-svg 1.0.0\n"
+"Project-Id-Version: pill@acrascov-svg 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
 "extensions/issues\n"
-"POT-Creation-Date: 2026-12-31 13:11+0100\n"
+"POT-Creation-Date: 2026-12-31 13:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -78,42 +78,42 @@ msgstr ""
 msgid "%s: working"
 msgstr ""
 
-#: extension.js:397
+#: extension.js:399
 #, javascript-format
 msgid "Rain in about %d min"
 msgstr ""
 
-#: extension.js:565
+#: extension.js:568
 msgid "%A, %-d %B"
 msgstr ""
 
-#: extension.js:570
+#: extension.js:573
 #, javascript-format
 msgid "%d m/s"
 msgstr ""
 
-#: extension.js:599
+#: extension.js:604
 msgid "+5 min"
 msgstr ""
 
-#: extension.js:599
+#: extension.js:604
 msgid "Stop"
 msgstr ""
 
-#: extension.js:601
+#: extension.js:606
 msgid "Timer"
 msgstr ""
 
-#: extension.js:602
+#: extension.js:607
 #, javascript-format
 msgid "%d min"
 msgstr ""
 
-#: extension.js:606
+#: extension.js:611
 msgid "Show"
 msgstr ""
 
-#: extension.js:719
+#: extension.js:757
 msgid "Time is up"
 msgstr ""
 
@@ -151,6 +151,10 @@ msgstr ""
 
 #. settings-schema.json->head-show->description
 msgid "What the pill shows"
+msgstr ""
+
+#. settings-schema.json->show-calendar->description
+msgid "Month calendar in the open pill"
 msgstr ""
 
 #. settings-schema.json->show-music->description
