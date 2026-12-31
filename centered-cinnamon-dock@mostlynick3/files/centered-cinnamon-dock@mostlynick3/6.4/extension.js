@@ -900,8 +900,12 @@ function enable() {
 
     // Cinnamon 6.8: extensions load in parallel with applets and during the
     // startup cover, so the first geometry/width pass is unreliable.
-    // Re-run the same sequence as the "Apply" button once the desktop has settled.
-    startupReapplyId = Mainloop.timeout_add(3000, () => {
+    // Re-run the same sequence as the "Apply" button once Cinnamon reports
+    // RunState.RUNNING (startup cover gone), checking every 100 ms, max 10 s.
+    let startupChecks = 0;
+    startupReapplyId = Mainloop.timeout_add(100, () => {
+        let running = Main.RunState && Main.runState === Main.RunState.RUNNING;
+        if (!running && ++startupChecks < 100) return true;
         startupReapplyId = 0;
         if (isInEditMode) return false;
         try {
