@@ -1,0 +1,20 @@
+.pill { background-color: #0b0b0d; border: 1px solid rgba(255,255,255,0.12); border-radius: 17px; color: #f4f4f5; }
+.pill-open { border-radius: 24px; }
+.pill-row { spacing: 10px; }
+.pill-compact { padding: 6px 16px; spacing: 12px; font-size: 13px; }
+.pill-peek { padding: 10px 20px; spacing: 12px; font-size: 13px; }
+.pill-panel { padding: 16px 22px; spacing: 14px; font-size: 13px; }
+.pill-bold { font-weight: bold; }
+.pill-time { font-size: 26px; font-weight: bold; }
+.pill-dim { color: #a5a5ad; }
+.pill-title { font-weight: bold; max-width: 380px; }
+.pill-body { color: #c9c9cf; max-width: 380px; }
+.pill-track { max-width: 170px; }
+.pill-hour { spacing: 3px; min-width: 48px; text-align: center; }
+.pill-button { padding: 5px 12px; border-radius: 13px; background-color: rgba(255,255,255,0.10); color: #f4f4f5; }
+.pill-button:hover, .pill-button:focus { background-color: rgba(255,255,255,0.22); }
+.pill-bar { background-color: rgba(255,255,255,0.18); border-radius: 3px; height: 6px; width: 180px; }
+.pill-bar-fill { background-color: #f4f4f5; border-radius: 3px; height: 6px; }
+.pill-working { color: #7cb7ff; }
+.pill-needs { color: #ffa63d; font-weight: bold; }
+.pill-done { color: #6fdc8c; }

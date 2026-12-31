@@ -1,0 +1,11 @@
+{
+    "uuid": "pill@acrascov-svg",
+    "name": "Pill",
+    "description": "A small pill at the top of the screen with the clock, weather, music, notifications, volume and a timer. It grows when something happens.",
+    "version": "1.0.0",
+    "cinnamon-version": [
+        "6.6"
+    ],
+    "max-instances": 1,
+    "url": "https://github.com/acrascov-svg/cinnamon-pill"
+}

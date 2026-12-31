@@ -1,0 +1,185 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the pill@acrascov-svg package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pill@acrascov-svg 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
+"extensions/issues\n"
+"POT-Creation-Date: 2026-12-31 13:11+0100\n"
+"PO-Revision-Date: 2026-12-31 13:00+0100\n"
+"Last-Translator: acrascov-svg\n"
+"Language-Team: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: extension.js:59
+msgid "Clear"
+msgstr "Ясно"
+
+#: extension.js:60
+msgid "Partly cloudy"
+msgstr "Переменная облачность"
+
+#: extension.js:61
+msgid "Overcast"
+msgstr "Пасмурно"
+
+#: extension.js:62
+msgid "Fog"
+msgstr "Туман"
+
+#: extension.js:63
+msgid "Drizzle"
+msgstr "Морось"
+
+#: extension.js:64
+msgid "Rain"
+msgstr "Дождь"
+
+#: extension.js:65
+msgid "Snow"
+msgstr "Снег"
+
+#: extension.js:66
+msgid "Showers"
+msgstr "Ливень"
+
+#: extension.js:67
+msgid "Snow showers"
+msgstr "Снегопад"
+
+#: extension.js:68
+msgid "Thunderstorm"
+msgstr "Гроза"
+
+#: extension.js:348
+#, javascript-format
+msgid "%s needs you"
+msgstr "%s ждёт вас"
+
+#: extension.js:349
+#, javascript-format
+msgid "%s finished"
+msgstr "%s: готово"
+
+#: extension.js:351
+#, javascript-format
+msgid "%s: working for %d min"
+msgstr "%s: работает %d мин"
+
+#: extension.js:351
+#, javascript-format
+msgid "%s: working"
+msgstr "%s: работает"
+
+#: extension.js:397
+#, javascript-format
+msgid "Rain in about %d min"
+msgstr "Дождь примерно через %d мин"
+
+#: extension.js:565
+msgid "%A, %-d %B"
+msgstr "%A, %-d %B"
+
+#: extension.js:570
+#, javascript-format
+msgid "%d m/s"
+msgstr "%d м/с"
+
+#: extension.js:599
+msgid "+5 min"
+msgstr "+5 мин"
+
+#: extension.js:599
+msgid "Stop"
+msgstr "Стоп"
+
+#: extension.js:601
+msgid "Timer"
+msgstr "Таймер"
+
+#: extension.js:602
+#, javascript-format
+msgid "%d min"
+msgstr "%d мин"
+
+#: extension.js:606
+msgid "Show"
+msgstr "Показать"
+
+#: extension.js:719
+msgid "Time is up"
+msgstr "Время вышло"
+
+#. metadata.json->name
+msgid "Pill"
+msgstr "Pill"
+
+#. metadata.json->description
+msgid "A small pill at the top of the screen with the clock, weather, music, notifications, volume and a timer. It grows when something happens."
+msgstr "Небольшая капсула вверху экрана: часы, погода, музыка, уведомления, громкость и таймер. Раскрывается, когда что-то происходит."
+
+#. settings-schema.json->head-weather->description
+msgid "Weather"
+msgstr "Погода"
+
+#. settings-schema.json->place1->description
+msgid "Place"
+msgstr "Место"
+
+#. settings-schema.json->place1->tooltip
+msgid "A city, for example: Oslo. Or a name with coordinates: Cabin = 60.1, 9.5. Empty = no weather. The place is sent to open-meteo.com."
+msgstr "Город, например: Oslo. Или название с координатами: Дача = 60.1, 9.5. Пусто = без погоды. Место отправляется на open-meteo.com."
+
+#. settings-schema.json->place2->description
+msgid "Second place (optional)"
+msgstr "Второе место (необязательно)"
+
+#. settings-schema.json->place2->tooltip
+msgid "Same format. Click the place name in the open pill to switch."
+msgstr "Тот же формат. Чтобы переключить, нажмите на название в раскрытой капсуле."
+
+#. settings-schema.json->rain-alert->description
+msgid "Tell me when rain is expected within an hour"
+msgstr "Предупреждать о дожде в ближайший час"
+
+#. settings-schema.json->head-show->description
+msgid "What the pill shows"
+msgstr "Что показывать"
+
+#. settings-schema.json->show-music->description
+msgid "Music and video"
+msgstr "Музыка и видео"
+
+#. settings-schema.json->show-notifications->description
+msgid "Notifications (urgent ones and ones with buttons stay in the normal place)"
+msgstr "Уведомления (срочные и с кнопками остаются на обычном месте)"
+
+#. settings-schema.json->show-volume->description
+msgid "Volume and brightness"
+msgstr "Громкость и яркость"
+
+#. settings-schema.json->show-agents->description
+msgid "Status of AI coding tools"
+msgstr "Статус ИИ-инструментов"
+
+#. settings-schema.json->show-agents->tooltip
+msgid "Reads small status files from $XDG_RUNTIME_DIR/pill/agents. See the README."
+msgstr "Читает небольшие файлы статуса из $XDG_RUNTIME_DIR/pill/agents. См. README."
+
+#. settings-schema.json->head-look->description
+msgid "Position"
+msgstr "Положение"
+
+#. settings-schema.json->margin-top->description
+msgid "Distance from the top"
+msgstr "Отступ сверху"
+
+#. settings-schema.json->reserve-space->description
+msgid "Keep windows below the pill"
+msgstr "Держать окна ниже капсулы"
