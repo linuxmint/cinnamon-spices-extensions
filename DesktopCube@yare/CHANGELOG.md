@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.7
+
+- Fixed workspace switching on Cinnamon 6.8, on both X11 and Wayland
+
 ## 2.0.6
 
 - Added the ability to use the Cube effect when changing the workspace by using touchpad gestures
