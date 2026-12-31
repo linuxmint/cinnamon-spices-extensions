@@ -38,6 +38,13 @@ const isFinalized = function(obj) {
     return obj && GObject.Object.prototype.toString.call(obj).indexOf('FINALIZED') > -1;
 }
 
+// Main.createFullScreenBackground() was added in Cinnamon 6.8 and also works on Wayland
+const createBackground = function() {
+    if (Main.createFullScreenBackground)
+        return Main.createFullScreenBackground();
+    return Meta.X11BackgroundActor.new_for_display(global.display);
+}
+
 const setPanelsOpacity = function(opacity) {
     let panels = Main.getPanels();
     for (let i = 0; i < panels.length; i++) {
@@ -242,7 +249,7 @@ Cube.prototype = {
         clone.set_size(global.stage.width, global.stage.height);
 
         let background = new St.Group();
-        background.add_child(Meta.BackgroundActor.new_for_screen(global.screen));
+        background.add_child(createBackground());
         clone.add_child(background);
 
         let deskletClone = new Clutter.Clone({source : Main.deskletContainer.actor});
@@ -789,7 +796,7 @@ Cube.prototype = {
         this._backgroundGroup = new St.Group({});
         Main.uiGroup.add_child(this._backgroundGroup);
         this._backgroundGroup.hide();
-        this.metaBackgroundActor = Meta.BackgroundActor.new_for_screen(global.screen);
+        this.metaBackgroundActor = createBackground();
         this._backgroundGroup.add_child(this.metaBackgroundActor);
         Main.uiGroup.set_child_above_sibling(this._backgroundGroup, null);
         Main.uiGroup.set_child_below_sibling(this._backgroundGroup, this.actor);
