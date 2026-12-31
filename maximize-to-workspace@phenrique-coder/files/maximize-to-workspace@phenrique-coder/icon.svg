@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3C72"/>
+      <stop offset="50%" stop-color="#2A5298"/>
+      <stop offset="100%" stop-color="#0F2027"/>
+    </linearGradient>
+    <linearGradient id="winGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#64B5F6"/>
+      <stop offset="100%" stop-color="#1976D2"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#80D8FF"/>
+      <stop offset="100%" stop-color="#40C4FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer rounded square badge -->
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#bgGrad)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2.5"/>
+
+  <!-- Top workspace preview strip (2 miniature workspaces) -->
+  <rect x="24" y="22" width="35" height="18" rx="4.5" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.5"/>
+  <rect x="69" y="22" width="35" height="18" rx="4.5" fill="url(#accentGrad)" fill-opacity="0.35" stroke="#80D8FF" stroke-width="2"/>
+  <circle cx="98" cy="25" r="4" fill="#EF5350"/>
+
+  <!-- Focused Maximized Window Card -->
+  <rect x="22" y="48" width="84" height="58" rx="10" fill="#101826" fill-opacity="0.72" stroke="url(#accentGrad)" stroke-width="2.5"/>
+  <!-- Window Titlebar -->
+  <path d="M22 58 A10 10 0 0 1 32 48 H96 A10 10 0 0 1 106 58 V61 H22 Z" fill="url(#winGrad)"/>
+  <circle cx="31" cy="54.5" r="2.4" fill="#FFFFFF" fill-opacity="0.85"/>
+  <circle cx="39" cy="54.5" r="2.4" fill="#FFFFFF" fill-opacity="0.85"/>
+  <circle cx="97" cy="54.5" r="2.6" fill="#FF8A80"/>
+
+  <!-- Maximize diagonal arrows inside window -->
+  <g stroke="#80D8FF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Top-right expand arrow -->
+    <line x1="68" y1="81" x2="86" y2="69"/>
+    <polyline points="77,69 86,69 86,78"/>
+    <!-- Bottom-left expand arrow -->
+    <line x1="60" y1="85" x2="42" y2="97"/>
+    <polyline points="51,97 42,97 42,88"/>
+  </g>
+</svg>
