@@ -38,8 +38,8 @@ function box(style, children = [], vertical = false) {
     return b;
 }
 
-function button(child, onClick) {
-    const b = new St.Button({ style_class: 'pill-button', can_focus: true, y_align: Clutter.ActorAlign.CENTER });
+function button(child, onClick, style = 'pill-button') {
+    const b = new St.Button({ style_class: style, can_focus: true, y_align: Clutter.ActorAlign.CENTER });
     b.set_child(typeof child === 'string' ? label(child) : child);
     b.connect('clicked', onClick);
     return b;
@@ -130,8 +130,10 @@ class Weather {
     _forecast(generation, name, lat, lon) {
         const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
             '&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,precipitation,is_day' +
-            '&hourly=temperature_2m,precipitation_probability,weather_code,is_day&minutely_15=precipitation' +
-            '&forecast_days=2&timeformat=unixtime&wind_speed_unit=ms';
+            '&hourly=temperature_2m,precipitation_probability,weather_code,is_day&minutely_15=precipitation&forecast_minutely_15=12' +
+            '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,' +
+            'wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset' +
+            '&forecast_days=7&timezone=auto&timeformat=unixtime&wind_speed_unit=ms';
         this._get(url, r => {
             if (generation !== this._generation) return;
             const t = now();
@@ -142,9 +144,24 @@ class Weather {
                                  code: r.hourly.weather_code[i], day: !!r.hourly.is_day[i] });
                 }
             });
+            // Days and their hours are shown in the time of the place itself.
+            const d = r.daily;
+            const days = d.time.map((start, i) => {
+                const end = i + 1 < d.time.length ? d.time[i + 1] : start + 86400;
+                const blocks = [];
+                r.hourly.time.forEach((time, n) => {
+                    if (time < start || time >= end || (time - start) % 10800) return;
+                    const rain = r.hourly.precipitation_probability.slice(n, n + 3).filter(x => x !== null);
+                    blocks.push({ time, temp: r.hourly.temperature_2m[n], rain: rain.length ? Math.max(...rain) : null,
+                                  code: r.hourly.weather_code[n], day: !!r.hourly.is_day[n] });
+                });
+                return { time: start, code: d.weather_code[i], max: d.temperature_2m_max[i], min: d.temperature_2m_min[i],
+                         mm: d.precipitation_sum[i], rain: d.precipitation_probability_max[i], wind: d.wind_speed_10m_max[i],
+                         gusts: d.wind_gusts_10m_max[i], sunrise: d.sunrise[i], sunset: d.sunset[i], blocks };
+            });
             const c = r.current;
             this.data = { name, temp: c.temperature_2m, humidity: c.relative_humidity_2m, wind: c.wind_speed_10m,
-                          code: c.weather_code, day: !!c.is_day, hours };
+                          code: c.weather_code, day: !!c.is_day, hours, days, offset: r.utc_offset_seconds };
             this._onChange();
             // Values are sums over the 15 minutes before each time.
             const steps = r.minutely_15.time.map((time, i) => [time, r.minutely_15.precipitation[i]]);
@@ -367,6 +384,7 @@ class Pill {
         this._queue = [];
         this._mode = 'compact';
         this._month = 0;
+        this._view = 0;
         this._timerEnd = 0;
         this._peek = null;
 
@@ -517,6 +535,7 @@ class Pill {
     _setMode(mode) {
         this._mode = mode;
         this._month = 0;
+        this._view = 0;
         this._render(true);
     }
 
@@ -540,7 +559,10 @@ class Pill {
         parts.push(label(this._time(), 'pill-bold'));
         if (this._timerEnd) parts.push(icon('alarm', 14), this._timerText(''));
         const w = this.weather.data;
-        if (w) parts.push(icon(weatherLook(w.code, w.day)[0]), label(`${Math.round(w.temp)}°`));
+        if (w) {
+            parts.push(button(box('pill-row', [icon(weatherLook(w.code, w.day)[0]), label(`${Math.round(w.temp)}°`)]),
+                () => this._nextForecast(), 'pill-weather-small'));
+        }
         return box('pill-compact', parts);
     }
 
@@ -562,28 +584,16 @@ class Pill {
     _drawPanel() {
         const rows = [];
         const w = this.weather.data;
+        if (w && this._view) return this._drawForecast(w);
         const date = GLib.DateTime.new_now_local();
         const spacer = () => new St.Widget({ x_expand: true });
 
         const head = box('pill-row', [box('', [label(this._time(date), 'pill-time'), label(date.format(_('%A, %-d %B')), 'pill-dim')], true), spacer()]);
-        if (w) {
-            const [name, text] = weatherLook(w.code, w.day);
-            head.add(icon(name, 32), { y_fill: false, y_align: St.Align.MIDDLE });
-            head.add(box('', [label(`${Math.round(w.temp)}°  ${text}`, 'pill-bold'),
-                label(`${w.humidity}%  ·  ${_('%d m/s').format(Math.round(w.wind))}`, 'pill-dim')], true), { y_fill: false, y_align: St.Align.MIDDLE });
-        }
+        if (w) head.add(this._weatherButton(w), { y_fill: false, y_align: St.Align.MIDDLE });
         rows.push(head);
         if (w) {
-            rows.push(box('pill-row', w.hours.map(h => {
-                const cell = [label(this._time(GLib.DateTime.new_from_unix_local(h.time)), 'pill-dim'), icon(weatherLook(h.code, h.day)[0], 18),
-                              label(`${Math.round(h.temp)}°`), label(`${h.rain === null ? '–' : h.rain}%`, 'pill-working')];
-                cell.forEach(c => { c.x_align = Clutter.ActorAlign.CENTER; });
-                const hour = box('pill-hour', cell, true);
-                hour.x_expand = true;
-                return hour;
-            })));
-            const place = this.weather.places.length > 1 ? button(`${w.name}  ⇄`, () => this.weather.next()) : label(w.name, 'pill-dim');
-            rows.push(box('pill-row', [place, spacer(), label('Open-Meteo.com', 'pill-dim')]));
+            rows.push(this._hourCells(w.hours, time => this._time(GLib.DateTime.new_from_unix_local(time))));
+            rows.push(box('pill-row', [this._placeName(w), spacer(), label('Open-Meteo.com', 'pill-dim')]));
         }
 
         if (this.showCalendar) rows.push(this._drawCalendar(date));
@@ -609,6 +619,88 @@ class Pill {
 
         (this.agents ? this.agents.list : []).forEach(a => rows.push(box('pill-row', [
             label(`● ${agentText(a)}`, `pill-${a.state}`), spacer(), a.wm_class ? button(_('Show'), () => focusWindow(a.wm_class)) : null])));
+        return box('pill-panel', rows, true);
+    }
+
+    // ---- forecast: a click on the weather shows 3 days in detail, the next one 7 days, the third one closes it
+    _nextForecast() {
+        const view = this._mode === 'open' ? (this._view + 1) % 3 : 1;
+        if (this._mode !== 'open') {
+            this._setMode('open');
+            this._watchPointer();
+        }
+        this._showForecast(view);
+    }
+
+    _showForecast(view) {
+        this._view = view;
+        this._away = -4; // the pill may have moved away from under the mouse
+        this._render(true);
+    }
+
+    _weatherButton(w) {
+        const [name, text] = weatherLook(w.code, w.day);
+        return button(box('pill-row', [icon(name, 32), box('', [label(`${Math.round(w.temp)}°  ${text}`, 'pill-bold'),
+            label(`${w.humidity}%  ·  ${_('%d m/s').format(Math.round(w.wind))}`, 'pill-dim')], true)]),
+        () => this._nextForecast(), 'pill-weather');
+    }
+
+    _placeName(w) {
+        return this.weather.places.length > 1 ? button(`${w.name}  ⇄`, () => this.weather.next()) : label(w.name, 'pill-dim');
+    }
+
+    _hourCells(hours, time) {
+        return box('pill-row', hours.map(h => {
+            const cell = [label(time(h.time), 'pill-dim'), icon(weatherLook(h.code, h.day)[0], 18),
+                          label(`${Math.round(h.temp)}°`), label(`${h.rain === null ? '–' : h.rain}%`, 'pill-working')];
+            cell.forEach(c => { c.x_align = Clutter.ActorAlign.CENTER; });
+            const hour = box('pill-hour', cell, true);
+            hour.x_expand = true;
+            return hour;
+        }));
+    }
+
+    _drawForecast(w) {
+        const spacer = () => new St.Widget({ x_expand: true });
+        const local = time => GLib.DateTime.new_from_unix_utc(time + w.offset);
+        const clock = time => this._time(local(time));
+        const title = (day, format) => {
+            const text = local(day.time).format(format);
+            return text.charAt(0).toUpperCase() + text.slice(1);
+        };
+        // The stored forecast may still begin with yesterday just after midnight.
+        const days = w.days.filter(d => d.time + 86400 > now());
+        const isToday = d => d.time <= now();
+        const rain = d => `${d.rain === null ? '–' : d.rain}%  ·  ${_('%s mm').format(String(Math.round((d.mm || 0) * 10) / 10))}`;
+        const range = d => `${Math.round(d.max)}° / ${Math.round(d.min)}°`;
+        const end = l => {
+            l.x_align = Clutter.ActorAlign.END;
+            return l;
+        };
+
+        const rows = [box('pill-row', [button(icon('go-previous'), () => this._showForecast(0)), this._placeName(w), spacer(), this._weatherButton(w)])];
+        if (this._view === 1) {
+            days.slice(0, 3).forEach(d => {
+                const [name, text] = weatherLook(d.code);
+                const facts = [_('Wind %d m/s, gusts %d').format(Math.round(d.wind), Math.round(d.gusts))];
+                if (d.sunset > d.sunrise) facts.push(`☀ ${clock(d.sunrise)} – ${clock(d.sunset)}`);
+                const hours = this._hourCells(d.blocks, clock);
+                hours.get_children().forEach((cell, i) => { cell.opacity = d.blocks[i].time + 10800 <= now() ? 110 : 255; });
+                rows.push(box('pill-forecast-day', [
+                    box('pill-row', [icon(name, 28), box('', [label(isToday(d) ? _('Today') : title(d, _('%A, %-d %B')), 'pill-bold'), label(text, 'pill-dim')], true),
+                        spacer(), box('', [end(label(range(d), 'pill-bold')), end(label(rain(d), 'pill-working'))], true)]),
+                    label(facts.join('   ·   '), 'pill-dim'), hours], true));
+            });
+        } else {
+            rows.push(box('pill-forecast-week', days.map(d => {
+                const [name, text] = weatherLook(d.code);
+                return box('pill-row', [label(isToday(d) ? _('Today') : title(d, '%a %-d'), 'pill-col-day pill-bold'), icon(name, 20), label(text, 'pill-col-text pill-dim'),
+                    spacer(), label(rain(d), 'pill-col-rain pill-working'), label(_('%d m/s').format(Math.round(d.wind)), 'pill-col-wind pill-dim'),
+                    label(range(d), 'pill-col-temp pill-bold')]);
+            }), true));
+        }
+        rows.push(box('pill-row', [button(this._view === 1 ? _('7 days') : _('3 days'), () => this._showForecast(3 - this._view)),
+            spacer(), label('Open-Meteo.com', 'pill-dim')]));
         return box('pill-panel', rows, true);
     }
 
@@ -669,11 +761,11 @@ class Pill {
     // Close the open pill when the mouse has been away for 1.5 seconds. The pointer is asked for directly,
     // because hover is not reliable after a button under the mouse was replaced.
     _watchPointer() {
-        let away = 0;
+        this._away = 0;
         this._stop('leave');
         this._timeouts.set('leave', GLib.timeout_add(GLib.PRIORITY_DEFAULT, 500, () => {
-            away = this._pointerInside() ? 0 : away + 1;
-            if (this._mode === 'open' && away < 3) return GLib.SOURCE_CONTINUE;
+            this._away = this._pointerInside() ? 0 : this._away + 1;
+            if (this._mode === 'open' && this._away < 3) return GLib.SOURCE_CONTINUE;
             this._timeouts.delete('leave');
             if (this._mode === 'open') {
                 this._setMode('compact');

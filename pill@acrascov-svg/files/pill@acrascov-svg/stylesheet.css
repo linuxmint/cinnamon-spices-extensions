@@ -23,3 +23,14 @@
 .pill-day { width: 30px; padding: 4px 0; border-radius: 13px; text-align: center; }
 .pill-other { color: #5d5d66; }
 .pill-today { background-color: #f4f4f5; color: #0b0b0d; font-weight: bold; }
+.pill-panel { min-width: 430px; }
+.pill-weather { padding: 4px 10px; border-radius: 13px; color: #f4f4f5; }
+.pill-weather-small { padding: 0 6px; border-radius: 10px; color: #f4f4f5; }
+.pill-weather:hover, .pill-weather:focus, .pill-weather-small:hover, .pill-weather-small:focus { background-color: rgba(255,255,255,0.18); }
+.pill-forecast-day { spacing: 6px; }
+.pill-forecast-week { spacing: 12px; }
+.pill-col-day { width: 74px; }
+.pill-col-text { width: 120px; }
+.pill-col-rain { width: 112px; }
+.pill-col-wind { width: 54px; }
+.pill-col-temp { width: 76px; text-align: right; }

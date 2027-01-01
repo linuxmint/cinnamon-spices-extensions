@@ -5,7 +5,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: pill@acrascov-svg 1.1.0\n"
+"Project-Id-Version: pill@acrascov-svg 1.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
 "extensions/issues\n"
 "POT-Creation-Date: 2026-12-31 13:22+0100\n"
@@ -187,3 +187,25 @@ msgstr "Отступ сверху"
 #. settings-schema.json->reserve-space->description
 msgid "Keep windows below the pill"
 msgstr "Держать окна ниже капсулы"
+
+#: extension.js:702
+msgid "3 days"
+msgstr "3 дня"
+
+#: extension.js:702
+msgid "7 days"
+msgstr "7 дней"
+
+#: extension.js:690
+msgid "Today"
+msgstr "Сегодня"
+
+#: extension.js:685
+#, javascript-format
+msgid "Wind %d m/s, gusts %d"
+msgstr "Ветер %d м/с, порывы %d"
+
+#: extension.js:674
+#, javascript-format
+msgid "%s mm"
+msgstr "%s мм"

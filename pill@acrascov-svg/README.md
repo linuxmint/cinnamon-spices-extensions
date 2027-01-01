@@ -3,6 +3,7 @@
 A small black pill at the top centre of the screen. At rest it shows the clock and the weather. It grows for a few seconds when something happens, and opens when you click it.
 
 - **Weather**: now and the next six hours, for one or two places, and a message when rain is expected within the hour
+- **Forecast**: click the weather for the next 3 days in detail (every three hours, rain, wind, sunrise and sunset), click it again for 7 days
 - **Calendar**: the current month in the open pill, with arrows for other months
 - **Music and video**: title, cover, previous / play / next
 - **Notifications**: simple ones appear in the pill. Urgent ones and ones with buttons stay in the usual place
