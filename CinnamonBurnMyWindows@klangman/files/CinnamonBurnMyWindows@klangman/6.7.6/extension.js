@@ -226,8 +226,8 @@ class BurnMyWindows {
       this._syncEffectOptions();
 
       // Get the UPower Display Device which we can use to determine the battery state/percentage
-      this._upClient = new UPowerGlib.Client();
-      this._upDisplayDevice = this._upClient.get_display_device();
+      this._upClient = UPowerGlib.Client.new();
+      this._upDisplayDevice = this._upClient ? this._upClient.get_display_device() : null;
 
       // Effects in this array must be ordered by effect number as defined by the setting-schema.json.
       // New effects will be added in alphabetical order in the UI list, but the effect number, and
