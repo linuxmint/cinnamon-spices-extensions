@@ -1,0 +1,7 @@
+{
+  "uuid": "fancy-zones@ben",
+  "name": "Fancy Zones",
+  "description": "FancyZones-style window tiling: drag a window (hold the modifier) to show zone overlays and snap it into a grid zone on release.",
+  "max-level": 22,
+  "cinnamon-version": ["6.4", "6.6", "6.8"]
+}

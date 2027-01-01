@@ -1,0 +1,34 @@
+{
+    "sec-snap": {
+        "type": "section",
+        "description": "Window snapping"
+    },
+    "modifier": {
+        "type": "combobox",
+        "default": "super",
+        "description": "Drag-snap trigger mode (left button held while dragging)",
+        "options": {
+            "Left drag + Super tap trigger": "super",
+            "Left drag + right tap trigger": "right"
+        }
+    },
+    "show-overlay": {
+        "type": "switch",
+        "default": true,
+        "description": "Show zone outlines while dragging"
+    },
+    "snap-on-release": {
+        "type": "switch",
+        "default": true,
+        "description": "Snap window into zone on release (off = overlay only)"
+    },
+    "sec-editor": {
+        "type": "section",
+        "description": "BSP layout editor"
+    },
+    "edit-key": {
+        "type": "keybinding",
+        "default": "<Super>grave",
+        "description": "Open the BSP canvas editor (click cell=split, click divider=delete that line, shift+click divider=delete and turn 90deg, drag divider=move, middle click=clear, right-click=save)"
+    }
+}
