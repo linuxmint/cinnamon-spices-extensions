@@ -241,8 +241,9 @@ class CompizWindowsEffectExtension {
     }
 
     enable() {
-        this._upClient = new UPowerGlib.Client();
-        this._upDisplayDevice = this._upClient.get_display_device();
+        // Client.new() runs the client's init(); "new Client()" skipped it and crashed Cinnamon
+        this._upClient = UPowerGlib.Client.new();
+        this._upDisplayDevice = this._upClient ? this._upClient.get_display_device() : null;
 
         this.beginGrabOpId = global.display.connect('grab-op-begin', this.onBeginGrabOp.bind(this));
         this.endGrabOpId = global.display.connect('grab-op-end', this.onEndGrabOp.bind(this));
@@ -299,6 +300,7 @@ class CompizWindowsEffectExtension {
         let entry = excludeList.find( (element) => {if (element.application == appId || element.application == wmclass) {return true;}} );
         if (!entry) {
             let power = ( settings.settings.getValue("power-onbattery") === true &&
+                  this._upDisplayDevice !== null &&
                   this._upDisplayDevice.state === UPowerGlib.DeviceState.DISCHARGING &&
                   this._upDisplayDevice.percentage < settings.settings.getValue("power-percent") );
             if (power && settings.settings.getValue("powerPresetList") === Preset.None) {
