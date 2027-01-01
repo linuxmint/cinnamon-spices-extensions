@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: window-jump@angelo 1.8\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Animates a window as it comes from behind to the front"
+msgstr ""
+
+msgid "Animation"
+msgstr ""
+
+msgid "Move apart"
+msgstr ""
+
+msgid "Push the others away"
+msgstr ""
+
+msgid "Slide out and back on top"
+msgstr ""
+
+msgid "Direction"
+msgstr ""
+
+msgid "Automatic (shortest way)"
+msgstr ""
+
+msgid "Left or right"
+msgstr ""
+
+msgid "Up or down"
+msgstr ""
+
+msgid "Duration (milliseconds)"
+msgstr ""
+
+msgid "Bounce"
+msgstr ""

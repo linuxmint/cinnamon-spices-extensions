@@ -1,0 +1,9 @@
+{
+    "uuid": "window-jump@angelo",
+    "name": "Window Jump by Angelo",
+    "description": "Animates a window as it comes from behind to the front",
+    "version": "1.8",
+    "cinnamon-version": [
+        "6.8"
+    ]
+}
