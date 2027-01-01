@@ -1,0 +1,15 @@
+{
+    "head-weather": {"type": "header", "description": "Weather"},
+    "place1": {"type": "entry", "default": "", "description": "Place", "tooltip": "A city, for example: Oslo. Or a name with coordinates: Cabin = 60.1, 9.5. Empty = no weather. The place is sent to open-meteo.com."},
+    "place2": {"type": "entry", "default": "", "description": "Second place (optional)", "tooltip": "Same format. Click the place name in the open pill to switch."},
+    "rain-alert": {"type": "switch", "default": true, "description": "Tell me when rain is expected within an hour"},
+    "head-show": {"type": "header", "description": "What the pill shows"},
+    "show-calendar": {"type": "switch", "default": true, "description": "Month calendar in the open pill"},
+    "show-music": {"type": "switch", "default": true, "description": "Music and video"},
+    "show-notifications": {"type": "switch", "default": true, "description": "Notifications (urgent ones and ones with buttons stay in the normal place)"},
+    "show-volume": {"type": "switch", "default": true, "description": "Volume and brightness"},
+    "show-agents": {"type": "switch", "default": false, "description": "Status of AI coding tools", "tooltip": "Reads small status files from $XDG_RUNTIME_DIR/pill/agents. See the README."},
+    "head-look": {"type": "header", "description": "Position"},
+    "margin-top": {"type": "spinbutton", "default": 6, "min": 0, "max": 200, "step": 1, "units": "px", "description": "Distance from the top"},
+    "reserve-space": {"type": "switch", "default": false, "description": "Keep windows below the pill"}
+}

@@ -1,0 +1,212 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the pill@acrascov-svg package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: pill@acrascov-svg 1.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
+"extensions/issues\n"
+"POT-Creation-Date: 2026-12-31 13:22+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: extension.js:59
+msgid "Clear"
+msgstr ""
+
+#: extension.js:60
+msgid "Partly cloudy"
+msgstr ""
+
+#: extension.js:61
+msgid "Overcast"
+msgstr ""
+
+#: extension.js:62
+msgid "Fog"
+msgstr ""
+
+#: extension.js:63
+msgid "Drizzle"
+msgstr ""
+
+#: extension.js:64
+msgid "Rain"
+msgstr ""
+
+#: extension.js:65
+msgid "Snow"
+msgstr ""
+
+#: extension.js:66
+msgid "Showers"
+msgstr ""
+
+#: extension.js:67
+msgid "Snow showers"
+msgstr ""
+
+#: extension.js:68
+msgid "Thunderstorm"
+msgstr ""
+
+#: extension.js:348
+#, javascript-format
+msgid "%s needs you"
+msgstr ""
+
+#: extension.js:349
+#, javascript-format
+msgid "%s finished"
+msgstr ""
+
+#: extension.js:351
+#, javascript-format
+msgid "%s: working for %d min"
+msgstr ""
+
+#: extension.js:351
+#, javascript-format
+msgid "%s: working"
+msgstr ""
+
+#: extension.js:399
+#, javascript-format
+msgid "Rain in about %d min"
+msgstr ""
+
+#: extension.js:568
+msgid "%A, %-d %B"
+msgstr ""
+
+#: extension.js:573
+#, javascript-format
+msgid "%d m/s"
+msgstr ""
+
+#: extension.js:604
+msgid "+5 min"
+msgstr ""
+
+#: extension.js:604
+msgid "Stop"
+msgstr ""
+
+#: extension.js:606
+msgid "Timer"
+msgstr ""
+
+#: extension.js:607
+#, javascript-format
+msgid "%d min"
+msgstr ""
+
+#: extension.js:611
+msgid "Show"
+msgstr ""
+
+#: extension.js:757
+msgid "Time is up"
+msgstr ""
+
+#. metadata.json->name
+msgid "Pill"
+msgstr ""
+
+#. metadata.json->description
+msgid "A small pill at the top of the screen with the clock, weather, music, notifications, volume and a timer. It grows when something happens."
+msgstr ""
+
+#. settings-schema.json->head-weather->description
+msgid "Weather"
+msgstr ""
+
+#. settings-schema.json->place1->description
+msgid "Place"
+msgstr ""
+
+#. settings-schema.json->place1->tooltip
+msgid "A city, for example: Oslo. Or a name with coordinates: Cabin = 60.1, 9.5. Empty = no weather. The place is sent to open-meteo.com."
+msgstr ""
+
+#. settings-schema.json->place2->description
+msgid "Second place (optional)"
+msgstr ""
+
+#. settings-schema.json->place2->tooltip
+msgid "Same format. Click the place name in the open pill to switch."
+msgstr ""
+
+#. settings-schema.json->rain-alert->description
+msgid "Tell me when rain is expected within an hour"
+msgstr ""
+
+#. settings-schema.json->head-show->description
+msgid "What the pill shows"
+msgstr ""
+
+#. settings-schema.json->show-calendar->description
+msgid "Month calendar in the open pill"
+msgstr ""
+
+#. settings-schema.json->show-music->description
+msgid "Music and video"
+msgstr ""
+
+#. settings-schema.json->show-notifications->description
+msgid "Notifications (urgent ones and ones with buttons stay in the normal place)"
+msgstr ""
+
+#. settings-schema.json->show-volume->description
+msgid "Volume and brightness"
+msgstr ""
+
+#. settings-schema.json->show-agents->description
+msgid "Status of AI coding tools"
+msgstr ""
+
+#. settings-schema.json->show-agents->tooltip
+msgid "Reads small status files from $XDG_RUNTIME_DIR/pill/agents. See the README."
+msgstr ""
+
+#. settings-schema.json->head-look->description
+msgid "Position"
+msgstr ""
+
+#. settings-schema.json->margin-top->description
+msgid "Distance from the top"
+msgstr ""
+
+#. settings-schema.json->reserve-space->description
+msgid "Keep windows below the pill"
+msgstr ""
+
+#: extension.js:702
+msgid "3 days"
+msgstr ""
+
+#: extension.js:702
+msgid "7 days"
+msgstr ""
+
+#: extension.js:690
+msgid "Today"
+msgstr ""
+
+#: extension.js:685
+#, javascript-format
+msgid "Wind %d m/s, gusts %d"
+msgstr ""
+
+#: extension.js:674
+#, javascript-format
+msgid "%s mm"
+msgstr ""
