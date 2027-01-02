@@ -1,0 +1,48 @@
+# SAME PANEL ON ALL MONITORS
+# This file is put in the public domain.
+# peteti-avinash, 2026
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: same-panel-all-monitors@peteti-avinash 1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/linuxmint/cinnamon-spices-"
+"extensions/issues\n"
+"POT-Creation-Date: 2026-12-26 02:58+0000\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. metadata.json->name
+msgid "Same Panel on All Monitors"
+msgstr ""
+
+#. metadata.json->description
+msgid ""
+"Shows the panels of your main monitor on every other monitor and keeps them "
+"the same."
+msgstr ""
+
+#. settings-schema.json->active->description
+msgid "Keep the panels on all monitors the same"
+msgstr ""
+
+#. settings-schema.json->active->tooltip
+msgid ""
+"Set up the panels on your main monitor. The other monitors follow. If one of "
+"them already has a panel in the same place, remove that panel first."
+msgstr ""
+
+#. settings-schema.json->removeCopies->description
+msgid "Remove the copied panels"
+msgstr ""
+
+#. settings-schema.json->removeCopies->tooltip
+msgid ""
+"Removes the panels that this extension added and turns it off. Your own "
+"panels stay."
+msgstr ""

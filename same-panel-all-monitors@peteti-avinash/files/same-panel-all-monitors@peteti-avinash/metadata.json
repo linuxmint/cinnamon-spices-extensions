@@ -1,0 +1,6 @@
+{
+    "uuid": "same-panel-all-monitors@peteti-avinash",
+    "name": "Same Panel on All Monitors",
+    "description": "Shows the panels of your main monitor on every other monitor and keeps them the same.",
+    "cinnamon-version": ["6.4", "6.6", "6.8"]
+}
