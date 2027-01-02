@@ -1,0 +1,5 @@
+.alternator { width: 640px; margin-top: 120px; padding: 12px; }
+.alternator .dialog-content-box { spacing: 8px; margin: 0; padding: 0; }
+.alternator .dialog-button-box { margin: 0; padding: 0; }
+.alternator-row { spacing: 12px; }
+.alternator-status { padding: 8px 12px; }
