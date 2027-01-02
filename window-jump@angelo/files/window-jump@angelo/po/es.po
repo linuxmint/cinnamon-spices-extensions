@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: window-jump@angelo 1.9\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2027-01-01 09:00+0100\n"
+"Last-Translator: Angelo\n"
+"Language-Team: none\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Animates a window as it comes from behind to the front"
+msgstr "Anima una ventana cuando pasa de atrás al primer plano"
+
+msgid "Animation"
+msgstr "Animación"
+
+msgid "Move apart"
+msgstr "Apartarse"
+
+msgid "Push the others away"
+msgstr "Empujar las demás"
+
+msgid "Slide out and back on top"
+msgstr "Salir y volver encima"
+
+msgid "Direction"
+msgstr "Dirección"
+
+msgid "Automatic (shortest way)"
+msgstr "Automática (camino más corto)"
+
+msgid "Left or right"
+msgstr "Izquierda o derecha"
+
+msgid "Up or down"
+msgstr "Arriba o abajo"
+
+msgid "Duration (milliseconds)"
+msgstr "Duración (milisegundos)"
+
+msgid "Bounce"
+msgstr "Rebote"

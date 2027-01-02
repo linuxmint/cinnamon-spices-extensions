@@ -1,0 +1,17 @@
+{
+  "titolo": { "type": "header", "description": "Window Jump by Angelo" },
+  "animazione": {
+    "type": "combobox",
+    "default": "scansa",
+    "description": "Animation",
+    "options": { "Move apart": "scansa", "Push the others away": "spinta", "Slide out and back on top": "sfila" }
+  },
+  "direzione": {
+    "type": "combobox",
+    "default": "auto",
+    "description": "Direction",
+    "options": { "Automatic (shortest way)": "auto", "Left or right": "orizzontale", "Up or down": "verticale" }
+  },
+  "velocita": { "type": "scale", "default": 350, "min": 150, "max": 1000, "step": 50, "description": "Duration (milliseconds)" },
+  "rimbalzo": { "type": "checkbox", "default": true, "description": "Bounce" }
+}
