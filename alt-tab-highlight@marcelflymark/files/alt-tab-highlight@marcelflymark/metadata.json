@@ -1,0 +1,7 @@
+{
+        "uuid": "alt-tab-highlight@marcelflymark",
+        "name": "Alt-Tab Window Highlight",
+        "description": "Show a temporary inner border around the currently selected and previously focused windows in Cinnamon's classic Alt-Tab switcher.",
+        "version": "1.0.1",
+        "cinnamon-version": ["6.8"]
+}

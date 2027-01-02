@@ -1,0 +1,21 @@
+{
+        "width": {
+                "type": "spinbutton",
+                "description": "Border thickness",
+                "min": 1,
+                "max": 60,
+                "step": 1,
+                "units": "px",
+                "default": 25
+        },
+        "active": {
+                "type": "colorchooser",
+                "description": "Active window (Alt-Tab selection)",
+                "default": "rgb(0,255,0)"
+        },
+        "inactive": {
+                "type": "colorchooser",
+                "description": "Inactive window (starting window)",
+                "default": "rgb(160,64,255)"
+        }
+}
