@@ -1,0 +1,7 @@
+{
+    "uuid": "alternator@mkg20001",
+    "name": "Alternator",
+    "description": "Search the focused window's menus and top bar like a command palette (Super+K)",
+    "version": "1.0.0",
+    "cinnamon-version": ["6.8"]
+}

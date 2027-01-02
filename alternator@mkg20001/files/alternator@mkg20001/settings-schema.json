@@ -1,0 +1,13 @@
+{
+    "keybinding": {
+        "type": "keybinding",
+        "default": "<Super>k",
+        "description": "Open the menu palette"
+    },
+    "enable-accessibility": {
+        "type": "checkbox",
+        "default": false,
+        "description": "Turn on accessibility support",
+        "tooltip": "Firefox and Qt apps only offer their menus while it is on. It applies to all apps and can make some of them slower. Restart open apps after changing it. Turning it off here also turns it off for screen readers and other tools. Removing this extension leaves it on."
+    }
+}
