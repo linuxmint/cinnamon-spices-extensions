@@ -261,8 +261,9 @@ class AutoMoveWindows {
         try {
             const x = Number.isFinite(rule.x) ? rule.x : 0;
             const y = Number.isFinite(rule.y) ? rule.y : 0;
-            const width = Number.isFinite(rule.width) ? Math.max(1, rule.width) : 0;
-            const height = Number.isFinite(rule.height) ? Math.max(1, rule.height) : 0;
+            // 0 means "not set": keep the size the application gives its window
+            const width = rule.width > 0 ? rule.width : 0;
+            const height = rule.height > 0 ? rule.height : 0;
 
             // Register window in firstOnly map
             if (rule.firstOnly) {
