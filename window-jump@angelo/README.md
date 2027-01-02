@@ -22,8 +22,14 @@ Dragging a window does not trigger it.
 |-----------|--------------------------------------------------------|---------|
 | Animation | Move apart, Push the others away, Slide out and back on top | Move apart |
 | Direction | Automatic (shortest way), Left or right, Up or down    | Automatic |
-| Duration  | 300 to 1500 milliseconds                               | 700 |
+| Duration  | 150 to 1000 milliseconds (lower is faster)             | 350 |
 | Bounce    | On or off (applies to the outward movement)            | On |
+
+## What's new in 1.9
+
+- The animation is twice as fast by default (350 ms instead of 700 ms).
+- The duration can now be set from 150 to 1000 milliseconds.
+- The new default also applies when updating: a custom duration must be set again.
 
 ## Multilingual
 

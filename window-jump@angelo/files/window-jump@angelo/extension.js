@@ -10,7 +10,7 @@ class WindowJump {
     constructor(uuid) {
         this.settings = new Settings.ExtensionSettings(this, uuid);
         this.settings.bind("animazione", "animazione");
-        this.settings.bind("durata", "durata");
+        this.settings.bind("velocita", "durata");
         this.settings.bind("direzione", "direzione");
         this.settings.bind("rimbalzo", "rimbalzo");
         this.running = null;
